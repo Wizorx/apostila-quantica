@@ -5,8 +5,8 @@ project:
 lang: pt
 
 book:
-  title: "Mecânica Quântica Animada"
-  subtitle: "Mecânica Quântica I · notas de aula com exercícios interativos"
+  title: "Mecânica Quântica I"
+  subtitle: "Notas de aula com exercícios interativos"
   author: "Luan Marinho Moraes"
   date: "20/09/2026"
   site-url: https://wizorx.github.io/apostila-quantica/

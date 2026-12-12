@@ -1,4 +1,4 @@
-# Mecânica Quântica Animada
+# Mecânica Quântica I
 
 Notas de aula de **Mecânica Quântica I** (IF-UFRJ, Profa. Malena Hor-Meyll, baseadas em Cohen-Tannoudji, Diu e Laloë) em formato de livro Quarto/HTML, com as 10 listas de exercícios encaixadas no texto e perguntas interativas.
 
