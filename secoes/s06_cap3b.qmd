@@ -793,9 +793,11 @@ Quando os dois pesos são iguais, $|c_1|^2 = |c_2|^2 = \tfrac12$, a razão $\Del
 
 :::: {.exercicio}
 [Lista 7 · Exercício 2]{.lista} Outra forma de enunciar o princípio da incerteza energia-tempo é avaliar o tempo que o sistema leva para alterar o valor médio de um observável arbitrário $\hat Q$ por um desvio-padrão $\Delta\hat Q$:
+
 $$
 \Delta\hat Q = \left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right|\Delta t
 $$
+
 Usando a definição acima para $\Delta t$ e considerando que $\hat Q$ não depende explicitamente do tempo, demonstre a relação: $\Delta E\,\Delta t \geq \dfrac{\hbar}{2}$.
 
 Com $\Delta E = 1\ \mathrm{meV}$ e $\hbar = 6{,}582\times10^{-16}\ \mathrm{eV\,s}$, o menor $\Delta t$ permitido é $\Delta t_{\min} = \kappa\times10^{-13}\ \mathrm{s}$, com $\kappa \approx$ {{< qinput 3.29 tol=0.02 size=5 hints="Δt ≥ ħ/(2ΔE) = 6,582e-16 / (2e-3) s." >}}

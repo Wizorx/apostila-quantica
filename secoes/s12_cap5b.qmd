@@ -148,7 +148,7 @@ $$
 (Nas contas abaixo, índices repetidos são somados sobre $x,y,z$.) **Confira.** $\left[\hat L_z,\hat X\right] =$ {{< qselect "i\hbar\hat Y;; -i\hbar\hat Y;; i\hbar\hat Z;; 0" latex=true >}} e $\left[\hat L_z,\hat P_x\right] =$ {{< qselect "i\hbar\hat P_y;; -i\hbar\hat P_y;; i\hbar\hat P_x;; 0" latex=true >}}
 
 ::: {.qsolution}
-1. **Dois fatos de partida.** Em componentes, $\hat L_i = \epsilon_{ilm}\hat R_l\hat P_m$ (soma em $l$ e $m$). As componentes de $\hat{\mathbf R}$ comutam entre si, as de $\hat{\mathbf P}$ também, e o único comutador não nulo é $\left[\hat R_l,\hat P_m\right] = i\hbar\,\delta_{lm}$, isto é, $\left[\hat P_m,\hat R_l\right] = -i\hbar\,\delta_{lm}$. Usaremos também $\left[AB,C\right] = A\left[B,C\right] + \left[A,C\right]B$.
+1. **Dois fatos de partida.** Em componentes, $\hat L_i = \epsilon_{ilm}\hat R_l\hat P_m$ (soma em $l$ e $m$). As componentes de $\hat{\mathbf R}$ comutam entre si, as de $\hat{\mathbf P}$ também, e o único comutador não nulo é $\left[\hat R_l,\hat P_m\right] = i\hbar\,\delta_{lm}$, isto é, $\left[\hat P_m,\hat R_l\right] = -i\hbar\,\delta_{lm}$. Usaremos também $\left[AB,C\right] = A\left[B,C\right] + \left[A,C\right]B$ e $\left[A,BC\right] = \left[A,B\right]C + B\left[A,C\right]$.
 2. **Comutador com $\hat R_j$.** Só o par $(\hat P_m,\hat R_j)$ contribui. Ao final, usamos $\epsilon_{ilj} = -\epsilon_{ijl}$ e renomeamos o índice mudo $l\to k$:
    $$
    \begin{aligned}
@@ -553,7 +553,7 @@ Por (5.114), $\hat L_+ Y_2^0 = \hbar\,\kappa\,Y_2^1$ com $\kappa =$ {{< qinput "
    &= 2-\tfrac43+\tfrac25 = \tfrac{30-20+6}{15} = \tfrac{16}{15}
    \end{aligned}
    $$
-   Então $|c_2|^2 = \dfrac{1}{2\pi\cdot\frac{16}{15}} = \dfrac{15}{32\pi}$. A apostila chama $c_l$ de constante de normalização, o que só fixa o módulo; a fase é convenção. Adotamos a usual (a de Cohen-Tannoudji): $c_l$ real com sinal $(-1)^l$. Para $l=2$ isso dá $c_2=+\sqrt{15/32\pi}$ e
+   Então $|c_2|^2 = \dfrac{1}{2\pi\cdot\frac{16}{15}} = \dfrac{15}{32\pi}$. A apostila chama $c_l$ de constante de normalização, o que só fixa o módulo; a fase é convenção. Adotamos a usual (a de Cohen-Tannoudji, Complemento A$_{\text{VI}}$, eq. (14)): $c_l = \dfrac{(-1)^l}{2^l\,l!}\sqrt{\dfrac{(2l+1)!}{4\pi}}$, real com sinal $(-1)^l$. Para $l=2$ isso dá $c_2=+\dfrac{1}{8}\sqrt{\dfrac{30}{\pi}} = +\sqrt{15/32\pi}$ e
    $$
    Y_2^2(\theta,\phi) = \sqrt{\frac{15}{32\pi}}\,\sin^2\theta\,e^{2i\phi}
    $$
@@ -574,7 +574,7 @@ Por (5.114), $\hat L_+ Y_2^0 = \hbar\,\kappa\,Y_2^1$ com $\kappa =$ {{< qinput "
    &= -\sqrt{\frac{15}{8\pi}}\,\sin\theta\cos\theta\,e^{i\phi}
    \end{aligned}
    $$
-   Ambos os resultados coincidem com as respostas da lista. $\blacksquare$
+   Ambos os resultados coincidem com as respostas da lista e com a eq. (33) do Complemento A$_{\text{VI}}$ de Cohen-Tannoudji. $\blacksquare$
 :::
 ::::
 
@@ -707,7 +707,7 @@ Estratégia: todos os $Y_l^m$ saem de $Y_l^l$ por aplicações de $\hat L_-$. Co
    &= (-1)^l\,Y_l^m(\theta,\phi)
    \end{aligned}
    $$
-   Nenhuma hipótese sobre $c_l$ foi usada, só que $Y_l^l\propto\sin^l\theta\,e^{il\phi}$. $\blacksquare$
+   Nenhuma hipótese sobre $c_l$ foi usada, só que $Y_l^l\propto\sin^l\theta\,e^{il\phi}$. É a relação (54) do Complemento A$_{\text{VI}}$ de Cohen-Tannoudji. $\blacksquare$
 :::
 
 ###### b. Conjugação complexa
@@ -747,7 +747,7 @@ Por (5.97), $\hat L_-$ tem coeficientes reais exceto o $i$ e o fator $e^{-i\phi}
    $$
    \left[Y_l^m(\theta,\phi)\right]^* = (-1)^m\,Y_l^{-m}(\theta,\phi)
    $$
-   Teste com $l=1$: $Y_1^1 = -\sqrt{3/8\pi}\,\sin\theta\,e^{i\phi}$ e $Y_1^{-1} = +\sqrt{3/8\pi}\,\sin\theta\,e^{-i\phi}$ dão $\left[Y_1^1\right]^* = -Y_1^{-1}$. $\blacksquare$
+   Teste com $l=1$: $Y_1^1 = -\sqrt{3/8\pi}\,\sin\theta\,e^{i\phi}$ e $Y_1^{-1} = +\sqrt{3/8\pi}\,\sin\theta\,e^{-i\phi}$ dão $\left[Y_1^1\right]^* = -Y_1^{-1}$ (relação (55) do Complemento A$_{\text{VI}}$ de Cohen-Tannoudji). $\blacksquare$
 :::
 :::::
 ::::

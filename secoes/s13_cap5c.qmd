@@ -357,7 +357,7 @@ O autovetor $\ket{+}_y$ corresponde a $\theta = \pi/2$ e $\phi =$ {{< qselect "\
 
 ###### c. Esfera de Bloch
 
-Represente os autovetores de $\hat S_x$, $\hat S_y$ e $\hat S_z$ na esfera de Bloch.
+Represente os autovetores de $\hat S_x$, $\hat S_y$ e $\hat S_z$ na esfera de Bloch. (A lista escreve $\hat S_x$ duas vezes neste item; o terceiro é $\hat S_z$, como no item b.)
 
 O autovetor $\ket{-}_x$ fica na esfera de Bloch {{< qselect "no semieixo −x|no semieixo +x|no polo sul|no semieixo −y" >}}.
 

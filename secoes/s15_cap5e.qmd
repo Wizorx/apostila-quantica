@@ -841,7 +841,7 @@ A função de onda se anula na esfera $r=\kappa\,a_0$ com $\kappa=$ {{< qinput 2
    1 - \frac{r}{2a_0} = 0 \;\Rightarrow\; r = 2a_0
    $$
    Como não há dependência angular, é a esfera inteira: $\mathbf r = (2a_0,\theta,\phi)$, com $0\leq\theta\leq\pi$ e $0\leq\phi<2\pi$.
-3. **Passo 3.** A origem. A resposta da lista também inclui $\mathbf r=(0,\theta,\phi)$. Lá a densidade por volume não é nula: $|\phi_{200}(0)|^2 = \frac{1}{8\pi a_0^3}$ (é um estado $s$). O que se anula na origem é a probabilidade de achar o elétron em uma casca entre $r$ e $r+\dd r$, que é proporcional a $r^2|R_{2,0}|^2\,\dd r$: o fator $r^2$ (o volume da casca) a anula em $r=0$. Assim, a probabilidade em torno de $r=0$ e de $r=2a_0$ é nula, com $a$ na lista sendo o raio de Bohr $a_0$. $\blacksquare$
+3. **Passo 3.** A origem. A resposta da lista também inclui $\mathbf r=(0,\theta,\phi)$, mas a densidade de probabilidade por volume não se anula lá: $|\phi_{200}(0)|^2 = \dfrac{1}{8\pi a_0^3}\neq 0$ (é um estado $s$, e a apostila afirma que só os estados $s$ têm probabilidade não nula na origem). O que se anula em $r=0$ é a densidade *radial* $r^2|R_{2,0}|^2$, isto é, a probabilidade de achar o elétron numa casca entre $r$ e $r+\dd r$, por causa do fator $r^2$ (o volume da casca). Logo, a probabilidade em torno de um ponto é nula somente na esfera $r=2a_0$; a densidade radial se anula em $r=0$ e em $r=2a_0$. Na lista, $a$ é o raio de Bohr $a_0$. $\blacksquare$
 :::
 
 ###### d. O segundo estado excitado

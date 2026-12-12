@@ -428,7 +428,7 @@ Comparada com a corrente sem campo (4.25), a corrente no campo tem o termo a mai
    &= -\hbar^2\nabla^2\psi + i\hbar q\left[(\nabla\cdot\mathbf A)\psi + 2\,\mathbf A\cdot\nabla\psi\right] + q^2A^2\psi
    \end{aligned}
    $$
-4. **A parte imaginária, termo a termo.** Multiplique por $\psi^*/2m$. O termo $q^2A^2|\psi|^2$ é real. O primeiro dá a corrente sem campo, $\mathbf J_0 = \frac{\hbar}{m}\operatorname{Im}(\psi^*\nabla\psi)$, como em (4.26) (o termo $|\nabla\psi|^2$ é real). No termo cruzado, $\operatorname{Im}(i\,w) = \operatorname{Re}\,w$ e $2\operatorname{Re}(\psi^*\nabla\psi) = \nabla|\psi|^2$:
+4. **A parte imaginária, termo a termo.** Multiplique por $\psi^*/2m$. O termo $q^2A^2|\psi|^2$ é real. O primeiro dá a corrente sem campo, $\mathbf J_0 = \frac{\hbar}{m}\operatorname{Im}(\psi^*\nabla\psi)$, como em (4.25), e o seu divergente é o cálculo de (4.26) (o termo $|\nabla\psi|^2$ é real). No termo cruzado, $\operatorname{Im}(i\,w) = \operatorname{Re}\,w$ e $2\operatorname{Re}(\psi^*\nabla\psi) = \nabla|\psi|^2$:
    $$
    \begin{aligned}
    \frac{2}{\hbar}\operatorname{Im}\left(-\frac{\hbar^2}{2m}\psi^*\nabla^2\psi\right) &= -\frac{\hbar}{m}\operatorname{Im}\left(\psi^*\nabla^2\psi\right) = -\nabla\cdot\mathbf J_0\\
@@ -559,7 +559,7 @@ Para um operador anti-hermitiano $\hat C$, $\ev{\hat C}$ é {{< qselect "imagin�
    A parte real é zero: $\ev{\hat C} = ib$ é imaginário puro. $\blacksquare$
 :::
 :::::
-::::::
+::::
 
 :::: {.callout-tip title="Confira"}
 Como $\ev{\left[\hat O,\hat H\right]}$ é imaginário puro, o fator $\dfrac{1}{i\hbar}$ em (4.33) faz $\dfrac{\dd}{\dd t}\ev{\hat O}$ ser {{< qselect "real|imaginário puro|sempre nulo|complexo qualquer" >}}, como deve ser a derivada de um valor médio de observável.

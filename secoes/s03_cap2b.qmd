@@ -586,7 +586,7 @@ $[\hat H,\hat U(m,n)]=$ {{< qselect "(h_m-h_n)\ket{\phi_m}\bra{\phi_n};; (h_n-h_
    &= (h_m-h_n)\,\ket{\phi_m}\bra{\phi_n} = (h_m-h_n)\,\hat U(m,n)
    \end{aligned}
    $$
-   Observação: com $[\hat H,\hat U]=\hat H\hat U-\hat U\hat H$ o fator é $(h_m-h_n)$; a resposta impressa na lista, $(h_n-h_m)$, corresponde à ordem inversa, $[\hat U,\hat H]$. Em particular, $\hat U(m,n)$ comuta com $\hat H$ quando $h_m=h_n$ (por exemplo, para $m=n$).
+   Observação: com $\hat U(m,n)=\ket{\phi_m}\bra{\phi_n}$ e $[\hat H,\hat U]=\hat H\hat U-\hat U\hat H$ o fator é $(h_m-h_n)$ (a definição de $\hat U(m,n)$ é a do exercício 1 do Complemento $\mathrm{H_{II}}$ do Cohen-Tannoudji). A resposta impressa na lista, $(h_n-h_m)$, tem o sinal trocado: ela seria o valor de $[\hat U,\hat H]$. Em particular, $\hat U(m,n)$ comuta com $\hat H$ quando $h_m=h_n$ (por exemplo, para $m=n$).
 :::
 
 ###### c. Expansão de um operador

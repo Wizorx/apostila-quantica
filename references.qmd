@@ -1,11 +1,35 @@
----
-nocite: |
-  @cohen1977quantum, @feynman1965lectures3
----
-
 # Referências {.unnumbered}
 
-Livro-texto e leitura complementar indicados na apostila.
+Referências no formato da ABNT (NBR 6023), em ordem alfabética.
 
-::: {#refs}
+::: {.referencias-abnt}
+
+3BLUE1BROWN. **The more general uncertainty principle, regarding Fourier transforms**. [*S. l.*]: YouTube, 25 fev. 2018. 1 vídeo. Disponível em: <https://www.youtube.com/watch?v=MBnnXbOM5S4>. Acesso em: 20 set. 2026.
+
+BECKER, Adam. **What is real?** La Vergne, TN: Basic Books, 2018.
+
+COHEN-TANNOUDJI, Claude; DIU, Bernard; LALOË, Franck. **Quantum Mechanics**. New York: John Wiley & Sons, 1977.
+
+COHEN-TANNOUDJI, Claude; DIU, Bernard; LALOË, Franck. **Quantum Mechanics, Volume 1**: basic concepts, tools, and applications. 2. ed. Weinheim: Wiley-VCH, 2020.
+
+COHEN-TANNOUDJI, Claude; DIU, Bernard; LALOË, Franck. **Quantum Mechanics, Volume 2**: angular momentum, spin, and approximation methods. Weinheim: Wiley-VCH, 2019.
+
+COHEN-TANNOUDJI, Claude; DIU, Bernard; LALOË, Franck. **Quantum Mechanics, Volume 3**: fermions, bosons, photons, correlations, and entanglement. Weinheim: Wiley-VCH, 2019.
+
+EISBERG, Robert Martin. **Fundamentals of Modern Physics**. New York: John Wiley & Sons, 1961.
+
+FEYNMAN, Richard P.; LEIGHTON, Robert B.; SANDS, Matthew. **The Feynman Lectures on Physics**, v. 3: quantum mechanics. Reading, MA: Addison-Wesley, 1965.
+
+FLOATHEADPHYSICS. **I finally understood why the universe needs imaginary numbers (My mind is blown!)**. [*S. l.*]: YouTube, 30 jun. 2026. 1 vídeo. Disponível em: <https://www.youtube.com/watch?v=3QU-_PSbKlo>. Acesso em: 20 set. 2026.
+
+HOR-MEYLL, Malena. **Mecânica Quântica I**: notas de aula. Rio de Janeiro: Instituto de Física, Universidade Federal do Rio de Janeiro, 2026. Notas de aula baseadas em Cohen-Tannoudji, Diu e Laloë.
+
+ICTP SOUTH AMERICAN INSTITUTE FOR FUNDAMENTAL RESEARCH (ICTP-SAIFR). **Especial Quântica**: a 2ª revolução. São Paulo: ICTP-SAIFR, [s. d.]. Disponível em: <https://outreach.ictp-saifr.org/quantica-a-2a-revolucao/>. Acesso em: 12 dez. 2026.
+
+IRHUM'S NOTES. **Visual notes on spherical harmonics**. [*S. l.*]: Irhum's Notes, out. 2021. Disponível em: <https://irhum.github.io/blog/spherical-harmonics/>. Acesso em: 12 dez. 2026.
+
+KRANE, Kenneth S. **Modern Physics**. 3. ed. Hoboken, NJ: John Wiley & Sons, 2012.
+
+TIPLER, Paul A. **Elementary Modern Physics**. New York: Worth Publishers, 1992.
+
 :::

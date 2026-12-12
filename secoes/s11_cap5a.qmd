@@ -1196,7 +1196,7 @@ $$
 
 Qual é a probabilidade de encontrar $2\hbar^2$ e $\hbar$ se $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ forem medidos simultaneamente?
 
-A probabilidade é {{< qinput 1/8|0.125 tol=0.001 size=5 hints="É o módulo ao quadrado do coeficiente de |1,1>_z." >}}.
+A probabilidade é {{< qinput 1/8|0.125 tol=0.001 size=5 hints="É o módulo ao quadrado do coeficiente de ∣1,1⟩ na base z." >}}.
 
 ::: {.qsolution}
 1. **Normalização.** Confira que $\ket{\psi}$ está normalizado:
@@ -1255,7 +1255,7 @@ O valor médio $\ev{\hat{J}_z}$ é {{< qselect "-\frac{\hbar}{8};; \frac{\hbar}{
 
 Repita o item anterior para $\hat{J}_x$.
 
-A probabilidade de obter $0$ numa medida de $\hat{J}_x$ é {{< qinput 9/16|0.5625 tol=0.001 size=5 hints="Os estados |1,0>_x e |0,0>_x têm autovalor 0." >}}.
+A probabilidade de obter $0$ numa medida de $\hat{J}_x$ é {{< qinput 9/16|0.5625 tol=0.001 size=5 hints="Os estados ∣1,0⟩ na base x e ∣0,0⟩ têm autovalor 0." >}}.
 
 ::: {.qsolution}
 1. **Estratégia.** Os autovalores de $\hat{J}_x$ são $\hbar$ ($\ket{1,1}_x$), $0$ ($\ket{1,0}_x$ e $\ket{0,0}_x$) e $-\hbar$ ($\ket{1,-1}_x$). Precisamos das amplitudes $\,{}_x\braket{j,m}{\psi}$, usando os autovetores do item a. Os coeficientes do estado na parte $j=1$ são $c_+ = \frac{1}{2\sqrt{2}}$, $c_0 = \frac{i}{2}$ e $c_- = -\frac{i}{2}$.
