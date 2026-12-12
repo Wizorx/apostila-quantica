@@ -43,6 +43,7 @@ format:
     include-after-body: [_katex-fast.html, _overflow.html]
 
 filters:
+  - eqrefs.lua
   - shortiquiz
   - stepbystep
 stepbystep:
