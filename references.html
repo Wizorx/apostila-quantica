@@ -429,6 +429,25 @@ ul.task-list li input[type="checkbox"] {
 
 </script>
 
+
+<script>
+// Notas de rodapé na margem dentro de blocos trancados (qgate, display:none) são
+// medidas pelo Quarto como se estivessem no topo da janela (getBoundingClientRect
+// devolve top = 0 para elementos escondidos). Ele então acha que há uma nota
+// sobre o índice em qualquer ponto da página e o deixa sempre recolhido no
+// menu "Nesta página". Aqui, uma nota escondida passa a ser medida bem longe da
+// tela; quando o bloco é destrancado ela volta a ser medida normalmente.
+(function () {
+  var original = Element.prototype.getBoundingClientRect;
+  Element.prototype.getBoundingClientRect = function () {
+    var r = original.call(this);
+    if (this.classList && this.classList.contains("column-margin") && this.offsetParent === null) {
+      return new DOMRect(r.x, -1e6, r.width, r.height);
+    }
+    return r;
+  };
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
