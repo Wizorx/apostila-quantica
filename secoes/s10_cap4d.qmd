@@ -1,0 +1,793 @@
+A solução geral dependente do tempo é dada por:
+
+$$
+\psi(\mathbf{r},t) = \left(\frac{1}{2\pi}\right)^{3/2} \int \overline{\psi}(\mathbf{k})\, e^{i[\mathbf{k}\cdot\mathbf{r}-\omega(\mathbf{k})t]}\,\dd^3 k \tag{4.194}
+$$
+
+A Eq. (4.194) descreve um pacote de onda tridimensional.
+
+### Potencial da função delta
+
+#### Estados ligados e estados de espalhamento {.unnumbered}
+
+Vimos dois tipos diferentes de solução para a equação de Schrödinger independente do tempo: para o poço infinito e para o oscilador harmônico os autoestados são normalizáveis e rotulados por um índice discreto $n$; para a partícula livre os autoestados não são normalizáveis e são rotulados por uma variável contínua $k$ (ou $p$).
+
+No primeiro caso os autoestados representam estados físicos realizáveis; no segundo caso isto não se verifica. Entretanto, em ambos os casos, as soluções gerais da equação de Schrödinger dependente do tempo são combinações lineares de estados estacionários - no primeiro caso, a combinação é realizada por um somatório em $n$ e no segundo por uma integral em $k$ (ou $p$). Vamos discutir agora a diferença física desta distinção.
+
+Na mecânica clássica, um potencial unidimensional independente do tempo pode produzir dois tipos diferentes de movimento.
+
+Se $V(x)$ é maior que a energia total $E$ da partícula em ambos os lados, como mostra a Fig. 4.10, o movimento da partícula fica restrito ao poço de potencial, onde oscila de um lado para o outro entre os *pontos de retorno* ($E = V(x)$). Dizemos, neste caso, que a partícula se encontra em um *estado ligado*.
+
+![Figura 4.10: Estado ligado.](figuras/f4-10.png){width=46%}
+
+::: {.callout-tip title="Confira"}
+Classicamente, uma partícula com energia $E$ num potencial com $V(x) > E$ em ambos os lados fica {{< qselect "confinada entre os pontos de retorno|livre para escapar até o infinito|parada no mínimo do potencial" >}}, e dizemos que ela está num estado {{< qselect "ligado|de espalhamento|estacionário livre" >}}.
+:::
+
+Se, no entanto, a energia total $E$ excede $V(x)$ em um lado como mostra a Fig. 4.11, então a partícula se propagando pela esquerda desacelera, atingindo o ponto de retorno com velocidade nula, e retorna monotonicamente para a esquerda. Neste caso, dizemos que a partícula se encontra em um *estado de espalhamento*.
+
+![Figura 4.11: Estado de espalhamento com $E$ maior que $V(x)$ em um dos lados.](figuras/f4-11.png){width=43%}
+
+Situação análoga ocorre para a situação da Fig. 4.12, onde a energia $E$ excede $V(x)$ em todas as regiões do espaço. Neste caso, uma partícula se propagando da esquerda para a direita permanece com este movimento de forma monotônica. Nos estados de espalhamento, a partícula não fica confinada em uma dada região do espaço.
+
+![Figura 4.12: Estado de espalhamento com $E$ maior que $V(x)$ em todas as regiões do espaço.](figuras/f4-12.png){width=41%}
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Na Fig. 4.12 a energia $E$ excede $V(x)$ em todo o espaço. Classicamente, uma partícula que vem da esquerda...
+
+- passa pela colina de potencial, desacelerando e depois acelerando, e segue para a direita sem inverter o movimento.
+
+  > Como $E > V(x)$ em todo ponto, a energia cinética $E - V(x)$ nunca se anula: a partícula nunca tem ponto de retorno.
+
+- é refletida pela colina e volta para a esquerda.
+
+  > Só haveria reflexão se existisse um ponto de retorno ($E = V(x)$), o que não ocorre aqui.
+
+- fica presa no topo da colina.
+
+  > Ficar parada no topo exigiria $E = V_{max}$ e velocidade nula; aqui $E > V_{max}$.
+:::
+:::
+
+O comportamento quântico pode diferir do clássico no potencial da Fig. 4.13. Uma partícula clássica ficaria confinada no poço de potencial, ao passo que uma partícula quântica poderia ultrapassar a barreira de potencial em um processo denominado *tunelamento quântico* e passar para um estado de espalhamento onde se propagaria para a esquerda de forma monotônica. Para que o tunelamento possa ocorrer, a largura da barreira de potencial dever ser finita.
+
+![Figura 4.13: Tunelamento quântico.](figuras/f4-13.png){width=47%}
+
+::: {.callout-tip title="Confira"}
+Para que o tunelamento quântico possa ocorrer, a largura da barreira de potencial deve ser {{< qselect "finita|infinita|igual ao comprimento de onda da partícula" >}}. Se a barreira se estendesse até o infinito, a partícula ficaria {{< qselect "confinada ao poço|livre para escapar|sem energia" >}}.
+:::
+
+#### Poço função delta {.unnumbered}
+
+Vamos considerar um potencial da forma
+
+$$
+V(x) = -\alpha\delta(x) \tag{4.195}
+$$
+
+ilustrado na Fig. 4.16, onde $\alpha$ é uma constante positiva,
+
+![Figura 4.14: Potencial função delta.](figuras/f4-14.png){width=42%}
+
+Evidentemente este potencial é artificial, assim como o poço infinito, mas ilustra conceitos importantes da teoria.
+
+A equação de Schrödinger independente do tempo na representação de posição $\{|x\rangle\}$ é dada por:
+
+$$
+-\frac{\hbar^2}{2m}\frac{\dd^2\phi(x)}{\dd x^2} - \alpha\delta(x)\phi(x) = E\phi(x) \tag{4.196}
+$$
+
+Para $E < 0$ teremos estados ligados e para $E > 0$ estados de espalhamento. Inicialmente vamos encontrar os estados ligados.
+
+Na região $x < 0$, $V(x) = 0$, então:
+
+$$
+\frac{\dd^2\phi(x)}{\dd x^2} = -\frac{2mE}{\hbar^2}\phi(x) = \kappa^2\phi(x) \tag{4.197}
+$$
+
+onde
+
+$$
+\kappa \equiv \frac{\sqrt{-2mE}}{\hbar} \tag{4.198}
+$$
+
+($E$ é negativo, portanto $\kappa$ é real e positivo). A solução geral da Eq. (4.197) é:
+
+$$
+\phi(x) = Ae^{-\kappa x} + Be^{\kappa x} \tag{4.199}
+$$
+
+Para $x \to -\infty$, o primeiro termo tende para $\infty$ portanto devemos ter $A = 0$:
+
+$$
+\phi(x) = Be^{\kappa x} \qquad (x < 0) \tag{4.200}
+$$
+
+Na região $x > 0$, $V(x) = 0$, e por argumento similar ao anterior, a solução geral é:
+
+$$
+\phi(x) = Fe^{-\kappa x} \qquad (x > 0) \tag{4.201}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que, na região $x < 0$, a constante $A$ da solução (4.199) deve ser zero?
+
+> Veja o que $e^{-\kappa x}$ faz quando $x \to -\infty$ com $\kappa > 0$.
+
+- Porque $e^{-\kappa x}$ diverge quando $x \to -\infty$, e a função de onda de um estado ligado precisa ser normalizável.
+
+  > Correto: $e^{-\kappa x} \to \infty$ para $x \to -\infty$, e então $\int|\phi|^2\,\dd x$ não convergiria.
+
+- Porque a energia é negativa, e então a solução tem de ser puramente real.
+
+  > A energia negativa só garante que $\kappa$ é real; não elimina nenhuma das duas exponenciais por si só.
+
+- Porque o potencial é nulo para $x < 0$.
+
+  > Com $V = 0$ as duas exponenciais $e^{\pm\kappa x}$ resolvem a equação; o que elimina uma delas é o comportamento no infinito.
+:::
+:::
+
+As condições de contorno estabelecem que:
+
+1. $\phi(x)$ é sempre contínua;
+2. $\dd\phi(x)/\dd x$ é sempre contínua exceto em pontos onde o potencial é infinito.
+
+A primeira condição leva a $F = B$, logo, a solução geral para $E < 0$ é dada por:
+
+$$
+\phi(x) = \begin{cases} Be^{\kappa x} & (x \leq 0) \\ Be^{-\kappa x} & (x \geq 0) \end{cases} \tag{4.202}
+$$
+
+A função delta determina a descontinuidade da primeira derivada de $\phi(x)$ em $x = 0$, como veremos a seguir.
+
+::: {.callout-tip title="Confira"}
+Na solução (4.202), a função $\phi(x)$ é {{< qselect "contínua|descontínua" >}} em $x = 0$, e a sua derivada $\dd\phi/\dd x$ é {{< qselect "descontínua, porque o potencial é infinito nesse ponto|contínua, como em qualquer potencial|nula, porque $\phi$ é par" >}}.
+:::
+
+Vamos integrar a equação de Schrödinger de $-\epsilon$ até $+\epsilon$:
+
+$$
+\frac{\hbar^2}{2m}\int_{-\epsilon}^{+\epsilon}\frac{\dd^2\phi(x)}{\dd x^2}\,\dd x = \int_{-\epsilon}^{+\epsilon}[V(x)-E]\,\phi(x)\,\dd x \tag{4.203}
+$$
+
+Tomando o limite $\epsilon \to 0$:
+
+$$
+\begin{aligned}
+\Delta\!\left(\frac{\dd\phi(x)}{\dd x}\right) &\equiv \lim_{\epsilon\to 0}\left[\left.\frac{\dd\phi(x)}{\dd x}\right|_{+\epsilon} - \left.\frac{\dd\phi(x)}{\dd x}\right|_{-\epsilon}\right] \\
+&= \frac{2m}{\hbar^2}\lim_{\epsilon\to 0}\int_{-\epsilon}^{+\epsilon}[V(x)-E]\,\phi(x)\,\dd x
+\end{aligned} \tag{4.204}
+$$
+
+Sempre que $V(x)$ for limitado, o lado direito da Eq. (4.204) será zero e $\dd\phi(x)/\dd x$ será contínua. Quando $V(x)$ é infinito, como no caso do potencial da função delta, o argumento não é valido. No caso de $V(x) = -\alpha\delta(x)$, temos:
+
+$$
+\Delta\!\left(\frac{\dd\phi(x)}{\dd x}\right) = \frac{2m}{\hbar^2}\lim_{\epsilon\to 0}\int_{-\epsilon}^{+\epsilon}[-\alpha\delta(x)]\,\phi(x)\,\dd x = -\frac{2m\alpha}{\hbar^2}\phi(0) \tag{4.205}
+$$
+
+Usando a Eq. (4.202), vem:
+
+$$
+\begin{cases}
+\dd\phi(x)/\dd x = +B\kappa e^{+\kappa x}, & \text{para } x<0, \quad \text{logo } \dd\phi(x)/\dd x\big|_- = +B\kappa \\
+\dd\phi(x)/\dd x = -B\kappa e^{-\kappa x}, & \text{para } x>0, \quad \text{logo } \dd\phi(x)/\dd x\big|_+ = -B\kappa
+\end{cases} \tag{4.206}
+$$
+
+Assim,
+
+$$
+\Delta\!\left(\frac{\dd\phi}{\dd x}\right) = -2B\kappa = -\frac{2m\alpha}{\hbar^2}\phi(0) \tag{4.207}
+$$
+
+Como $\phi(0) = B$, vem:
+
+$$
+\kappa = \frac{m\alpha}{\hbar^2} \tag{4.208}
+$$
+
+e a energia permitida é dada por:
+
+$$
+E = -\frac{\hbar^2\kappa^2}{2m} = -\frac{m\alpha^2}{2\hbar^2} \tag{4.209}
+$$
+
+O valor de $B$ pode ser obtido pela normalização de $\phi(x)$:
+
+$$
+\int_{-\infty}^{+\infty}|\phi(x)|^2\,\dd x = 2|B|^2\int_0^{+\infty}e^{-2\kappa x}\,\dd x = \frac{|B|^2}{\kappa} = 1 \tag{4.210}
+$$
+
+Escolhendo $B$ real e positivo, vem:
+
+$$
+B = \sqrt{\kappa} = \frac{\sqrt{m\alpha}}{\hbar} \tag{4.211}
+$$
+
+::: {.callout-tip title="Confira"}
+Se a constante $\alpha$ do poço delta dobra, o módulo da energia do estado ligado, $|E| = m\alpha^2/2\hbar^2$, fica multiplicado por {{< qinput 4 hints="E é proporcional a alfa ao quadrado." size=3 >}}, e a largura típica $1/\kappa$ da função de onda fica multiplicada por {{< qinput 1/2 tol=0.01 hints="kappa = m alfa / hbar ao quadrado é proporcional a alfa." size=3 >}}.
+:::
+
+Logo, o poço de potencial delta, independentemente da constante $\alpha$, tem somente *um* estado ligado:
+
+$$
+\phi(x) = \frac{\sqrt{m\alpha}}{\hbar}\,e^{-m\alpha|x|/\hbar^2}; \qquad E = -\frac{m\alpha^2}{2\hbar^2} \tag{4.212}
+$$
+
+ilustrado na Fig. 4.15.
+
+![Figura 4.15: Função de onda para o estado ligado no potencial da função delta.](figuras/f4-15.png){width=57%}
+
+::: {.callout-tip title="Confira"}
+Quantos estados ligados tem o poço delta $V(x) = -\alpha\delta(x)$, qualquer que seja $\alpha > 0$? {{< qinput 1 size=3 hints="Veja a Eq. (4.212)." >}}
+:::
+
+:::: {.exercicio}
+[Lista 7 · Exercício 5]{.lista} Considere o seguinte potencial:
+
+![Poço quadrado finito: $V = -V_0$ na região II, $-a/2 < x < +a/2$; $V = 0$ nas regiões I ($x < -a/2$) e III ($x > +a/2$).](figuras/l7-5.png){width=50%}
+
+Para $-V_0 < E < 0$, faça:
+$$
+\rho \equiv \sqrt{\frac{-2mE}{\hbar^2}} \quad\text{e}\quad k \equiv \sqrt{\frac{2m(E+V_0)}{\hbar^2}}
+$$
+e determine as soluções $\phi_I(x)$, $\phi_{II}(x)$ e $\phi_{III}(x)$, fornecendo graficamente os valores de $k$ associados às energias dos estados ligados.
+
+Defina $k_0 \equiv \sqrt{2mV_0}/\hbar$, de modo que $k^2 + \rho^2 = k_0^2$.
+
+- Fora do poço ($|x| > a/2$), as soluções são proporcionais a {{< qselect "e^{-\rho|x|};; e^{ikx};; \cos(kx);; e^{+\rho|x|}" latex=true >}}.
+- Os estados pares obedecem a $k\tan(ka/2) = \rho$. Os ímpares obedecem a {{< qselect "-k\cot\frac{ka}{2}=\rho;; k\tan\frac{ka}{2}=-\rho;; k\cot\frac{ka}{2}=\rho;; \sin\frac{ka}{2}=0" latex=true >}}.
+- Com $k_0a = 4$, o poço tem {{< qinput 2 size=3 hints="Surge um estado novo cada vez que k0 a ultrapassa um múltiplo de pi." >}} estados ligados.
+
+::: {.qsolution}
+1. **As equações em cada região.** Fora do poço, $V = 0$ e $E < 0$; dentro, $V = -V_0$ e $E + V_0 > 0$. A equação $-\frac{\hbar^2}{2m}\phi'' + V\phi = E\phi$ fica:
+   $$
+   \begin{aligned}
+   \phi'' &= -\frac{2mE}{\hbar^2}\,\phi = \rho^2\phi && (|x| > a/2) \\
+   \phi'' &= -\frac{2m(E+V_0)}{\hbar^2}\,\phi = -k^2\phi && (|x| < a/2)
+   \end{aligned}
+   $$
+   Como $-V_0 < E < 0$, tanto $\rho$ quanto $k$ são reais e positivos.
+2. **As soluções gerais.** Fora, exponenciais reais; dentro, funções trigonométricas. Descartamos $e^{-\rho x}$ em $x \to -\infty$ e $e^{+\rho x}$ em $x \to +\infty$, que divergem (a função de onda de um estado ligado tem de ser normalizável):
+   $$
+   \begin{aligned}
+   \phi_I(x) &= Be^{\rho x} && (x < -a/2) \\
+   \phi_{II}(x) &= C\cos kx + D\sin kx && (-a/2 < x < a/2) \\
+   \phi_{III}(x) &= Fe^{-\rho x} && (x > a/2)
+   \end{aligned}
+   $$
+3. **Use a simetria.** O potencial é par: se $\phi(x)$ é solução com energia $E$, $\phi(-x)$ também é. Logo as combinações $\phi(x) \pm \phi(-x)$ são soluções de paridade definida, e basta procurar soluções **pares** ($\phi_{II} = A\cos kx$, $\phi_I(x) = \phi_{III}(-x)$, isto é, $B = F$) e **ímpares** ($\phi_{II} = A\sin kx$, $B = -F$). Para cada paridade só falta impor as condições em $x = +a/2$; em $x = -a/2$ elas saem iguais pela simetria.
+4. **Estados pares.** Continuidade de $\phi$ e de $\phi'$ em $x = a/2$; depois, divida a segunda equação pela primeira:
+   $$
+   \begin{aligned}
+   A\cos\frac{ka}{2} &= Fe^{-\rho a/2} \\
+   -kA\sin\frac{ka}{2} &= -\rho Fe^{-\rho a/2} \\
+   \frac{-kA\sin(ka/2)}{A\cos(ka/2)} &= \frac{-\rho Fe^{-\rho a/2}}{Fe^{-\rho a/2}} \quad\Rightarrow\quad k\tan\frac{ka}{2} = \rho
+   \end{aligned}
+   $$
+5. **Estados ímpares.** O mesmo, com $\sin kx$ dentro:
+   $$
+   \begin{aligned}
+   A\sin\frac{ka}{2} &= Fe^{-\rho a/2} \\
+   kA\cos\frac{ka}{2} &= -\rho Fe^{-\rho a/2} \\
+   \frac{kA\cos(ka/2)}{A\sin(ka/2)} &= \frac{-\rho Fe^{-\rho a/2}}{Fe^{-\rho a/2}} \quad\Rightarrow\quad -k\cot\frac{ka}{2} = \rho
+   \end{aligned}
+   $$
+6. **A equação transcendental.** As duas condições ligam $k$ e $\rho$, mas $k$ e $\rho$ não são independentes: $k^2 + \rho^2 = 2mV_0/\hbar^2 = k_0^2$. Então $\rho = \sqrt{k_0^2 - k^2}$ e as energias permitidas são as soluções, com $0 < k < k_0$, de
+   $$
+   \begin{aligned}
+   \text{pares:}\quad & \tan\frac{ka}{2} = \frac{\sqrt{k_0^2 - k^2}}{k} \\
+   \text{ímpares:}\quad & -\cot\frac{ka}{2} = \frac{\sqrt{k_0^2 - k^2}}{k}
+   \end{aligned}
+   $$
+   Não há solução em forma fechada: resolve-se graficamente (ou numericamente). Cada raiz $k_n$ dá a energia $E_n = \hbar^2k_n^2/2m - V_0$.
+7. **Discussão gráfica.** Desenhe, para $0 < k < k_0$, a curva do lado direito, $g(k) = \sqrt{k_0^2 - k^2}/k$, que **decresce** monotonicamente de $+\infty$ (em $k \to 0$) até $0$ (em $k = k_0$). O lado esquerdo tem ramos **crescentes**: $\tan(ka/2)$ vai de $0$ a $+\infty$ no intervalo $(2j\pi/a,\,(2j+1)\pi/a)$, e $-\cot(ka/2)$ vai de $0$ a $+\infty$ em $((2j+1)\pi/a,\,(2j+2)\pi/a)$. Portanto, em cada intervalo $(n\pi/a,\,(n+1)\pi/a)$ que começa antes de $k_0$ (isto é, $n\pi/a < k_0$) a curva decrescente $g(k)$ cruza o ramo crescente **exatamente uma vez**: um estado ligado, par se $n$ é par e ímpar se $n$ é ímpar. Em variáveis adimensionais, $\xi = ka/2$ e $\eta = \rho a/2$, as raízes são as interseções, no primeiro quadrante, do círculo $\xi^2 + \eta^2 = \xi_0^2 = mV_0a^2/2\hbar^2$ com as curvas $\eta = \xi\tan\xi$ (pares) e $\eta = -\xi\cot\xi$ (ímpares):
+
+   ![Interseções para $\xi_0 = 5$ ($k_0a = 10$): quatro estados ligados, dois pares e dois ímpares.](figuras/l7-5grafico.png){width=60%}
+
+8. **Contagem e soluções.** O número de estados ligados é o número de inteiros $n \geq 0$ com $n\pi/a < k_0$, isto é, $N = \lceil k_0a/\pi \rceil$: aumenta com a profundidade e com a largura do poço, e há **sempre pelo menos um** (o fundamental, par, $n = 0$), por menor que seja $V_0$. Com os coeficientes fixados pela continuidade, as soluções são:
+   $$
+   \begin{aligned}
+   \text{pares:}\quad & \phi_I = Fe^{\rho x}, \quad \phi_{II} = \frac{Fe^{-\rho a/2}}{\cos(ka/2)}\cos kx, \quad \phi_{III} = Fe^{-\rho x} \\
+   \text{ímpares:}\quad & \phi_I = -Fe^{\rho x}, \quad \phi_{II} = \frac{Fe^{-\rho a/2}}{\sin(ka/2)}\sin kx, \quad \phi_{III} = Fe^{-\rho x}
+   \end{aligned}
+   $$
+   com $F$ determinado pela normalização. Para $k_0a = 4$ (da conferência), $k_0 a/\pi \approx 1{,}27$, logo $N = 2$. $\blacksquare$
+:::
+::::
+
+Para $E > 0$, teremos estados de espalhamento. Na região $x < 0$, $V(x) = 0$, então:
+
+$$
+\frac{\dd^2\phi(x)}{\dd x^2} = -\frac{2mE}{\hbar^2}\phi(x) = -k^2\phi(x) \tag{4.213}
+$$
+
+onde
+
+$$
+k \equiv \frac{\sqrt{2mE}}{\hbar} \tag{4.214}
+$$
+
+$E$ é positivo, portanto $k$ é real e positivo. A solução geral da Eq. (4.213) é:
+
+$$
+\phi(x) = Ae^{ikx} + Be^{-ikx} \tag{4.215}
+$$
+
+Similarmente, na região $x > 0$, $V(x) = 0$, a solução geral é:
+
+$$
+\phi(x) = Fe^{ikx} + Ge^{-ikx} \tag{4.216}
+$$
+
+A continuidade de $\phi(x)$ em $x = 0$ requer que:
+
+$$
+F + G = A + B \tag{4.217}
+$$
+
+As derivadas são dadas por:
+
+$$
+\begin{cases}
+\dd\phi(x)/\dd x = ik(Ae^{ikx} - Be^{-ikx}) & \text{para } x<0, \quad \text{logo } \dd\phi(x)/\dd x\big|_- = ik(A-B) \\
+\dd\phi(x)/\dd x = ik(Fe^{ikx} - Ge^{-ikx}) & \text{para } x>0, \quad \text{logo } \dd\phi(x)/\dd x\big|_+ = ik(F-G)
+\end{cases} \tag{4.218}
+$$
+
+Assim,
+
+$$
+\Delta\!\left(\frac{\dd\phi(x)}{\dd x}\right) = ik(F - G - A + B) = -\frac{2m\alpha}{\hbar^2}\phi(0) \tag{4.219}
+$$
+
+Como $\phi(0) = (A + B)$, a condição de contorno para a primeira derivada leva a:
+
+$$
+ik(F - G - A + B) = -\frac{2m\alpha}{\hbar^2}(A + B) \tag{4.220}
+$$
+
+ou, de forma mais compacta,
+
+$$
+F - G = A(1 + 2i\beta) - B(1 - 2i\beta), \qquad \text{onde } \beta \equiv \frac{m\alpha}{\hbar^2 k} \tag{4.221}
+$$
+
+Usando ambas as condições de contorno, ficamos com as Eqs (4.217) e (4.221) e com cinco constantes desconhecidas ($A$, $B$, $G$, $F$ e $k$), já que o estado não é normalizável. Vamos analisar o significado físico destas constantes.
+
+Note que $e^{ikx}$ ($e^{-ikx}$) quando multiplicado pelo termo de dependência temporal $e^{-iEt/\hbar}$ dá origem a uma função de onda se propagando para a direita (esquerda). Decorre que $A$, na Eq. (4.215), corresponde à amplitude da onda propagando-se da esquerda para a direita e $B$ a amplitude da onda retornando para a esquerda na região $x < 0$. Por outro lado, $F$, na Eq. (4.216), é a amplitude da onda propagando-se da esquerda para a direita e $G$ a amplitude da onda retornando para a esquerda na região $x > 0$, como mostra a Fig. 4.16.
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Na região $x > 0$, o termo $Ge^{-ikx}$ (multiplicado por $e^{-iEt/\hbar}$) representa uma onda que...
+
+> Veja o sinal do expoente espacial: $e^{-ikx}$ com $k > 0$.
+
+- se propaga para a esquerda, vinda do lado direito do potencial.
+
+  > Correto: uma onda com $e^{-ikx}$ (e $k>0$) anda no sentido de $x$ decrescente, isto é, vem da direita para o delta.
+
+- se propaga para a direita, afastando-se do potencial.
+
+  > Essa é a onda $Fe^{ikx}$, a onda transmitida.
+
+- é estacionária e não transporta corrente.
+
+  > Uma onda plana $e^{\pm ikx}$ isolada transporta corrente de probabilidade $\pm\hbar k|C|^2/m$, diferente de zero.
+:::
+:::
+
+Em um experimento típico de espalhamento, partículas são disparadas em uma direção, digamos da esquerda para a direita; neste caso, portanto a amplitude da onda se propagando da direita para a esquerda será zero:
+
+$$
+G = 0 \quad \text{(espalhamento da direita para a esquerda)} \tag{4.222}
+$$
+
+$A$ é a amplitude da *onda incidente*, $B$ a amplitude da *onda refletida* e $F$ a amplitude da *onda transmitida*. Resolvendo as Eqs (4.217) e (4.221) para $B$ e $F$, encontramos:
+
+$$
+B = \frac{i\beta}{1 - i\beta}A, \qquad F = \frac{1}{1 - i\beta}A \tag{4.223}
+$$
+
+A probabilidade *relativa*[^s10-1] de uma partícula incidente ser refletida de volta é dada por:
+
+$$
+R \equiv \left|\frac{J_{refl}}{J_{inc}}\right| = \left|\frac{B}{A}\right|^2 = \frac{\beta^2}{1 + \beta^2} \tag{4.224}
+$$
+
+[^s10-1]: A função de onda não é normalizável, por isto não há sentido em especificar uma probabilidade absoluta.
+
+![Figura 4.16: Espalhamento do poço função delta.](figuras/f4-16.png){width=42%}
+
+onde $R$ é denominado *coeficiente de reflexão*. Por outro lado, a probabilidade de transmissão é dada por:
+
+$$
+T \equiv \left|\frac{J_{trans}}{J_{inc}}\right| = \left|\frac{F}{A}\right|^2 = \frac{1}{1 + \beta^2} \tag{4.225}
+$$
+
+onde $T$ é o *coeficiente de transmissão*. Evidentemente, como era de se esperar
+
+$$
+R + T = 1 \tag{4.226}
+$$
+
+As Eqs (4.224) e (4.225) podem ser expressas em função da energia $E$:
+
+$$
+R = \frac{1}{1 + \left(2\hbar^2E/m\alpha^2\right)}, \qquad T = \frac{1}{1 + \left(m\alpha^2/2\hbar^2E\right)} \tag{4.227}
+$$
+
+Verifica-se que quanto maior a energia maior a probabilidade de transmissão.
+
+::: {.callout-tip title="Confira"}
+Quando a energia da partícula é $E = m\alpha^2/2\hbar^2$ (o módulo da energia do estado ligado), o coeficiente de transmissão vale $T =$ {{< qinput 1/2 tol=0.01 size=4 hints="Nesse caso beta ao quadrado vale 1." >}}. No limite $E \to \infty$, $T \to$ {{< qselect "1|0|1/2" >}}.
+:::
+
+Cabe notar que as funções de onda que representam o estado de espalhamento não são normalizáveis. Partículas físicas são representadas por combinações lineares destas funções. Como é impossível criar uma função de onda normalizável sem envolver uma *faixa* de energias, os coeficientes $R$ e $T$ devem ser interpretados como uma aproximação para partícula com energias em torno de $E$.
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Qual afirmação sobre os coeficientes $R$ e $T$ do poço delta está correta?
+
+- $R + T = 1$ para qualquer energia $E > 0$, e $T$ cresce quando $E$ aumenta.
+
+  > Correto: de (4.224) e (4.225), $R + T = (\beta^2 + 1)/(1 + \beta^2) = 1$; e $\beta \propto 1/k \propto 1/\sqrt{E}$ diminui quando $E$ aumenta, então $T = 1/(1+\beta^2)$ aumenta.
+
+- $R + T = 1$, mas $T$ diminui quando $E$ aumenta, porque a partícula "bate" com mais força.
+
+  > Ao contrário: partículas mais energéticas são menos afetadas pelo potencial, e $T \to 1$ quando $E \to \infty$.
+
+- $R + T < 1$, porque parte da partícula fica presa no poço.
+
+  > A soma é exatamente $1$ (conservação da corrente de probabilidade); o estado ligado do poço não participa do espalhamento.
+:::
+:::
+
+Vamos analisar o caso de um potencial barreira de função delta, como mostra a Fig. 4.17. Formalmente, basta alterar o sinal de $\alpha$. Resulta que $E$ deve ser maior que zero e não há estados ligados. Por outro lado, os coeficientes de reflexão e transmissão, que dependem de $\alpha^2$ ficam inalterados. A partícula tem a mesma probabilidade de atravessar tanto a barreira como o poço.
+
+![Figura 4.17: Barreira função delta.](figuras/f4-17.png){width=43%}
+
+O fenômeno de uma partícula ter uma probabilidade não nula de atravessar uma barreira mesmo com $E < V_{max}$ é denominado *tunelamento quântico*.
+
+::: {.callout-tip title="Confira"}
+Trocando $\alpha \to -\alpha$ (do poço para a barreira delta), o número de estados ligados passa de 1 para {{< qinput 0 size=3 hints="Sem região onde V seja negativo, nenhuma energia E menor que zero é permitida." >}}, e a probabilidade de transmissão {{< qselect "não muda, porque só depende de $\alpha^2$|passa a ser nula|passa a ser 1" >}}.
+:::
+
+:::: {.exercicio}
+[Lista 7 · Exercício 3]{.lista} Considere o seguinte potencial:
+
+![Degrau de potencial: $V = 0$ na região I ($x < 0$) e $V = V_0$ na região II ($x > 0$).](figuras/l7-3.png){width=50%}
+
+Cada item está numa página.
+
+::::: {.pagebypage}
+###### a. Energia acima do degrau
+
+**a.** Para $E > V_0$, faça:
+$$
+k_1 \equiv \sqrt{\frac{2mE}{\hbar^2}} \quad\text{e}\quad k_2 \equiv \sqrt{\frac{2m(E-V_0)}{\hbar^2}}
+$$
+e determine as soluções $\phi_I(x)$ e $\phi_{II}(x)$ e os coeficientes de reflexão $R$ e transmissão $T$ na fronteira entre a região I e II.
+
+O coeficiente de reflexão é $R =$ {{< qselect "\left(\frac{k_1-k_2}{k_1+k_2}\right)^2;; \frac{k_1-k_2}{k_1+k_2};; \frac{4k_1k_2}{(k_1+k_2)^2};; \frac{k_2}{k_1}" latex=true >}}. Com $E = 2V_0$, $R \approx$ {{< qinput 0.0294 tol=0.001 size=6 hints="Aqui k2/k1 = 1/raiz(2). Calcule (1 - 0,7071)/(1 + 0,7071) e eleve ao quadrado." >}}
+
+::: {.qsolution}
+1. **As soluções.** Em ambas as regiões a equação é $\phi'' = -k^2\phi$ (com $k_1$ em I e $k_2$ em II), logo são ondas planas. Em I há a onda incidente e a refletida; em II só a transmitida, pois nada vem de $x = +\infty$:
+   $$
+   \begin{aligned}
+   \phi_I(x) &= A_1e^{ik_1x} + A_1'e^{-ik_1x} && (x < 0) \\
+   \phi_{II}(x) &= A_2e^{ik_2x} && (x > 0)
+   \end{aligned}
+   $$
+2. **Continuidade em $x = 0$** de $\phi$ e de $\phi'$ (o degrau é finito, então $\phi'$ não salta). Na segunda equação, divida por $ik_1$:
+   $$
+   \begin{aligned}
+   A_1 + A_1' &= A_2 \\
+   ik_1(A_1 - A_1') &= ik_2A_2 \quad\Rightarrow\quad A_1 - A_1' = \frac{k_2}{k_1}A_2
+   \end{aligned}
+   $$
+3. **Resolva o sistema.** Somando as duas equações elimina-se $A_1'$; subtraindo, elimina-se $A_1$:
+   $$
+   \begin{aligned}
+   2A_1 &= \left(1 + \frac{k_2}{k_1}\right)A_2 = \frac{k_1 + k_2}{k_1}A_2 &&\Rightarrow\quad \frac{A_2}{A_1} = \frac{2k_1}{k_1 + k_2} \\
+   2A_1' &= \left(1 - \frac{k_2}{k_1}\right)A_2 = \frac{k_1 - k_2}{k_1}A_2 &&\Rightarrow\quad \frac{A_1'}{A_1} = \frac{k_1 - k_2}{2k_1}\cdot\frac{2k_1}{k_1 + k_2} = \frac{k_1 - k_2}{k_1 + k_2}
+   \end{aligned}
+   $$
+4. **Correntes.** A corrente de probabilidade é $J = \frac{\hbar}{2mi}(\phi^*\phi' - \phi\,\phi^{*\prime})$. Para uma onda plana $Ce^{\pm ikx}$ ela vale $\pm\hbar k|C|^2/m$. A refletida tem o mesmo $k_1$ da incidente, mas a transmitida tem $k_2$ (a velocidade muda na região II). Então $R \equiv |J_{refl}/J_{inc}|$ e $T \equiv |J_{trans}/J_{inc}|$ valem:
+   $$
+   \begin{aligned}
+   R &= \frac{\hbar k_1|A_1'|^2/m}{\hbar k_1|A_1|^2/m} = \left(\frac{k_1 - k_2}{k_1 + k_2}\right)^2 \\
+   T &= \frac{\hbar k_2|A_2|^2/m}{\hbar k_1|A_1|^2/m} = \frac{k_2}{k_1}\cdot\frac{4k_1^2}{(k_1 + k_2)^2} = \frac{4k_1k_2}{(k_1 + k_2)^2}
+   \end{aligned}
+   $$
+   Note que $T \neq |A_2/A_1|^2$: o fator $k_2/k_1$ vem da mudança de velocidade.
+5. **Confira $R + T = 1$.** Some com o mesmo denominador:
+   $$
+   \begin{aligned}
+   R + T &= \frac{(k_1 - k_2)^2 + 4k_1k_2}{(k_1 + k_2)^2} \\
+   &= \frac{k_1^2 - 2k_1k_2 + k_2^2 + 4k_1k_2}{(k_1 + k_2)^2} \\
+   &= \frac{(k_1 + k_2)^2}{(k_1 + k_2)^2} = 1
+   \end{aligned}
+   $$
+6. **Exemplo, $E = 2V_0$.** Então $k_2/k_1 = \sqrt{(E - V_0)/E} = 1/\sqrt2$. Divida numerador e denominador por $k_1$:
+   $$
+   \begin{aligned}
+   R &= \left(\frac{1 - 1/\sqrt2}{1 + 1/\sqrt2}\right)^2 = \left(\frac{\sqrt2 - 1}{\sqrt2 + 1}\right)^2 \\
+   &= (\sqrt2 - 1)^4 = 17 - 12\sqrt2 \approx 0{,}0294
+   \end{aligned}
+   $$
+   (multiplicando em cima e embaixo por $\sqrt2 - 1$, o denominador vira $2 - 1 = 1$). Classicamente a partícula passaria sempre ($E > V_0$); quanticamente, cerca de 3% é refletida. Para $E \to \infty$, $k_2 \to k_1$ e $R \to 0$. $\blacksquare$
+:::
+
+###### b. Energia abaixo do degrau
+
+**b.** Para $E < V_0$, faça:
+$$
+\rho_2 \equiv \sqrt{\frac{2m(V_0-E)}{\hbar^2}}
+$$
+e determine as soluções $\phi_I(x)$ e $\phi_{II}(x)$ e os coeficientes de reflexão $R$ e transmissão $T$ na fronteira entre a região I e II.
+
+Na região II a solução é proporcional a {{< qselect "e^{-\rho_2x};; e^{i\rho_2x};; e^{+\rho_2x};; \cos(\rho_2x)" latex=true >}}. O coeficiente de reflexão é $R =$ {{< qinput 1 size=3 hints="A onda em II decai e não carrega corrente." >}} e o de transmissão é $T =$ {{< qinput 0 size=3 >}}.
+
+::: {.qsolution}
+1. **A solução em II.** Agora $E - V_0 < 0$, então $\phi_{II}'' = \rho_2^2\phi_{II}$ e as soluções são exponenciais reais. A crescente, $e^{+\rho_2x}$, é descartada porque diverge em $x \to +\infty$:
+   $$
+   \begin{aligned}
+   \phi_I(x) &= A_1e^{ik_1x} + A_1'e^{-ik_1x} && (x < 0) \\
+   \phi_{II}(x) &= B_2e^{-\rho_2x} && (x > 0)
+   \end{aligned}
+   $$
+2. **Continuidade em $x = 0$** de $\phi$ e de $\phi'$. Agora $\phi_{II}'(0) = -\rho_2B_2$. Divida a segunda equação por $ik_1$, lembrando que $-1/i = i$:
+   $$
+   \begin{aligned}
+   A_1 + A_1' &= B_2 \\
+   ik_1(A_1 - A_1') &= -\rho_2B_2 \quad\Rightarrow\quad A_1 - A_1' = \frac{i\rho_2}{k_1}B_2
+   \end{aligned}
+   $$
+   É o sistema do item a com $k_2$ trocado por $i\rho_2$.
+3. **Resolva** somando e subtraindo, como no item a:
+   $$
+   \begin{aligned}
+   2A_1 &= \frac{k_1 + i\rho_2}{k_1}B_2 &&\Rightarrow\quad \frac{B_2}{A_1} = \frac{2k_1}{k_1 + i\rho_2} \\
+   2A_1' &= \frac{k_1 - i\rho_2}{k_1}B_2 &&\Rightarrow\quad \frac{A_1'}{A_1} = \frac{k_1 - i\rho_2}{k_1 + i\rho_2}
+   \end{aligned}
+   $$
+4. **Reflexão total.** $A_1'/A_1$ é a razão entre um número complexo e o seu conjugado, e portanto tem módulo $1$:
+   $$
+   \begin{aligned}
+   R = \left|\frac{A_1'}{A_1}\right|^2 &= \frac{(k_1 - i\rho_2)(k_1 + i\rho_2)}{(k_1 + i\rho_2)(k_1 - i\rho_2)} \\
+   &= \frac{k_1^2 + \rho_2^2}{k_1^2 + \rho_2^2} = 1
+   \end{aligned}
+   $$
+5. **Mas há penetração.** Em II, $\phi_{II}' = -\rho_2\phi_{II}$ e $\phi_{II}^{*\prime} = -\rho_2\phi_{II}^*$, de modo que a corrente transmitida é:
+   $$
+   \begin{aligned}
+   J_{II} &= \frac{\hbar}{2mi}\left(\phi_{II}^*\phi_{II}' - \phi_{II}\,\phi_{II}^{*\prime}\right) \\
+   &= \frac{\hbar}{2mi}\left(-\rho_2|\phi_{II}|^2 + \rho_2|\phi_{II}|^2\right) = 0
+   \end{aligned}
+   $$
+   Então $T = 0$ (e $R + T = 1$ confirma o passo 4), mesmo com $\phi_{II} \neq 0$: a onda entra na região classicamente proibida, onde $|\phi_{II}|^2 = |B_2|^2e^{-2\rho_2x}$, mas não transporta corrente.
+6. **Quanto ela penetra.** Como $k_1^2 + \rho_2^2 = 2mV_0/\hbar^2$ e $k_1^2 = 2mE/\hbar^2$,
+   $$
+   \begin{aligned}
+   \left|\frac{B_2}{A_1}\right|^2 &= \frac{4k_1^2}{k_1^2 + \rho_2^2} = \frac{4E}{V_0}
+   \end{aligned}
+   $$
+   e a densidade de probabilidade cai a $1/e$ em $x = 1/2\rho_2$. A região I tem onda estacionária (incidente mais refletida, com a mesma amplitude). $\blacksquare$
+:::
+:::::
+::::
+
+:::: {.exercicio}
+[Lista 7 · Exercício 4]{.lista} Considere o seguinte potencial:
+
+![Barreira de potencial: $V = 0$ nas regiões I ($x < 0$) e III ($x > l$); $V = V_0$ na região II ($0 < x < l$).](figuras/l7-4.png){width=50%}
+
+Cada item está numa página.
+
+::::: {.pagebypage}
+###### a. Energia acima da barreira
+
+**a.** Para $E > V_0$, faça:
+$$
+k_1 \equiv \sqrt{\frac{2mE}{\hbar^2}} \quad\text{e}\quad k_2 \equiv \sqrt{\frac{2m(E-V_0)}{\hbar^2}}
+$$
+e determine as soluções $\phi_I(x)$, $\phi_{II}(x)$ e $\phi_{III}(x)$, e os coeficientes de reflexão $R$ e transmissão $T$ da barreira.
+
+O resultado é $T = \left[1 + \dfrac{V_0^2\,F}{4E(E - V_0)}\right]^{-1}$ com $F =$ {{< qselect "\sin^2(k_2l);; \sinh^2(k_2l);; \cos^2(k_2l);; \sin^2(k_1l)" latex=true >}}. A transmissão é total ($T = 1$) quando {{< qselect "k_2l=n\pi;; k_1l=n\pi;; k_2l=\frac{\pi}{2};; E=V_0" latex=true >}}, com $n$ inteiro.
+
+::: {.qsolution}
+1. **As soluções.** Nas regiões I e III o número de onda é $k_1$ ($V = 0$) e na II é $k_2$. Em III só há onda transmitida, pois nada vem de $+\infty$:
+   $$
+   \begin{aligned}
+   \phi_I(x) &= A_1e^{ik_1x} + A_1'e^{-ik_1x} && (x < 0) \\
+   \phi_{II}(x) &= A_2e^{ik_2x} + A_2'e^{-ik_2x} && (0 < x < l) \\
+   \phi_{III}(x) &= A_3e^{ik_1x} && (x > l)
+   \end{aligned}
+   $$
+2. **Continuidade em $x = l$** de $\phi$ e de $\phi'$ (na segunda equação, divida por $ik_2$):
+   $$
+   \begin{aligned}
+   A_2e^{ik_2l} + A_2'e^{-ik_2l} &= A_3e^{ik_1l} \\
+   A_2e^{ik_2l} - A_2'e^{-ik_2l} &= \frac{k_1}{k_2}A_3e^{ik_1l}
+   \end{aligned}
+   $$
+3. **$A_2$ e $A_2'$ em termos de $A_3$.** Somando e subtraindo as duas equações:
+   $$
+   \begin{aligned}
+   2A_2e^{ik_2l} &= \left(1 + \frac{k_1}{k_2}\right)A_3e^{ik_1l} &&\Rightarrow\quad A_2 = \frac{k_2 + k_1}{2k_2}\,e^{i(k_1 - k_2)l}A_3 \\
+   2A_2'e^{-ik_2l} &= \left(1 - \frac{k_1}{k_2}\right)A_3e^{ik_1l} &&\Rightarrow\quad A_2' = \frac{k_2 - k_1}{2k_2}\,e^{i(k_1 + k_2)l}A_3
+   \end{aligned}
+   $$
+4. **Continuidade em $x = 0$** (na segunda equação, divida por $ik_1$). Somando e subtraindo as duas, isolamos $A_1$ e $A_1'$:
+   $$
+   \begin{aligned}
+   A_1 + A_1' &= A_2 + A_2' \\
+   A_1 - A_1' &= \frac{k_2}{k_1}(A_2 - A_2') \\
+   A_1 &= \frac{(k_1 + k_2)A_2 + (k_1 - k_2)A_2'}{2k_1} \\
+   A_1' &= \frac{(k_1 - k_2)A_2 + (k_1 + k_2)A_2'}{2k_1}
+   \end{aligned}
+   $$
+5. **Substitua $A_2$ e $A_2'$ do passo 3.** Chame $\theta = k_2l$ e ponha $e^{ik_1l}A_3/4k_1k_2$ em evidência (note que $(k_1 - k_2)(k_2 - k_1) = -(k_1 - k_2)^2$):
+   $$
+   \begin{aligned}
+   A_1 &= \frac{e^{ik_1l}A_3}{4k_1k_2}\Big[(k_1 + k_2)^2e^{-i\theta} - (k_1 - k_2)^2e^{i\theta}\Big] \\
+   &= \frac{e^{ik_1l}A_3}{4k_1k_2}\Big[(k_1^2 + k_2^2)(e^{-i\theta} - e^{i\theta}) + 2k_1k_2(e^{-i\theta} + e^{i\theta})\Big] \\
+   &= \frac{e^{ik_1l}A_3}{4k_1k_2}\Big[-2i(k_1^2 + k_2^2)\sin\theta + 4k_1k_2\cos\theta\Big] \\
+   &= e^{ik_1l}A_3\left[\cos\theta - i\,\frac{k_1^2 + k_2^2}{2k_1k_2}\sin\theta\right]
+   \end{aligned}
+   $$
+   Do mesmo modo, em $A_1'$ os termos $(k_1 \mp k_2)(k_1 \pm k_2)$ dão o fator comum $k_1^2 - k_2^2$:
+   $$
+   \begin{aligned}
+   A_1' &= \frac{e^{ik_1l}A_3}{4k_1k_2}\,(k_1^2 - k_2^2)\left(e^{-i\theta} - e^{i\theta}\right) \\
+   &= -i\,\frac{k_1^2 - k_2^2}{2k_1k_2}\,\sin\theta\; e^{ik_1l}A_3
+   \end{aligned}
+   $$
+6. **Transmissão.** As regiões I e III têm o mesmo $k_1$, então $T = |A_3/A_1|^2$. Use $\cos^2\theta = 1 - \sin^2\theta$:
+   $$
+   \begin{aligned}
+   \left|\frac{A_1}{A_3}\right|^2 &= \cos^2\theta + \frac{(k_1^2 + k_2^2)^2}{4k_1^2k_2^2}\sin^2\theta \\
+   &= 1 + \frac{(k_1^2 + k_2^2)^2 - 4k_1^2k_2^2}{4k_1^2k_2^2}\sin^2\theta \\
+   &= 1 + \frac{(k_1^2 - k_2^2)^2}{4k_1^2k_2^2}\sin^2\theta \equiv 1 + X
+   \end{aligned}
+   $$
+   Volte às energias: $k_1^2 - k_2^2 = 2mV_0/\hbar^2$ e $k_1^2k_2^2 = (2m/\hbar^2)^2E(E - V_0)$, então o fator $(2m/\hbar^2)^2$ se cancela:
+   $$
+   X = \frac{V_0^2\sin^2(k_2l)}{4E(E - V_0)}, \qquad T = \frac{1}{1 + X} = \frac{4E(E - V_0)}{4E(E - V_0) + V_0^2\sin^2(k_2l)}
+   $$
+7. **Reflexão.** Da expressão de $A_1'$ do passo 5:
+   $$
+   R = \left|\frac{A_1'}{A_1}\right|^2 = \frac{(k_1^2 - k_2^2)^2\sin^2\theta/4k_1^2k_2^2}{1 + X} = \frac{X}{1 + X} = 1 - T
+   $$
+   Logo $R + T = 1$, como a conservação da corrente exige.
+8. **Ressonâncias e soluções.** $T = 1$ ($R = 0$) quando $\sin(k_2l) = 0$, isto é, $k_2l = n\pi$: a barreira contém um número inteiro de meios comprimentos de onda e não reflete. Em geral, se definimos $D \equiv \cos k_2l - i\,\frac{k_1^2 + k_2^2}{2k_1k_2}\sin k_2l$, então $A_3 = e^{-ik_1l}A_1/D$ e as soluções são
+   $$
+   \begin{aligned}
+   \phi_I &= A_1\left[e^{ik_1x} - i\,\frac{k_1^2 - k_2^2}{2k_1k_2D}\sin(k_2l)\,e^{-ik_1x}\right] \\
+   \phi_{II} &= \frac{A_1}{2k_2D}\Big[(k_1 + k_2)\,e^{-ik_2(l - x)} - (k_1 - k_2)\,e^{ik_2(l - x)}\Big] \\
+   \phi_{III} &= \frac{A_1}{D}\,e^{ik_1(x - l)}
+   \end{aligned}
+   $$
+   $\blacksquare$
+:::
+
+###### b. Efeito túnel
+
+**b.** Para $E < V_0$, faça:
+$$
+\rho_2 \equiv \sqrt{\frac{2m(V_0-E)}{\hbar^2}}
+$$
+e determine as soluções $\phi_I(x)$, $\phi_{II}(x)$ e $\phi_{III}(x)$, e os coeficientes de reflexão $R$ e transmissão $T$ da barreira.
+
+Para $E < V_0$, o fator $F$ do item a passa a ser {{< qselect "\sinh^2(\rho_2l);; \sin^2(\rho_2l);; e^{-2\rho_2l};; \cosh^2(\rho_2l)" latex=true >}}, com $E - V_0$ trocado por $V_0 - E$. Para $E = V_0/2$ e $\rho_2l = 1$, $T \approx$ {{< qinput 0.42 tol=0.005 size=6 hints="Com E = V0/2, 4E(V0-E) = V0 ao quadrado, e T = 1/cosh^2(1)." >}}
+
+::: {.qsolution}
+1. **A solução na barreira.** Agora $E - V_0 < 0$, e dentro da barreira $\phi_{II}'' = \rho_2^2\phi_{II}$. As **duas** exponenciais ficam, porque a região é finita e nenhuma diverge. Fora, as soluções são as mesmas do item a:
+   $$
+   \begin{aligned}
+   \phi_I &= A_1e^{ik_1x} + A_1'e^{-ik_1x} \\
+   \phi_{II} &= A_2e^{-\rho_2x} + A_2'e^{\rho_2x} \\
+   \phi_{III} &= A_3e^{ik_1x}
+   \end{aligned}
+   $$
+2. **Atalho.** As equações de continuidade (e portanto toda a eliminação do item a) são algébricas em $k_2$ e não usam que $k_2$ seja real. A solução $A_2e^{ik_2x} + A_2'e^{-ik_2x}$ vira a do item b se $k_2 \to i\rho_2$. Com $\theta = k_2l \to i\rho_2l$, os ingredientes mudam assim:
+   $$
+   \begin{aligned}
+   \cos\theta &\to \cos(i\rho_2l) = \cosh(\rho_2l) \\
+   \sin\theta &\to \sin(i\rho_2l) = i\sinh(\rho_2l) \\
+   k_1^2 + k_2^2 &\to k_1^2 - \rho_2^2 \\
+   k_1k_2 &\to i\,k_1\rho_2
+   \end{aligned}
+   $$
+3. **A amplitude.** Substituindo no passo 5 do item a, e simplificando os fatores de $i$ (como $-i\cdot\frac{1}{i}\cdot i = -i$):
+   $$
+   A_1 = e^{ik_1l}A_3\left[\cosh(\rho_2l) - i\,\frac{k_1^2 - \rho_2^2}{2k_1\rho_2}\sinh(\rho_2l)\right]
+   $$
+4. **Transmissão.** Como $T = |A_3/A_1|^2$, e usando $\cosh^2 = 1 + \sinh^2$:
+   $$
+   \begin{aligned}
+   \left|\frac{A_1}{A_3}\right|^2 &= \cosh^2(\rho_2l) + \frac{(k_1^2 - \rho_2^2)^2}{4k_1^2\rho_2^2}\sinh^2(\rho_2l) \\
+   &= 1 + \frac{4k_1^2\rho_2^2 + (k_1^2 - \rho_2^2)^2}{4k_1^2\rho_2^2}\sinh^2(\rho_2l) \\
+   &= 1 + \frac{(k_1^2 + \rho_2^2)^2}{4k_1^2\rho_2^2}\sinh^2(\rho_2l)
+   \end{aligned}
+   $$
+   Com $k_1^2 + \rho_2^2 = 2mV_0/\hbar^2$ e $k_1^2\rho_2^2 = (2m/\hbar^2)^2E(V_0 - E)$:
+   $$
+   T = \frac{1}{1 + \dfrac{V_0^2\sinh^2(\rho_2l)}{4E(V_0 - E)}} = \frac{4E(V_0 - E)}{4E(V_0 - E) + V_0^2\sinh^2(\rho_2l)}
+   $$
+   Mesmo com $E < V_0$, $T > 0$: é o efeito túnel. Na barreira, $\phi_{II}$ é uma soma das duas exponenciais, e $\phi_{III} = A_3e^{ik_1x}$ ainda é uma onda que se propaga.
+5. **Reflexão.** Do passo 5 do item a, com a mesma troca, $A_1' = -i\,\frac{k_1^2 + \rho_2^2}{2k_1\rho_2}\sinh(\rho_2l)\,e^{ik_1l}A_3$ (aqui $\sin\theta/k_2 \to \sinh(\rho_2l)/\rho_2$), então
+   $$
+   R = \left|\frac{A_1'}{A_1}\right|^2 = \frac{Y}{1 + Y} = 1 - T, \qquad Y = \frac{V_0^2\sinh^2(\rho_2l)}{4E(V_0 - E)}
+   $$
+6. **Barreira larga ($\rho_2l \gg 1$).** $e^{-\rho_2l}$ é desprezível diante de $e^{\rho_2l}$ e o termo com $\sinh^2$ domina o denominador:
+   $$
+   \begin{aligned}
+   \sinh^2(\rho_2l) &= \left(\frac{e^{\rho_2l} - e^{-\rho_2l}}{2}\right)^2 \approx \frac14e^{2\rho_2l} \\
+   T &\approx \frac{4E(V_0 - E)}{V_0^2e^{2\rho_2l}/4} = \frac{16E(V_0 - E)}{V_0^2}\,e^{-2\rho_2l}
+   \end{aligned}
+   $$
+   A transmissão cai **exponencialmente** com a largura $l$ e com $\rho_2 \propto \sqrt{V_0 - E}$. $\blacksquare$
+:::
+:::::
+::::
+
+O tunelamento quântico é a base de muitos microscópios modernos, denominados STMs (*Scanning Tunneling Microscope*). Seus idealizadores Heinrich Rohrer e Gerd Binnig foram laureados com o prêmio Nobel de 1986.
+
+O princípio de funcionamento do STM é descrito a seguir. Uma sonda condutora extremamente fina é mantida próximo à amostra. A ponta da sonda é formada por um único átomo que lentamente varre a superfície a uma distância da ordem do diâmetro do átomo. Elétrons tunelam entre a superfície da amostra e a sonda, produzindo um sinal elétrico.
+
+A sonda é levantada e abaixada de modo a manter o sinal constante e preservar a distância. Este procedimento permite captar os mínimos detalhes da superfície. Registrando o movimento vertical da sonda é possível estudar a estrutura da amostra átomo a átomo construindo um perfil da superfície.
+
+![Figura 4.18: Heinrich Rohrer and Gerd Binnig, Nobel 1986.](figuras/f4-18.png){width=35%}
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que o STM consegue detectar variações de altura da ordem do tamanho de um átomo?
+
+> Lembre-se de como a transmissão por uma barreira larga depende da sua largura.
+
+- Porque a corrente de tunelamento depende exponencialmente da distância entre a ponta e a amostra, e então uma pequena variação de altura muda a corrente por um fator grande.
+
+  > Correto: para uma barreira larga, $T \propto e^{-2\rho_2 l}$; mudar $l$ por uma fração de ângstrom já altera $T$ por um fator mensurável.
+
+- Porque a ponta toca a amostra e mede a força de contato entre os átomos.
+
+  > No STM a ponta não toca a amostra: o que se mede é a corrente de elétrons que tunelam através do vácuo.
+
+- Porque os elétrons têm comprimento de onda maior que a distância ponta-amostra e se difratam na superfície.
+
+  > A sensibilidade vem do tunelamento (dependência exponencial), não de difração.
+:::
+:::
+
+::: {.callout-tip title="Confira"}
+No procedimento descrito, a sonda é levantada e abaixada de modo a manter constante {{< qselect "o sinal elétrico (a corrente de tunelamento)|a voltagem da rede elétrica|a velocidade da varredura lateral" >}}, e assim preserva {{< qselect "a distância entre a ponta e a superfície|a temperatura da amostra|o número de átomos da ponta" >}}. O movimento vertical da sonda dá então o {{< qselect "perfil da superfície|espectro de energia do átomo|número atômico da amostra" >}}.
+:::
+
+Além de fornecer imagens com resolução atômica, o STM permite a manipulação de átomos de modo controlado, o que é fundamental para aplicações em nanotecnologia.
+
+É possível alterar ou construir novas moléculas ou estruturas materiais átomo por átomo, como mostra a Fig. 4.19, bem como dispositivos diversos, como circuitos integrados e materiais biomédicos, para desempenharem funções específicas.
+
+![Figura 4.19: Formação de um curral quântico utilizando o STM.](figuras/f4-19.png){width=61%}
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Na Fig. 4.19 (curral quântico), o STM é usado, além de para obter imagens, para...
+
+- mover os átomos um a um com a ponta, até formá-los num círculo na superfície, o que prende os elétrons de superfície dentro do curral.
+
+  > Correto: é a manipulação controlada de átomos de que fala o texto; os anéis concêntricos dentro do círculo são ondas estacionárias dos elétrons presos.
+
+- aquecer a amostra até que os átomos se arrumem sozinhos num círculo.
+
+  > Os átomos foram posicionados um a um pela ponta, não por aquecimento.
+
+- medir o spin de cada átomo do círculo.
+
+  > Nada na figura envolve medidas de spin; ela mostra a construção do curral átomo por átomo.
+:::
+:::

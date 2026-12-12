@@ -1,0 +1,11 @@
+::: {.hidden}
+$$
+\gdef\ket#1{\left|#1\right\rangle}
+\gdef\bra#1{\left\langle#1\right|}
+\gdef\braket#1#2{\left\langle#1\middle|#2\right\rangle}
+\gdef\mel#1#2#3{\left\langle#1\middle|#2\middle|#3\right\rangle}
+\gdef\comm#1#2{\left[#1,#2\right]}
+\gdef\ev#1{\left\langle#1\right\rangle}
+\gdef\dd{\mathrm{d}}
+$$
+:::

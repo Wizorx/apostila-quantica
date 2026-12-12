@@ -1,0 +1,834 @@
+![Figura 3.1: Dispersão de resultados.](figuras/f3-1.png){width=95%}
+
+Pela própria definição de $\langle\hat A\rangle$, a média sobre os desvios negativos é idêntica à média sobre os desvios positivos.
+
+Para evitar este problema, é suficiente introduzir a *variância* $(\Delta\hat A)^2$, dada pelo valor médio dos quadrados dos desvios:
+
+$$
+(\Delta\hat A)^2 = \langle(\hat A - \langle\hat A\rangle)^2\rangle \tag{3.70}
+$$
+
+e definir a raiz quadrada do valor médio dos quadrados dos desvios, denominado *desvio padrão*, como:
+
+$$
+\Delta\hat A = \sqrt{\langle(\hat A - \langle\hat A\rangle)^2\rangle} \tag{3.71}
+$$
+
+Usando a Eq. (3.59), obtemos:
+
+$$
+\Delta\hat A = \sqrt{\langle\psi|(\hat A - \langle\hat A\rangle)^2|\psi\rangle} \tag{3.72}
+$$
+
+A variância também pode ser expressa como:
+
+$$
+(\Delta\hat A)^2 = \langle(\hat A - \langle\hat A\rangle)^2\rangle = \langle\hat A^2\rangle - \langle\hat A\rangle^2 \tag{3.73}
+$$
+
+Portanto, o desvio-padrão fica:
+
+$$
+\Delta\hat A = \sqrt{\langle\hat A^2\rangle - \langle\hat A\rangle^2} \tag{3.74}
+$$
+
+::: {.callout-tip title="Confira"}
+Num estado em que $\langle\hat A\rangle = 3$ e $\langle\hat A^2\rangle = 13$, o desvio padrão vale $\Delta\hat A =$ {{< qinput 2 size=3 hints="Use a Eq. (3.74): ΔA = raiz de (13 − 3²)." >}}
+
+::: {.qmulti}
+Por que se introduz a variância, em vez de simplesmente medir a média dos desvios $\hat A - \langle\hat A\rangle$?
+
+- Porque a média dos desvios vale sempre zero: os desvios negativos compensam os positivos.
+
+  > Exatamente: $\langle\hat A - \langle\hat A\rangle\rangle = \langle\hat A\rangle - \langle\hat A\rangle = 0$. Ao elevar ao quadrado, os desvios deixam de se cancelar.
+
+- Porque a média dos desvios é sempre infinita.
+
+  > Não: ela é finita e, na verdade, é identicamente nula.
+
+- Porque o desvio $\hat A - \langle\hat A\rangle$ não é um operador hermitiano.
+
+  > Ele é hermitiano, pois $\hat A$ é hermitiano e $\langle\hat A\rangle$ é um número real. O problema é outro: a média dos desvios é zero.
+
+- Porque a variância é sempre menor que a média dos desvios.
+
+  > A média dos desvios é zero, e a variância nunca é negativa; a comparação não faz sentido.
+:::
+:::
+
+## Operadores unitários
+
+### Propriedades gerais
+
+Por definição, um operador $\hat U$ é unitário, se seu inverso $\hat U^{-1}$ é igual ao seu adjunto $\hat U^\dagger$:
+
+$$
+\hat U^\dagger\hat U = \hat U\hat U^\dagger = \mathbb{I} \tag{3.75}
+$$
+
+(i) Considere dois vetores arbitrários $|\psi_1\rangle$ e $|\psi_2\rangle$ de $\mathcal{E}$ e os vetores $|\widetilde{\psi}_1\rangle$ e $|\widetilde{\psi}_2\rangle$ resultantes da atuação de um operador unitário $\hat U$:
+
+$$
+\begin{aligned}
+|\widetilde{\psi}_1\rangle &= \hat U|\psi_1\rangle \\
+|\widetilde{\psi}_2\rangle &= \hat U|\psi_2\rangle
+\end{aligned} \tag{3.76}
+$$
+
+Vamos calcular o produto escalar $\langle\widetilde{\psi}_1|\widetilde{\psi}_2\rangle$. Obtemos:
+
+$$
+\langle\widetilde{\psi}_1|\widetilde{\psi}_2\rangle = \langle\psi_1|\hat U^\dagger\hat U|\psi_2\rangle = \langle\psi_1|\psi_2\rangle \tag{3.77}
+$$
+
+A transformação unitária associada ao operador $\hat U$ conserva o produto escalar e, consequentemente, a norma em $\mathcal{E}$.
+
+(ii) Se $\hat A$ é um operador hermitiano, o operador $\hat T = e^{i\hat A}$ é unitário, pois:
+
+$$
+\hat T^\dagger = e^{-i\hat A^\dagger} = e^{-i\hat A} \tag{3.78}
+$$
+
+e portanto:
+
+$$
+\begin{aligned}
+\hat T^\dagger\hat T &= e^{-i\hat A}e^{i\hat A} = \mathbb{I} \\
+\hat T\hat T^\dagger &= e^{i\hat A}e^{-i\hat A} = \mathbb{I}
+\end{aligned} \tag{3.79}
+$$
+
+onde usamos a propriedade de operadores $e^{\hat A}e^{\hat B} = e^{\hat B}e^{\hat A} = e^{\hat A + \hat B}$ se $[\hat A, \hat B] = 0$ (obviamente, $-i\hat A$ comuta com $i\hat A$).
+
+(iii) O produto de dois operadores unitários é também unitário. Se $\hat U$ e $\hat V$ são unitários, temos:
+
+$$
+\begin{aligned}
+\hat U^\dagger\hat U &= \hat U\hat U^\dagger = \mathbb{I} \\
+\hat V^\dagger\hat V &= \hat V\hat V^\dagger = \mathbb{I}
+\end{aligned} \tag{3.80}
+$$
+
+Agora vamos calcular:
+
+$$
+\begin{aligned}
+(\hat U\hat V)^\dagger(\hat U\hat V) &= \hat V^\dagger\hat U^\dagger\hat U\hat V = \hat V^\dagger\hat V = \mathbb{I} \\
+(\hat U\hat V)(\hat U\hat V)^\dagger &= \hat U\hat V\hat V^\dagger\hat U^\dagger = \hat U\hat U^\dagger = \mathbb{I}
+\end{aligned} \tag{3.81}
+$$
+
+Estas equações mostram que o produto $\hat U\hat V$ é unitário.
+
+Exemplo de operador unitário: placa de meia-onda.
+
+Exemplo de operador não unitário: projetor.
+
+::: {.callout-tip title="Confira"}
+Se $\hat U$ é unitário e $|\psi\rangle$ está normalizado, então o vetor $|\widetilde{\psi}\rangle = \hat U|\psi\rangle$ tem norma ao quadrado $\langle\widetilde{\psi}|\widetilde{\psi}\rangle =$ {{< qselect "1;; 0;; \hat U;; \langle\psi|\hat U|\psi\rangle" latex=true >}}.
+
+O produto de dois operadores unitários é {{< qselect "unitário|hermitiano|nulo|um projetor" >}}, como mostra a Eq. (3.81).
+
+::: {.qmulti}
+Se $\hat A$ é hermitiano, por que $\hat T = e^{i\hat A}$ é unitário?
+
+> Veja as Eqs. (3.78) e (3.79): quem é $\hat T^\dagger$?
+
+- Porque $\hat T^\dagger = e^{-i\hat A}$ e, como $i\hat A$ e $-i\hat A$ comutam, $\hat T^\dagger\hat T = e^{-i\hat A}e^{i\hat A} = \mathbb{I}$.
+
+  > Correto: é exatamente a conta da Eq. (3.79).
+
+- Porque toda exponencial de operador é unitária.
+
+  > Falso: $e^{\hat A}$, sem o $i$, é hermitiano (e positivo), não unitário, se $\hat A$ é hermitiano e não nulo.
+
+- Porque $\hat A$ é unitário.
+
+  > Não: $\hat A$ é hermitiano, e um operador hermitiano em geral não é unitário.
+
+- Porque $e^{i\hat A}$ é igual a $\mathbb{I} + i\hat A$.
+
+  > Isso só vale ao primeiro ordem em $\hat A$; não prova que o operador seja unitário.
+:::
+:::
+
+### O operador unitário infinitesimal
+
+Seja $\hat U(\epsilon)$ um operador unitário que depende de um número real infinitesimalmente pequeno $\epsilon$. Por hipótese, $\hat U(\epsilon) \to \mathbb{I}$ quando $\epsilon \to 0$. Expandindo $\hat U(\epsilon)$ em série de potências de $\epsilon$, temos:
+
+$$
+\hat U(\epsilon) = \mathbb{I} + \epsilon\hat G + \ldots \tag{3.82}
+$$
+
+Tomando o adjunto:
+
+$$
+\hat U^\dagger(\epsilon) = \mathbb{I} + \epsilon\hat G^\dagger + \ldots \tag{3.83}
+$$
+
+Multiplicando as Eqs (3.82) e (3.83), vem:
+
+$$
+\hat U(\epsilon)\hat U^\dagger(\epsilon) = \mathbb{I} + \epsilon(\hat G + \hat G^\dagger) + \ldots \tag{3.84}
+$$
+
+Como $\hat U(\epsilon)$ é unitário, os termos de primeira ordem em $\epsilon$ no lado direito da Eq. (3.84) são zero, portanto:
+
+$$
+\hat G + \hat G^\dagger = 0 \tag{3.85}
+$$
+
+Esta equação expressa o fato de que o operador $\hat G$ é anti-hermitiano. Por conveniência vamos fazer:
+
+$$
+\hat F = i\hat G \tag{3.86}
+$$
+
+de modo que:
+
+$$
+\hat F - \hat F^\dagger = 0 \tag{3.87}
+$$
+
+que estabelece que $\hat F$ é hermitiano.
+
+Sendo assim, um operador infinitesimal unitário pode ser escrito da forma:
+
+$$
+\hat U(\epsilon) = \mathbb{I} - i\epsilon\hat F \tag{3.88}
+$$
+
+onde $\hat F$ é um operador hermitiano.
+
+::: {.callout-tip title="Confira"}
+Na Eq. (3.88), o gerador $\hat F$ do operador unitário infinitesimal é {{< qselect "hermitiano|anti-hermitiano|unitário|nulo" >}}.
+
+::: {.qmulti}
+Se $\hat G^\dagger = -\hat G$ (anti-hermitiano), qual dos operadores abaixo é hermitiano?
+
+- $i\hat G$
+
+  > Correto: $(i\hat G)^\dagger = -i\hat G^\dagger = -i(-\hat G) = i\hat G$.
+
+- $\hat G$
+
+  > Não: por hipótese $\hat G^\dagger = -\hat G$, que é o contrário de hermitiano.
+
+- $\hat G - \hat G^\dagger$
+
+  > Não: $\hat G - \hat G^\dagger = 2\hat G$, que continua anti-hermitiano.
+
+- $\hat G + \hat G^\dagger$
+
+  > Este é igual a zero (Eq. 3.85), o que é trivialmente hermitiano, mas não é o operador $\hat F$ que procuramos: ele não carrega informação sobre $\hat G$.
+:::
+
+::: {.qmulti}
+Por que o projetor $\hat P = |\varphi\rangle\langle\varphi|$ (com $\langle\varphi|\varphi\rangle = 1$, num espaço de dimensão pelo menos 2) não é unitário?
+
+- Porque $\hat P^\dagger\hat P = \hat P^2 = \hat P \neq \mathbb{I}$: ele anula os vetores ortogonais a $|\varphi\rangle$ e não tem inverso.
+
+  > Correto: um operador unitário tem inverso $\hat U^\dagger$, e o projetor não tem inverso.
+
+- Porque $\hat P$ não é hermitiano.
+
+  > Ele é hermitiano: $\hat P^\dagger = \hat P$. O problema é que $\hat P^\dagger\hat P \neq \mathbb{I}$.
+
+- Porque $\hat P$ não é linear.
+
+  > Ele é linear. A condição que falha é $\hat P^\dagger\hat P = \mathbb{I}$.
+
+- Porque $\hat P$ muda a norma de todos os vetores.
+
+  > Não de todos: $\hat P|\varphi\rangle = |\varphi\rangle$ preserva a norma, mas vetores ortogonais a $|\varphi\rangle$ vão para zero.
+:::
+:::
+
+### O operador de evolução temporal
+
+A transformação de $|\psi(t_0)\rangle$, o vetor de estado no instante inicial $t_0$, em $|\psi(t)\rangle$, o vetor de estado para um instante de tempo arbitrário $t$, é linear. Portanto existe um operador linear $U(t, t_0)$, tal que:
+
+$$
+|\psi(t)\rangle = \hat U(t, t_0)\,|\psi(t_0)\rangle \tag{3.89}
+$$
+
+Como o ket $|\psi(t_0)\rangle$ é arbitrário, é evidente da Eq. (3.89) que:
+
+$$
+\hat U(t_0, t_0) = \mathbb{I} \tag{3.90}
+$$
+
+Substituindo a Eq. (3.89) na equação de Schrödinger, vem:
+
+$$
+i\hbar\frac{\dd}{\dd t}\hat U(t, t_0)\,|\psi(t_0)\rangle = \hat H(t)\hat U(t, t_0)\,|\psi(t_0)\rangle \tag{3.91}
+$$
+
+Novamente, como $|\psi(t_0)\rangle$ é arbitrário, temos:
+
+$$
+i\hbar\frac{\dd}{\dd t}\hat U(t, t_0) = \hat H(t)\hat U(t, t_0) \tag{3.92}
+$$
+
+A Eq. (3.92) juntamente com a Eq. (3.90) definem completamente $\hat U(t, t_0)$. De fato, integrando-a de $t_0$ a $t$, obtemos:
+
+$$
+\begin{aligned}
+i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &= \int_{t_0}^{t} \hat H(t')\hat U(t', t_0)\,\dd t' \\
+\hat U(t, t_0) &= \mathbb{I} - \frac{i}{\hbar}\int_{t_0}^{t} \hat H(t')\hat U(t', t_0)\,\dd t'
+\end{aligned} \tag{3.93}
+$$
+
+Vamos considerar agora o parâmetro $t_0$, como uma variável $t'$, tal qual $t$. Podemos escrever a Eq. (3.89) como:
+
+$$
+|\psi(t)\rangle = \hat U(t, t')\,|\psi(t')\rangle \tag{3.94}
+$$
+
+Mas $|\psi(t')\rangle$ pode ser também obtido por uma fórmula do mesmo tipo:
+
+$$
+|\psi(t')\rangle = \hat U(t', t'')\,|\psi(t'')\rangle \tag{3.95}
+$$
+
+Substituindo a Eq. (3.95) na Eq. (3.94):
+
+$$
+|\psi(t)\rangle = \hat U(t, t')\,\hat U(t', t'')\,|\psi(t'')\rangle \tag{3.96}
+$$
+
+::: {.callout-tip title="Confira"}
+O operador de evolução temporal, no instante inicial, vale $\hat U(t_0, t_0) =$ {{< qselect "\mathbb{I};; 0;; \hat H;; e^{-i\hat H/\hbar}" latex=true >}}.
+
+::: {.qmulti}
+Por que se pode cancelar o ket $|\psi(t_0)\rangle$ na Eq. (3.91) e obter a igualdade entre operadores da Eq. (3.92)?
+
+- Porque a Eq. (3.91) vale para qualquer estado inicial $|\psi(t_0)\rangle$, e dois operadores que dão o mesmo resultado sobre todo vetor são iguais.
+
+  > Correto: é isso que significa dizer que $|\psi(t_0)\rangle$ é arbitrário.
+
+- Porque $|\psi(t_0)\rangle$ é autoestado de $\hat H$.
+
+  > Não: o estado inicial é arbitrário, em geral uma superposição de autoestados.
+
+- Porque $|\psi(t_0)\rangle = 0$.
+
+  > Não: o estado inicial é um ket de norma 1.
+
+- Porque $\hat U$ e $\hat H$ comutam.
+
+  > Não foi usado: o operador $\hat H(t)$ aparece à esquerda de $\hat U$, na ordem correta, sem trocá-los de lugar.
+:::
+:::
+
+Como $|\psi(t)\rangle = \hat U(t, t'')\,|\psi(t'')\rangle$, vem:
+
+$$
+\hat U(t, t'')\,|\psi(t'')\rangle = \hat U(t, t')\,\hat U(t', t'')\,|\psi(t'')\rangle \tag{3.97}
+$$
+
+Como $|\psi(t'')\rangle$ é arbitrário, deduzimos que:
+
+$$
+\hat U(t, t'') = \hat U(t, t')\,\hat U(t', t'') \tag{3.98}
+$$
+
+A generalização deste procedimento leva à:
+
+$$
+\hat U(t_n, t_1) = \hat U(t_n, t_{n-1})\ldots\hat U(t_3, t_2)\hat U(t_2, t_1) \tag{3.99}
+$$
+
+onde $t_1, t_2, \ldots t_n$ são arbitrários. Se considerarmos $t_1 < t_2 < t_3 < \ldots t_n$, a Eq. (3.99) tem uma interpretação simples: para ir de $t_1$ a $t_n$, o sistema evolui de $t_1$ para $t_2$, depois de $t_2$ para $t_3$, ..., e finalmente de $t_{n-1}$ para $t_n$.
+
+Fazendo $t'' = t$ na Eq. (3.98) e usando a Eq. (3.90), obtemos:
+
+$$
+\hat U(t, t) = \mathbb{I} = \hat U(t, t')\,\hat U(t', t) \tag{3.100}
+$$
+
+ou trocando $t$ por $t'$ e vice-versa:
+
+$$
+\hat U(t', t') = \mathbb{I} = \hat U(t', t)\,\hat U(t, t') \tag{3.101}
+$$
+
+Portanto temos:
+
+$$
+\hat U(t', t) = \hat U^{-1}(t, t') \tag{3.102}
+$$
+
+Vamos calcular agora o operador de evolução entre dois instantes de tempo separados por $\dd t$. Para tal, escrevemos a equação de Schrödinger da forma:
+
+$$
+\begin{aligned}
+\dd|\psi(t)\rangle &= |\psi(t + \dd t)\rangle - |\psi(t)\rangle \\
+&= -\frac{i}{\hbar}\hat H(t)|\psi(t)\rangle\,\dd t
+\end{aligned} \tag{3.103}
+$$
+
+ou seja:
+
+$$
+|\psi(t + \dd t)\rangle = \left[\mathbb{I} - \frac{i}{\hbar}\hat H(t)\,\dd t\right]|\psi(t)\rangle \tag{3.104}
+$$
+
+Obtemos então, pela definição de $\hat U(t + \dd t, t)$:
+
+$$
+\hat U(t + \dd t, t) = \mathbb{I} - \frac{i}{\hbar}\hat H(t)\,\dd t \tag{3.105}
+$$
+
+::: {.callout-tip title="Confira"}
+Pela regra de composição (3.98), o operador $\hat U(t, t'')$ é igual a {{< qselect "\hat U(t,t')\,\hat U(t',t'');; \hat U(t',t'')\,\hat U(t,t');; \hat U(t,t') + \hat U(t',t'');; \hat U(t,t')\,\hat U(t'',t')" latex=true >}}.
+
+O operador $\hat U(t', t)$ é o {{< qselect "inverso|oposto|quadrado|traço" >}} de $\hat U(t, t')$, pela Eq. (3.102).
+
+A expressão correta do operador de evolução infinitesimal é $\hat U(t + \dd t, t) =$ {{< qselect "\mathbb{I} - \frac{i}{\hbar}\hat H(t)\,\dd t;; \mathbb{I} + \frac{i}{\hbar}\hat H(t)\,\dd t;; \mathbb{I} - \frac{1}{\hbar}\hat H(t)\,\dd t;; \mathbb{I} - i\hbar\,\hat H(t)\,\dd t" latex=true >}}.
+:::
+
+$\hat U(t + \dd t, t)$ é denominado operador de evolução infinitesimal. Como $\hat H(t)$ é hermitiano, $\hat U(t + \dd t, t)$ é unitário. Decorre que $\hat U(t, t')$ é também unitário pois o intervalo $[t, t']$ pode ser dividido em um grande número de intervalos infinitesimais. A Eq. (3.99) mostra que $\hat U(t, t')$ é um produto de operadores unitários, portanto é um operador unitário.
+
+Consequentemente, pode-se escrever a Eq. (3.102) na forma:
+
+$$
+\hat U^\dagger(t, t') = \hat U^{-1}(t, t') = \hat U(t', t) \tag{3.106}
+$$
+
+Não é supreendente que a transformação $\hat U(t, t')$ seja unitária e que portanto conserve a norma do vetor sob o qual atua. Logo, a norma de um vetor não se altera com a sua evolução temporal.
+
+No caso de sistemas conservativos, ou seja, quando o operador $\hat H$ não depende do tempo, a Eq. (3.92) pode ser integrada, levando em conta a condição inicial dada pela Eq. (3.90). Neste caso, obtém-se:
+
+$$
+\hat U(t, t_0) = e^{-i\hat H(t - t_0)/\hbar} \tag{3.107}
+$$
+
+Considere um espectro não degenerado, para simplificar:
+
+$$
+\hat H|\phi_n\rangle = E_n|\phi_n\rangle, \tag{3.108}
+$$
+
+Representando o estado inicial do sistema na base de autovetores de $\hat H$
+
+$$
+|\psi(t_0)\rangle = \sum_n c_n(t_0)|\phi_n\rangle, \tag{3.109}
+$$
+
+podemos obter $|\psi(t)\rangle$ aplicando o operador de evolução temporal $\hat U(t, t_0)$ na Eq. (3.109):
+
+$$
+\begin{aligned}
+\hat U(t, t_0)|\psi(t_0)\rangle &= e^{-i\hat H(t - t_0)/\hbar}\sum_n c_n(t_0)|\phi_n\rangle \\
+&= \sum_n c_n(t_0)\,e^{-iE_n(t - t_0)/\hbar}|\phi_n\rangle
+\end{aligned} \tag{3.110}
+$$
+
+::: {.callout-tip title="Confira"}
+Para $\hat H$ independente do tempo, o operador de evolução é $\hat U(t, t_0) =$ {{< qselect "e^{-i\hat H(t-t_0)/\hbar};; e^{i\hat H(t-t_0)/\hbar};; e^{-\hat H(t-t_0)/\hbar};; \mathbb{I} - \frac{i}{\hbar}\hat H" latex=true >}}.
+
+Se o estado inicial é um autoestado $|\phi_n\rangle$ de $\hat H$, a probabilidade de encontrar a energia $E_n$ num instante $t$ qualquer vale {{< qinput 1 size=3 hints="Pela Eq. (3.110), o estado só ganha a fase e^{-iE_n(t-t0)/ħ}, de módulo 1." >}}.
+:::
+
+## Princípio da incerteza
+
+### Princípio da incerteza generalizado
+
+Para qualquer observável $\hat A$, temos da Eq. (3.69):
+
+$$
+\begin{aligned}
+(\Delta\hat A)^2 &= \langle(\hat A - \langle\hat A\rangle)^2\rangle \\
+&= \langle\psi|(\hat A - \langle\hat A\rangle)^2|\psi\rangle \\
+&= \langle\psi|(\hat A - \langle\hat A\rangle)(\hat A - \langle\hat A\rangle)|\psi\rangle
+\end{aligned} \tag{3.111}
+$$
+
+Definindo o ket $|\alpha\rangle$ como:
+
+$$
+|\alpha\rangle \equiv (\hat A - \langle\hat A\rangle)|\psi\rangle \tag{3.112}
+$$
+
+podemos escrever a Eq. (3.111) como:
+
+$$
+(\Delta\hat A)^2 = \langle\alpha|\alpha\rangle \tag{3.113}
+$$
+
+onde usamos que $(\hat A - \langle\hat A\rangle)^\dagger = (\hat A - \langle\hat A\rangle)$.
+
+Analogamente, para qualquer outro observável $\hat B$:
+
+$$
+(\Delta\hat B)^2 = \langle\beta|\beta\rangle \tag{3.114}
+$$
+
+onde
+
+$$
+|\beta\rangle \equiv (\hat B - \langle\hat B\rangle)|\psi\rangle \tag{3.115}
+$$
+
+Multiplicando as duas variâncias $(\Delta\hat A)^2$ e $(\Delta\hat B)^2$ e usando a desigualdade de Schwarz da Eq. (2.4), vem:
+
+$$
+(\Delta\hat A)^2(\Delta\hat B)^2 = \langle\alpha|\alpha\rangle\langle\beta|\beta\rangle \geq |\langle\alpha|\beta\rangle|^2 \tag{3.116}
+$$
+
+Para qualquer número complexo $z$,
+
+$$
+|z|^2 = [\mathrm{Re}(z)]^2 + [\mathrm{Im}(z)]^2 \geq [\mathrm{Im}(z)]^2 = \left[\frac{1}{2i}(z - z^*)\right]^2 \tag{3.117}
+$$
+
+Portanto se fizermos $z = \langle\alpha|\beta\rangle$, obtemos:
+
+$$
+(\Delta\hat A)^2(\Delta\hat B)^2 \geq \left[\frac{1}{2i}\left(\langle\alpha|\beta\rangle - \langle\beta|\alpha\rangle\right)\right]^2 \tag{3.118}
+$$
+
+::: {.callout-tip title="Confira"}
+Na demonstração, a variância é escrita como $(\Delta\hat A)^2 = \langle\alpha|\alpha\rangle$, com $|\alpha\rangle =$ {{< qselect "(\hat A - \langle\hat A\rangle)|\psi\rangle;; \hat A|\psi\rangle;; (\hat A - \langle\hat A\rangle)^2|\psi\rangle;; \langle\hat A\rangle|\psi\rangle" latex=true >}}.
+
+::: {.qmulti}
+Na Eq. (3.117), por que vale $|z|^2 \geq [\mathrm{Im}(z)]^2$?
+
+- Porque $|z|^2 = [\mathrm{Re}(z)]^2 + [\mathrm{Im}(z)]^2$ e $[\mathrm{Re}(z)]^2 \geq 0$.
+
+  > Correto: ao descartar a parte real, só se pode diminuir (ou manter) o valor.
+
+- Porque a parte imaginária de $z$ é sempre maior que a parte real.
+
+  > Falso: nada garante isso para um número complexo qualquer.
+
+- Porque $z$ é um número real.
+
+  > Se $z$ fosse real, teríamos $\mathrm{Im}(z) = 0$ e a desigualdade seria trivial, mas $z = \langle\alpha|\beta\rangle$ é em geral complexo.
+
+- Porque $z = z^*$.
+
+  > Isso só vale para $z$ real, e então $z - z^* = 0$.
+:::
+:::
+
+Mas
+
+$$
+\langle\alpha|\beta\rangle = \langle\hat A\hat B\rangle - \langle\hat A\rangle\langle\hat B\rangle \tag{3.119}
+$$
+
+Similarmente,
+
+$$
+\langle\beta|\alpha\rangle = \langle\hat B\hat A\rangle - \langle\hat A\rangle\langle\hat B\rangle \tag{3.120}
+$$
+
+Resulta que:
+
+$$
+\langle\alpha|\beta\rangle - \langle\beta|\alpha\rangle = \langle\hat A\hat B\rangle - \langle\hat B\hat A\rangle = \langle[\hat A, \hat B]\rangle \tag{3.121}
+$$
+
+Substituindo na Eq. (3.118), obtemos finalmente:
+
+$$
+(\Delta\hat A)^2(\Delta\hat B)^2 \geq \left(\frac{1}{2i}\langle[\hat A, \hat B]\rangle\right)^2 \tag{3.122}
+$$
+
+que é o *princípio da incerteza generalizado*.
+
+O valor esperado do comutador de dois operadores hermitianos é um número puramente imaginário, de modo que o lado direito da Eq. (3.122) é sempre um número não negativo.
+
+::: {.callout-tip title="Confira"}
+Um sistema tem $\langle[\hat A, \hat B]\rangle = 4i$. Pelo princípio da incerteza generalizado, $\Delta\hat A\,\Delta\hat B \geq$ {{< qinput 2 size=3 hints="Eq. (3.122): o lado direito é (4i/2i)² = 2² = 4; tire a raiz." >}}.
+
+Para dois operadores hermitianos, o valor esperado do comutador é {{< qselect "puramente imaginário|real e positivo|real e negativo|sempre nulo" >}}.
+:::
+
+### Princípio da incerteza de Heisenberg
+
+Suponha que na Eq. (3.122) o observável $\hat A$ seja o operador de posição $\hat X$ e $\hat B$ o operador de momento[^s06-1] $\hat P$. Assim:
+
+$$
+(\Delta\hat X)^2(\Delta\hat P)^2 \geq \left(\frac{1}{2i}\langle[\hat X, \hat P]\rangle\right)^2 = \left(\frac{1}{2i}\,i\hbar\right)^2 = \left(\frac{\hbar}{2}\right)^2 \tag{3.123}
+$$
+
+[^s06-1]: Nesta notação $\hat P \equiv \hat P_x$.
+
+![Figura 3.2: Werner Heisenberg, Alemanha, 1901 -1976.](figuras/f3-2.png){width=18%}
+
+Como os desvios-padrões são positivos por definição, vem:
+
+$$
+\Delta\hat X\,\Delta\hat P \geq \frac{\hbar}{2} \tag{3.124}
+$$
+
+que é o *princípio da incerteza original de Heisenberg*.
+
+De fato, há um princípio da incerteza para cada par de observáveis cujos operadores não comutam, denominados *observáveis incompatíveis*. Observáveis incompatíveis não podem ter um conjunto completo de autoestados comuns.
+
+::: {.callout-tip title="Confira"}
+O comutador de posição e momento é $[\hat X, \hat P] =$ {{< qselect "i\hbar;; -i\hbar;; \hbar;; \frac{\hbar}{2}" latex=true >}}.
+
+Uma partícula tem a posição conhecida com incerteza $\Delta x = 1{,}0\times10^{-10}\ \mathrm{m}$ (cerca de um raio atômico). Com $\hbar = 1{,}0546\times10^{-34}\ \mathrm{J\,s}$, o menor valor possível de $\Delta p$ é $\kappa\times10^{-25}\ \mathrm{kg\,m/s}$, com $\kappa \approx$ {{< qinput 5.27 tol=0.02 size=5 hints="Δp ≥ ħ/(2Δx) = 1,0546e-34 / (2e-10)." >}}
+
+::: {.qmulti}
+Qual dos pares de observáveis abaixo (de uma partícula em uma dimensão) obedece a um princípio da incerteza do tipo da Eq. (3.124)?
+
+- $\hat X$ e $\hat P_x$
+
+  > Correto: $[\hat X, \hat P_x] = i\hbar \neq 0$, são observáveis incompatíveis.
+
+- $\hat X$ e $\hat P_y$
+
+  > Não: componentes de direções diferentes comutam, $[\hat X, \hat P_y] = 0$.
+
+- $\hat P_x$ e $\hat P_y$
+
+  > Não: as componentes do momento comutam entre si.
+
+- $\hat X$ e $\hat X^2$
+
+  > Não: um operador sempre comuta com qualquer função dele mesmo; ambos têm os mesmos autoestados.
+:::
+:::
+
+### Princípio da incerteza energia-tempo
+
+Para um sistema conservativo, quanto maior a incerteza em energia, mais rápida é a sua evolução temporal. Mais precisamente, se $\Delta t$ é o intervalo de tempo ao final do qual, o sistema evolui apreciavelmente, e se $\Delta\hat H \equiv \Delta E$ é a sua incerteza em energia, a seguinte relação deve ser satisfeita:
+
+$$
+\Delta t.\Delta E \gtrsim h \tag{3.125}
+$$
+
+Se o sistema está em um autoestado de $\hat H$, sua energia é perfeitamente definida: $\Delta E = 0$. Como vimos, tal estado é estacionário, ou seja, não evolui. Pode-se dizer, neste caso, de acordo com a Eq. (3.125), que o tempo de evolução $\Delta t$ é infinito.
+
+Considere agora que $|\psi(t_0)\rangle$ é uma superposição de dois autoestados de $\hat H$, $|\phi_1\rangle$ e $|\phi_2\rangle$, com diferentes autovalores $E_1$ e $E_2$, respectivamente:
+
+$$
+|\psi(t_0)\rangle = c_1|\phi_1\rangle + c_2|\phi_2\rangle \tag{3.126}
+$$
+
+Logo:
+
+$$
+|\psi(t)\rangle = c_1e^{-E_1(t - t_0)/\hbar}|\phi_1\rangle + c_2e^{-E_2(t - t_0)/\hbar}|\phi_2\rangle \tag{3.127}
+$$
+
+Se medirmos a energia encontraremos $E_1$ ou $E_2$, portanto a incerteza em $E$ é da ordem de:
+
+$$
+\Delta E \simeq |E_1 - E_2| \tag{3.128}
+$$
+
+Seja um observável arbitrário $\hat B$ que não comuta com $\hat H$. Se medirmos $\hat B$ no instante de tempo $t$, a probabilidade de encontrar o autovalor $b_m$ associado ao autovetor $|u_m\rangle$ (consideraremos, por simplicidade, $b_m$ não degenerado) é dada por:
+
+$$
+\begin{aligned}
+\mathcal{P}(b_m, t) &= |\langle u_m|\psi(t)\rangle|^2 = |c_1|^2|\langle u_m|\phi_1\rangle|^2 + |c_2|^2|\langle u_m|\phi_2\rangle|^2 \\
+&\quad + 2\,\mathrm{Re}\left[c_2^*c_1e^{i(E_2 - E_1)(t - t_0)/\hbar}\langle u_m|\phi_2\rangle^*\langle u_m|\phi_1\rangle\right]
+\end{aligned} \tag{3.129}
+$$
+
+Esta equação mostra que $\mathcal{P}(b_m, t)$ oscila entre dois valores extremos, com uma *frequência de Bohr* dada por:
+
+$$
+\nu_{21} = \frac{|E_2 - E_1|}{h} \tag{3.130}
+$$
+
+O tempo característico de evolução do sistema é portanto:
+
+$$
+\Delta t \simeq \frac{h}{|E_2 - E_1|} \;\Rightarrow\; \Delta E.\Delta t \simeq h \tag{3.131}
+$$
+
+::: {.callout-tip title="Confira"}
+Se o sistema está em um autoestado de $\hat H$, então $\Delta E = 0$ e o tempo de evolução $\Delta t$ é {{< qselect "infinito|zero|igual a h|igual a ħ/2" >}}.
+
+Dois níveis de energia estão separados por $|E_2 - E_1| = 2{,}0\ \mathrm{eV}$. Com $h = 4{,}136\times10^{-15}\ \mathrm{eV\,s}$, a frequência de Bohr é $\nu_{21} = \kappa\times10^{14}\ \mathrm{Hz}$, com $\kappa \approx$ {{< qinput 4.84 tol=0.02 size=5 hints="ν = |E2 − E1| / h = 2 / 4,136e-15 Hz." >}}
+:::
+
+Vamos considerar agora que o espectro de $\hat H$ é contínuo (e não degenerado). O estado mais geral $|\psi(t_0)\rangle$ pode ser escrito como:
+
+$$
+|\psi(t_0)\rangle = \int c(E)\,|\phi_E\rangle\,\dd E \tag{3.132}
+$$
+
+onde $|\phi_E\rangle$ é o autoestado de $\hat H$ com autovalor $E$. Vamos considerar que $|c(E)|^2$ tem valores não desprezíveis somente em um certo domínio de largura $\Delta E$ em torno de $E_0$, como mostra a Fig. 3.3.
+
+![Figura 3.3: Distribuição de energia com largura $\Delta E$.](figuras/f3-3.png){width=50%}
+
+Portanto $\Delta E$ representa a incerteza em energia do sistema. $|\psi(t)\rangle$ é dado por:
+
+$$
+|\psi(t)\rangle = \int c(E)\,e^{-iE(t - t_0)/\hbar}|\phi_E\rangle\,\dd E \tag{3.133}
+$$
+
+Neste caso a probabilidade $\mathcal{P}(b_m, t)$ de se encontrar o autovalor $b_m$ quando se mede $\hat B$ é:
+
+$$
+\mathcal{P}(b_m, t) = |\langle u_m|\psi(t)\rangle|^2 = \left|\int c(E)\,e^{-iE(t - t_0)/\hbar}\langle u_m|\phi_E\rangle\,\dd E\right|^2 \tag{3.134}
+$$
+
+Em geral, $\langle u_m|\phi_E\rangle$ não varia rapidamente quando $E$ varia em torno de $E_0$. Se $\Delta E$ é suficientemente pequeno, a variação de $\langle u_m|\phi_E\rangle$ na integral da Eq. (3.134) pode ser desprezada perante $c(E)$. Pode-se então substituir $\langle u_m|\phi_{E_0}\rangle$. Resulta:
+
+$$
+\mathcal{P}(b_m, t) \simeq |\langle u_m|\phi_{E_0}\rangle|^2\left|\int c(E)\,e^{-iE(t - t_0)/\hbar}\,\dd E\right|^2 \tag{3.135}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que, na passagem da Eq. (3.134) para a Eq. (3.135), se pode substituir $\langle u_m|\phi_E\rangle$ por $\langle u_m|\phi_{E_0}\rangle$ e tirá-lo da integral?
+
+- Porque $|c(E)|^2$ só é apreciável numa faixa estreita $\Delta E$ em torno de $E_0$, onde $\langle u_m|\phi_E\rangle$ varia pouco (aproximação).
+
+  > Correto: é uma aproximação, válida se $\Delta E$ é suficientemente pequeno.
+
+- Porque $\langle u_m|\phi_E\rangle$ não depende de $E$, exatamente.
+
+  > Não: em geral depende de $E$; a substituição é só uma aproximação.
+
+- Porque $|u_m\rangle$ é autoestado de $\hat H$.
+
+  > Não: $\hat B$ não comuta com $\hat H$, e portanto $|u_m\rangle$ não é autoestado de $\hat H$.
+
+- Porque $\Delta E$ é muito grande.
+
+  > É o contrário: a aproximação exige $\Delta E$ pequeno.
+:::
+:::
+
+Se a aproximação é válida, observa-se que $\mathcal{P}(b_m, t)$ é, a menos de um coeficiente, o quadrado do módulo da transformada de Fourier de $c(E)$. De acordo com as propriedades da transformada de Fourier, a largura $\Delta t$ de $\mathcal{P}(b_m, t)$ estará relacionada com $\Delta E$ pela Eq. (3.125).
+
+A relação de incerteza energia-tempo é usualmente denominada *quarta relação de incerteza de Heisenberg*. Claramente, é diferente das três relações de incerteza relacionadas com as três componentes de $\hat{\mathbf R}$ e $\hat{\mathbf P}$. Na Eq. (3.125) somente a energia é uma grandeza física como $\hat{\mathbf R}$ e $\hat{\mathbf P}$; $t$ é um *parâmetro*, com o qual nenhum operador da mecânica quântica está associado.
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que a relação energia-tempo não é uma relação de incerteza do mesmo tipo que $\Delta\hat X\,\Delta\hat P \geq \hbar/2$?
+
+- Porque $t$ é um parâmetro, ao qual nenhum operador da mecânica quântica está associado; não há comutador de $t$ com $\hat H$.
+
+  > Correto: a energia é um observável, o tempo é um parâmetro.
+
+- Porque a energia não é um observável.
+
+  > A energia é um observável, associado ao operador $\hat H$.
+
+- Porque $\hat H$ não é hermitiano.
+
+  > $\hat H$ é hermitiano; o ponto é que o tempo não é um operador.
+
+- Porque $\hbar$ não aparece na relação.
+
+  > A constante de Planck aparece ($h$ na Eq. 3.125); o problema é outro.
+:::
+:::
+
+#### Relação de incerteza energia-tempo para a partícula livre unidimensional {.unnumbered}
+
+Pode-se associar a incerteza em momento $\Delta\hat P \equiv \Delta p$ de um pacote de onda de uma partícula livre com a incerteza em energia $\Delta E$, já que $E = p^2/2m$. Logo:
+
+$$
+\Delta E = \frac{\dd E}{\dd p}\Delta p = \frac{p}{m}\cdot\Delta p = v_{grupo}\,\Delta p \tag{3.136}
+$$
+
+O tempo característico de evolução $\Delta t$ é o tempo que o pacote de onda, propagando-se com velocidade $v_{grupo}$, leva para passar por um ponto $x$ do espaço. Se $\Delta\hat X \equiv \Delta x$ é a extensão espacial do pacote de onda, teremos:
+
+$$
+\Delta t \simeq \frac{\Delta x}{v_{grupo}} \tag{3.137}
+$$
+
+Combinando as Eqs (3.136) e (3.137), vem:
+
+$$
+\Delta E\,\Delta t \simeq \Delta x\,\Delta p \gtrsim \hbar \tag{3.138}
+$$
+
+::: {.callout-tip title="Confira"}
+Para a partícula livre, $E = p^2/2m$, e portanto $\dfrac{\dd E}{\dd p} =$ {{< qselect "\frac{p}{m};; \frac{p^2}{2m};; mp;; \frac{m}{p}" latex=true >}}, que é a velocidade de grupo.
+
+Um pacote de onda tem extensão $\Delta x = 2\ \mathrm{m}$ e velocidade de grupo $v_{grupo} = 4\ \mathrm{m/s}$. O tempo que ele leva para passar por um ponto é $\Delta t \simeq$ {{< qinput 0.5|1/2 tol=0.01 size=4 hints="Eq. (3.137): Δt = Δx / v_grupo (em segundos)." >}} s.
+:::
+
+:::: {.exercicio}
+[Lista 7 · Exercício 1]{.lista} Considere um sistema no seguinte estado inicial: $|\psi(t_0)\rangle = c_1|\phi_1\rangle + c_2|\phi_2\rangle$ onde $|\phi_1\rangle$ e $|\phi_2\rangle$ são autoestados de energia correspondendo aos autovalores $E_1$ e $E_2$, respectivamente. Mostre que a incerteza em energia de $|\psi(t)\rangle$ é da ordem de: $\Delta E \simeq |E_1 - E_2|$.
+
+Quando os dois pesos são iguais, $|c_1|^2 = |c_2|^2 = \tfrac12$, a razão $\Delta E/|E_1 - E_2|$ vale {{< qselect "1/2;; 1;; 1/4;; 1/\sqrt{2}" latex=true >}}. E com $|c_1|^2 = 0{,}9$ e $|c_2|^2 = 0{,}1$, vale {{< qinput 0.3|3/10 tol=0.01 size=4 hints="ΔE/|E1−E2| = |c1||c2| = raiz de 0,9 vezes raiz de 0,1." >}}.
+
+::: {.qsolution}
+1. **Valores médios de $\hat H$ e $\hat H^2$.** O estado é normalizado, $|c_1|^2 + |c_2|^2 = 1$, e os autoestados são ortonormais, $\langle\phi_j|\phi_k\rangle = \delta_{jk}$. Como $\hat H|\phi_n\rangle = E_n|\phi_n\rangle$ e $\hat H^2|\phi_n\rangle = E_n^2|\phi_n\rangle$:
+   $$
+   \begin{aligned}
+   \langle\hat H\rangle &= \left(c_1^*\langle\phi_1| + c_2^*\langle\phi_2|\right)\left(c_1E_1|\phi_1\rangle + c_2E_2|\phi_2\rangle\right) = |c_1|^2E_1 + |c_2|^2E_2 \\
+   \langle\hat H^2\rangle &= \left(c_1^*\langle\phi_1| + c_2^*\langle\phi_2|\right)\left(c_1E_1^2|\phi_1\rangle + c_2E_2^2|\phi_2\rangle\right) = |c_1|^2E_1^2 + |c_2|^2E_2^2
+   \end{aligned}
+   $$
+   As fases $e^{-iE_n(t-t_0)/\hbar}$ de $|\psi(t)\rangle$ têm módulo 1 e se cancelam nos produtos $c_n^*c_n$; logo estes valores não dependem de $t$, e $\Delta E$ também não.
+2. **A variância.** Use $\Delta E^2 = \langle\hat H^2\rangle - \langle\hat H\rangle^2$ e, nos termos $|c_n|^2E_n^2$, a relação $1 - |c_1|^2 = |c_2|^2$ (e $1 - |c_2|^2 = |c_1|^2$):
+   $$
+   \begin{aligned}
+   \Delta E^2 &= |c_1|^2E_1^2 + |c_2|^2E_2^2 - \left(|c_1|^2E_1 + |c_2|^2E_2\right)^2 \\
+   &= |c_1|^2\left(1 - |c_1|^2\right)E_1^2 + |c_2|^2\left(1 - |c_2|^2\right)E_2^2 - 2|c_1|^2|c_2|^2E_1E_2 \\
+   &= |c_1|^2|c_2|^2\left(E_1^2 + E_2^2 - 2E_1E_2\right) \\
+   &= |c_1|^2|c_2|^2\,(E_1 - E_2)^2
+   \end{aligned}
+   $$
+3. **A raiz.** Como $\Delta E \geq 0$:
+   $$
+   \Delta E = |c_1|\,|c_2|\,|E_1 - E_2|
+   $$
+4. **A ordem de grandeza.** O produto $|c_1||c_2|$ nunca passa de $\tfrac12$, pois
+   $$
+   \begin{aligned}
+   0 \leq \left(|c_1| - |c_2|\right)^2 &= |c_1|^2 + |c_2|^2 - 2|c_1||c_2| \\
+   &= 1 - 2|c_1||c_2| \\
+   \Rightarrow\quad |c_1||c_2| &\leq \frac12
+   \end{aligned}
+   $$
+   Quando os dois pesos são comparáveis, $|c_1||c_2|$ é da ordem de $\tfrac12$ (vale exatamente $\tfrac12$ se $|c_1|^2 = |c_2|^2$), e então $\Delta E$ é da ordem de $|E_1 - E_2|$, o que concorda com a Eq. (3.128): $\Delta E \simeq |E_1 - E_2|$. $\blacksquare$
+:::
+::::
+
+:::: {.exercicio}
+[Lista 7 · Exercício 2]{.lista} Outra forma de enunciar o princípio da incerteza energia-tempo é avaliar o tempo que o sistema leva para alterar o valor médio de um observável arbitrário $\hat Q$ por um desvio-padrão $\Delta\hat Q$:
+$$
+\Delta\hat Q = \left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right|\Delta t
+$$
+Usando a definição acima para $\Delta t$ e considerando que $\hat Q$ não depende explicitamente do tempo, demonstre a relação: $\Delta E\,\Delta t \geq \dfrac{\hbar}{2}$.
+
+Com $\Delta E = 1\ \mathrm{meV}$ e $\hbar = 6{,}582\times10^{-16}\ \mathrm{eV\,s}$, o menor $\Delta t$ permitido é $\Delta t_{\min} = \kappa\times10^{-13}\ \mathrm{s}$, com $\kappa \approx$ {{< qinput 3.29 tol=0.02 size=5 hints="Δt ≥ ħ/(2ΔE) = 6,582e-16 / (2e-3) s." >}}
+
+Pela equação de Schrödinger, a taxa de variação de $\langle\hat Q\rangle$ é dada por $\dfrac{\dd\langle\hat Q\rangle}{\dd t} =$ {{< qselect "\frac{1}{i\hbar}\langle[\hat Q, \hat H]\rangle;; \frac{1}{i\hbar}\langle[\hat H, \hat Q]\rangle;; i\hbar\langle[\hat Q, \hat H]\rangle;; \frac{1}{\hbar}\langle[\hat Q, \hat H]\rangle" latex=true >}}.
+
+::: {.qsolution}
+1. **Derivada do valor médio.** Como $\hat Q$ não depende explicitamente de $t$, só os kets e bras variam. Da equação de Schrödinger, $i\hbar\,\dd|\psi\rangle/\dd t = \hat H|\psi\rangle$, e (com $\hat H^\dagger = \hat H$) seu adjunto $-i\hbar\,\dd\langle\psi|/\dd t = \langle\psi|\hat H$:
+   $$
+   \begin{aligned}
+   \frac{\dd\langle\hat Q\rangle}{\dd t} &= \frac{\dd\langle\psi|}{\dd t}\hat Q|\psi\rangle + \langle\psi|\hat Q\frac{\dd|\psi\rangle}{\dd t} \\
+   &= -\frac{1}{i\hbar}\langle\psi|\hat H\hat Q|\psi\rangle + \frac{1}{i\hbar}\langle\psi|\hat Q\hat H|\psi\rangle \\
+   &= \frac{1}{i\hbar}\langle[\hat Q, \hat H]\rangle
+   \end{aligned}
+   $$
+2. **Módulo.** Como $|i\hbar| = \hbar$, tomando o módulo e multiplicando por $\hbar$:
+   $$
+   \left|\langle[\hat Q, \hat H]\rangle\right| = \hbar\left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right|
+   $$
+3. **Princípio da incerteza generalizado.** Aplique a Eq. (3.122) a $\hat A = \hat Q$ e $\hat B = \hat H$. Como o valor esperado do comutador é imaginário puro, $\left(\frac{1}{2i}\langle[\hat Q, \hat H]\rangle\right)^2 = \frac14\left|\langle[\hat Q, \hat H]\rangle\right|^2$. Tomando a raiz (os desvios são positivos) e lembrando que $\Delta\hat H = \Delta E$:
+   $$
+   \Delta\hat Q\,\Delta E \geq \frac12\left|\langle[\hat Q, \hat H]\rangle\right|
+   $$
+4. **Junte as duas relações.** Substitua o resultado do passo 2:
+   $$
+   \Delta\hat Q\,\Delta E \geq \frac{\hbar}{2}\left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right|
+   $$
+5. **Use a definição de $\Delta t$.** De $\Delta\hat Q = \left|\dfrac{\dd\langle\hat Q\rangle}{\dd t}\right|\Delta t$ (supondo a derivada não nula; se ela fosse nula, $\langle\hat Q\rangle$ não mudaria e $\Delta t$ seria infinito), segue que
+   $$
+   \begin{aligned}
+   \left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right|\Delta t\,\Delta E &\geq \frac{\hbar}{2}\left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right| \\
+   \Rightarrow\quad \Delta E\,\Delta t &\geq \frac{\hbar}{2} \qquad\blacksquare
+   \end{aligned}
+   $$
+:::
+::::

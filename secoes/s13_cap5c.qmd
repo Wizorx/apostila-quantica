@@ -1,0 +1,1123 @@
+![Figura 5.7: Esquema do experimento de Stern-Gerlach.](figuras/f5-7.png){width=62%}
+
+Note que, os átomos de prata, sendo neutros, não estão sujeitos à força de Lorentz. Por outro lado, possuem um momento magnético permanente $\mathbf{M}$ (são paramagnéticos[^s13-1]). A energia potencial é dada por:
+
+$$
+W = -\mathbf{M}.\mathbf{B} \tag{5.166}
+$$
+
+Para um átomo, a existência de um momento *magnético* $\mathbf{M}$ e de um momento *angular* $\mathbf{J}$ deve-se ao movimento dos elétrons em torno do núcleo (momento angular orbital) e do momento angular intrínseco dos elétrons (spin).
+
+Vamos considerar (sem prova) que $\mathbf{M}$ e $\mathbf{J}$ são proporcionais[^s13-2]:
+
+$$
+\mathbf{M} = \gamma\mathbf{J} \tag{5.167}
+$$
+
+onde a constante de proporcionalidade é denominada *razão giromagnética*.
+
+[^s13-1]: Materias paramagnéticos adquirem magnetização paralela ao campo $\mathbf{B}$.
+
+[^s13-2]: No caso de átomos de prata no estado fundamental, como no experimento de Stern-Gerlach, o momento angular $\mathbf{J}$ é simplesmente igual ao spin do elétron da camada mais externa, que portanto é o único responsável pela existência de um momento magnético $\mathbf{M}$. Isto ocorre porque o elétron mais externo tem momento angular orbital zero e o momento orbital e de spin total dos elétrons mais internos também são nulos. Além disto, as condições experimentais realizadas na prática são tais que os efeitos do spin do núcleo são desprezíveis. Em virtude disto, o átomo de prata no estado fundamental, como o elétron, tem spin 1/2.
+
+::: {.callout-tip title="Confira"}
+Segundo (5.166), a energia potencial de um momento magnético $\mathbf{M}$ num campo $\mathbf{B}$ é a menor possível quando $\mathbf{M}$ é {{< qselect "paralelo a B|antiparalelo a B|perpendicular a B|nulo" >}}.
+
+::: {.qmulti}
+Por que os átomos de prata, que são neutros, não sentem a força de Lorentz no experimento de Stern-Gerlach, mas mesmo assim interagem com o campo magnético do ímã?
+
+- Porque a força de Lorentz exige carga líquida, mas o momento magnético permanente $\mathbf{M}$ do átomo interage com $\mathbf{B}$ por meio da energia $W = -\mathbf{M}.\mathbf{B}$.
+
+  > Correto: o átomo é neutro, mas possui momento magnético permanente.
+
+- Porque o campo $\mathbf{B}$ do ímã é nulo na região do feixe.
+
+  > Se o campo fosse nulo, não haveria deflexão alguma.
+
+- Porque o átomo de prata não possui momento angular.
+
+  > Ele possui: o momento angular do átomo é o spin do elétron mais externo.
+:::
+:::
+
+Antes de atravessar o ímã, o momento magnético dos átomos de prata que constituiram o feixe estão orientados aleatoriamente de forma isotrópica.
+
+Vamos discutir a ação do campo magnético em um dos átomos, cujo momento magnético $\mathbf{M}$ tem uma dada direção antes de penetrar na região entre os dois polos.
+
+Da Eq. (5.166) para a energia potencial, deduz-se que a força exercida no átomo é dada por:
+
+$$
+\mathbf{F} = \nabla(\mathbf{M}.\mathbf{B}) \tag{5.168}
+$$
+
+A força resultante seria zero se o campo $\mathbf{B}$ fosse uniforme.
+
+O torque relativo à posição do átomo é dado por:
+
+$$
+\boldsymbol{\Gamma} = \mathbf{M}\times\mathbf{B} \tag{5.169}
+$$
+
+De onde se conclui que:
+
+$$
+\frac{\dd\mathbf{J}}{\dd t} = \boldsymbol{\Gamma} \tag{5.170}
+$$
+
+ou seja:
+
+$$
+\frac{\dd\mathbf{J}}{\dd t} = \gamma\,\mathbf{J}\times\mathbf{B} \tag{5.171}
+$$
+
+O átomo se comporta com um giroscópio, como mostra a Fig. 5.1.5. Resulta que $\frac{\dd\mathbf{J}}{\dd t}$ é perpendicular a $\mathbf{J}$ e o momento angular gira em torno do campo magnético, com o ângulo $\theta$ entre $\mathbf{J}$ e $\mathbf{B}$ mantendo-se constante.
+
+![Figura 5.8: Precessão do momento magnético em torno do campo $\mathbf{B}$.](figuras/f5-8.png){width=62%}
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+De (5.171), $\dd\mathbf{J}/\dd t = \gamma\,\mathbf{J}\times\mathbf{B}$. Como o produto vetorial é perpendicular a $\mathbf{J}$, o que acontece com o módulo de $\mathbf{J}$?
+
+> Calcule $\mathbf{J}\cdot\dfrac{\dd\mathbf{J}}{\dd t}$ e lembre que $\dfrac{\dd |\mathbf{J}|^2}{\dd t} = 2\,\mathbf{J}\cdot\dfrac{\dd\mathbf{J}}{\dd t}$.
+
+- Permanece constante: $\mathbf{J}$ só muda de direção, girando em torno de $\mathbf{B}$.
+
+  > Correto: $\mathbf{J}\cdot(\mathbf{J}\times\mathbf{B}) = 0$, logo $\dd|\mathbf{J}|^2/\dd t = 0$.
+
+- Cresce linearmente com o tempo.
+
+  > Isso exigiria uma componente de $\dd\mathbf{J}/\dd t$ ao longo de $\mathbf{J}$, que não existe.
+
+- Decresce até o spin alinhar com $\mathbf{B}$.
+
+  > O torque $\mathbf{M}\times\mathbf{B}$ não dissipa energia: apenas faz $\mathbf{J}$ precessionar.
+:::
+:::
+
+A velocidade angular de rotação é igual ao produto da razão giromagnética pelo módulo do campo magnético. A componente de $\mathbf{M}$ perpendicular ao campo magnético oscila em torno do zero e a componente paralela a $\mathbf{B}$ permanece constante.
+
+Para calcular a força $\mathbf{F}$ de acordo com a Eq. (5.168), podemos, em boa aproximação, desprezar em $W$ os termos proporcionais a $M_x$ e $M_y$ e considerar $M_z$ constante. Isto se justifica porque a frequência de oscilação devido a rotação de $\mathbf{M}$ é elevada, de tal modo que apenas os valores médios de $M_x$ e $M_y$ seriam relevantes para $W$, mas ambos são iguais a zero.
+
+Consequentemente, é como se o átomo estivesse submetido a uma única força:
+
+$$
+\mathbf{F}' = \nabla(M_zB_z) = M_z\nabla B_z(x,y,z) = M_z\left(\frac{\partial B_z}{\partial x}\mathbf{e}_x + \frac{\partial B_z}{\partial y}\mathbf{e}_y + \frac{\partial B_z}{\partial z}\mathbf{e}_z\right) \tag{5.172}
+$$
+
+Além disto, as componentes de $\nabla B_z$ ao longo de $Ox$ e $Oy$ são zero: $\partial B_z/\partial y = 0$ porque o campo magnético é independente de $y$ e $\partial B_z/\partial x = 0$ para todos os pontos do plano de simetria $yOz$.
+
+A força no átomo é portanto paralela a $Oz$ e proporcional a $M_z$. Como esta força produz a deflexão $HN$ do átomo, $HN$ é proporcional a $M_z$ (e portanto a $J_z$). Resulta que medir $HN$ é equivalente a medir $M_z$ ou $J_z$.
+
+::: {.callout-tip title="Confira"}
+Segundo (5.172), a força sobre o átomo no ímã de Stern-Gerlach é paralela a {{< qselect "Oz|Ox|Oy|M" >}} e proporcional a {{< qselect "M_z|M_x|M_y|M^2" >}}.
+:::
+
+Como, na região entre os polos, os momentos dos vários átomos do feixe são distribuídos isotropicamente (em princípio todos os valores de $M_z$ entre $|\mathbf{M}|$ e $-|\mathbf{M}|$), espera-se que o feixe forme um único padrão, simétrico com respeito a $H$, no anteparo $P$.
+
+O limite superior $N_1$ e inferior $N_2$ devem corresponder aos valores máximos de $|\mathbf{M}|$ e $-|\mathbf{M}|$ de $M_z$, respectivamente. De fato, a dispersão de velocidades e a largura finita da fenda implicam em que átomos com um mesmo valor de $M_z$ condensem, não em um único ponto, mas em uma região do anteparo centralizada em torno do ponto de deflexão que corresponde à velocidade média
+
+O resultado do experimento, realizado pela primeira vez em 1922 por Stern e Gerlach, mostrou uma completa contradição com as predições anteriores.
+
+Não se observa um único padrão centralizado em $H$, mas dois padrões centralizados nos pontos $N_1$ e $N_2$, simétricos com respeito a $H$. As predições da mecânica clássica foram invalidadas pelo experimento.
+
+Vamos discutir como os resultados precedentes podem ser interpretados. Das grandezas físicas associadas com o átomo de prata, algumas correspondem a seus graus de liberdades externos, funções da posição $\mathbf{r}$ e seu momento linear $\mathbf{r}$, e outras com seus graus de liberdade internos, momento magnético $\mathbf{M}$ ou momento angular $\mathbf{J}$.
+
+Vamos mostrar que, sob estas condições experimentais, não é necessário tratar os graus de liberdade externos através da mecânica quântica. De fato, verificaremos que é possível, a fim de descrever o movimento dos átomos de prata, construir pacotes de onda cuja largura $\Delta z$ e dispersão de momento $\Delta p_z$, são completamente desprezíveis.
+
+Sabemos que $\Delta z$ e $\Delta p_z$ satisfazem a relação de incerteza:
+
+$$
+\Delta z.\Delta p_z \gtrsim \hbar \tag{5.173}
+$$
+
+Numericamente, a massa $M$ de um átomo de prata é igual a $1{,}8\times10^{-25}$ Kg. $\Delta z$ e a incerteza na velocidade $\Delta v_z = \Delta p_z/M$ deve ser tal que:
+
+$$
+\Delta z.\Delta v_z \gtrsim \frac{\hbar}{M}\simeq 10^{-9}\,\text{M.K.S.A} \tag{5.174}
+$$
+
+onde M.K.S.A corresponde ao S.I. (M: metro, K: quilo, S: segundo, A: ampère).
+
+Vamos analisar a ordem de grandeza das distâncias e velocidades envolvidas neste problema. A largura da fenda $F$ é da ordem de 0.1 mm e a separação $N_1N_2$ dos dois padrões de alguns milímetros. A distância em que se tem uma variação apreciável do campo magnético pode ser deduzida do valor do campo no centro dos dois polos ($B\simeq10^4$ gauss[^s13-3]) e de seu gradiente ($\partial B/\partial z\simeq10^5$ gauss/cm). Para termos uma variação da ordem do campo no meio dos polos, devemos ter: $(\partial B/\partial z)\Delta z\simeq10^4\Rightarrow\Delta z\simeq1$ mm. Além disto, a velocidade dos átomos de prata deixando o forno a uma temperatura absoluta de $T = 1000$ °K é da ordem de 500 m/s ($Mv_y^2\simeq kT$, onde $1{,}3806503\times10^{-23}$J/K é a constante de Boltzmann). A dispersão das velocidades ao longo de $Oz$ não é muito menor que vário metros por segundo, independentemente do feixe ser bem-definido.
+
+[^s13-3]: Para comparação, o campo magnético da Terra é da ordem de $0{,}5$ gauss.
+
+Logo, é possível encontrar incertezas $\Delta z$ e $\Delta v_z$, satisfazendo a Eq. (5.174) que são desprezíveis perante as escalas de grandezas do experimento considerado. No que se refere às variáveis externas $\mathbf{r}$ e $\mathbf{p}$ de cada átomo não é necessário tratar o sistema quanticamente. Pode-se raciocinar em termos de pacotes de onda praticamente pontuais se movendo em trajetórias clássicas. Portanto, é correto, argumentar que a deflexão $HN$ constitui uma medida de $M_z$ ou $J_z$.
+
+O resultado do experimento nos leva necessariamente à seguinte conclusão: se medimos a componente $J_z$ do momento angular intrínseco dos átomos de prata no seu estado fundamental, só podemos encontrar um entre dois valores correspondendo às deflexões $HN_1$ e $HN_2$.
+
+Assim somos obrigados a rejeitar a imagem clássica de um vetor $\mathbf{J}$ cujo ângulo $\theta$ com o campo magnético pode tomar qualquer valor: $J_z$, que neste caso corresponde a $S_z$, é uma grandeza física cujo espectro discreto incluir apenas dois autovalores. Assim o spin do átomo de prata no estado fundamental é 1/2.
+
+::: {.callout-tip title="Confira"}
+No experimento de Stern-Gerlach, o feixe de átomos de prata se separa em {{< qinput 2 >}} feixes ao atravessar o ímã.
+
+::: {.qmulti}
+Que previsão da mecânica clássica o resultado do experimento invalida?
+
+- Que $J_z$ pode assumir qualquer valor entre $-|\mathbf{J}|$ e $+|\mathbf{J}|$, o que daria um único padrão contínuo, centralizado em $H$.
+
+  > Correto: com orientações isotrópicas, a clássica prevê todos os valores de $M_z$, logo um padrão único e simétrico em $H$. Observam-se apenas dois.
+
+- Que os átomos de prata sentem a força de Lorentz.
+
+  > Os átomos são neutros; essa não é a previsão testada.
+
+- Que a deflexão $HN$ é independente de $M_z$.
+
+  > Ao contrário: a deflexão é proporcional a $M_z$ tanto classicamente quanto no experimento.
+:::
+:::
+
+(iii) O observável $\hat S_z$ e o espaço de estados.
+
+A partir de agora vamos adotar a seguinte notação para os autovetores associados ao observável $\hat S_z$ cujos autovalores correspondem a $+\hbar/2$ ou $-\hbar/2$:
+
+$$
+\begin{aligned}
+\hat S_z|+\rangle &= +\frac{\hbar}{2}|+\rangle\\
+\hat S_z|-\rangle &= -\frac{\hbar}{2}|-\rangle
+\end{aligned}
+\tag{5.175}
+$$
+
+com
+
+$$
+\begin{aligned}
+\langle+|+\rangle &= \langle-|-\rangle\\
+\langle+|-\rangle &= 0
+\end{aligned}
+\tag{5.176}
+$$
+
+O operador $\hat S_z$ forma um C.C.O.C. e o espaço de estados de spin é o espaço bidimensional $\mathcal{E}_S$ expandido pelos vetores de base $|+\rangle$ e $|-\rangle$:
+
+$$
+|+\rangle\langle+| + |-\rangle\langle-| = \mathbb{I} \tag{5.177}
+$$
+
+As Eqs (5.176) e (5.177) correspondem às relações de ortonormalidade e completeza no espaço de estados $\mathcal{E}_S$.
+
+O vetor mais geral (normalizado) de $\mathcal{E}_S$ é uma superposição linear de $|+\rangle$ e $|-\rangle$:
+
+$$
+|\psi\rangle = \alpha|+\rangle + \beta|-\rangle \tag{5.178}
+$$
+
+com
+
+$$
+|\alpha|^2 + |\beta|^2 = 1 \tag{5.179}
+$$
+
+onde $\alpha$ e $\beta$ são números complexos.
+
+Na teoria geral do momento angular, já obtivemos as matrizes que representam os operadores $\hat S_z$, $\hat S_x$ e $\hat S_y$. Estas matrizes correspondem às matrizes $(\hat J_z)^{(1/2)}$, $(\hat J_x)^{(1/2)}$ e $(\hat J_y)^{(1/2)}$, das Eqs (5.73) e (5.75). Com efeito:
+
+$$
+(\hat S_z) := \frac{\hbar}{2}\begin{pmatrix}1 & 0\\ 0 & -1\end{pmatrix} \tag{5.180}
+$$
+
+$$
+(\hat S_x) := \frac{\hbar}{2}\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix} \tag{5.181}
+$$
+
+$$
+(\hat S_y) := \frac{\hbar}{2}\begin{pmatrix}0 & -i\\ i & 0\end{pmatrix} \tag{5.182}
+$$
+
+::: {.callout-tip title="Confira"}
+Os autovalores de $\hat S_z$ são {{< qselect "\pm\frac{\hbar}{2};; \pm\hbar;; 0 \text{ e } \hbar;; \pm 1" latex=true >}} e o espaço de estados de spin $\mathcal{E}_S$ tem dimensão {{< qinput 2 >}}.
+
+::: {.qmulti}
+Quanto vale $\left(\dfrac{2}{\hbar}\hat S_x\right)^2$, usando a matriz (5.181)?
+
+> Eleve ao quadrado a matriz $\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+
+- A matriz identidade $\begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+
+  > Correto: $\begin{pmatrix}0&1\\1&0\end{pmatrix}^2 = \begin{pmatrix}1&0\\0&1\end{pmatrix}$, ou seja, $\hat S_x^2 = \dfrac{\hbar^2}{4}\mathbb{I}$. Os autovalores $\pm\hbar/2$ de $\hat S_x$ elevados ao quadrado dão $\hbar^2/4$.
+
+- A matriz nula.
+
+  > A matriz nula teria só o autovalor $0$, e $\hat S_x$ tem autovalores $\pm\hbar/2$.
+
+- A própria matriz $\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+
+  > Essa matriz não é idempotente: ela troca as duas componentes, e trocar duas vezes volta ao ponto de partida.
+:::
+:::
+
+Para a componente de $\hat{\mathbf{S}}$ ao longo da direção do vetor unitário $\mathbf{u}$, caracterizado pelos ângulos $\theta$ e $\phi$, como mostra a Fig. 5.1.5, teremos:
+
+$$
+\begin{aligned}
+(\hat S_u) \equiv (\hat{\mathbf{S}}.\mathbf{u}) &= \sin\theta\cos\phi\,(\hat S_x) + \sin\theta\sin\phi\,(\hat S_y) + \cos\theta\,(\hat S_z)\\
+&= \frac{\hbar}{2}\begin{pmatrix}\cos\theta & e^{-i\phi}\sin\theta\\ e^{i\phi}\sin\theta & -\cos\theta\end{pmatrix}
+\end{aligned}
+\tag{5.183}
+$$
+
+![Figura 5.9: Caracterização do vetor $\mathbf{u}$.](figuras/f5-9.png){width=58%}
+
+::: {.callout-tip title="Confira"}
+Para $\mathbf{u} = \mathbf{e}_z$ ($\theta = 0$), a matriz (5.183) se reduz a {{< qselect "\hat S_z;; \hat S_x;; \hat S_y;; -\hat S_z" latex=true >}}.
+:::
+
+:::: {.exercicio}
+[Lista 9 · Exercício 5]{.lista} Considere a seguinte matriz que representa $\hat S_u$ na base dos autovetores de $\hat S_z$ para um sistema de spin 1/2:
+
+$$
+\hat S_u = \frac{\hbar}{2}\begin{pmatrix}\cos\theta & e^{-i\phi}\sin\theta\\ e^{i\phi}\sin\theta & -\cos\theta\end{pmatrix}
+$$
+
+::::: {.pagebypage}
+###### a. Autovalores e autovetores de $\hat S_u$
+
+Encontre os autovalores e os autovetores normalizados do operador $\hat S_u$ em função de $\theta$ e $\phi$.
+
+O autovetor de $\hat S_u$ com autovalor $+\hbar/2$ é $\ket{+}_u =$ {{< qselect "\cos\frac{\theta}{2}\ket{+}+e^{i\phi}\sin\frac{\theta}{2}\ket{-};; \cos\frac{\theta}{2}\ket{+}+e^{-i\phi}\sin\frac{\theta}{2}\ket{-};; \cos\theta\ket{+}+e^{i\phi}\sin\theta\ket{-};; \sin\frac{\theta}{2}\ket{+}-e^{i\phi}\cos\frac{\theta}{2}\ket{-}" latex=true gate=g-l9q5 >}}
+
+::: {.qsolution}
+1. **Autovalores.** A matriz tem traço zero e determinante
+   $$
+   \begin{aligned}
+   \det\hat S_u &= \frac{\hbar^2}{4}\left[\cos\theta\,(-\cos\theta) - e^{-i\phi}\sin\theta\;e^{i\phi}\sin\theta\right]\\
+   &= -\frac{\hbar^2}{4}\left(\cos^2\theta + \sin^2\theta\right)\\
+   &= -\frac{\hbar^2}{4}
+   \end{aligned}
+   $$
+   Os autovalores $\lambda$ são as raízes de $\lambda^2 - (\text{traço})\,\lambda + \det = \lambda^2 - \tfrac{\hbar^2}{4} = 0$, isto é, $\lambda = \pm\hbar/2$.
+2. **Autovetor de $+\hbar/2$.** Escreva o autovetor como $\begin{pmatrix}a\\ b\end{pmatrix}$ e iguale $\hat S_u\begin{pmatrix}a\\ b\end{pmatrix} = \frac{\hbar}{2}\begin{pmatrix}a\\ b\end{pmatrix}$. A primeira linha dá (usando $1/e^{-i\phi} = e^{i\phi}$)
+   $$
+   \begin{aligned}
+   a\cos\theta + b\,e^{-i\phi}\sin\theta &= a\\
+   b\,e^{-i\phi}\sin\theta &= a\,(1-\cos\theta)\\
+   b &= a\,e^{i\phi}\,\frac{1-\cos\theta}{\sin\theta}
+   \end{aligned}
+   $$
+3. **Ângulos pela metade.** Com $1-\cos\theta = 2\sin^2\frac{\theta}{2}$ e $\sin\theta = 2\sin\frac{\theta}{2}\cos\frac{\theta}{2}$:
+   $$
+   \begin{aligned}
+   b &= a\,e^{i\phi}\,\frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)}\\
+   &= a\,e^{i\phi}\tan\frac{\theta}{2}
+   \end{aligned}
+   $$
+4. **Normalização.** Escolhendo $a = \cos\frac{\theta}{2}$, resulta $b = e^{i\phi}\sin\frac{\theta}{2}$, e $|a|^2 + |b|^2 = \cos^2\frac{\theta}{2} + \sin^2\frac{\theta}{2} = 1$. Logo
+   $$
+   \ket{+}_u = \cos\frac{\theta}{2}\ket{+} + e^{i\phi}\sin\frac{\theta}{2}\ket{-}
+   $$
+5. **Autovetor de $-\hbar/2$.** Agora $\hat S_u\begin{pmatrix}a\\ b\end{pmatrix} = -\frac{\hbar}{2}\begin{pmatrix}a\\ b\end{pmatrix}$. A primeira linha dá
+   $$
+   \begin{aligned}
+   a\cos\theta + b\,e^{-i\phi}\sin\theta &= -a\\
+   b\,e^{-i\phi}\sin\theta &= -a\,(1+\cos\theta)\\
+   b &= -a\,e^{i\phi}\,\frac{2\cos^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)} = -a\,e^{i\phi}\cot\frac{\theta}{2}
+   \end{aligned}
+   $$
+   Escolhendo $a = \sin\frac{\theta}{2}$ (e $b = -e^{i\phi}\cos\frac{\theta}{2}$), o vetor já está normalizado:
+   $$
+   \ket{-}_u = \sin\frac{\theta}{2}\ket{+} - e^{i\phi}\cos\frac{\theta}{2}\ket{-}
+   $$
+6. **Conferência.** Os dois vetores são ortogonais:
+   $$
+   \begin{aligned}
+   {}_u\braket{+}{-}_u &= \cos\tfrac{\theta}{2}\,\sin\tfrac{\theta}{2} + \left(e^{i\phi}\sin\tfrac{\theta}{2}\right)^*\left(-e^{i\phi}\cos\tfrac{\theta}{2}\right)\\
+   &= \cos\tfrac{\theta}{2}\,\sin\tfrac{\theta}{2} - \sin\tfrac{\theta}{2}\,\cos\tfrac{\theta}{2}\\
+   &= 0
+   \end{aligned}
+   $$
+   Isso confere com a resposta da lista: autovalores $\pm\hbar/2$ e autovetores $\ket{\pm}_u$ acima. $\blacksquare$
+:::
+
+###### b. Autovetores de $\hat S_x$, $\hat S_y$ e $\hat S_z$
+
+A partir do resultado do item (a), determine os autovetores correspondentes a $\hat S_x$, $\hat S_y$ e $\hat S_z$.
+
+O autovetor $\ket{+}_y$ corresponde a $\theta = \pi/2$ e $\phi =$ {{< qselect "\frac{\pi}{2};; 0;; \pi;; \frac{3\pi}{2}" latex=true >}}
+
+::: {.qsolution}
+1. **Ângulos de cada eixo.** $\mathbf{e}_x$ é $\theta = \tfrac{\pi}{2}$, $\phi = 0$; $\mathbf{e}_y$ é $\theta = \tfrac{\pi}{2}$, $\phi = \tfrac{\pi}{2}$; $\mathbf{e}_z$ é $\theta = 0$. Nos dois primeiros, $\cos\frac{\theta}{2} = \sin\frac{\theta}{2} = \frac{1}{\sqrt2}$.
+2. **$\hat S_x$** ($e^{i0} = 1$):
+   $$
+   \begin{aligned}
+   \ket{+}_x &= \cos\tfrac{\pi}{4}\ket{+} + e^{i0}\sin\tfrac{\pi}{4}\ket{-} = \tfrac{1}{\sqrt2}\left[\ket{+} + \ket{-}\right]\\
+   \ket{-}_x &= \sin\tfrac{\pi}{4}\ket{+} - e^{i0}\cos\tfrac{\pi}{4}\ket{-} = \tfrac{1}{\sqrt2}\left[\ket{+} - \ket{-}\right]
+   \end{aligned}
+   $$
+3. **$\hat S_y$** ($e^{i\pi/2} = i$):
+   $$
+   \begin{aligned}
+   \ket{+}_y &= \cos\tfrac{\pi}{4}\ket{+} + e^{i\pi/2}\sin\tfrac{\pi}{4}\ket{-} = \tfrac{1}{\sqrt2}\left[\ket{+} + i\ket{-}\right]\\
+   \ket{-}_y &= \sin\tfrac{\pi}{4}\ket{+} - e^{i\pi/2}\cos\tfrac{\pi}{4}\ket{-} = \tfrac{1}{\sqrt2}\left[\ket{+} - i\ket{-}\right]
+   \end{aligned}
+   $$
+4. **$\hat S_z$** ($\theta = 0$): $\ket{+}_u = \ket{+}$ e $\ket{-}_u = -e^{i\phi}\ket{-}$, que é $\ket{-}$ a menos de uma fase global. Logo $\ket{\pm}_z = \ket{\pm}$. Isso confere com a resposta da lista. $\blacksquare$
+:::
+
+###### c. Esfera de Bloch
+
+Represente os autovetores de $\hat S_x$, $\hat S_y$ e $\hat S_z$ na esfera de Bloch.
+
+O autovetor $\ket{-}_x$ fica na esfera de Bloch {{< qselect "no semieixo −x|no semieixo +x|no polo sul|no semieixo −y" >}}.
+
+::: {.qsolution}
+1. **A regra.** O estado $\ket{+}_u = \cos\frac{\theta}{2}\ket{+} + e^{i\phi}\sin\frac{\theta}{2}\ket{-}$ é o ponto da esfera com ângulo polar $\theta$ e azimute $\phi$; o estado $\ket{-}_u$ é o ponto diametralmente oposto ($\theta\to\pi-\theta$, $\phi\to\phi+\pi$).
+2. **Os seis pontos.** $\ket{\pm}_z$ ficam nos polos norte e sul ($\theta = 0$ e $\theta = \pi$); $\ket{\pm}_x$ nas pontas $\pm x$ do equador ($\theta = \pi/2$, $\phi = 0$ e $\phi = \pi$); $\ket{\pm}_y$ nas pontas $\pm y$ do equador ($\theta = \pi/2$, $\phi = \pi/2$ e $\phi = 3\pi/2$).
+3. **A figura.**
+
+   ![Esfera de Bloch com os autovetores de $\hat S_x$, $\hat S_y$ e $\hat S_z$.](figuras/l9-bloch.png){width=50%}
+
+   Estados ortogonais ($\ket{+}_x$ e $\ket{-}_x$, por exemplo) ficam em pontos opostos da esfera. $\blacksquare$
+:::
+:::::
+::::
+
+::::: {.qgate name=g-l9q5}
+Os autovetores de $\hat S_x$ e $\hat S_y$ dados, respectivamente, por:
+
+$$
+|\pm\rangle_x = \frac{1}{\sqrt2}\left[|+\rangle \pm |-\rangle\right] \tag{5.184}
+$$
+
+$$
+|\pm\rangle_y = \frac{1}{\sqrt2}\left[|+\rangle \pm i|-\rangle\right] \tag{5.185}
+$$
+
+são casos particulares para $\mathbf{u} = \mathbf{e}_x$ e $\mathbf{u} = \mathbf{e}_y$ dos autovetores do operador $\hat S_u$:
+
+$$
+|+\rangle_u = \cos\left(\frac{\theta}{2}\right)|+\rangle + e^{i\phi}\sin\left(\frac{\theta}{2}\right)|-\rangle \tag{5.186}
+$$
+
+$$
+|-\rangle_u = \sin\left(\frac{\theta}{2}\right)|+\rangle - e^{i\phi}\cos\left(\frac{\theta}{2}\right)|-\rangle \tag{5.187}
+$$
+
+Escolhendo adequadamente o valor de $\theta$ e $\phi$, qualquer vetor de $\mathcal{E}_S$ (normalizado) pode ser representado por:
+
+$$
+|\psi\rangle \equiv |+\rangle_u = \cos\left(\frac{\theta}{2}\right)|+\rangle + e^{i\phi}\sin\left(\frac{\theta}{2}\right)|-\rangle \tag{5.188}
+$$
+
+onde
+
+$$
+\begin{aligned}
+0 &\le \theta \le \pi\\
+0 &\le \phi < 2\pi
+\end{aligned}
+\tag{5.189}
+$$
+
+Em particular, o estado $|-\rangle_u$ pode ser obtido da expressão para $|+\rangle_u$, substituindo-se $\theta$ por $\pi-\theta$ e $\phi$ por $\phi+\pi$.
+
+O vetor da Eq. (5.188) pode ser representado geometricamente na denominada *esfera de Bloch*[^s13-4], ilustrada na Fig. 5.1.5.
+
+![Figura 5.10: Esfera de Bloch.](figuras/f5-10.png){width=40%}
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Pela correspondência (5.188), o estado $\frac{1}{\sqrt2}\left(|+\rangle - i|-\rangle\right)$ aponta, na esfera de Bloch, para
+
+> Compare com (5.188): $\cos\frac{\theta}{2} = \sin\frac{\theta}{2}$ dá $\theta = \pi/2$. Qual fase $e^{i\phi}$ dá $-i$?
+
+- o semieixo $-y$ ($\theta = \pi/2$, $\phi = 3\pi/2$).
+
+  > Correto: $e^{i\phi} = -i$ corresponde a $\phi = 3\pi/2$. É o estado $|-\rangle_y$ de (5.185).
+
+- o semieixo $+y$.
+
+  > Esse seria $\frac{1}{\sqrt2}(|+\rangle + i|-\rangle)$, com $e^{i\phi} = +i$.
+
+- o semieixo $-x$.
+
+  > Esse seria $\frac{1}{\sqrt2}(|+\rangle - |-\rangle)$, com $e^{i\phi} = -1$.
+
+- o polo sul.
+
+  > O polo sul é $|-\rangle$ sozinho ($\theta = \pi$); aqui os dois coeficientes têm o mesmo módulo, então o estado está no equador.
+:::
+:::
+:::::
+
+[^s13-4]: Há um isomorfismo entre o espaço de spin 1/2 e de polarização da luz. Neste último contexto, a mesma representação geométrica é denominada *esfera de Poincaré*.
+
+(iv) Evolução de uma partícula de spin 1/2 em um campo magnético uniforme
+
+Considere um átomo de prata em um campo magnético *uniforme* $\mathbf{B_0}$. Escolheremos o eixo $Oz$ na direção de $\mathbf{B_0}$. A energia potencial clássica do momento magnético $\mathbf{M} = \gamma\mathbf{J}$ deste átomo será:
+
+$$
+W = -\mathbf{M}.\mathbf{B_0} = -M_zB_0 = -\gamma B_0J_z \tag{5.190}
+$$
+
+onde $B_0$ é o módulo do campo magnético. Vamos definir:
+
+$$
+\omega_0 = -\gamma B_0 \tag{5.191}
+$$
+
+Verifica-se que $\omega_0$ tem dimensão de inverso do tempo, ou seja, de uma velocidade angular. No caso do átomo de prata $\gamma$ é negativo, portanto $\omega$ é positivo.
+
+Como estamos quantizando apenas os graus internos de liberdade da partícula, $J_z$ deve ser substituído pelo operador $\hat S_z$[^s13-5] e a energia clássica dada na Eq. (5.190) se torna o operador hamiltoniano que descreve a evolução do spin do átomo no campo magnético $\mathbf{B_0}$:
+
+$$
+\hat H = \omega_0\hat S_z \tag{5.192}
+$$
+
+Como este operador não depende explicitamente do tempo, resolver a equação de Schrödinger limita-se a resolver a equação de autovalores para $\hat H$.
+
+Os autovetores de $\hat H$ são mesmos que os de $\hat S_z$:
+
+$$
+\hat H|\pm\rangle = \pm\frac{\hbar\omega_0}{2}|\pm\rangle \tag{5.193}
+$$
+
+Existem portanto dois níveis de energia, $E_+ = +\hbar\omega_0/2$ e $E_- = -\hbar\omega_0/2$, como ilustra a Fig. 5.1.5.
+
+[^s13-5]: Cabe lembrar que no caso de átomo de prata, o momento angular orbital é zero e podemos desprezar o momento angular do núcleo. Resulta que o momento angular total do átomo é devido apenas ao momento angular de spin do eétron mais externo.
+
+![Figura 5.11: Níveis de energia dos autoestados do átomo de prata em um campo magnético.](figuras/f5-11.png){width=40%}
+
+A separação entre os dois níveis $\hbar\omega_0$ é proporcional ao campo magnético e define uma única *frequência de Bohr*:
+
+$$
+\nu_{+-} = \frac{1}{h}(E_+ - E_-) = \frac{\omega_0}{2\pi} \tag{5.194}
+$$
+
+::: {.callout-tip title="Confira"}
+Com $\omega_0 = -\gamma B_0$, a separação entre os níveis de energia $E_+$ e $E_-$ vale {{< qselect "\hbar\omega_0;; \frac{\hbar\omega_0}{2};; 2\hbar\omega_0;; \hbar\omega_0^2" latex=true >}}. Se o campo magnético $B_0$ dobrar, essa separação fica multiplicada por {{< qinput 2 >}}.
+
+::: {.qmulti}
+Por que o hamiltoniano $\hat H = \omega_0\hat S_z$ tem os mesmos autovetores de $\hat S_z$?
+
+- Porque $\hat H$ é um múltiplo do operador $\hat S_z$: se $\hat S_z|\pm\rangle = \pm\frac{\hbar}{2}|\pm\rangle$, então $\hat H|\pm\rangle = \pm\frac{\hbar\omega_0}{2}|\pm\rangle$.
+
+  > Correto: o fator $\omega_0$ é só um número, que multiplica os autovalores.
+
+- Porque $\omega_0$ depende do tempo.
+
+  > Não depende; justamente por isso $\hat H$ não depende explicitamente do tempo.
+
+- Porque $|+\rangle$ e $|-\rangle$ são autovetores de qualquer operador.
+
+  > Isso é falso: $|+\rangle$ não é autovetor de $\hat S_x$, por exemplo.
+:::
+:::
+
+Se o campo $\mathbf{B_0}$ for paralelo ao vetor unitário $\mathbf{u}$, definido pelos ângulos $\theta$ e $\phi$, a Eq. (5.192) deve ser substituída por:
+
+$$
+\hat H = \omega_0\hat S_u \tag{5.195}
+$$
+
+onde $\hat S_u = \hat{\mathbf{S}}.\mathbf{u}$ é a componente de $\hat{\mathbf{S}}$ ao longo da direção definida por $\mathbf{u}$.
+
+:::: {.exercicio}
+[Lista 9 · Exercício 6]{.lista} Considere o seguinte estado para um sistema de spin 1/2 na base de autovetores de $\hat S_z$:
+
+$$
+|\psi\rangle = \cos\frac{\theta}{2}|+\rangle + e^{i\phi}\sin\frac{\theta}{2}|-\rangle
+$$
+
+Este estado pode ser representado na base $\{|+\rangle,|-\rangle\}$ como um vetor coluna:
+
+$$
+|\psi\rangle := \begin{pmatrix}\cos(\theta/2)\\ e^{i\phi}\sin(\theta/2)\end{pmatrix}
+$$
+
+que recebe a denominação de *spinor*. Utilizando a representação matricial de $\hat S_x$, $\hat S_y$ e $\hat S_z$, determine $\langle\hat S_x\rangle$, $\langle\hat S_y\rangle$ e $\langle\hat S_z\rangle$.
+
+O valor médio de $\hat S_z$ nesse estado é $\langle\hat S_z\rangle =$ {{< qselect "\frac{\hbar}{2}\cos\theta;; \hbar\cos\theta;; \frac{\hbar}{2}\sin\theta;; \frac{\hbar}{2}\cos\frac{\theta}{2}" latex=true gate=g-l9q6 >}}
+
+::: {.qsolution}
+1. **Monte o produto.** Escreva o spinor como $\begin{pmatrix}a\\ b\end{pmatrix}$, com $a = \cos\frac{\theta}{2}$ e $b = e^{i\phi}\sin\frac{\theta}{2}$. Para cada componente, $\langle\hat S_i\rangle = \begin{pmatrix}a^* & b^*\end{pmatrix}(\hat S_i)\begin{pmatrix}a\\ b\end{pmatrix}$, com as matrizes (5.180), (5.181) e (5.182).
+2. **$\hat S_z$** é diagonal. Usando $|e^{i\phi}| = 1$ e $\cos^2\frac{\theta}{2} - \sin^2\frac{\theta}{2} = \cos\theta$:
+   $$
+   \begin{aligned}
+   \langle\hat S_z\rangle &= \frac{\hbar}{2}\begin{pmatrix}a^* & b^*\end{pmatrix}\begin{pmatrix}a\\ -b\end{pmatrix} = \frac{\hbar}{2}\left(|a|^2 - |b|^2\right)\\
+   &= \frac{\hbar}{2}\left(\cos^2\tfrac{\theta}{2} - \sin^2\tfrac{\theta}{2}\right)\\
+   &= \frac{\hbar}{2}\cos\theta
+   \end{aligned}
+   $$
+3. **$\hat S_x$** troca as componentes. A soma $a^*b + b^*a = a^*b + (a^*b)^*$ é duas vezes a parte real de $a^*b$, e $2\sin\frac{\theta}{2}\cos\frac{\theta}{2} = \sin\theta$:
+   $$
+   \begin{aligned}
+   \langle\hat S_x\rangle &= \frac{\hbar}{2}\begin{pmatrix}a^* & b^*\end{pmatrix}\begin{pmatrix}b\\ a\end{pmatrix} = \frac{\hbar}{2}\left(a^*b + b^*a\right)\\
+   &= \hbar\,\text{Re}\left(a^*b\right) = \hbar\,\text{Re}\left(\cos\tfrac{\theta}{2}\sin\tfrac{\theta}{2}\,e^{i\phi}\right)\\
+   &= \hbar\cos\tfrac{\theta}{2}\sin\tfrac{\theta}{2}\cos\phi\\
+   &= \frac{\hbar}{2}\sin\theta\cos\phi
+   \end{aligned}
+   $$
+4. **$\hat S_y$** troca as componentes com fatores $\mp i$. Com $z = a^*b$, $-iz + iz^* = -i(z - z^*) = -i\cdot 2i\,\text{Im}\,z = 2\,\text{Im}\,z$:
+   $$
+   \begin{aligned}
+   \langle\hat S_y\rangle &= \frac{\hbar}{2}\begin{pmatrix}a^* & b^*\end{pmatrix}\begin{pmatrix}-ib\\ ia\end{pmatrix} = \frac{\hbar}{2}\left(-i\,a^*b + i\,b^*a\right)\\
+   &= \hbar\,\text{Im}\left(a^*b\right)\\
+   &= \hbar\cos\tfrac{\theta}{2}\sin\tfrac{\theta}{2}\sin\phi\\
+   &= \frac{\hbar}{2}\sin\theta\sin\phi
+   \end{aligned}
+   $$
+5. **Conferência.** Os resultados $\langle\hat S_x\rangle = \frac{\hbar}{2}\sin\theta\cos\phi$, $\langle\hat S_y\rangle = \frac{\hbar}{2}\sin\theta\sin\phi$ e $\langle\hat S_z\rangle = \frac{\hbar}{2}\cos\theta$ coincidem com a lista. Eles dizem que $\langle\hat{\mathbf{S}}\rangle = \frac{\hbar}{2}\,\mathbf{u}$: o valor médio do spin aponta na direção $(\theta,\phi)$ da esfera de Bloch. $\blacksquare$
+:::
+
+Para $\theta = \pi/3$ e $\phi = 0$: $\langle\hat S_z\rangle/\hbar =$ {{< qinput 1/4|0.25 tol=0.005 size=5 >}} e $\langle\hat S_y\rangle/\hbar =$ {{< qinput 0 >}}.
+::::
+
+::::: {.qgate name=g-l9q6}
+(v) Precessão de Larmor
+
+Considere que, no tempo $t = 0$, o spin esteja no estado:
+
+$$
+|\psi(0)\rangle = |+\rangle_u = \cos\frac{\theta}{2}|+\rangle + e^{i\phi}\sin\frac{\theta}{2}|-\rangle \tag{5.196}
+$$
+
+O estado do spin em um instante de tempo arbitrário é dado por:
+
+$$
+|\psi(t)\rangle = \cos\frac{\theta}{2}|+\rangle e^{-iE_+\frac{t}{\hbar}} + e^{i\phi}e^{-iE_-\frac{t}{\hbar}}\sin\frac{\theta}{2}|-\rangle \tag{5.197}
+$$
+
+Usando os valores de $E_+$ e $E_-$, vem:
+
+$$
+|\psi(t)\rangle = \cos\frac{\theta}{2}|+\rangle e^{-i\frac{\omega_0t}{2}} + e^{i\left(\phi+\frac{\omega_0t}{2}\right)}\sin\frac{\theta}{2}|-\rangle \tag{5.198}
+$$
+
+Colocando $e^{-i\frac{\omega_0t}{2}}$ em evidência, vem:
+
+$$
+|\psi(t)\rangle = e^{-i\frac{\omega_0t}{2}}\left(\cos\frac{\theta}{2}|+\rangle + e^{i(\phi+\omega_0t)}\sin\frac{\theta}{2}|-\rangle\right) \tag{5.199}
+$$
+
+Mas o termo $e^{-i\frac{\omega_0t}{2}}$ na Eq. (5.200) representa uma fase global sem significado físico, logo o estado $|\psi(t)\rangle$ pode ser escrito como:
+
+$$
+|\psi(t)\rangle = \cos\frac{\theta}{2}|+\rangle + e^{i(\phi+\omega_0t)}\sin\frac{\theta}{2}|-\rangle \tag{5.200}
+$$
+
+A presença do campo magnético $\mathbf{B_0}$ portanto introduz um deslocamento de fase, proporcional ao tempo, entre os coeficientes dos kets $|+\rangle$ e $|-\rangle$.
+
+Comparando a Eq. (5.200) para $|\psi(t)\rangle$ com aquela para o autovetor $|+\rangle_u$ do observável $\mathbf{S}.\mathbf{u}$ na Eq. (5.196), que corresponde ao estado inicial, vemos que a direção $\mathbf{u}(t)$ ao longo da qual a componente de spin é $+\hbar/2$ é definida pelos ângulos:
+
+$$
+\begin{cases}\theta(t) = \theta\\ \phi(t) = \phi + \omega_0t\end{cases} \tag{5.201}
+$$
+
+O ângulo entre $\mathbf{u}(t)$ e $Oz$ (direção do campo magnético $\mathbf{B_0}$) portanto permanece constante, mas $\mathbf{u}(t)$ gira em torno de $Oz$ com uma velocidade angular $\omega_0$ (proporcional ao campo magnético). Então, encontramos na mecânica quântica o fenômeno que descrevemos para um momento magnético clássico e que recebe a denominação de *precessão de Larmor*.
+
+::: {.callout-tip title="Confira"}
+Em (5.201), o spin precessiona em torno de $Oz$ com velocidade angular {{< qselect "\omega_0;; \omega_0/2;; 2\omega_0;; \hbar\omega_0" latex=true >}}, e a frequência de precessão (em ciclos por segundo) é {{< qselect "\omega_0/2\pi;; \omega_0;; 2\pi\omega_0;; \omega_0/\pi" latex=true >}}.
+
+::: {.qmulti}
+Na passagem de (5.199) para (5.200), o fator $e^{-i\omega_0t/2}$ pôde ser descartado porque
+
+- é uma fase global, que multiplica todo o vetor de estado e não altera as probabilidades de nenhuma medida.
+
+  > Correto: $|e^{-i\omega_0t/2}\,c|^2 = |c|^2$ para qualquer coeficiente $c$.
+
+- vale sempre 1.
+
+  > Só vale 1 em $t = 0$ (ou quando $\omega_0t/2$ é múltiplo de $2\pi$); em geral é um número complexo de módulo 1.
+
+- é uma fase relativa entre $|+\rangle$ e $|-\rangle$.
+
+  > Ele multiplica os dois termos, então não é fase relativa; a fase relativa é $e^{i(\phi+\omega_0t)}$.
+:::
+:::
+
+Da Eq. (5.192) para o hamiltoniano, conclui-se que o observável $\hat S_z$ é uma constante de movimento, pois $[\hat S_z,\hat H] = 0$. Pode ser verificado pela Eq. (5.200) que as probabilidades de se obter $\hbar/2$ ou $-\hbar/2$ para uma medida de $\hat S_z$ são independentes do tempo e dadas por $\cos^2(\theta/2)$ e $\sin^2(\theta/2)$, respectivamente. Com efeito, o valor médio de $\hat S_z$ também é independente do tempo:
+
+$$
+\langle\psi(t)|\hat S_z|\psi(t)\rangle = \frac{\hbar}{2}\cos\theta \tag{5.202}
+$$
+
+Por outro lado, $\hat S_x$ e $\hat S_y$ não comutam com $\hat H$. Os valores médios destes observáveis são dados por:
+
+$$
+\begin{aligned}
+\langle\psi(t)|\hat S_x|\psi(t)\rangle &= \frac{\hbar}{2}\sin\theta\cos(\phi+\omega_0t)\\
+\langle\psi(t)|\hat S_y|\psi(t)\rangle &= \frac{\hbar}{2}\sin\theta\sin(\phi+\omega_0t)
+\end{aligned}
+\tag{5.203}
+$$
+
+Nestas expressões novamente aparece a frequência de Bohr $\omega/2\pi$ do sistema. Além disto, os valores médios de $\hat S_x$, $\hat S_y$ e $\hat S_z$ se comportam como as componentes do momento angular clássico de módulo $\hbar/2$ em uma precessão de Larmor.
+
+::: {.callout-tip title="Confira"}
+Se o spin parte do estado com $\theta = \pi/2$ e $\phi = 0$ (isto é, $|+\rangle_x$), qual o valor de $\langle\hat S_y\rangle$ no instante em que $\omega_0t = \pi/2$? Em unidades de $\hbar/2$: {{< qinput 1 >}}.
+
+::: {.qmulti}
+Por que $\langle\hat S_z\rangle$ não depende do tempo, enquanto $\langle\hat S_x\rangle$ e $\langle\hat S_y\rangle$ oscilam?
+
+- Porque $\hat S_z$ comuta com $\hat H = \omega_0\hat S_z$ (constante de movimento), enquanto $\hat S_x$ e $\hat S_y$ não comutam com $\hat H$.
+
+  > Correto: o campo está ao longo de $Oz$, e só a componente do spin ao longo do campo se conserva.
+
+- Porque o campo magnético só atua sobre a componente $z$ do spin.
+
+  > É o contrário: o torque $\mathbf{M}\times\mathbf{B}$ atua justamente sobre as componentes perpendiculares ao campo, fazendo-as girar.
+
+- Porque $\theta$ muda com o tempo.
+
+  > $\theta(t) = \theta$ é constante em (5.201); só $\phi$ varia.
+:::
+:::
+:::::
+
+:::: {.exercicio}
+[Lista 9 · Exercício 7]{.lista} Considere uma partícula de momento magnético $\hat{\mathbf{M}} = \gamma\hat{\mathbf{S}}$ de spin 1/2. O espaço de spin é expandido pela base $\{|+\rangle,|-\rangle\}$ de autovetores de $\hat S_z$ com autovalores $+\hbar/2$ e $-\hbar/2$. No tempo $t = 0$, o estado do sistema é:
+
+$$
+|\psi(0)\rangle = |+\rangle
+$$
+
+::::: {.pagebypage}
+###### a. Medida de $\hat S_x$ em $t = 0$
+
+Se o observável $\hat S_x$ é medido no tempo $t = 0$, quais resultados podem ser encontrados e com quais probabilidades?
+
+A probabilidade de obter $+\hbar/2$ é {{< qinput 1/2|0.5 size=4 >}}
+
+::: {.qsolution}
+1. **Resultados possíveis.** São os autovalores de $\hat S_x$: $+\hbar/2$ e $-\hbar/2$.
+2. **Amplitudes.** Os autovetores são $|\pm\rangle_x = \frac{1}{\sqrt2}\left[|+\rangle \pm |-\rangle\right]$. Com $\langle+|+\rangle = 1$ e $\langle-|+\rangle = 0$:
+   $$
+   {}_x\langle\pm|\psi(0)\rangle = \frac{1}{\sqrt2}\left[\langle+|+\rangle \pm \langle-|+\rangle\right] = \frac{1}{\sqrt2}
+   $$
+3. **Probabilidades.** São os módulos ao quadrado das amplitudes:
+   $$
+   \mathcal{P}_{\hat S_x}(+\tfrac{1}{2}) = \mathcal{P}_{\hat S_x}(-\tfrac{1}{2}) = \left|\frac{1}{\sqrt2}\right|^2 = \frac{1}{2}
+   $$
+   Isso confere com a lista: $+\hbar/2$ e $-\hbar/2$, cada um com probabilidade $1/2$. $\blacksquare$
+:::
+
+###### b. Evolução com campo ao longo de $Oy$
+
+Suponha que, ao invés de realizar a medida anterior, deixarmos o sistema evoluir sob a influência de um campo magnético paralelo a $Oy$, de módulo $B_0$. Calcule, na base $\{|+\rangle,|-\rangle\}$, o estado do sistema para o tempo $t$.
+
+O estado no tempo $t$ é $|\psi(t)\rangle =$ {{< qselect "\cos\frac{\omega_0t}{2}\ket{+}+\sin\frac{\omega_0t}{2}\ket{-};; \cos\frac{\omega_0t}{2}\ket{+}+e^{i\omega_0t}\sin\frac{\omega_0t}{2}\ket{-};; e^{-i\omega_0t/2}\ket{+};; \cos(\omega_0t)\ket{+}+\sin(\omega_0t)\ket{-}" latex=true >}}
+
+::: {.qsolution}
+1. **O hamiltoniano.** Com o campo ao longo de $Oy$, a energia é $W = -\gamma B_0\hat S_y$, ou seja, $\hat H = \omega_0\hat S_y$ com $\omega_0 = -\gamma B_0$. Em forma matricial, com (5.182):
+   $$
+   \hat H = \frac{\hbar\omega_0}{2}\begin{pmatrix}0 & -i\\ i & 0\end{pmatrix}
+   $$
+2. **O operador de evolução.** Como $\hat H$ não depende do tempo, $|\psi(t)\rangle = e^{-i\hat Ht/\hbar}|\psi(0)\rangle$. Chame $\sigma_y = \begin{pmatrix}0 & -i\\ i & 0\end{pmatrix}$, de modo que $e^{-i\hat Ht/\hbar} = e^{-i\alpha\sigma_y}$ com $\alpha = \omega_0t/2$. Como
+   $$
+   \sigma_y^2 = \begin{pmatrix}0 & -i\\ i & 0\end{pmatrix}\begin{pmatrix}0 & -i\\ i & 0\end{pmatrix} = \begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}
+   $$
+   as potências pares de $\sigma_y$ valem $\mathbb{I}$ e as ímpares valem $\sigma_y$.
+3. **Série da exponencial.** Separando os termos pares e ímpares da série:
+   $$
+   \begin{aligned}
+   e^{-i\alpha\sigma_y} &= \sum_{n=0}^\infty\frac{(-i\alpha)^n}{n!}\sigma_y^n\\
+   &= \mathbb{I}\sum_{k=0}^\infty\frac{(-1)^k\alpha^{2k}}{(2k)!} - i\sigma_y\sum_{k=0}^\infty\frac{(-1)^k\alpha^{2k+1}}{(2k+1)!}\\
+   &= \cos\alpha\,\mathbb{I} - i\sin\alpha\,\sigma_y
+   \end{aligned}
+   $$
+4. **A matriz de evolução.** Como $-i\sigma_y = \begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}$:
+   $$
+   e^{-i\hat Ht/\hbar} = \begin{pmatrix}\cos\frac{\omega_0t}{2} & -\sin\frac{\omega_0t}{2}\\ \sin\frac{\omega_0t}{2} & \cos\frac{\omega_0t}{2}\end{pmatrix}
+   $$
+5. **O estado em $t$.** Aplicando ao estado inicial $|+\rangle = \begin{pmatrix}1\\ 0\end{pmatrix}$:
+   $$
+   |\psi(t)\rangle = \begin{pmatrix}\cos\frac{\omega_0t}{2} & -\sin\frac{\omega_0t}{2}\\ \sin\frac{\omega_0t}{2} & \cos\frac{\omega_0t}{2}\end{pmatrix}\begin{pmatrix}1\\ 0\end{pmatrix} = \begin{pmatrix}\cos\frac{\omega_0t}{2}\\ \sin\frac{\omega_0t}{2}\end{pmatrix}
+   $$
+   ou seja,
+   $$
+   |\psi(t)\rangle = \cos\!\left(\frac{\omega_0t}{2}\right)|+\rangle + \sin\!\left(\frac{\omega_0t}{2}\right)|-\rangle
+   $$
+   que coincide com a resposta da lista. Geometricamente, o spin gira no plano $xz$, em torno de $Oy$. $\blacksquare$
+:::
+
+###### c. Medidas de $\hat S_x$, $\hat S_y$ e $\hat S_z$ no tempo $t$
+
+No tempo $t$, medimos os observáveis $\hat S_x$, $\hat S_y$ e $\hat S_z$. Quais valores podemos encontrar e com quais probabilidades?
+
+Confira para $\omega_0t = \pi/3$: $\mathcal{P}_{\hat S_z}(+\tfrac12) =$ {{< qinput 3/4|0.75 size=5 >}} e $\mathcal{P}_{\hat S_x}(+\tfrac12) =$ {{< qinput "\frac{2+\sqrt3}{4}" latex=true tol=0.005 >}}
+
+Observe que $\mathcal{P}_{\hat S_y}(\pm\tfrac12)$ não depende do tempo. Por quê?
+
+::: {.qmulti}
+Por que $\mathcal{P}_{\hat S_y}(\pm\hbar/2)$ não depende do tempo neste problema?
+
+> Compare $\hat S_y$ com o hamiltoniano $\hat H = \omega_0\hat S_y$.
+
+- Porque $\hat S_y$ comuta com $\hat H = \omega_0\hat S_y$: é uma constante de movimento.
+
+  > Correto: o campo está ao longo de $Oy$, e a componente do spin ao longo do campo não muda (as outras duas precessionam em torno dele).
+
+- Porque o estado inicial $|+\rangle$ é autoestado de $\hat S_y$.
+
+  > $|+\rangle$ é autoestado de $\hat S_z$, não de $\hat S_y$; tanto que as probabilidades de $\hat S_y$ valem $1/2$, e não 1 e 0.
+
+- Porque o spin não se move: ele está alinhado com o campo.
+
+  > O spin se move: gira no plano $xz$, e por isso as probabilidades de $\hat S_x$ e $\hat S_z$ oscilam. O que fica fixo é a componente ao longo do campo.
+:::
+
+::: {.qsolution}
+1. **Valores possíveis.** A medida de qualquer componente $\hat S_x$, $\hat S_y$ ou $\hat S_z$ só pode dar os autovalores $+\hbar/2$ e $-\hbar/2$.
+2. **$\hat S_z$.** Os coeficientes de $|+\rangle$ e $|-\rangle$ em $|\psi(t)\rangle$ já dão as amplitudes:
+   $$
+   \mathcal{P}_{\hat S_z}(+\tfrac{1}{2}) = \cos^2\frac{\omega_0t}{2},\qquad \mathcal{P}_{\hat S_z}(-\tfrac{1}{2}) = \sin^2\frac{\omega_0t}{2}
+   $$
+3. **$\hat S_x$.** Projete em $|\pm\rangle_x = \frac{1}{\sqrt2}\left[|+\rangle \pm |-\rangle\right]$: ${}_x\langle\pm|\psi(t)\rangle = \frac{1}{\sqrt2}\left(\cos\frac{\omega_0t}{2} \pm \sin\frac{\omega_0t}{2}\right)$. Elevando ao quadrado e usando $\cos^2 + \sin^2 = 1$ e $2\sin\frac{x}{2}\cos\frac{x}{2} = \sin x$:
+   $$
+   \begin{aligned}
+   \mathcal{P}_{\hat S_x}(\pm\tfrac{1}{2}) &= \frac{1}{2}\left(\cos\frac{\omega_0t}{2} \pm \sin\frac{\omega_0t}{2}\right)^2\\
+   &= \frac{1}{2}\left(\cos^2\frac{\omega_0t}{2} + \sin^2\frac{\omega_0t}{2} \pm 2\sin\frac{\omega_0t}{2}\cos\frac{\omega_0t}{2}\right)\\
+   &= \frac{1}{2}\left[1 \pm \sin(\omega_0t)\right]
+   \end{aligned}
+   $$
+4. **$\hat S_y$.** Projete em $|\pm\rangle_y = \frac{1}{\sqrt2}\left[|+\rangle \pm i|-\rangle\right]$. O bra conjuga o fator $\pm i$, e ${}_y\langle\pm| = \frac{1}{\sqrt2}\left[\langle+| \mp i\langle-|\right]$:
+   $$
+   \begin{aligned}
+   {}_y\langle\pm|\psi(t)\rangle &= \frac{1}{\sqrt2}\left(\cos\frac{\omega_0t}{2} \mp i\sin\frac{\omega_0t}{2}\right) = \frac{1}{\sqrt2}\,e^{\mp i\omega_0t/2}\\
+   \mathcal{P}_{\hat S_y}(\pm\tfrac{1}{2}) &= \left|\frac{1}{\sqrt2}\,e^{\mp i\omega_0t/2}\right|^2 = \frac{1}{2}
+   \end{aligned}
+   $$
+   Independe do tempo porque $\hat S_y$ comuta com $\hat H = \omega_0\hat S_y$.
+5. **Conferência.** Com $\omega_0t = \pi/3$: $\mathcal{P}_{\hat S_z}(+) = \cos^2\frac{\pi}{6} = \frac{3}{4}$ e $\mathcal{P}_{\hat S_x}(+) = \frac{1}{2}\left(1 + \frac{\sqrt3}{2}\right) = \frac{2+\sqrt3}{4}$. Tudo concorda com a lista. $\blacksquare$
+:::
+
+###### d. Previsão exata de $\hat S_x$
+
+No caso da medida de $\hat S_x$, qual relação deve existir entre $B_0$ e $t$ para que o resultado seja previsto com exatidão?
+
+A condição é $|\omega_0|\,t =$ {{< qselect "\frac{(2n+1)\pi}{2};; n\pi;; 2n\pi;; (2n+1)\pi" latex=true >}}, com $n$ inteiro não negativo.
+
+::: {.qsolution}
+1. **O que "com exatidão" significa.** Um dos resultados deve ter probabilidade 1 (e o outro, 0).
+2. **Use o item c.** $\mathcal{P}_{\hat S_x}(\pm\tfrac12) = \frac{1}{2}\left[1 \pm \sin(\omega_0t)\right]$ vale 1 ou 0 quando $\sin(\omega_0t) = \pm1$.
+3. **Resolva.** O seno vale $\pm1$ nos ângulos $\frac{\pi}{2} + n\pi$. Com $|\omega_0| = |\gamma|B_0$ e $t \ge 0$:
+   $$
+   \begin{aligned}
+   |\omega_0|\,t &= \frac{\pi}{2} + n\pi = \frac{(2n+1)\pi}{2}\\
+   B_0\,t &= \frac{(2n+1)\pi}{2|\gamma|},\qquad n = 0, 1, 2, \dots
+   \end{aligned}
+   $$
+   Para $\gamma > 0$ é a resposta da lista, $B_0t = (2n+1)\pi/(2\gamma)$. Nesses instantes o spin aponta ao longo de $+x$ ou $-x$ (sobre o equador da esfera de Bloch), e a medida de $\hat S_x$ é certa. $\blacksquare$
+:::
+:::::
+::::
+
+## Partícula em um potencial central
+
+### Introdução
+
+Um potencial central $V(r)$ só depende da distância $r$ à origem. O fato de $V(r)$ ser invariante sob rotações em torno da origem implica em que o hamiltoniano $\hat H$ da partícula comuta com as três componentes do momento angular orbital $\hat{\mathbf{L}}$.
+
+Em virtude disto, a determinação dos autovalores e das autofunções de $\hat H$ simplifica-se consideravelmente, pois estas serão autofunções comuns de $\hat{\mathbf{L}}^2$ e $\hat L_z$. Deste modo, a dependência angular das autofunções fica definida e a equação de autovalor de $\hat H$ pode ser substituída por uma equação diferencial envolvendo apenas a variável $r$.
+
+A importância deste problema deve-se ao fato de que um sistema de duas partículas, no qual a interação é descrita por um potencial que depende apenas da posição relativa entre elas, pode ser reduzido a um problema mais simples envolvendo apenas uma partícula fictícia.
+
+Além disto, quando o potencial de interação das duas partículas depende apenas da distância entre elas, o movimento da partícula fictícia é governado por um potencial central. Esta abordagem é geral na mecânica quântica sempre que se investiga o comportamento de um sistema isolado composto de duas partículas interagentes.
+
+O átomo de hidrogênio, composto por um elétron e um próton que se atraem eletrostaticamente, fornece o exemplo mais simples deste tipo de sistema. Além disto, temos os isótopos do hidrogênio (deutério, cujo núcleo é composto de um próton e um neutron) e o trítio (cujo núcleo é composto de um próton e dois neutrons) e os íons hidrogenóides, que são sistemas compostos de um núcleo e um *único* elétron, como os íons de He$^+$ (núcleo composto de dois protons e dois neutrons) e Li$^{++}$ (núcleo composto de três protons e quatro neutrons), etc....
+
+Os resultados exatos relativos ao átomo de hidrogênio servem de base para cálculos aproximados relacionados a átomos mais complexos, compostos por vários elétrons.
+
+::: {.callout-tip title="Confira"}
+Para um potencial central $V(r)$, o hamiltoniano $\hat H$ comuta com {{< qselect "as três componentes de L e com L^2|apenas L_z|apenas L^2|nenhuma componente de L" >}}, de modo que as autofunções de $\hat H$ podem ser escolhidas como autofunções comuns de $\hat{\mathbf{L}}^2$ e $\hat L_z$.
+:::
+
+### Estados estacionários
+
+Vamos considerar uma partícula sem spin de massa $\mu$, sujeita a uma força central derivada de um potencial $V(r)$, onde o centro da força é escolhido como a origem.
+
+#### O hamiltoniano clássico {.unnumbered}
+
+A força atuando em uma partícula *clássica* situada em um ponto ponto $M$ (com $\mathbf{OM} = \mathbf{r}$) é dada por:
+
+$$
+\mathbf{F} = -\nabla V(r) = -\frac{\dd V}{\dd r}\cdot\frac{\mathbf{r}}{r} \tag{5.204}
+$$
+
+$\mathbf{F}$ é portanto sempre direcionada para a origem, e seu torque com respeito a este ponto será zero. Sendo:
+
+$$
+\mathbf{L} = \mathbf{r}\times\mathbf{p} \tag{5.205}
+$$
+
+o momento angular da partícula com respeito a $O$, vem:
+
+$$
+\frac{\dd\mathbf{L}}{\dd t} = \mathbf{0} \tag{5.206}
+$$
+
+Portanto $\mathbf{L}$ é uma *constante de movimento* e a trajetória da partícula necessariamente está situada no plano passando por $O$ e perpendicular a $\mathbf{L}$.
+
+Vamos considerar, de acordo com a Fig. 5.12, a posição $\mathbf{r} = \mathbf{OM}$ e a velocidade $\mathbf{v}$ da partícula no instante $t$. Os vetores $\mathbf{r}$ e $\mathbf{v}$ estão contidos no plano da trajetória e a velocidade $\mathbf{v}$ pode ser decomposta em uma componente radial $\mathbf{v_r}$ (ao longo do eixo definido por $\mathbf{r}$) e uma componente tangencial $\mathbf{v}_\perp$ (ao longo da direção perpendicular a $\mathbf{r}$).
+
+![Figura 5.12: Componentes radial $\mathbf{v_r}$ e tangencial $\mathbf{v}_\perp$ da velocidade de uma partícula.](figuras/f5-12.png){width=45%}
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que o momento angular $\mathbf{L} = \mathbf{r}\times\mathbf{p}$ de uma partícula sob força central é constante?
+
+- Porque o torque $\mathbf{r}\times\mathbf{F}$ é nulo: $\mathbf{F}$ é paralela a $\mathbf{r}$.
+
+  > Correto: $\dd\mathbf{L}/\dd t = \mathbf{r}\times\mathbf{F} = \mathbf{0}$, o que também mantém a trajetória num plano.
+
+- Porque a energia cinética é constante.
+
+  > Em geral não é: a energia cinética troca com a potencial ao longo da trajetória.
+
+- Porque $\mathbf{v}$ é sempre paralela a $\mathbf{r}$.
+
+  > Se fosse, o movimento seria radial e $\mathbf{L}$ nulo; em geral $\mathbf{v}$ tem componente tangencial.
+:::
+:::
+
+A velocidade radial, o valor algébrico de $\mathbf{v_r}$, é a derivada temporal da distância da partícula ao ponto $O$.
+
+$$
+v_{\mathbf{r}} = \frac{\dd r}{\dd t} \tag{5.207}
+$$
+
+A velocidade tangencial pode ser expressa em termos de $r$ e do momento angular $\mathbf{L}$, pois:
+
+$$
+|\mathbf{r}\times\mathbf{v}| = |\mathbf{r}\times(\mathbf{v_r}+\mathbf{v}_\perp)| = r|\mathbf{v}_\perp| \tag{5.208}
+$$
+
+de forma que o módulo do momento angular $\mathbf{L}$ é igual a:
+
+$$
+|\mathbf{L}| = |\mathbf{r}\times\mu\mathbf{v}| = \mu r|\mathbf{v}_\perp| \tag{5.209}
+$$
+
+A energia total da partícula:
+
+$$
+E = \frac{1}{2}\mu\mathbf{v}^2 + V(r) = \frac{1}{2}\mu\mathbf{v_r}^2 + \frac{1}{2}\mu\mathbf{v}_\perp^2 + V(r) \tag{5.210}
+$$
+
+pode ser escrita como:
+
+$$
+E = \frac{1}{2}\mu\mathbf{v_r}^2 + \frac{\mathbf{L}^2}{2\mu r^2} + V(r) \tag{5.211}
+$$
+
+O hamiltoniano clássico do sistema é então:
+
+$$
+E = \frac{p_{\mathbf{r}}^2}{2\mu} + \frac{\mathbf{L}^2}{2\mu r^2} + V(r) \tag{5.212}
+$$
+
+onde:
+
+$$
+p_r = \mu\frac{\dd r}{\dd t} \tag{5.213}
+$$
+
+é momento conjugado de $r$ e $\mathbf{L}^2$ deve ser expresso em termos das variáveis $r$, $\theta$ e $\phi$ e de seus momentos conjugados $p_r$, $p_\theta$ e $p_\phi$.
+
+Em coordenadas esféricas temos:
+
+$$
+\begin{aligned}
+v_r &= \dot r\\
+v_\theta &= r\dot\theta\\
+v_\phi &= r\sin\theta\,\dot\phi
+\end{aligned}
+\tag{5.214}
+$$
+
+A lagrangeana resulta:
+
+$$
+\mathcal{L}(r,\theta,\phi,\dot r,\dot\theta,\dot\phi) = \frac{1}{2}\mu\left[\dot r^2 + r^2\dot\theta^2 + r^2\sin^2\theta\,\dot\phi^2\right] - V(r) \tag{5.215}
+$$
+
+Os momentos canonicamente conjugados das três variáveis $r$, $\theta$ e $\phi$ podem então ser calculados:
+
+$$
+p_r = \frac{\partial\mathcal{L}}{\partial\dot r} = \mu\dot r \tag{5.216}
+$$
+
+$$
+p_\theta = \frac{\partial\mathcal{L}}{\partial\dot\theta} = \mu r^2\dot\theta \tag{5.217}
+$$
+
+$$
+p_\phi = \frac{\partial\mathcal{L}}{\partial\dot\phi} = \mu r^2\sin^2\theta\,\dot\phi \tag{5.218}
+$$
+
+::: {.callout-tip title="Confira"}
+Segundo (5.209), o módulo da velocidade tangencial é $|\mathbf{v}_\perp| =$ {{< qselect "\frac{|\mathbf{L}|}{\mu r};; \frac{|\mathbf{L}|\,r}{\mu};; \frac{\mu |\mathbf{L}|}{r};; \frac{|\mathbf{L}|}{\mu r^2}" latex=true >}}, e por isso a energia cinética tangencial $\frac{1}{2}\mu v_\perp^2$ vale {{< qselect "\frac{\mathbf{L}^2}{2\mu r^2};; \frac{\mathbf{L}^2}{2\mu r};; \frac{\mu\mathbf{L}^2}{2r^2};; \frac{\mathbf{L}^2}{\mu r^2}" latex=true >}}.
+:::
+
+Para obter o hamiltoniano da partícula somamos a energia cinética, expressa em termos de $r$, $\theta$, $\phi$, $p_r$, $p_\theta$ e $p_\phi$, com a energia potencial:
+
+$$
+\mathcal{H}(r,\theta,\phi,p_r,p_\theta,p_\phi) = \frac{p_r^2}{2\mu} + \frac{1}{2\mu r^2}\left(p_\theta^2 + \frac{p_\phi^2}{\sin^2\theta}\right) + V(r) \tag{5.219}
+$$
+
+Vamos determinar agora, em termos dos momentos conjugados, o momento angular da partícula com respeito à origem:
+
+$$
+\mathbf{L} = \mathbf{r}\times\mu\mathbf{v} \tag{5.220}
+$$
+
+As componentes do momento angular podem ser calculadas usando a Eq. (5.214):
+
+$$
+\begin{aligned}
+L_r &= 0\\
+L_\theta &= -\mu rv_\phi = -\mu r^2\sin\theta\,\dot\phi = -\frac{p_\phi}{\sin\theta}\\
+L_\phi &= \mu rv_\theta = \mu r^2\sin\dot\theta = p_\theta
+\end{aligned}
+\tag{5.221}
+$$
+
+De modo que:
+
+$$
+\mathbf{L}^2 = p_\theta^2 + \frac{p_\phi^2}{\sin^2\theta} \tag{5.222}
+$$
+
+Na Eq. (5.212), a energia cinética é dividida em dois termos: a energia cinética radial e a energia cinética de rotação em torno de $O$. Como $V(r)$ é independente de $\theta$ e $\phi$, as variáveis angulares e seus momentos conjugados aparecem apenas na expressão de $\mathbf{L}^2$.
+
+De fato, se estamos interessados apenas na evolução de $r$, podemos usar o fato de que $\mathbf{L}$ é uma constante de movimento e substituir $\mathbf{L}^2$ por uma constante na Eq. (5.212). O hamiltoniano $\mathcal{H}$ se torna uma função apenas das variáveis $r$ e $p_r$ e $\mathbf{L}^2$ desempenha o papel de um parâmetro.
+
+Neste caso, é como se tratasse de um problema unidimensional (com $r$ variando entre 0 e $+\infty$), com a partícula de massa $\mu$ sujeita a "potencial efetivo":
+
+$$
+V_{ef}(r) = V(r) + \frac{\mathbf{L}^2}{2\mu r^2} \tag{5.223}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+No potencial efetivo (5.223), o termo $\mathbf{L}^2/(2\mu r^2)$ representa
+
+> Ele vem da energia cinética tangencial. Que força ele produz, se $\mathbf{L}\neq\mathbf{0}$ e $r\to0$?
+
+- a energia cinética de rotação em torno de $O$, que cresce quando $r\to0$ e afasta a partícula da origem (barreira centrífuga).
+
+  > Correto: para $\mathbf{L}\neq\mathbf{0}$, o termo diverge em $r\to0$ e atua como uma barreira repulsiva.
+
+- a energia potencial de interação com o outro corpo.
+
+  > Essa é $V(r)$, que já aparece separadamente.
+
+- a energia cinética radial.
+
+  > A cinética radial é $p_r^2/2\mu$; o termo em $\mathbf{L}^2$ é a parte angular da energia cinética.
+:::
+:::
+
+#### O operador hamiltoniano {.unnumbered}
+
+Na mecânica quântica, queremos resolver a equação de autovalores do operador $\hat H$, que corresponde à energia total do sistema. Na representação $\{|\mathbf{r}\rangle\}$, a equação fica:
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\nabla^2 + V(r)\right]\phi(\mathbf{r}) = E\phi(\mathbf{r}) \tag{5.224}
+$$
+
+Como o potencial $V(r)$ só depende da distância $r$ da partícula à origem, as coordenadas esféricas são as mais adequadas ao problema. Portanto, expressamos o laplaciano $\nabla^2$ em coordenadas esféricas:
+
+$$
+\nabla^2 := \frac{1}{r}\frac{\partial^2}{\partial r^2}r + \frac{1}{r^2}\left(\frac{\partial^2}{\partial\theta^2} + \frac{1}{\tan\theta}\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)\qquad(\text{para } r\neq0) \tag{5.225}
+$$
+
+e vamos determinar as autofunções $\phi(\mathbf{r})$ em termos das variáveis $r$, $\theta$ e $\phi$.
+
+Se compararmos a Eq. (5.225) com a do operador $\hat{\mathbf{L}}^2$ expresso na Eq. (5.95):
+
+$$
+\hat{\mathbf{L}}^2 := -\hbar^2\left(\frac{\partial^2}{\partial\theta^2} + \frac{1}{\tan\theta}\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)
+$$
+
+concluímos que o operador $\hat H$ pode ser colocado em uma forma completamente análoga à Eq. (5.212):
+
+$$
+\hat H := -\frac{\hbar^2}{2\mu}\frac{1}{r}\frac{\partial^2}{\partial r^2}r + \frac{\hat{\mathbf{L}}^2}{2\mu r^2} + V(r) \tag{5.226}
+$$
+
+A dependência angular do operador $\hat H$ está inteiramente contida no operador $\hat{\mathbf{L}}^2$. Definindo:
+
+$$
+\hat P_r^2 := -\hbar^2\frac{1}{r}\frac{\partial^2}{\partial r^2}r \tag{5.227}
+$$
+
+podemos escrever o primeiro termo da Eq. (5.226) exatamente como o da Eq. (5.212).
+
+Vamos agora resolver a equação de autovalores de $\hat H$:
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\frac{1}{r}\frac{\partial^2}{\partial r^2}r + \frac{\hat{\mathbf{L}}^2}{2\mu r^2} + V(r)\right]\phi(r,\theta,\phi) = E\phi(r,\theta,\phi) \tag{5.228}
+$$
+
+#### Separação de variáveis {.unnumbered}
+
+(i) Dependência angular das autofunções
+
+Vimos que as três componentes do operador de momento angular $\hat{\mathbf{L}}$ atuam apenas nas variáveis $\theta$ e $\phi$; consequentemente, elas comutam com todos os operadores que atuam apenas na variável $r$.
+
+Além disto, as componentes de $\hat{\mathbf{L}}$ também comutam com $\hat{\mathbf{L}}^2$. Sendo assim, de acordo com a Eq. (5.226) para o operador hamiltoniano, *as três componentes de $\hat{\mathbf{L}}$ são constantes de movimento* no sentido de mecânica quântica, ou seja:
+
+$$
+\left[\hat H,\hat{\mathbf{L}}\right] = \mathbf{0} \tag{5.229}
+$$
+
+Obviamente, $\hat H$ também comuta com $\hat{\mathbf{L}}^2$.
+
+Embora tenhamos à disposição quatro constantes de movimento ($\hat L_x$, $\hat L_y$, $\hat L_z$, $\hat{\mathbf{L}}^2$), não podemos utilizar todas as quatro para resolver a Eq. (5.228) pois elas não comutam completamente entre si. Escolheremos, como anteriormente, $\hat{\mathbf{L}}^2$ e $\hat L_z$.
+
+Como os três observáveis $\hat H$, $\hat{\mathbf{L}}^2$ e $\hat L_z$ comutam, podemos encontrar uma base no espaço $\mathcal{E}_{\mathbf{r}}$ da partícula sem spin composta de autofunções comuns aos três observáveis.
+
+Sem perda de generalidade, podemos exigir que as funções $\phi(r,\theta,\phi)$, soluções da Eq. (5.228) sejam as autofunções comuns de $\hat{\mathbf{L}}^2$ e $\hat L_z$.
+
+Devemos então resolver o sistema de equações diferenciais:
+
+$$
+\hat H\,\phi(\mathbf{r}) = E\,\phi(\mathbf{r}) \tag{5.230}
+$$
+
+$$
+\hat{\mathbf{L}}^2\phi(\mathbf{r}) = l(l+1)\hbar^2\phi(\mathbf{r}) \tag{5.231}
+$$
+
+$$
+\hat L_z\,\phi(\mathbf{r}) = m\hbar\,\phi(\mathbf{r}) \tag{5.232}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que não se usam $\hat L_x$, $\hat L_y$, $\hat L_z$ e $\hat{\mathbf{L}}^2$ todos ao mesmo tempo para classificar as autofunções de $\hat H$?
+
+> Lembre-se das relações de comutação entre as componentes do momento angular.
+
+- Porque $\hat L_x$, $\hat L_y$ e $\hat L_z$ não comutam entre si, e só se podem escolher observáveis que comutem entre si (aqui, $\hat H$, $\hat{\mathbf{L}}^2$ e $\hat L_z$).
+
+  > Correto: embora todos comutem com $\hat H$, só $\hat{\mathbf{L}}^2$ e uma componente (por convenção $\hat L_z$) formam um conjunto de observáveis compatíveis.
+
+- Porque $\hat L_x$ e $\hat L_y$ não comutam com $\hat H$.
+
+  > Comutam, sim: (5.229) diz que as três componentes de $\hat{\mathbf{L}}$ comutam com $\hat H$.
+
+- Porque $\hat{\mathbf{L}}^2$ não comuta com $\hat H$.
+
+  > Comuta: $\hat H$ comuta com $\hat{\mathbf{L}}^2$, como dito logo após (5.229).
+:::
+:::
+
+Entretanto, já conhecemos a forma geral das autofunções comuns de $\hat{\mathbf{L}}^2$ e $\hat L_z$: as soluções das Eqs. (5.230), (5.231) e (5.232), correspondendo a valores fixos de $l$ e $m$, são produtos de uma função que depende apenas de $r$ pelo harmônico esférico $Y_l^m(\theta,\phi)$:
+
+$$
+\phi(\mathbf{r}) = R(r)Y_l^m(\theta,\phi) \tag{5.233}
+$$
+
+Independentemente da função radial $R(r)$, $\phi(\mathbf{r})$ é solução das Eqs. (5.231) e (5.232). Precisamos apenas determinar $R(r)$ de modo que $\phi(\mathbf{r})$ seja também solução da Eq. (5.230) de autovalores de $\hat H$.
+
+(ii) A equação radial
+
+Vamos substituir as Eqs. (5.226) e (5.233) na Eq. (5.230). Como $\phi(\mathbf{r})$ é autofunção de $\hat{\mathbf{L}}^2$ com autovalor $l(l+1)\hbar^2$, conclui-se que $Y_l^m(\theta,\phi)$ é um fator comum em ambos os lados. Depois
+
+::: {.callout-tip title="Confira"}
+Ao substituir $\phi(\mathbf{r}) = R(r)Y_l^m(\theta,\phi)$ em (5.226), o operador $\hat{\mathbf{L}}^2$ age sobre $Y_l^m$ e o termo $\hat{\mathbf{L}}^2/(2\mu r^2)$ fica {{< qselect "\frac{l(l+1)\hbar^2}{2\mu r^2};; \frac{l\hbar^2}{2\mu r^2};; \frac{l(l+1)\hbar}{2\mu r^2};; \frac{m\hbar}{2\mu r^2}" latex=true >}}.
+:::

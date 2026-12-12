@@ -1,0 +1,1380 @@
+$$
+(\hat J_+)^{(1)} := \hbar\begin{pmatrix} 0 & \sqrt2 & 0 \\ 0 & 0 & \sqrt2 \\ 0 & 0 & 0 \end{pmatrix}
+\qquad\qquad
+(\hat J_-)^{(1)} := \hbar\begin{pmatrix} 0 & 0 & 0 \\ \sqrt2 & 0 & 0 \\ 0 & \sqrt2 & 0 \end{pmatrix}
+\tag{5.78}
+$$
+
+e portanto:
+
+$$
+(\hat J_x)^{(1)} := \frac{\hbar}{\sqrt2}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}
+\qquad\qquad
+(\hat J_y)^{(1)} := \frac{\hbar}{\sqrt2}\begin{pmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{pmatrix}
+\tag{5.79}
+$$
+
+E finalmente:
+
+$$
+(\hat{\mathbf J}^2)^{(1)} := 2\hbar^2\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+\tag{5.80}
+$$
+
+::: {.callout-tip title="Confira"}
+Na base $\{\ket{1,+1},\ket{1,0},\ket{1,-1}\}$, o elemento de matriz $\mel{1,+1}{\hat J_x}{1,0}$ vale, em unidades de $\hbar$, {{< qinput "\frac{1}{\sqrt2}" latex=true tol=0.005 hints="Veja a primeira linha da matriz de (Ĵ_x)^(1) em (5.79): o fator ħ/√2 multiplica o número 1." >}}.
+:::
+
+(iv) j arbitrário
+
+$$
+\mel{k,j,m}{\hat J_z}{k',j',m'} = m\hbar\,\delta_{kk'}\,\delta_{jj'}\,\delta_{mm'}
+\tag{5.81}
+$$
+
+Portanto, $(\hat J_z)^{(j)}$ é uma matriz diagonal e seus elementos são os $(2j+1)$ valores de $m\hbar$.
+
+Usamos as relações das Eqs (5.72) e (5.15), podemos escrever:
+
+$$
+\begin{aligned}
+\mel{k,j,m}{\hat J_x}{k',j',m'} &= \frac{\hbar}{2}\,\delta_{kk'}\,\delta_{jj'}\\
+&\quad\times\sqrt{j(j+1)-m'(m'+1)}\,\delta_{m,m'+1} + \sqrt{j(j+1)-m'(m'-1)}\,\delta_{m,m'-1}]
+\end{aligned}
+\tag{5.82}
+$$
+
+e
+
+$$
+\begin{aligned}
+\mel{k,j,m}{\hat J_y}{k',j',m'} &= \frac{\hbar}{2i}\,\delta_{kk'}\,\delta_{jj'}\\
+&\quad[\times\sqrt{j(j+1)-m'(m'+1)}\,\delta_{m,m'+1} - \sqrt{j(j+1)-m'(m'-1)}\,\delta_{m,m'-1}]
+\end{aligned}
+\tag{5.83}
+$$
+
+Os únicos elementos não nulos de $(\hat J_x)^{(j)}$ e $(\hat J_y)^{(j)}$ são aqueles diretamente acima e abaixo da diagonal. Além disto, $(\hat J_x)^{(j)}$ é simétrica e real e $(\hat J_y)^{(j)}$ é antissimétrica e puramente imaginária.
+
+Como os kets $\ket{k,j,m}$ são, por construção, autovetores de $\hat{\mathbf J}^2$, temos:
+
+$$
+\mel{k,j,m}{\hat{\mathbf J}^2}{k',j',m'} = j(j+1)\hbar^2\,\delta_{kk'}\,\delta_{jj'}\,\delta_{mm'}
+\tag{5.84}
+$$
+
+A matriz $(\hat{\mathbf J}^2)^{(j)}$ é portanto proporcional a uma matriz identidade $(2j+1)\times(2j+1)$: os elementos da diagonal são iguais a $j(j+1)\hbar^2$.
+
+O eixo $Oz$ que foi escolhido como o *eixo de quantização* é inteiramente arbitrário. Todas as direções do espaço são fisicamente equivalentes e devemos esperar que os autovalores de $\hat J_x$ e $\hat J_y$ sejam os mesmos que de $\hat J_z$, embora os autovetores sejam, todavia, diferentes, já que $\hat J_x$ e $\hat J_y$ não comutam com $\hat J_z$.
+
+Pode-se verificar a partir da Eq. (5.75) que os autovalores de $(\hat J_x)^{(1/2)}$ e $(\hat J_y)^{(1/2)}$ são $\pm\hbar/2$ e a partir da Eq. (5.79) que os autovalores de $(\hat J_x)^{(1)}$ e $(\hat J_y)^{(1)}$ são $+\hbar, 0, -\hbar$. Este resultado é geral: dentro de um dado subespaço $\mathcal E(k,j)$, os autovalores de $\hat J_x$ e $\hat J_y$ (assim como de qualquer componente $\hat J_u = \hat{\mathbf J}.\mathbf u$ na direção de um vetor unitário arbitrário $\mathbf u$) são:
+
+$$
+j\hbar,\, (j-1)\hbar,\, ...,\, (-j+1)\hbar,\, -j\hbar
+\tag{5.85}
+$$
+
+Os autovetores comuns a $\hat{\mathbf J}^2$ e $\hat J_x$, $\hat{\mathbf J}^2$ e $\hat J_y$, $\hat{\mathbf J}^2$ e $\hat J_z$ ou $\hat{\mathbf J}^2$ e $\hat J_u$ são combinações lineares de $\ket{k,j,m}$ com $k$ e $j$ fixos.
+
+::: {.qmulti}
+Para $j = 3/2$, quais são os autovalores de $\hat J_x$ dentro do subespaço $\mathcal E(k,j)$?
+
+> Use (5.85): o conjunto de autovalores é o mesmo para qualquer direção do espaço.
+
+- $+\tfrac32\hbar,\ +\tfrac12\hbar,\ -\tfrac12\hbar,\ -\tfrac32\hbar$.
+
+  > Correto: são os mesmos valores $m\hbar$ de $\hat J_z$, pois o eixo $Oz$ é uma escolha arbitrária.
+
+- $+\tfrac32\hbar$ e $-\tfrac32\hbar$ apenas, já que $\hat J_x$ não é diagonal na base $\ket{k,j,m}$.
+
+  > Não: não ser diagonal na base de $\hat J_z$ muda os autovetores, não os autovalores.
+
+- $0,\ \pm\hbar,\ \pm 2\hbar$.
+
+  > Não: para $j$ semi-inteiro os valores de $m\hbar$ são semi-inteiros vezes $\hbar$.
+
+- Valores contínuos entre $-\tfrac32\hbar$ e $+\tfrac32\hbar$.
+
+  > Não: o espectro de qualquer componente do momento angular é discreto.
+:::
+
+### Aplicação ao momento angular orbital
+
+Estudamos as propriedades gerais do momento angular, derivadas unicamente das relações de comutação da Eq. (5.9). Vamos retornar ao momento angular orbital $\hat{\mathbf L}$ de uma partícula sem spin e mostrar como a teoria geral se aplica a este caso particular.
+
+Usando a representação $\{|\mathbf r\rangle\}$, vamos mostrar que os autovalores do operador $\hat{\mathbf L}^2$ são os números $l(l+1)\hbar^2$ correspondendo a todos os $l$ *inteiros positivos ou zero*: de todos os valores possíveis para $j$ na Eq. (5.62), os únicos permitidos são os valores inteiros, dentre os quais todos estão presentes.
+
+#### Autovalores e autofunções de $\hat{\mathbf L}^2$ e $\hat L_z$ {.unnumbered}
+
+Na representação $\{|\mathbf r\rangle\}$, os observáveis $\hat{\mathbf R}$ e $\hat{\mathbf P}$ correspondem respectivamente à multiplicação por $\mathbf r$ e ao operador diferencial $\frac{\hbar}{i}\nabla$. Logo, as três componentes do momento angular são dadas por:
+
+$$
+\hat L_x := \frac{\hbar}{i}\left(y\frac{\partial}{\partial z} - z\frac{\partial}{\partial y}\right)
+\tag{5.86}
+$$
+
+$$
+\hat L_y := \frac{\hbar}{i}\left(z\frac{\partial}{\partial x} - x\frac{\partial}{\partial z}\right)
+\tag{5.87}
+$$
+
+$$
+\hat L_z := \frac{\hbar}{i}\left(x\frac{\partial}{\partial y} - y\frac{\partial}{\partial x}\right)
+\tag{5.88}
+$$
+
+::: {.callout-tip title="Confira"}
+Em (5.88), aplicado a uma função que depende só da distância à origem, $f(r)$ com $r=\sqrt{x^2+y^2+z^2}$, o operador $\hat L_z$ dá {{< qselect "0;; \hbar f(r);; \frac{\hbar}{i}\,r f(r);; \frac{\hbar}{i}\,f'(r)" latex=true >}}.
+:::
+
+:::: {.exercicio}
+[Lista 8 · Exercício 8]{.lista} Seja $\hat{\mathbf L} = \hat{\mathbf R}\times\hat{\mathbf P}$ o momento angular de um sistema no espaço de estados $\mathcal E_{\mathbf r}$. Prove as seguintes relações de comutação:
+$$
+\begin{aligned}
+\left[\hat L_i,\hat R_j\right] &= i\hbar\,\epsilon_{ijk}\hat R_k\\
+\left[\hat L_i,\hat P_j\right] &= i\hbar\,\epsilon_{ijk}\hat P_k\\
+\left[\hat L_i,\hat{\mathbf R}^2\right] &= \left[\hat L_i,\hat{\mathbf P}^2\right] = \left[\hat L_i,\hat{\mathbf R}.\hat{\mathbf P}\right] = 0
+\end{aligned}
+$$
+onde $\hat L_i$, $\hat R_j$ e $\hat P_j$ são componentes arbitrárias de $\hat{\mathbf L}$, $\hat{\mathbf R}$ e $\hat{\mathbf P}$ em um sistema ortonormal, e $\epsilon_{ijk}$ é definido por:
+$$
+\epsilon_{ijk}\begin{cases}
+= 0 & \text{se dois ou três índices } i,j,k \text{ são iguais}\\
+= 1 & \text{se os índices são uma permutação par de x,y e z}\\
+= -1 & \text{se os índices são uma permutação ímpar de x,y e z.}
+\end{cases}
+$$
+
+(Nas contas abaixo, índices repetidos são somados sobre $x,y,z$.) **Confira.** $\left[\hat L_z,\hat X\right] =$ {{< qselect "i\hbar\hat Y;; -i\hbar\hat Y;; i\hbar\hat Z;; 0" latex=true >}} e $\left[\hat L_z,\hat P_x\right] =$ {{< qselect "i\hbar\hat P_y;; -i\hbar\hat P_y;; i\hbar\hat P_x;; 0" latex=true >}}
+
+::: {.qsolution}
+1. **Dois fatos de partida.** Em componentes, $\hat L_i = \epsilon_{ilm}\hat R_l\hat P_m$ (soma em $l$ e $m$). As componentes de $\hat{\mathbf R}$ comutam entre si, as de $\hat{\mathbf P}$ também, e o único comutador não nulo é $\left[\hat R_l,\hat P_m\right] = i\hbar\,\delta_{lm}$, isto é, $\left[\hat P_m,\hat R_l\right] = -i\hbar\,\delta_{lm}$. Usaremos também $\left[AB,C\right] = A\left[B,C\right] + \left[A,C\right]B$.
+2. **Comutador com $\hat R_j$.** Só o par $(\hat P_m,\hat R_j)$ contribui. Ao final, usamos $\epsilon_{ilj} = -\epsilon_{ijl}$ e renomeamos o índice mudo $l\to k$:
+   $$
+   \begin{aligned}
+   \left[\hat L_i,\hat R_j\right] &= \epsilon_{ilm}\left[\hat R_l\hat P_m,\hat R_j\right] = \epsilon_{ilm}\hat R_l\left[\hat P_m,\hat R_j\right]\\
+   &= \epsilon_{ilm}\hat R_l\,(-i\hbar\,\delta_{mj})\\
+   &= -i\hbar\,\epsilon_{ilj}\hat R_l = i\hbar\,\epsilon_{ijl}\hat R_l\\
+   &= i\hbar\,\epsilon_{ijk}\hat R_k
+   \end{aligned}
+   $$
+3. **Comutador com $\hat P_j$.** Agora o par que não comuta é $(\hat R_l,\hat P_j)$:
+   $$
+   \begin{aligned}
+   \left[\hat L_i,\hat P_j\right] &= \epsilon_{ilm}\left[\hat R_l\hat P_m,\hat P_j\right] = \epsilon_{ilm}\left[\hat R_l,\hat P_j\right]\hat P_m\\
+   &= \epsilon_{ilm}\,(i\hbar\,\delta_{lj})\,\hat P_m\\
+   &= i\hbar\,\epsilon_{ijm}\hat P_m = i\hbar\,\epsilon_{ijk}\hat P_k
+   \end{aligned}
+   $$
+4. **Comutador com $\hat{\mathbf R}^2$.** Escrevemos $\hat{\mathbf R}^2 = \hat R_j\hat R_j$ e usamos a regra do produto com o resultado do passo 2:
+   $$
+   \begin{aligned}
+   \left[\hat L_i,\hat{\mathbf R}^2\right] &= \left[\hat L_i,\hat R_j\right]\hat R_j + \hat R_j\left[\hat L_i,\hat R_j\right]\\
+   &= i\hbar\,\epsilon_{ijk}\left(\hat R_k\hat R_j + \hat R_j\hat R_k\right)
+   \end{aligned}
+   $$
+   O parêntese $S_{jk} = \hat R_k\hat R_j + \hat R_j\hat R_k$ é simétrico em $j\Leftrightarrow k$, enquanto $\epsilon_{ijk}$ é antissimétrico. Trocando os nomes dos índices mudos, $j\Leftrightarrow k$, a soma vira menos ela mesma:
+   $$
+   \begin{aligned}
+   \epsilon_{ijk}S_{jk} &= \epsilon_{ikj}S_{kj}\\
+   &= -\epsilon_{ijk}S_{jk}
+   \end{aligned}
+   $$
+   Logo $\epsilon_{ijk}S_{jk} = 0$ e $\left[\hat L_i,\hat{\mathbf R}^2\right] = 0$.
+5. **Comutador com $\hat{\mathbf P}^2$.** O mesmo argumento, com o resultado do passo 3 no lugar do passo 2:
+   $$
+   \begin{aligned}
+   \left[\hat L_i,\hat{\mathbf P}^2\right] &= \left[\hat L_i,\hat P_j\right]\hat P_j + \hat P_j\left[\hat L_i,\hat P_j\right]\\
+   &= i\hbar\,\epsilon_{ijk}\left(\hat P_k\hat P_j + \hat P_j\hat P_k\right) = 0
+   \end{aligned}
+   $$
+   pois de novo o parêntese é simétrico em $j\Leftrightarrow k$.
+6. **Comutador com $\hat{\mathbf R}.\hat{\mathbf P}$.** Com $\hat{\mathbf R}.\hat{\mathbf P} = \hat R_j\hat P_j$ e os passos 2 e 3:
+   $$
+   \begin{aligned}
+   \left[\hat L_i,\hat{\mathbf R}.\hat{\mathbf P}\right] &= \left[\hat L_i,\hat R_j\right]\hat P_j + \hat R_j\left[\hat L_i,\hat P_j\right]\\
+   &= i\hbar\,\epsilon_{ijk}\left(\hat R_k\hat P_j + \hat R_j\hat P_k\right) = 0
+   \end{aligned}
+   $$
+   porque $\hat R_k\hat P_j + \hat R_j\hat P_k$ é simétrico em $j\Leftrightarrow k$. Leitura física: $\hat{\mathbf R}^2$, $\hat{\mathbf P}^2$ e $\hat{\mathbf R}.\hat{\mathbf P}$ são escalares (não mudam por rotações), e o momento angular é o gerador das rotações. $\blacksquare$
+:::
+::::
+
+É mais conveniente usar coordenadas esféricas, pois, como veremos, os vários operadores de momento angular atuam somente nas variáveis $\theta$ e $\phi$, e não na variável $r$. Seja um ponto $M$ do espaço tridimensional. Em lugar de caracterizar o vetor $\mathbf r \equiv \overline{OM}$ por suas componentes cartesianas $x,y,z$, vamos especificá-lo através das coordenadas esféricas $r,\theta,\phi$, como ilustrado na Fig. 5.5.
+
+![Figura 5.5: Coordenadas esféricas.](figuras/f5-5.png){width=42%}
+
+A transformação de coordenadas é dada por:
+
+$$
+\begin{cases}
+x = r\sin\theta\cos\phi\\
+y = r\sin\theta\sin\phi\\
+z = r\cos\theta
+\end{cases}
+$$
+
+onde
+
+$$
+\begin{cases}
+r \geq 0\\
+0 \leq \theta \leq \pi\\
+0 \leq \phi < 2\pi
+\end{cases}
+\tag{5.89}
+$$
+
+O elemento de volume $\dd^3 r = \dd x\,\dd y\,\dd z$ é escrito em coordenadas esféricas como:
+
+$$
+\begin{aligned}
+\dd^3 r &= r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi\\
+&= r^2\,\dd r\,\dd\Omega
+\end{aligned}
+\tag{5.90}
+$$
+
+$$
+\dd\Omega = \sin\theta\,\dd\theta\,\dd\phi
+\tag{5.91}
+$$
+
+é o elemento de ângulo sólido em torno da direção indicada pelos ângulos $\theta$ e $\phi$.
+
+::: {.callout-tip title="Confira"}
+Integrando o elemento de ângulo sólido (5.91) sobre todas as direções, $\displaystyle\int_0^{2\pi}\int_0^\pi \sin\theta\,\dd\theta\,\dd\phi =$ {{< qselect "4\pi;; 2\pi;; \pi;; 8\pi" latex=true >}}.
+:::
+
+Aplicando a técnica de mudança de variáveis obtemos a partir das Eqs (5.86), (5.87), (5.88) e (5.89) as seguintes expressões para os operadores de momento angular orbital:
+
+$$
+\hat L_x := i\hbar\left(\sin\phi\frac{\partial}{\partial\theta} + \frac{\cos\phi}{\tan\theta}\frac{\partial}{\partial\phi}\right)
+\tag{5.92}
+$$
+
+$$
+\hat L_y := i\hbar\left(-\cos\phi\frac{\partial}{\partial\theta} + \frac{\sin\phi}{\tan\theta}\frac{\partial}{\partial\phi}\right)
+\tag{5.93}
+$$
+
+$$
+\hat L_z := \frac{\hbar}{i}\frac{\partial}{\partial\phi}
+\tag{5.94}
+$$
+
+Resulta que:
+
+$$
+\hat{\mathbf L}^2 := -\hbar^2\left(\frac{\partial^2}{\partial\theta^2} + \frac{1}{\tan\theta}\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)
+\tag{5.95}
+$$
+
+$$
+\hat L_+ := \hbar e^{i\phi}\left(\frac{\partial}{\partial\theta} + i\cot\theta\frac{\partial}{\partial\phi}\right)
+\tag{5.96}
+$$
+
+$$
+\hat L_- := \hbar e^{-i\phi}\left(-\frac{\partial}{\partial\theta} + i\cot\theta\frac{\partial}{\partial\phi}\right)
+\tag{5.97}
+$$
+
+:::: {.exercicio}
+[Lista 8 · Exercício 5]{.lista} Encontre as expressões em coordenadas esféricas dos seguintes operadores, a partir das expressões correspondentes em coordenadas cartesianas: $\hat L_x$, $\hat L_y$, $\hat L_z$, $\hat{\mathbf L}^2$, $\hat L_+$ e $\hat L_-$.
+
+**Confira.** Pela regra da cadeia, com (5.89), $\dfrac{\partial}{\partial\phi} =$ {{< qselect "x\frac{\partial}{\partial y}-y\frac{\partial}{\partial x};; y\frac{\partial}{\partial x}-x\frac{\partial}{\partial y};; x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y};; r\sin\theta\frac{\partial}{\partial x}" latex=true >}}
+
+::: {.qsolution}
+1. **Regra da cadeia.** Para $q\in\{\theta,\phi\}$, com $x,y,z$ dados por (5.89), $\partial_q = \dfrac{\partial x}{\partial q}\partial_x + \dfrac{\partial y}{\partial q}\partial_y + \dfrac{\partial z}{\partial q}\partial_z$. Derivando (5.89):
+   $$
+   \begin{aligned}
+   \partial_\theta &= r\cos\theta\cos\phi\,\partial_x + r\cos\theta\sin\phi\,\partial_y - r\sin\theta\,\partial_z\\
+   \partial_\phi &= -r\sin\theta\sin\phi\,\partial_x + r\sin\theta\cos\phi\,\partial_y\\
+   &= -y\,\partial_x + x\,\partial_y
+   \end{aligned}
+   $$
+2. **$\hat L_z$.** O resultado para $\partial_\phi$ é exatamente o parêntese de (5.88). Logo:
+   $$
+   \hat L_z = \frac{\hbar}{i}\left(x\partial_y - y\partial_x\right) = \frac{\hbar}{i}\frac{\partial}{\partial\phi}
+   $$
+3. **$\hat L_x$.** Monte $\sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi$ com os resultados do passo 1; os termos em $\partial_x$ se cancelam e $\cos^2\phi+\sin^2\phi=1$:
+   $$
+   \begin{aligned}
+   \sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi &= r\cos\theta\sin\phi\cos\phi\,\partial_x + r\cos\theta\sin^2\phi\,\partial_y - r\sin\theta\sin\phi\,\partial_z\\
+   &\quad - r\cos\theta\sin\phi\cos\phi\,\partial_x + r\cos\theta\cos^2\phi\,\partial_y\\
+   &= r\cos\theta\,\partial_y - r\sin\theta\sin\phi\,\partial_z\\
+   &= z\,\partial_y - y\,\partial_z
+   \end{aligned}
+   $$
+   Multiplicando por $i\hbar$ e usando $\frac{\hbar}{i} = -i\hbar$, obtemos $i\hbar\,(z\partial_y - y\partial_z) = \frac{\hbar}{i}(y\partial_z - z\partial_y)$, que é (5.86). Portanto $\hat L_x = i\hbar\left(\sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi\right)$.
+4. **$\hat L_y$.** Do mesmo modo:
+   $$
+   \begin{aligned}
+   -\cos\phi\,\partial_\theta + \cot\theta\sin\phi\,\partial_\phi &= -r\cos\theta\cos^2\phi\,\partial_x - r\cos\theta\sin\phi\cos\phi\,\partial_y + r\sin\theta\cos\phi\,\partial_z\\
+   &\quad - r\cos\theta\sin^2\phi\,\partial_x + r\cos\theta\sin\phi\cos\phi\,\partial_y\\
+   &= -r\cos\theta\,\partial_x + r\sin\theta\cos\phi\,\partial_z\\
+   &= x\,\partial_z - z\,\partial_x
+   \end{aligned}
+   $$
+   e $i\hbar\,(x\partial_z - z\partial_x) = \frac{\hbar}{i}(z\partial_x - x\partial_z)$, que é (5.87). Portanto $\hat L_y = i\hbar\left(-\cos\phi\,\partial_\theta + \cot\theta\sin\phi\,\partial_\phi\right)$.
+5. **$\hat L_\pm$.** Somamos $\hat L_x \pm i\hat L_y$ e agrupamos os coeficientes de cada derivada (com $\pm i\cdot i\hbar = \mp\hbar$):
+   $$
+   \begin{aligned}
+   \hat L_\pm &= i\hbar\left(\sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi\right) \mp \hbar\left(-\cos\phi\,\partial_\theta + \cot\theta\sin\phi\,\partial_\phi\right)\\
+   &= \hbar\left[(\pm\cos\phi + i\sin\phi)\,\partial_\theta + (i\cos\phi \mp \sin\phi)\cot\theta\,\partial_\phi\right]\\
+   &= \hbar\,e^{\pm i\phi}\left(\pm\partial_\theta + i\cot\theta\,\partial_\phi\right)
+   \end{aligned}
+   $$
+   Na última linha: $\pm\cos\phi + i\sin\phi = \pm(\cos\phi \pm i\sin\phi) = \pm e^{\pm i\phi}$ e $i\cos\phi \mp \sin\phi = i(\cos\phi \pm i\sin\phi) = i e^{\pm i\phi}$. Isso dá (5.96) e (5.97).
+6. **O produto $\hat L_-\hat L_+$.** Como $\hat L_-\hat L_+ = \hat L_x^2 + \hat L_y^2 + i\left[\hat L_x,\hat L_y\right] = \hat{\mathbf L}^2 - \hat L_z^2 - \hbar\hat L_z$, temos $\hat{\mathbf L}^2 = \hat L_-\hat L_+ + \hat L_z^2 + \hbar\hat L_z$. Aplique a uma função teste $f(\theta,\phi)$. Com $\hat L_+f = \hbar e^{i\phi}g$ e $g = f_\theta + i\cot\theta\,f_\phi$, a derivada em $\phi$ de $\hat L_-$ também age em $e^{i\phi}$, e $\frac{\dd}{\dd\theta}\cot\theta = -\frac{1}{\sin^2\theta}$:
+   $$
+   \begin{aligned}
+   \hat L_-\hat L_+f &= \hbar^2\left[-g_\theta - \cot\theta\,g + i\cot\theta\,g_\phi\right]\\
+   &= \hbar^2\Big[-f_{\theta\theta} + \tfrac{i}{\sin^2\theta}f_\phi - i\cot\theta\,f_{\theta\phi} - \cot\theta\,f_\theta - i\cot^2\theta\,f_\phi\\
+   &\qquad\ + i\cot\theta\,f_{\theta\phi} - \cot^2\theta\,f_{\phi\phi}\Big]\\
+   &= \hbar^2\left[-f_{\theta\theta} - \cot\theta\,f_\theta - \cot^2\theta\,f_{\phi\phi} + i f_\phi\right]
+   \end{aligned}
+   $$
+   (na última linha, $\frac{1}{\sin^2\theta} - \cot^2\theta = 1$).
+7. **$\hat{\mathbf L}^2$.** Somamos $\hat L_z^2f = -\hbar^2 f_{\phi\phi}$ e $\hbar\hat L_zf = -i\hbar^2f_\phi$; os termos em $f_\phi$ se cancelam e $\cot^2\theta + 1 = \frac{1}{\sin^2\theta}$:
+   $$
+   \begin{aligned}
+   \hat{\mathbf L}^2f &= \hbar^2\left[-f_{\theta\theta} - \cot\theta\,f_\theta - \cot^2\theta\,f_{\phi\phi} + i f_\phi\right] - \hbar^2 f_{\phi\phi} - i\hbar^2 f_\phi\\
+   &= -\hbar^2\left[f_{\theta\theta} + \cot\theta\,f_\theta + \frac{1}{\sin^2\theta}\,f_{\phi\phi}\right]
+   \end{aligned}
+   $$
+   Com $\cot\theta = 1/\tan\theta$, é (5.95). Todas as respostas coincidem com as da lista e nenhuma contém $\partial/\partial r$: $\hat{\mathbf L}$ atua só nos ângulos. $\blacksquare$
+:::
+::::
+
+Na representação $\{|\mathbf r\rangle\}$, as autofunções associadas aos autovalores $l(l+1)\hbar^2$ de $\hat{\mathbf L}^2$ e $m\hbar$ de $\hat L_z$ são soluções das equações diferenciais parciais:
+
+$$
+-\left(\frac{\partial^2}{\partial\theta^2} + \frac{1}{\tan\theta}\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)\psi(r,\theta,\phi) = l(l+1)\,\psi(r,\theta,\phi)
+\tag{5.98}
+$$
+
+$$
+-i\frac{\partial}{\partial\phi}\psi(r,\theta,\phi) = m\,\psi(r,\theta,\phi)
+\tag{5.99}
+$$
+
+Sabemos pela teoria geral do momento angular que $l$ é inteiro ou semi-inteiro e que, para um $l$ fixo, $m$ só pode assumir os valores $-l, -l+1, ..., l-1, l$. Nas Eqs (5.98) e (5.99), a variável $r$ não aparece em nenhum operador diferencial, então podemos considerá-lo um parâmetro e *considerar apenas a dependência nas variáveis $\theta$ e $\phi$ de $\psi$*.
+
+Então, denotaremos por $Y_l^m(\theta,\phi)$ a autofunção comum de $\hat{\mathbf L}^2$ e $\hat L_z$ que corresponde aos autovalores $l(l+1)\hbar^2$ e $m\hbar$, respectivamente:
+
+$$
+\hat{\mathbf L}^2\,Y_l^m(\theta,\phi) = l(l+1)\hbar^2\,Y_l^m(\theta,\phi)
+\tag{5.100}
+$$
+
+$$
+\hat L_z\,Y_l^m(\theta,\phi) = m\hbar\,Y_l^m(\theta,\phi)
+\tag{5.101}
+$$
+
+Para sermos completamente rigorosos teríamos que introduzir um índice adicional a fim de distinguir entre as várias soluções das Eqs (5.100) e (5.101) que correspondem ao mesmo par de valores $l$ e $m$. De fato, veremos que estas equações possuem apenas uma única solução a menos de um fator constante; assim, os índices $l$ e $m$ são suficientes.
+
+Observações:
+
+(i) As Eqs (5.100) e (5.101) fornecem a dependência em $\theta$ e $\phi$ das autofunções de $\hat{\mathbf L}^2$ e $\hat L_z$. Uma vez que a solução $Y_l^m(\theta,\phi)$ tenha sido determinada, as autofunções obtidas serão da forma:
+
+$$
+\psi_{l,m}(r,\theta,\phi) = f(r)\,Y_l^m(\theta,\phi)
+\tag{5.102}
+$$
+
+onde $f(r)$ é uma função de $r$ que aparece como uma constante de integração para as Eqs (5.98) e (5.99). O fato de $f(r)$ ser arbitrária[^s12-1] demonstra que $\hat{\mathbf L}^2$ e $\hat L_z$ não formam um C.C.O.C. no espaço $\mathcal E_{\mathbf r}$ de funções de $r,\theta,\phi$.
+
+[^s12-1]: Note que f(r) deve ser tal que $\psi_{l,m}(r,\theta,\phi)$ seja de quadrado integrável.
+
+(ii) A fim de normalizar $\psi_{l,m}(r,\theta,\phi)$ é conveniente normalizar $Y_l^m(\theta,\phi)$ e $f(r)$ separadamente. Considerando a Eq. (5.91), vem:
+
+$$
+\int_0^{2\pi}\int_0^\pi |Y_l^m(\theta,\phi)|^2\,\sin\theta\,\dd\theta\,\dd\phi = 1
+\tag{5.103}
+$$
+
+e
+
+$$
+\int_0^\infty r^2|f(r)|^2\,\dd r = 1
+\tag{5.104}
+$$
+
+::: {.qmulti}
+Por que a arbitrariedade de $f(r)$ em (5.102) mostra que $\hat{\mathbf L}^2$ e $\hat L_z$ não formam um C.C.O.C. em $\mathcal E_{\mathbf r}$?
+
+- Porque, para $l$ e $m$ fixos, há infinitas autofunções linearmente independentes (uma para cada escolha de $f$): os autovalores $l(l+1)\hbar^2$ e $m\hbar$ não determinam o ket de forma única.
+
+  > Correto: um C.C.O.C. exige que cada conjunto de autovalores corresponda a um único autovetor (a menos de uma constante).
+
+- Porque $\hat{\mathbf L}^2$ e $\hat L_z$ não comutam.
+
+  > Não: $\left[\hat{\mathbf L}^2,\hat L_z\right]=0$; é por isso que existem autofunções comuns $Y_l^m$.
+
+- Porque $f(r)$ não é normalizável.
+
+  > Não: $f(r)$ deve ser de quadrado integrável e pode ser normalizada por (5.104); o problema é a degenerescência, não a normalização.
+
+- Porque $\hat{\mathbf L}^2$ e $\hat L_z$ dependem de $r$.
+
+  > Não: eles só atuam em $\theta$ e $\phi$.
+:::
+
+#### Valores de $l$ e $m$ {.unnumbered}
+
+(i) *$l$ e $m$ são inteiros.*
+
+Usando a Eq. (5.94) para $\hat L_z$, podemos escrever a Eq. (5.101) da forma:
+
+$$
+\frac{\hbar}{i}\frac{\partial}{\partial\phi}Y_l^m(\theta,\phi) = m\hbar\,Y_l^m(\theta,\phi)
+\tag{5.105}
+$$
+
+que mostra que $Y_l^m(\theta,\phi)$ é igual a:
+
+$$
+Y_l^m(\theta,\phi) = F_l^m(\theta)\,e^{im\phi}
+\tag{5.106}
+$$
+
+Como a função de onda tem que ser contínua em todos os pontos do espaço, devemos ter:
+
+$$
+Y_l^m(\theta,\phi=0) = Y_l^m(\theta,\phi=2\pi)
+\tag{5.107}
+$$
+
+que implica que:
+
+$$
+e^{2im\pi} = 1
+\tag{5.108}
+$$
+
+logo $m$ tem que ser um número inteiro. Resulta que $l$ também é um número inteiro.
+
+::: {.callout-tip title="Confira"}
+Se $m$ fosse semi-inteiro, por exemplo $m=\tfrac12$, o fator $e^{2im\pi}$ de (5.108) valeria {{< qinput -1 hints="e^{iπ} = −1." >}}, violando a continuidade de $Y_l^m$ em $\phi=0\equiv2\pi$.
+:::
+
+(ii) Todos os valores inteiros positivos ou zero de $l$ podem ser encontrados.
+
+Considere um valor inteiro de $l$ positivo ou zero. Da teoria geral do momento angular, sabemos que:
+
+$$
+\hat L_+ Y_l^l(\theta,\phi) = 0
+\tag{5.109}
+$$
+
+que resulta usando as Eqs (5.96) e (5.106):
+
+$$
+\left(\frac{\partial}{\partial\theta} - l\cot\theta\right)F_l^l(\theta) = 0
+\tag{5.110}
+$$
+
+Esta equação de primeira ordem pode ser integrada diretamente se notarmos que:
+
+$$
+\cot\theta\,\dd\theta = \frac{\dd(\sin\theta)}{\sin\theta}
+\tag{5.111}
+$$
+
+A solução geral é:
+
+$$
+F_l^l(\theta) = c_l(\sin\theta)^l
+\tag{5.112}
+$$
+
+onde $c_l$ é a constante de normalização. Consequentemente, para cada valor inteiro de $l$ positivo ou zero, existe uma única função $Y_l^l(\theta,\phi)$ (a menos de um fator constante):
+
+$$
+Y_l^l(\theta,\phi) = c_l(\sin\theta)^l\,e^{il\phi}
+\tag{5.113}
+$$
+
+Através de repetidas aplicações de $\hat L_-$, construímos $Y_l^{l-1}, ..., Y_l^m, ..., Y_l^{-l}$. Então verificamos que corresponde, ao par de autovalores $l(l+1)\hbar^2$ e $m\hbar$ (onde $l$ é um inteiro arbitrário positivo ou zero e $m$ um outro inteiro tal que $-l\leq m\leq l$), *uma e somente uma função*: $Y_l^m(\theta,\phi)$, que pode ser determinada univocamente da Eq. (5.113).
+
+As autofunções $Y_l^m(\theta,\phi)$ são denominadas *harmônicos esféricos*.
+
+::: {.callout-tip title="Confira"}
+Para $l=0$, (5.113) mostra que $Y_0^0$ é uma constante. Normalizada por (5.103) e com $c_0>0$, ela vale $Y_0^0 =$ {{< qinput "\frac{1}{\sqrt{4\pi}}" latex=true tol=0.005 hints="A integral de ângulo sólido sobre a esfera inteira vale 4π." >}}.
+:::
+
+#### Propriedades fundamentais dos harmônicos esféricos {.unnumbered}
+
+(i) Relação de recorrência
+
+Pela teoria geral do momento angular, temos:
+
+$$
+\hat L_\pm Y_l^m(\theta,\phi) = \hbar\sqrt{l(l+1)-m(m\pm1)}\;Y_l^{m\pm1}(\theta,\phi)
+\tag{5.114}
+$$
+
+Usando as Eqs (5.96) e (5.97) para os operadores $\hat L_+$ e $\hat L_-$ e o fato de que $Y_l^m(\theta,\phi)$ é o produto de uma função apenas de $\theta$ e $e^{im\phi}$, obtemos:
+
+$$
+e^{i\phi}\left(\frac{\partial}{\partial\theta} - m\,\cot\theta\right)Y_l^m(\theta,\phi) = \sqrt{l(l+1)-m(m+1)}\;Y_l^{m+1}(\theta,\phi)
+\tag{5.115}
+$$
+
+$$
+e^{-i\phi}\left(-\frac{\partial}{\partial\theta} - m\,\cot\theta\right)Y_l^m(\theta,\phi) = \sqrt{l(l+1)-m(m-1)}\;Y_l^{m-1}(\theta,\phi)
+\tag{5.116}
+$$
+
+::: {.callout-tip title="Confira"}
+Por (5.114), $\hat L_+ Y_2^0 = \hbar\,\kappa\,Y_2^1$ com $\kappa =$ {{< qinput "\sqrt6" latex=true tol=0.005 hints="κ = raiz de l(l+1) − m(m+1) com l = 2 e m = 0." >}}, e $\hat L_- Y_1^{-1} =$ {{< qselect "0;; \hbar\sqrt2\,Y_1^{-2};; 2\hbar\,Y_1^{-2};; \hbar\,Y_1^{-2}" latex=true >}}.
+:::
+
+:::: {.exercicio}
+[Lista 9 · Exercício 2]{.lista} Obtenha $Y_2^2(\theta,\phi)$ (normalizado). A partir deste resultado, atuando o operador $\hat L_-$, obtenha $Y_2^1(\theta,\phi)$.
+
+**Confira.**
+
+- A integral $\displaystyle\int_0^\pi\sin^5\theta\,\dd\theta$ vale {{< qinput "\frac{16}{15}" latex=true tol=0.005 hints="Com u = cos θ: integre (1 − u²)² de −1 a 1." >}}.
+- $Y_2^2 = c_2\sin^2\theta\,e^{2i\phi}$ com $c_2 =$ {{< qinput "\sqrt{\frac{15}{32\pi}}" latex=true tol=0.003 hints="c_2² vezes 2π vezes a integral acima tem que dar 1." >}} (positivo, pela convenção de fase $(-1)^l$ explicada no passo 2).
+- Em $\hat L_-Y_2^2 = \hbar\,\kappa\,Y_2^1$, o coeficiente é $\kappa =$ {{< qinput 2 >}}.
+
+::: {.qsolution}
+1. **O topo.** Por (5.113), $Y_2^2 = c_2\sin^2\theta\,e^{2i\phi}$.
+2. **Normalize.** Como $|e^{2i\phi}|=1$, a integral em $\phi$ dá $2\pi$ e (5.103) fica $|c_2|^2\cdot2\pi\int_0^\pi\sin^5\theta\,\dd\theta = 1$. Na integral em $\theta$, escreva $\sin^4\theta = (1-\cos^2\theta)^2$ e substitua $u=\cos\theta$, $\dd u = -\sin\theta\,\dd\theta$ (os limites $0\to\pi$ viram $1\to-1$, e o sinal de menos os inverte):
+   $$
+   \begin{aligned}
+   \int_0^\pi\sin^5\theta\,\dd\theta &= \int_0^\pi(1-\cos^2\theta)^2\sin\theta\,\dd\theta\\
+   &= \int_{-1}^{1}(1-u^2)^2\,\dd u\\
+   &= \int_{-1}^{1}\left(1-2u^2+u^4\right)\dd u\\
+   &= 2-\tfrac43+\tfrac25 = \tfrac{30-20+6}{15} = \tfrac{16}{15}
+   \end{aligned}
+   $$
+   Então $|c_2|^2 = \dfrac{1}{2\pi\cdot\frac{16}{15}} = \dfrac{15}{32\pi}$. A apostila chama $c_l$ de constante de normalização, o que só fixa o módulo; a fase é convenção. Adotamos a usual (a de Cohen-Tannoudji): $c_l$ real com sinal $(-1)^l$. Para $l=2$ isso dá $c_2=+\sqrt{15/32\pi}$ e
+   $$
+   Y_2^2(\theta,\phi) = \sqrt{\frac{15}{32\pi}}\,\sin^2\theta\,e^{2i\phi}
+   $$
+3. **Aplique $\hat L_-$.** Usando (5.97), o termo em $\partial_\theta$ dá $-2\sin\theta\cos\theta$ e o termo em $\partial_\phi$ dá $i\cot\theta\cdot2i\sin^2\theta = -2\sin\theta\cos\theta$:
+   $$
+   \begin{aligned}
+   \hat L_-\left(\sin^2\theta\,e^{2i\phi}\right) &= \hbar e^{-i\phi}\left(-\frac{\partial}{\partial\theta} + i\cot\theta\frac{\partial}{\partial\phi}\right)\sin^2\theta\,e^{2i\phi}\\
+   &= \hbar e^{-i\phi}\left(-2\sin\theta\cos\theta + i\,\frac{\cos\theta}{\sin\theta}\cdot2i\sin^2\theta\right)e^{2i\phi}\\
+   &= \hbar\left(-2\sin\theta\cos\theta - 2\sin\theta\cos\theta\right)e^{i\phi}\\
+   &= -4\hbar\sin\theta\cos\theta\,e^{i\phi}
+   \end{aligned}
+   $$
+4. **Divida pelo coeficiente** de (5.114), $\hbar\sqrt{l(l+1)-m(m-1)} = \hbar\sqrt{6-2} = 2\hbar$ (com $l=m=2$), e use $2\sqrt{\tfrac{15}{32\pi}} = \sqrt{\tfrac{4\cdot15}{32\pi}} = \sqrt{\tfrac{15}{8\pi}}$:
+   $$
+   \begin{aligned}
+   Y_2^1 &= \frac{1}{2\hbar}\,\hat L_-Y_2^2 = \frac{1}{2\hbar}\sqrt{\frac{15}{32\pi}}\left(-4\hbar\sin\theta\cos\theta\,e^{i\phi}\right)\\
+   &= -2\sqrt{\frac{15}{32\pi}}\,\sin\theta\cos\theta\,e^{i\phi}\\
+   &= -\sqrt{\frac{15}{8\pi}}\,\sin\theta\cos\theta\,e^{i\phi}
+   \end{aligned}
+   $$
+   Ambos os resultados coincidem com as respostas da lista. $\blacksquare$
+:::
+::::
+
+(ii) Relações de ortonormalidade e completeza
+
+As Eqs (5.98) e (5.99) determinam os harmônicos esféricos a menos de um fator constante. Escolheremos este fator de modo a ortonormalizar $Y_l^m(\theta,\phi)$ (como funções das variáveis $\theta$ e $\phi$):
+
+$$
+\int_0^{2\pi}\int_0^\pi Y_{l'}^{m'*}(\theta,\phi)\,Y_l^m(\theta,\phi)\,\sin\theta\,\dd\theta\,\dd\phi = \delta_{l'l}\,\delta_{m'm}
+\tag{5.117}
+$$
+
+Além disto, qualquer função de $\theta$ e $\phi$, $f(\theta,\phi)$, pode ser expandida em termos dos harmônicos esféricos:
+
+$$
+f(\theta,\phi) = \sum_{l=0}^{\infty}\sum_{m=-l}^{l} c_{l,m}\,Y_l^m(\theta,\phi)
+\tag{5.118}
+$$
+
+com
+
+$$
+c_{l,m} = \int_0^{2\pi}\int_0^\pi Y_l^{m*}(\theta,\phi)\,f(\theta,\phi)\,\sin\theta\,\dd\theta\,\dd\phi
+\tag{5.119}
+$$
+
+::: {.callout-tip title="Confira"}
+Se $f(\theta,\phi) = Y_2^1(\theta,\phi)$, o coeficiente $c_{2,1}$ de (5.119) vale {{< qinput 1 >}} e o coeficiente $c_{3,1}$ vale {{< qinput 0 hints="Use a ortonormalidade (5.117)." >}}.
+:::
+
+Os harmônicos esféricos portanto constituem uma base ortonormal no espaço $\mathcal E_\Omega$ de funções de $\theta$ e $\phi$. Este fato é expresso pela relação de completeza:
+
+$$
+\begin{aligned}
+\sum_{l=0}^{\infty}\sum_{m=-l}^{l} Y_l^m(\theta,\phi)\,Y_l^{m*}(\theta',\phi') &= \delta(\cos\theta-\cos\theta')\,\delta(\phi-\phi')\\
+&= \frac{1}{\sin\theta}\,\delta(\theta-\theta')\,\delta(\phi-\phi')
+\end{aligned}
+\tag{5.120}
+$$
+
+O termo $\delta(\cos\theta-\cos\theta')$ aparece em lugar de $\delta(\theta-\theta')$ em virtude da integração em $\theta$ ser realizada usando o elemento diferencial $\sin\theta\,\dd\theta = -\dd(\cos\theta)$.
+
+::: {.qmulti}
+Por que a relação de completeza (5.120) traz o fator $1/\sin\theta$ na segunda igualdade?
+
+- Porque a medida de integração na esfera é $\sin\theta\,\dd\theta\,\dd\phi$, e a delta precisa "cancelar" esse fator.
+
+  > Correto: $\delta(\cos\theta-\cos\theta') = \frac{1}{\sin\theta}\,\delta(\theta-\theta')$.
+
+- Porque os harmônicos esféricos não são normalizados.
+
+  > Não: eles são ortonormais por (5.117).
+
+- Porque $\sin\theta$ se anula em $\theta=\pi/2$.
+
+  > Não: $\sin\theta$ se anula nos polos, $\theta=0$ e $\theta=\pi$, e a relação vale em geral.
+:::
+
+(iii) Paridade e conjugação complexa
+
+Como ilustra a Fig. 5.1.4, uma mudança de $\mathbf r$ para $-\mathbf r$ (reflexão em relação à origem das coordenadas) é expressa em termos de coordenadas esféricas como:
+
+$$
+\begin{aligned}
+r &\Rightarrow r\\
+\theta &\Rightarrow \pi-\theta\\
+\phi &\Rightarrow \pi+\phi
+\end{aligned}
+\tag{5.121}
+$$
+
+Pode-se mostrar que:
+
+![Figura 5.6: Reflexão em relação à origem.](figuras/f5-6.png){width=42%}
+
+$$
+Y_l^m(\pi-\theta,\pi+\phi) = (-1)^l\,Y_l^m(\theta,\phi)
+\tag{5.122}
+$$
+
+Os harmônicos esféricos são funções de paridade bem definida, a qual é independente de $m$: são pares se $l$ é par e ímpar se $l$ é ímpar.
+
+Também é possível mostrar que:
+
+$$
+\left[Y_l^m(\theta,\phi)\right]^* = (-1)^m\,Y_l^{-m}(\theta,\phi)
+\tag{5.123}
+$$
+
+::: {.callout-tip title="Confira"}
+$Y_2^1$ tem paridade {{< qselect "ímpar|par|indefinida" >}}, enquanto $Y_3^{-2}$ tem paridade {{< qselect "ímpar|par|indefinida" >}}. Por (5.123), $\left[Y_1^1\right]^* =$ {{< qselect "-Y_1^{-1};; Y_1^{-1};; -Y_1^{1};; Y_1^{1}" latex=true >}}.
+:::
+
+:::: {.exercicio}
+[Lista 9 · Exercício 1]{.lista} Mostre que:
+
+a. $Y_l^m(\pi-\theta,\pi+\phi) = (-1)^l\,Y_l^m(\theta,\phi)$
+
+b. $\left[Y_l^m(\theta,\phi)\right]^* = (-1)^m\,Y_l^{-m}(\theta,\phi)$
+
+Sugestão: consulte o Complemento A do Capítulo 6 do livro de referência.
+
+::::: {.pagebypage}
+###### a. Paridade
+
+**a.** Mostre que $Y_l^m(\pi-\theta,\pi+\phi) = (-1)^l\,Y_l^m(\theta,\phi)$.
+
+Estratégia: todos os $Y_l^m$ saem de $Y_l^l$ por aplicações de $\hat L_-$. Com $u=\cos\theta$, a troca $\theta\to\pi-\theta$ vira $u\to-u$, e $\sin\theta$ não muda. Antes de começar, preveja: sob $\theta\to\pi-\theta$ e $\phi\to\pi+\phi$, o fator $e^{i\phi}$ vira {{< qselect "-e^{i\phi};; e^{i\phi};; e^{-i\phi};; ie^{i\phi}" latex=true >}}.
+
+::: {.qsolution}
+1. **Uma forma útil de $\hat L_-$.** Escreva $Y_l^m = f_m(\theta)\,e^{im\phi}$ e $s=\sin\theta$. Por (5.97), $\hat L_-\left(f_m e^{im\phi}\right) = \hbar e^{i(m-1)\phi}\left(-f_m' - m\cot\theta\,f_m\right)$. Como $\frac{\dd}{\dd\theta} = -s\frac{\dd}{\dd u}$, isto é o mesmo que
+   $$
+   \begin{aligned}
+   -f_m' - m\cot\theta\,f_m &= -s^{-m}\frac{\dd}{\dd\theta}\left(s^m f_m\right)\\
+   &= s^{1-m}\frac{\dd}{\dd u}\left(s^m f_m\right)
+   \end{aligned}
+   $$
+2. **A recorrência vira uma derivada.** Defina $G_m = s^m f_m$. Comparando o passo 1 com (5.114), $\sqrt{l(l+1)-m(m-1)}\,f_{m-1} = s^{1-m}\dfrac{\dd G_m}{\dd u}$, isto é,
+   $$
+   G_{m-1} = \frac{1}{\sqrt{l(l+1)-m(m-1)}}\,\frac{\dd G_m}{\dd u}
+   $$
+3. **O topo.** Por (5.113), $G_l = s^l\cdot c_l s^l = c_l(1-u^2)^l$, função par de $u$.
+4. **Paridade de cada degrau.** Cada derivada em $u$ troca a paridade, então $G_m(-u) = (-1)^{l-m}G_m(u)$. Como $s$ não muda com $\theta\to\pi-\theta$, $f_m = G_m/s^m$ cumpre $f_m(\pi-\theta) = (-1)^{l-m}f_m(\theta)$.
+5. **O fator em $\phi$.** $e^{im(\pi+\phi)} = (e^{i\pi})^m e^{im\phi} = (-1)^m e^{im\phi}$.
+6. **Junte.**
+   $$
+   \begin{aligned}
+   Y_l^m(\pi-\theta,\pi+\phi) &= f_m(\pi-\theta)\,e^{im(\pi+\phi)}\\
+   &= (-1)^{l-m}(-1)^m f_m(\theta)\,e^{im\phi}\\
+   &= (-1)^l\,Y_l^m(\theta,\phi)
+   \end{aligned}
+   $$
+   Nenhuma hipótese sobre $c_l$ foi usada, só que $Y_l^l\propto\sin^l\theta\,e^{il\phi}$. $\blacksquare$
+:::
+
+###### b. Conjugação complexa
+
+**b.** Mostre que $\left[Y_l^m(\theta,\phi)\right]^* = (-1)^m\,Y_l^{-m}(\theta,\phi)$. Adote a convenção usual de que $c_l$ em (5.113) é real (com sinal $(-1)^l$, como no exercício 2).
+
+Por (5.97), $\hat L_-$ tem coeficientes reais exceto o $i$ e o fator $e^{-i\phi}$. Ao conjugar, $\hat L_-$ vira {{< qselect "-\hat L_+;; \hat L_+;; -\hat L_-;; \hat L_-" latex=true >}}.
+
+::: {.qsolution}
+1. **Conjugue $\hat L_-$.** As derivadas e $\cot\theta$ são reais; ao conjugar, $e^{-i\phi}\to e^{i\phi}$ e $i\to-i$:
+   $$
+   \begin{aligned}
+   \left(\hat L_-f\right)^* &= \hbar e^{i\phi}\left(-\partial_\theta - i\cot\theta\,\partial_\phi\right)f^*\\
+   &= -\hbar e^{i\phi}\left(\partial_\theta + i\cot\theta\,\partial_\phi\right)f^*\\
+   &= -\hat L_+\left(f^*\right)
+   \end{aligned}
+   $$
+2. **O caso $m=l$ (a base).** Do passo 2 do item a, $G_{m-1} \propto \dd G_m/\dd u$ com constantes positivas. Aplicando $2l$ vezes, e usando que $l(l+1)-m(m-1) = (l+m)(l-m+1)$, o produto das constantes é $\prod_{m=-l+1}^{l}\sqrt{(l+m)(l-m+1)} = (2l)!$:
+   $$
+   G_{-l} = \frac{1}{(2l)!}\,\frac{\dd^{2l}}{\dd u^{2l}}\left[c_l(1-u^2)^l\right]
+   $$
+   O polinômio $(1-u^2)^l$ tem termo de maior grau $(-1)^l u^{2l}$, e a derivada de ordem $2l$ dele é $(-1)^l(2l)!$. Logo $G_{-l} = (-1)^l c_l$, e como $f_{-l} = s^{l}G_{-l}$,
+   $$
+   Y_l^{-l} = (-1)^l c_l\,\sin^l\theta\,e^{-il\phi}
+   $$
+   Com $c_l$ real, $\left[Y_l^l\right]^* = c_l\sin^l\theta\,e^{-il\phi} = (-1)^l\,Y_l^{-l}$.
+3. **Passo de recorrência.** Suponha $\left[Y_l^m\right]^* = \kappa_m\,Y_l^{-m}$ (com $\kappa_l = (-1)^l$ pelo passo 2). Conjugue (5.114) com o sinal de baixo e use o passo 1. O coeficiente de $\hat L_+Y_l^{-m}$ é o mesmo, porque $(-m)(-m+1) = m(m-1)$:
+   $$
+   \begin{aligned}
+   \hbar\sqrt{l(l+1)-m(m-1)}\,\left[Y_l^{m-1}\right]^* &= \left(\hat L_-Y_l^m\right)^* = -\hat L_+\left[Y_l^m\right]^*\\
+   &= -\kappa_m\,\hat L_+Y_l^{-m}\\
+   &= -\kappa_m\,\hbar\sqrt{l(l+1)-(-m)(-m+1)}\;Y_l^{-m+1}
+   \end{aligned}
+   $$
+   Dividindo pelo coeficiente (não nulo para $m>-l$): $\left[Y_l^{m-1}\right]^* = -\kappa_m\,Y_l^{-(m-1)}$, isto é, $\kappa_{m-1} = -\kappa_m$.
+4. **Conclua.** Descendo de $m=l$, $\kappa_m = (-1)^{l-m}\kappa_l = (-1)^{l-m}(-1)^l = (-1)^{2l-m} = (-1)^m$. Portanto
+   $$
+   \left[Y_l^m(\theta,\phi)\right]^* = (-1)^m\,Y_l^{-m}(\theta,\phi)
+   $$
+   Teste com $l=1$: $Y_1^1 = -\sqrt{3/8\pi}\,\sin\theta\,e^{i\phi}$ e $Y_1^{-1} = +\sqrt{3/8\pi}\,\sin\theta\,e^{-i\phi}$ dão $\left[Y_1^1\right]^* = -Y_1^{-1}$. $\blacksquare$
+:::
+:::::
+::::
+#### Função de onda de uma partícula sem spin {.unnumbered}
+
+Os operadores $\hat{\mathbf L}^2$ e $\hat L_z$ não constituem um C.C.O.C. no espaço das funções de onda de uma partícula sem spin. Vamos mostrar como construir uma base "padrão" neste espaço.
+
+Seja $\mathcal E(l,m=l)$ o subespaço de autofunções comuns de $\hat{\mathbf L}^2$ e $\hat L_z$ correspondendo aos autovalores $l(l+1)\hbar^2$ e $l\hbar$, onde $l$ é um inteiro fixo positivo ou zero. O primeiro passo para a construção de uma base padrão consiste em escolher uma base ortonormal para cada $\mathcal E(l,m=l)$.
+
+Denotaremos por $\psi_{k,l,l}(\mathbf r)$ as funções que constituem a base escolhida em $\mathcal E(l,m=l)$, onde o índice $k$ (que por simplicidade consideraremos discreto) tem por objetivo distinguir os vários vetores da base.
+
+Através de repetidas aplicações do operador $\hat L_-$ em $\psi_{k,l,l}(\mathbf r)$, construiremos as funções $\psi_{k,l,m}(\mathbf r)$ que completam a base "padrão" para $m\neq l$. Estas funções satisfazem as Eqs (5.28) e (5.71) que se tornam:
+
+$$
+\begin{aligned}
+\hat{\mathbf L}^2\,\psi_{k,l,m}(\mathbf r) &= l(l+1)\hbar^2\,\psi_{k,l,m}(\mathbf r)\\
+\hat L_z\,\psi_{k,l,m}(\mathbf r) &= m\hbar\,\psi_{k,l,m}(\mathbf r)
+\end{aligned}
+\tag{5.124}
+$$
+
+e
+
+$$
+\hat L_\pm\,\psi_{k,l,m}(\mathbf r) = \hbar\sqrt{l(l+1)-m(m\pm1)}\;\psi_{k,l,m\pm1}(\mathbf r)
+\tag{5.125}
+$$
+
+Vimos que todas as autofunções comuns de $\hat{\mathbf L}^2$ e $\hat L_z$ que correspondem aos autovalores $l(l+1)\hbar^2$ e $m\hbar$ têm a mesma dependência angular, dada por $Y_l^m(\theta,\phi)$; apenas a dependência radial varia. A partir das Eq. (5.124), deduzimos que $\psi_{k,l,m}(\mathbf r)$ tem a forma:
+
+$$
+\psi_{k,l,m}(\mathbf r) = R_{k,l,m}(r)\,Y_l^m(\theta,\phi)
+\tag{5.126}
+$$
+
+Vamos mostrar agora que, se $\psi_{k,l,m}(\mathbf r)$ constitui uma base "padrão", as funções radiais $R_{k,l,m}(r)$ são independentes de $m$. Como os operadores diferenciais $\hat L_\pm$ não atuam na variável $r$, temos, de acordo com a Eq. (5.114):
+
+$$
+\begin{aligned}
+\hat L_\pm\psi_{k,l,m}(\mathbf r) &= R_{k,l,m}(r)\,\hat L_\pm Y_l^m(\theta,\phi)\\
+&= \hbar\sqrt{l(l+1)-m(m\pm1)}\,R_{k,l,m}(r)\,Y_l^{m\pm1}(\theta,\phi)
+\end{aligned}
+\tag{5.127}
+$$
+
+Comparando com a Eq. (5.125), verificamos que:
+
+$$
+\psi_{k,l,m\pm1}(\mathbf r) = R_{k,l,m\pm1}(r)\,Y_l^{m\pm1}(\theta,\phi) = R_{k,l,m}(r)\,Y_l^{m\pm1}(\theta,\phi)
+\tag{5.128}
+$$
+
+Logo, as funções radiais devem satisfazer, para todo $\mathbf r$:
+
+$$
+R_{k,l,m\pm1}(r) = R_{k,l,m}(r)
+\tag{5.129}
+$$
+
+e consequentemente são independentes de $m$. As funções $\psi_{k,l,m}(\mathbf r)$ de uma base "padrão" no espaço de funções de onda de uma partícula sem spin são necessariamente da forma:
+
+$$
+\psi_{k,l,m}(\mathbf r) = R_{k,l}(r)\,Y_l^m(\theta,\phi)
+\tag{5.130}
+$$
+
+A relação de ortonormalização para esta base é dada por:
+
+$$
+\begin{aligned}
+\int \psi_{k,l,m}^*(\mathbf r)\,\psi_{k',l',m'}(\mathbf r)\,\dd^3 r &= \int_0^\infty r^2R_{k,l}^*(r)\,R_{k',l'}(r)\,\dd r\\
+&\quad\times\int_0^{2\pi}\int_0^\pi Y_l^{m*}(\theta,\phi)\,Y_{l'}^{m'}(\theta,\phi)\,\sin\theta\,\dd\theta\,\dd\phi = \delta_{kk'}\,\delta_{ll'}\,\delta_{mm'}
+\end{aligned}
+\tag{5.131}
+$$
+
+Como os harmônicos esféricos são ortonormais [Eq. (5.117)], obtemos finalmente:
+
+$$
+\int_0^\infty r^2R_{k,l}^*(r)\,R_{k',l}(r)\,\dd r = \delta_{kk'}
+\tag{5.132}
+$$
+
+As funções radiais $R_{k,l}(r)$ são normalizadas com respeito à variável $r$; além disto, duas funções radiais correspondendo ao mesmo valor de $l$, mas a valores diferentes de $k$ são ortogonais.
+
+::: {.qmulti}
+Por que a parte radial $R_{k,l,m}(r)$ de uma base padrão não pode depender de $m$?
+
+- Porque $\hat L_\pm$ não atuam em $r$: ao subir ou descer em $m$, a parte radial passa inalterada, enquanto (5.125) fixa a relação entre $\psi_{k,l,m\pm1}$ e $\psi_{k,l,m}$.
+
+  > Correto: é a comparação de (5.127) com (5.125) que leva a (5.129).
+
+- Porque $Y_l^m$ já contém toda a dependência em $r$.
+
+  > Não: $Y_l^m$ depende só de $\theta$ e $\phi$.
+
+- Porque $\hat L_z$ comuta com $\hat{\mathbf L}^2$.
+
+  > Não: isso garante autofunções comuns, mas não diz nada sobre a parte radial.
+:::
+
+#### Predições físicas relacionadas a medidas de $\hat{\mathbf L}^2$ e $\hat L_z$ {.unnumbered}
+
+Considere uma partícula cujo estado é descrito pela função de onda normalizada:
+
+$$
+\langle\mathbf r|\psi\rangle = \psi(\mathbf r) = \psi(r,\theta,\phi)
+\tag{5.133}
+$$
+
+Sabemos que uma medida de $\hat{\mathbf L}^2$ só pode resultar nos valores $0, 2\hbar^2, 6\hbar^2,...l(l+1)\hbar^2,...$, e uma medida de $\hat L_z$ nos valores $0, \pm\hbar, \pm2\hbar,..., \pm m\hbar,...,$. Vamos mostrar como calcular as probabilidades destes diferentes resultados a partir da função de onda $\psi(r,\theta,\phi)$.
+
+(i) Fórmulas gerais
+
+Vamos denotar por $\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m)$ a probabilidade de encontrar, em uma medida simultânea de $\hat{\mathbf L}^2$ e $\hat L_z$, os resultados $l(l+1)\hbar^2$ e $m\hbar$. Esta probabilidade pode ser obtida expandindo $\psi(\mathbf r)$ em uma base composta de autofunções de $\hat{\mathbf L}^2$ e $\hat L_z$; devemos portanto escolher a base "padrão":
+
+$$
+\psi_{k,l,m}(\mathbf r) = R_{k,l}(r)\,Y_l^m(\theta,\phi)
+\tag{5.134}
+$$
+
+Então $\psi(\mathbf r)$ pode ser escrita como:
+
+$$
+\psi(\mathbf r) = \sum_k\sum_l\sum_m c_{k,l,m}\,R_{k,l}(r)\,Y_l^m(\theta,\phi)
+\tag{5.135}
+$$
+
+onde os coeficientes $c_{k,l,m}$ podem ser calculados pela fórmula usual:
+
+$$
+\begin{aligned}
+c_{k,l,m} &= \int \psi_{k,l,m}^*(\mathbf r)\,\psi(\mathbf r)\,\dd^3 r\\
+&= \int_0^\infty r^2R_{k,l}^*(r)\int_0^{2\pi}\int_0^\pi Y_l^{m*}(\theta,\phi)\,\psi(r,\theta,\phi)\,\sin\theta\,\dd\theta\,\dd\phi\,\dd r
+\end{aligned}
+\tag{5.136}
+$$
+
+De acordo com os postulados da mecânica quântica, a probabilidade $\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m)$ é dada, nestas condições, por:
+
+$$
+\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m) = \sum_k |c_{k,l,m}|^2
+\tag{5.137}
+$$
+
+Se medirmos apenas $\hat{\mathbf L}^2$, a probabilidade de encontrar o resultado $l(l+1)\hbar^2$ é igual a:
+
+$$
+\mathcal P_{\hat{\mathbf L}^2}(l) = \sum_{m=-l}^{l}\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m) = \sum_k\sum_{m=-l}^{l}|c_{k,l,m}|^2
+\tag{5.138}
+$$
+
+Analogamente, se apenas $\hat L_z$ for medido, a probabilidade de obter $m\hbar$ é:
+
+$$
+\mathcal P_{\hat L_z}(m) = \sum_{l\geq|m|}\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m) = \sum_k\sum_{l\geq|m|}|c_{k,l,m}|^2
+\tag{5.139}
+$$
+
+A restrição $l\geq|m|$ é automaticamente satisfeita, pois não há coeficientes $c_{k,l,m}$ para os quais $|m|$ seja maior que $l$.
+
+::: {.callout-tip title="Confira"}
+Se $\psi(\mathbf r) = R(r)\,Y_2^{1}(\theta,\phi)$ com $R$ normalizada ($\int_0^\infty r^2|R|^2\,\dd r=1$), então $\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(2,1) =$ {{< qinput 1 >}} e $\mathcal P_{\hat L_z}(0) =$ {{< qinput 0 hints="Aqui só aparece m = 1." >}}.
+:::
+
+De fato, como $\hat{\mathbf L}^2$ e $\hat L_z$ atuam apenas em $\theta$ e $\phi$, apenas as dependências em $\theta$ e $\phi$ da função de onda $\psi(\mathbf r)$ são relevantes para os cálculos de probabilidades. Mais precisamente, podemos considerar $\psi(r,\theta,\phi)$ como uma função das variáveis $\theta$ e $\phi$ considerando $r$ como um parâmetro. Como qualquer outra função de $\theta$ e $\phi$, $\psi$ pode ser expandida em termos dos harmônicos esféricos:
+
+$$
+\psi(r,\theta,\phi) = \sum_l\sum_m a_{l,m}(r)\,Y_l^m(\theta,\phi)
+\tag{5.140}
+$$
+
+Os coeficientes $a_{l,m}$ desta expansão dependem do "parâmetro" $r$ e são dados por:
+
+$$
+a_{l,m}(r) = \int_0^{2\pi}\int_0^\pi Y_l^{m*}(\theta,\phi)\,\psi(r,\theta,\phi)\,\sin\theta\,\dd\theta\,\dd\phi
+\tag{5.141}
+$$
+
+Se compararmos as Eqs (5.140) e (5.135), verificamos que $c_{k,l,m}$ são os coeficientes da expansão de $a_{l,m}(r)$ em termos das funções $R_{k,l}(r)$:
+
+$$
+a_{l,m}(r) = \sum_k c_{k,l,m}\,R_{k,l}(r)
+\tag{5.142}
+$$
+
+onde $c_{k,l,m}$, usando as Eqs (5.136) e (5.141), é dado por:
+
+$$
+c_{k,l,m} = \int_0^\infty r^2R_{k,l}^*(r)\,a_{l,m}(r)\,\dd r
+\tag{5.143}
+$$
+
+Usando as Eqs (5.132) e (5.142), vem:
+
+$$
+\int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r = \sum_k|c_{k,l,m}|^2
+\tag{5.144}
+$$
+
+:::: {.exercicio}
+[Lista 9 · Exercício 3]{.lista} Considerando:
+$$
+\int_0^\infty r^2R_{k,l}^*(r)\,R_{k',l}(r)\,\dd r = \delta_{kk'}
+$$
+e
+$$
+a_{l,m}(r) = \sum_k c_{k,l,m}\,R_{k,l}(r)
+$$
+mostre que:
+$$
+\int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r = \sum_k|c_{k,l,m}|^2
+$$
+
+::: {.qsolution}
+1. **Escreva o módulo ao quadrado como produto.** Use $|a_{l,m}|^2 = a_{l,m}^*\,a_{l,m}$ e **índices diferentes** nas duas somas (para não misturá-las):
+   $$
+   |a_{l,m}(r)|^2 = \sum_k\sum_{k'}c_{k,l,m}^*\,c_{k',l,m}\,R_{k,l}^*(r)\,R_{k',l}(r)
+   $$
+2. **Integre termo a termo.** Os coeficientes não dependem de $r$ e saem da integral:
+   $$
+   \int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r = \sum_k\sum_{k'}c_{k,l,m}^*\,c_{k',l,m}\int_0^\infty r^2R_{k,l}^*(r)\,R_{k',l}(r)\,\dd r
+   $$
+3. **Use a ortonormalidade.** A integral vale $\delta_{kk'}$, que elimina a soma em $k'$:
+   $$
+   \begin{aligned}
+   \int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r &= \sum_k\sum_{k'}c_{k,l,m}^*\,c_{k',l,m}\,\delta_{kk'}\\
+   &= \sum_k c_{k,l,m}^*\,c_{k,l,m} = \sum_k|c_{k,l,m}|^2
+   \end{aligned}
+   $$
+   É o teorema de Pitágoras numa base ortonormal: a norma ao quadrado é a soma dos quadrados das componentes. $\blacksquare$
+:::
+::::
+
+A probabilidade $\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m)$ da Eq. (5.137) pode portanto ser calculada como:
+
+$$
+\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m) = \int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r
+\tag{5.145}
+$$
+
+O que nos leva a deduzir como nas Eqs (5.138) e (5.139):
+
+$$
+\mathcal P_{\hat{\mathbf L}^2}(l) = \sum_{m=-l}^{l}\int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r
+\tag{5.146}
+$$
+
+e
+
+$$
+\mathcal P_{\hat L_z}(m) = \sum_{l\geq|m|}\int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r
+\tag{5.147}
+$$
+
+Aqui novamente, $a_{l,m}(r)$ só existe para $l\geq|m|$.
+
+::: {.callout-tip title="Confira"}
+Uma partícula está em $\psi = R(r)\left[\tfrac{1}{\sqrt3}\,Y_1^1 + \sqrt{\tfrac23}\,Y_2^0\right]$, com $R$ normalizada. A probabilidade de medir $\hat{\mathbf L}^2$ e obter $6\hbar^2$ é {{< qinput 2/3 hints="L² = 6ħ² corresponde a l = 2. Some |a_{2,m}|² integrado com r²." >}}.
+:::
+
+Consequentemente, para obter predições físicas relativas a medidas de $\hat{\mathbf L}^2$ e $\hat L_z$, podemos considerar a função de onda dependendo apenas das variáveis $\theta$ e $\phi$. Então, expandimos a função de onda em termos de harmônicos esféricos como na Eq. (5.140) e aplicamos as Eqs (5.145), (5.146) e (5.147).
+
+Analogamente, como $\hat L_z$ só atua em $\phi$, apenas a dependência nesta variável será relevante para cálculos de $\mathcal P_{\hat L_z}(m)$. Isto pode ser verificado usando o fato de que os harmônico esféricos são produtos de funções apenas de $\theta$ por funções apenas de $\phi$. Podemos portanto escrever os harmônicos esféricos como:
+
+$$
+Y_l^m(\theta,\phi) = Z_l^m(\theta)\,\frac{e^{im\phi}}{\sqrt{2\pi}}
+\tag{5.148}
+$$
+
+de modo que cada função do produto é normalizada:
+
+$$
+\int_0^{2\pi}\frac{e^{-im\phi}}{\sqrt{2\pi}}\,\frac{e^{im'\phi}}{\sqrt{2\pi}}\,\dd\phi = \delta_{mm'}
+\tag{5.149}
+$$
+
+Substituindo esta fórmula na relação de ortonormalização da Eq. (5.117) para os harmônicos esféricos, vem:
+
+$$
+\int_0^\pi Z_l^{m*}(\theta)\,Z_{l'}^{m*}(\theta)\,\sin\theta\,\dd\theta = \delta_{ll'}
+\tag{5.150}
+$$
+
+Se considerarmos $\psi(r,\theta,\phi)$ como uma função de $\phi$ definida no intervalo $[0,2\pi]$ e dependendo dos "parâmetros" $r$ e $\theta$, podemos expandi-la em uma série de Fourier:
+
+$$
+\psi(r,\theta,\phi) = \sum_m b_m(r,\theta)\,\frac{e^{im\phi}}{\sqrt{2\pi}}
+\tag{5.151}
+$$
+
+onde os coeficientes $b_m(r,\theta)$ podem ser calculados como:
+
+$$
+b_m(r,\theta) = \frac{1}{\sqrt{2\pi}}\int_0^{2\pi}e^{-im\phi}\,\psi(r,\theta,\phi)\,\dd\phi
+\tag{5.152}
+$$
+
+Se compararmos as Eqs (5.151) e (5.152) com (5.140) e (5.141), verificamos que $a_{l,m}(r)$ para um $m$ fixo são os coeficientes da expansão de $b_m(r,\theta)$ em termos das funções $Z_l^m$ correspondendo ao mesmo valor de $m$:
+
+$$
+b_m(r,\theta) = \sum_l a_{l,m}(r)\,Z_l^m(\theta)
+\tag{5.153}
+$$
+
+com
+
+$$
+a_{l,m}(r) = \int_0^\pi Z_l^{m*}(\theta)\,b_m(r,\theta)\,\sin\theta\,\dd\theta
+\tag{5.154}
+$$
+
+Levando em consideração a Eq. (5.150), a expansão da Eq. (5.153) requer que:
+
+$$
+\int_0^\pi |b_m(r,\theta)|^2\,\sin\theta\,\dd\theta = \sum_l|a_{l,m}(r)|^2
+\tag{5.155}
+$$
+
+Substituindo a Eq. (5.155) na Eq. (5.147), obtemos $\mathcal P_{\hat L_z}(m)$ na forma:
+
+$$
+\mathcal P_{\hat L_z}(m) = \int_0^\infty r^2\int_0^\pi |b_m(r,\theta)|^2\,\sin\theta\,\dd\theta\,\dd r
+\tag{5.156}
+$$
+
+Sendo assim, desde que apenas medidas de $\hat L_z$ sejam consideradas, tudo o que precisamos fazer é considerar a função de onda dependente apenas da variável $\phi$ e expandi-la em uma série de Fourier como na Eq. (5.151) a fim de calcular as probabilidades dos vários resultados possíveis.
+
+Cabe notar que procedimento análogo não é possível para medidas relativas apenas a $\hat{\mathbf L}^2$, uma vez que seu operador correspondente atua em ambas as variáveis $\theta$ e $\phi$. Assim devemos usar a Eq. (5.146).
+
+::: {.qmulti}
+Por que a série de Fourier em $\phi$ de (5.151) basta para calcular $\mathcal P_{\hat L_z}(m)$, mas não há atalho semelhante para $\mathcal P_{\hat{\mathbf L}^2}(l)$?
+
+- Porque $\hat L_z$ só atua em $\phi$ (suas autofunções são $e^{im\phi}$), enquanto $\hat{\mathbf L}^2$ atua em $\theta$ e $\phi$.
+
+  > Correto: os autovetores de $\hat L_z$ são as exponenciais em $\phi$, e $\hat{\mathbf L}^2$ mistura as duas variáveis.
+
+- Porque $\hat{\mathbf L}^2$ não é hermitiano.
+
+  > Não: $\hat{\mathbf L}^2$ é hermitiano, como qualquer observável.
+
+- Porque $\hat L_z$ comuta com $\hat{\mathbf L}^2$.
+
+  > Não: essa comutação permite medir os dois, mas não explica o atalho.
+
+- Porque $\mathcal P_{\hat{\mathbf L}^2}(l)$ depende de $r$ e $\mathcal P_{\hat L_z}(m)$ não.
+
+  > Não: ambas são integradas em $r$.
+:::
+
+:::: {.exercicio}
+[Lista 9 · Exercício 4]{.lista} Considere a seguinte função em coordenadas esféricas:
+$$
+\psi(r,\theta,\phi) = \frac{i}{4a^{5/2}\sqrt{2b}}\,r\,e^{-r/2a}\sin\theta\sin\phi
+$$
+
+::::: {.pagebypage}
+###### a. Normalização
+
+**a.** Para quais valores das constantes reais $a$ e $b$ a função $\psi(r,\theta,\phi)$ fica normalizada?
+
+A condição sobre $a$ é {{< qselect "a > 0|a < 0|a = 1|qualquer a real" >}} e $b =$ {{< qinput "\pi" latex=true tol=0.002 size=8 hints="A integral de |ψ|² sai π/b." >}}
+
+::: {.qsolution}
+1. **O módulo ao quadrado.** O $i$ some no módulo, o quadrado da constante é $\left(4a^{5/2}\sqrt{2b}\right)^2 = 32a^5b$, e o quadrado de $e^{-r/2a}$ é $e^{-r/a}$:
+   $$
+   |\psi|^2 = \frac{1}{32a^5b}\,r^2e^{-r/a}\sin^2\theta\sin^2\phi
+   $$
+2. **Separe as variáveis.** Com $\dd^3 r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$ (5.90), o $r^2$ do elemento de volume junta-se ao de $|\psi|^2$ e o $\sin\theta$ ao $\sin^2\theta$:
+   $$
+   \int|\psi|^2\,\dd^3 r = \frac{1}{32a^5b}\int_0^\infty r^4e^{-r/a}\,\dd r\int_0^\pi\sin^3\theta\,\dd\theta\int_0^{2\pi}\sin^2\phi\,\dd\phi
+   $$
+3. **Integral radial.** Só converge se $a>0$. Com $x=r/a$ e integrando por partes quatro vezes ($\int_0^\infty x^ne^{-x}\dd x = n\int_0^\infty x^{n-1}e^{-x}\dd x$, pois o termo de fronteira se anula):
+   $$
+   \begin{aligned}
+   \int_0^\infty r^4e^{-r/a}\,\dd r &= a^5\int_0^\infty x^4e^{-x}\,\dd x\\
+   &= a^5\cdot4\cdot3\cdot2\cdot1\int_0^\infty e^{-x}\,\dd x\\
+   &= 4!\,a^5 = 24a^5
+   \end{aligned}
+   $$
+4. **Integrais angulares.** Na primeira, $\sin^3\theta = (1-\cos^2\theta)\sin\theta$ e $u=\cos\theta$; na segunda, $\sin^2\phi = \tfrac12(1-\cos2\phi)$:
+   $$
+   \begin{aligned}
+   \int_0^\pi\sin^3\theta\,\dd\theta &= \int_{-1}^{1}(1-u^2)\,\dd u = 2-\tfrac23 = \tfrac43\\
+   \int_0^{2\pi}\sin^2\phi\,\dd\phi &= \int_0^{2\pi}\tfrac12(1-\cos2\phi)\,\dd\phi = \pi
+   \end{aligned}
+   $$
+5. **Junte.**
+   $$
+   \begin{aligned}
+   \int|\psi|^2\,\dd^3 r &= \frac{24a^5\cdot\frac43\cdot\pi}{32a^5b}\\
+   &= \frac{32\pi a^5}{32a^5b} = \frac{\pi}{b}
+   \end{aligned}
+   $$
+   Normalizada quando $\pi/b=1$: $a>0$ qualquer e $b=\pi$ (resposta da lista). $\blacksquare$
+:::
+
+###### b. Expansão em autofunções de $\hat L_z$
+
+**b.** Determine os coeficientes $b_m(r,\theta)$ da expansão de $\psi(r,\theta,\phi)$ nas autofunções do operador $\hat L_z$:
+$$
+\psi(r,\theta,\phi) = \sum_m b_m(r,\theta)\,\frac{e^{im\phi}}{\sqrt{2\pi}}
+$$
+
+Só aparecem $m =$ {{< qselect "+1 e −1|0|+1|0, +1 e −1" >}} e $b_{-1} =$ {{< qselect "−b₁|b₁|i b₁|0" >}}
+
+::: {.qsolution}
+1. **Exponenciais.** $\sin\phi = \dfrac{e^{i\phi}-e^{-i\phi}}{2i}$, então só aparecem $m=+1$ e $m=-1$.
+2. **Simplifique a constante** (com $b=\pi$): o $i$ da frente cancela o $i$ de $2i$:
+   $$
+   \begin{aligned}
+   \psi &= \frac{i}{4a^{5/2}\sqrt{2\pi}}\,r\,e^{-r/2a}\sin\theta\,\frac{e^{i\phi}-e^{-i\phi}}{2i}\\
+   &= \frac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}\sqrt{2\pi}}\left(e^{i\phi}-e^{-i\phi}\right)
+   \end{aligned}
+   $$
+3. **Compare com (5.151).** Agrupando o $\sqrt{2\pi}$ com cada exponencial:
+   $$
+   \psi = \frac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}}\,\frac{e^{i\phi}}{\sqrt{2\pi}} - \frac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}}\,\frac{e^{-i\phi}}{\sqrt{2\pi}}
+   $$
+   Logo $b_1(r,\theta) = \dfrac{r\,e^{-r/2a}}{8a^{5/2}}\sin\theta$ e $b_{-1} = -b_1$ (resposta da lista). $\blacksquare$
+:::
+
+###### c. Probabilidades de $\hat L_z$
+
+**c.** Com base na sua resposta ao item anterior determine $\mathcal P_{\hat L_z}(m)$ para todos os valores possíveis de $m$.
+
+$\mathcal P_{\hat L_z}(1) =$ {{< qinput "1/2|0.5" size=4 >}}
+
+::: {.qsolution}
+1. **A fórmula.** Por (5.156), $\mathcal P_{\hat L_z}(m) = \int_0^\infty r^2\int_0^\pi|b_m(r,\theta)|^2\sin\theta\,\dd\theta\,\dd r$.
+2. **Atalho.** $|b_1|=|b_{-1}|$, então as duas probabilidades são iguais; como só existem esses dois valores de $m$ e $\psi$ está normalizada, cada uma vale $\tfrac12$.
+3. **Conferindo pela conta.** Com $|b_1|^2 = \dfrac{r^2e^{-r/a}\sin^2\theta}{64a^5}$ e as integrais do item a:
+   $$
+   \begin{aligned}
+   \mathcal P_{\hat L_z}(\pm1) &= \frac{1}{64a^5}\int_0^\infty r^4e^{-r/a}\,\dd r\int_0^\pi\sin^3\theta\,\dd\theta\\
+   &= \frac{24a^5\cdot\frac43}{64a^5} = \frac{32}{64} = \frac12
+   \end{aligned}
+   $$
+   Resposta: $\mathcal P_{\hat L_z}(1)=\mathcal P_{\hat L_z}(-1)=\tfrac12$. $\blacksquare$
+:::
+
+###### d. Expansão em harmônicos esféricos
+
+**d.** Determine os coeficientes $a_{l,m}(r)$ da expansão de $\psi(r,\theta,\phi)$ normalizada nas autofunções comuns dos operadores $\hat{\mathbf L}^2$ e $\hat L_z$:
+$$
+\psi(r,\theta,\phi) = \sum_l\sum_m a_{l,m}(r)\,Y_l^m(\theta,\phi)
+$$
+
+Só aparece $l =$ {{< qinput 1 >}} e $a_{1,1} = a_{1,-1} =$ {{< qselect "-\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3};; \frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3};; -\frac{r\,e^{-r/2a}}{8a^{5/2}};; \frac{i\,r\,e^{-r/2a}}{4a^{5/2}\sqrt3}" latex=true >}}
+
+::: {.qsolution}
+1. **Harmônicos com $l=1$.** A mesma normalização do exercício 2 ($\int_0^\pi\sin^3\theta\,\dd\theta=\frac43$) dá $|c_1|^2 = \frac{1}{2\pi\cdot4/3} = \frac{3}{8\pi}$; com a convenção de fase $c_1<0$ ($(-1)^l$), $Y_1^1 = -\sqrt{\tfrac{3}{8\pi}}\sin\theta\,e^{i\phi}$. Por (5.123), $Y_1^{-1} = -\left[Y_1^1\right]^* = +\sqrt{\tfrac{3}{8\pi}}\sin\theta\,e^{-i\phi}$. Invertendo:
+   $$
+   \sin\theta\,e^{\pm i\phi} = \mp\sqrt{\tfrac{8\pi}{3}}\,Y_1^{\pm1}
+   $$
+2. **Substitua na forma do item b.** Só aparece $l=1$:
+   $$
+   \begin{aligned}
+   \sin\theta\left(e^{i\phi}-e^{-i\phi}\right) &= -\sqrt{\tfrac{8\pi}{3}}\,Y_1^1 - \sqrt{\tfrac{8\pi}{3}}\,Y_1^{-1}\\
+   &= -\sqrt{\tfrac{8\pi}{3}}\left(Y_1^1 + Y_1^{-1}\right)
+   \end{aligned}
+   $$
+3. **Leia os coeficientes.** Multiplique pela constante do item b (com $b=\pi$) e use $\sqrt{8\pi/3}\big/\sqrt{2\pi} = 2/\sqrt3$:
+   $$
+   \begin{aligned}
+   a_{1,\pm1} &= -\sqrt{\tfrac{8\pi}{3}}\cdot\frac{r\,e^{-r/2a}}{8a^{5/2}\sqrt{2\pi}}\\
+   &= -\frac{2}{\sqrt3}\cdot\frac{r\,e^{-r/2a}}{8a^{5/2}}\\
+   &= -\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3}
+   \end{aligned}
+   $$
+   Coincide com a lista. $\blacksquare$
+:::
+
+###### e. Probabilidades de $\hat{\mathbf L}^2$ e $\hat L_z$
+
+**e.** Com base na sua resposta ao item anterior determine $\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m)$ para todos os valores possíveis de $(l,m)$.
+
+$\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(1,-1) =$ {{< qinput "1/2|0.5" size=4 >}}
+
+::: {.qsolution}
+1. **A fórmula.** Por (5.145), $\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m) = \int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r$.
+2. **Para $(1,\pm1)$.** Com $|a_{1,\pm1}|^2 = \dfrac{r^2e^{-r/a}}{48a^5}$ e a integral radial do item a:
+   $$
+   \begin{aligned}
+   \mathcal P_{\hat{\mathbf L}^2,\hat L_z}(1,\pm1) &= \int_0^\infty r^2\,\frac{r^2e^{-r/a}}{48a^5}\,\dd r\\
+   &= \frac{1}{48a^5}\int_0^\infty r^4e^{-r/a}\,\dd r\\
+   &= \frac{24a^5}{48a^5} = \frac12
+   \end{aligned}
+   $$
+3. **Os outros pares** $(l,m)$ têm $a_{l,m}=0$, logo probabilidade zero. Resposta: $\mathcal P(1,1)=\mathcal P(1,-1)=\tfrac12$. $\blacksquare$
+:::
+
+###### f. Valor médio de $\hat L_z$
+
+**f.** Qual o valor médio do operador $\hat L_z$?
+
+$\langle\hat L_z\rangle/\hbar =$ {{< qinput 0 >}}
+
+::: {.qsolution}
+1. **Use as probabilidades do item c.**
+   $$
+   \begin{aligned}
+   \langle\hat L_z\rangle &= \sum_m m\hbar\,\mathcal P_{\hat L_z}(m)\\
+   &= \hbar\cdot\tfrac12 + (-\hbar)\cdot\tfrac12 = 0
+   \end{aligned}
+   $$
+   Coincide com a lista. $\blacksquare$
+:::
+
+###### g. Valor médio de $\hat{\mathbf L}^2$
+
+**g.** Qual o valor médio do operador $\hat{\mathbf L}^2$?
+
+$\langle\hat{\mathbf L}^2\rangle/\hbar^2 =$ {{< qinput 2 >}}
+
+::: {.qsolution}
+1. **Use o item e.** Todo o estado tem $l=1$ (probabilidades $\frac12+\frac12=1$).
+2. **Então**
+   $$
+   \begin{aligned}
+   \langle\hat{\mathbf L}^2\rangle &= \sum_{l,m}l(l+1)\hbar^2\,\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(l,m)\\
+   &= 1\cdot2\cdot\hbar^2\left(\tfrac12+\tfrac12\right) = 2\hbar^2
+   \end{aligned}
+   $$
+   Coincide com a lista. $\blacksquare$
+:::
+:::::
+::::
+
+### Spin
+
+Além do momento angular orbital, partículas elementares possuem um momento angular intrínseco denominado *spin*. O momento angular de spin não possui análogo clássico.
+
+#### Propriedades gerais {.unnumbered}
+
+As relações de comutação das componentes do operador $\hat{\mathbf S}$ associado ao momento angular de spin são dadas por:
+
+$$
+\left[\hat S_x,\hat S_y\right] = i\hbar\hat S_z
+\tag{5.157}
+$$
+
+$$
+\left[\hat S_y,\hat S_z\right] = i\hbar\hat S_x
+\tag{5.158}
+$$
+
+$$
+\left[\hat S_z,\hat S_x\right] = i\hbar\hat S_y
+\tag{5.159}
+$$
+
+Como anteriormente, os autovetores de $\hat{\mathbf S}^2$ e $\hat S_z$ satisfazem:
+
+$$
+\hat{\mathbf S}^2\ket{s,m} = s(s+1)\hbar^2\ket{s,m}
+\tag{5.160}
+$$
+
+$$
+\hat S_z\ket{s,m} = m\hbar\ket{s,m}
+\tag{5.161}
+$$
+
+e
+
+$$
+\hat S_\pm\ket{s,m} = \hbar\sqrt{s(s+1)-m(m\pm1)}\,\ket{s,m\pm1}
+\tag{5.162}
+$$
+
+onde $\hat S_\pm \equiv \hat S_x \pm i\hat S_y$.
+
+Todas as propriedades gerais deduzidas para momento angular são válidas. Cabe notar que, neste caso, não há razão *a priori* para excluir os valores semi-inteiros de $s$ e $m$:
+
+$$
+s = 0, 1/2, 1, 3/2, ...
+\tag{5.163}
+$$
+
+$$
+m = -s, -s+1, ...., s-1, s
+\tag{5.164}
+$$
+
+Cada partícula quântica elementar tem um valor específico e imutável para $s$, que denominamos *spin* da partícula.
+
+Mésons pi têm spin 0; elétrons têm spin 1/2, fótons têm spin 1, deltas têm spin 3/2, gravitons têm spin 2, etc...
+
+De fato, partículas com spin inteiro são denominadas *bósons* e com spin semi-inteiro são denominadas *férmions*.
+
+Por outro lado, o índice $l$ associado ao momento angular *orbital* pode assumir qualquer valor inteiro não negativo.
+
+::: {.callout-tip title="Confira"}
+Um fóton tem spin 1, logo é um {{< qselect "bóson|férmion" >}}; um elétron tem spin 1/2, logo é um {{< qselect "férmion|bóson" >}}. Para $s=3/2$, o número de valores possíveis de $m$ é {{< qinput 4 >}}.
+:::
+
+#### Spin 1/2 {.unnumbered}
+
+Partículas de spin $s=1/2$ têm enorme relevância na mecânica quântica, por ser o spin das partículas que constituem a matéria (prótons, neutrons e elétrons). Além disto, no sentido matemático, o spin 1/2 é o sistema quântico não trivial mais simples possível, por admitir apenas dois estados de base. Por ser um sistema de dois níveis é muito utilizado em informação e computação quântica para representar o *qbit*, ou seja, o bit ("binary digit") quântico.
+
+O formalismo apresentado para o spin 1/2 pode ser estendido diretamente para valores maiores de spin.
+
+Como $s=1/2$, temos apenas dois valores para $m$ e portanto os estados da base serão compostos por:
+
+$$
+\begin{aligned}
+\left|\tfrac12,+\tfrac12\right\rangle &\Rightarrow \text{Spin para cima: } |\uparrow\rangle \equiv |+\rangle\\
+\left|\tfrac12,-\tfrac12\right\rangle &\Rightarrow \text{Spin para baixo: } |\downarrow\rangle \equiv |-\rangle
+\end{aligned}
+\tag{5.165}
+$$
+
+(i) O aparato de Stern-Gerlach
+
+O experimento consiste em estudar a deflexão de um feixe de átomos neutros (neste caso, átomos de prata) em um campo magnético altamente inomogêneo. O aparato está ilustrado na Fig. 5.1.1. O esquema do experimento está ilustrado na Fig. 5.1.5.
+
+Átomos de prata, aquecidos em um forno $E$ de alta temperatura, deixam o forno através de um pequena abertura e se propagam em linha reta através do vácuo produzido dentro do aparato. Um fenda $F$ colimadora seleciona átomos com velocidade paralela a uma direção particular, que escolhemos como o eixo $Oy$.
+
+O feixe atômico assim construído atravessa o espaço de um ímã $A$ antes de condensar na placa $P$.
+
+O campo magnético $\mathbf B$ produzido pelo ímã tem um plano de simetria, que designaremos por $yOz$ que contém a direção inicial $Oy$ do feixe atômico. No espaço livre do ímã, o campo magnético é o mesmo para todos os pontos situados em uma linha paralela ao eixo $Oy$ (as extremidades do ímã são paralelas a $Oy$ e estamos desprezando efeitos de borda).
+
+$\mathbf B$ não tem componentes ao longo de $Oy$. Sua maior componente é ao longo de $Oz$, direção na qual varia fortemente: as linhas de campo estão bem mais próximas no polo norte do que no polo sul do ímã. Obviamente, como o campo magnético tem o fluxo conservado ($\nabla.\mathbf B = 0$), existe uma componente ao longo do eixo $Ox$ que varia com a distância $x$ transversal ao plano de simetria.
+
+::: {.callout-tip title="Confira"}
+Para spin $s=1/2$, $\hat{\mathbf S}^2$ tem autovalor {{< qselect "\frac34\hbar^2;; \frac12\hbar^2;; \hbar^2;; \frac{\hbar^2}{4}" latex=true >}} nos dois estados $|\pm\rangle$, e $\hat S_z$ tem autovalores {{< qselect "\pm\frac\hbar2;; \pm\hbar;; 0\text{ e }\hbar;; \pm\frac{\hbar}{4}" latex=true >}}.
+:::
+
+(ii) Cálculo clássico da deflexão

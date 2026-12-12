@@ -1,0 +1,1410 @@
+## Aplicações da equação de Schrödinger
+
+### Partícula no poço quadrado infinito
+
+Suponha um potencial escalar independente do tempo dado por:
+
+$$
+\begin{aligned}
+V(x) &= 0 \quad \text{para } 0 \le x \le a,\\
+V(x) &= \infty \quad \text{para } x < 0 \text{ e } x > a
+\end{aligned}
+\tag{4.78}
+$$
+
+como mostra a Fig. 4.3. Dentro do poço de potencial, a partícula é livre. O potencial infinito em $x = 0$ e $x = a$ impede que a partícula escape do poço. Sendo assim, *fora* do poço, $\psi(x,t) = 0$ (a probabilidade de encontrar a partícula é zero). *Dentro* do poço, a equação de Schrödinger independente do tempo fica:
+
+![Figura 4.3: Poço quadrado infinito.](figuras/f4-3.png){width=40%}
+
+$$
+-\frac{\hbar^2}{2m}\,\frac{\mathrm{d}^2\psi(x)}{\mathrm{d}x^2} = E\psi(x) \tag{4.79}
+$$
+
+ou
+
+$$
+\frac{\mathrm{d}^2\psi(x)}{\mathrm{d}x^2} = -k^2\psi(x), \qquad \text{onde } k \equiv \frac{\sqrt{2mE}}{\hbar} \tag{4.80}
+$$
+
+::: {.callout-tip title="Confira"}
+Fora do poço a probabilidade de encontrar a partícula é {{< qselect "zero|igual a um|infinita|igual à de dentro do poço" >}}. Dentro do poço, a Eq. (4.79) é a equação de Schrödinger de uma partícula {{< qselect "livre|sob a ação de uma força constante|presa a uma mola|ligada a um núcleo" >}}.
+:::
+
+Cabe notar que $E \ge 0$, caso contrário, a função de onda não pode ser normalizada. De fato, no caso geral de um potencial escalar:
+
+$$
+-\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\psi(x)}{\mathrm{d}x^2} + V(x)\psi(x) = E\psi(x)
+$$
+
+$$
+\frac{\mathrm{d}^2\psi(x)}{\mathrm{d}x^2} = \frac{2m}{\hbar^2}\left[V(x) - E\right]\psi(x)
+$$
+
+Verifica-se que, se $E < V(x)$, $\psi(x)$ e $\frac{\mathrm{d}^2\psi(x)}{\mathrm{d}x^2}$ têm o mesmo sinal, como ilustra a Fig. 4.4. Dentro poço de potencial $V(x) = 0$ portanto, para que a função de onda seja normalizável devemos ter $E \ge 0$.
+
+![Figura 4.4: Se $E < V(x)$ a função de onda $\psi(x)$ não pode ser normalizada.](figuras/f4-4.png){width=60%}
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Dentro do poço, $V(x) = 0$. Se fosse $E < 0$, o que aconteceria com $\psi(x)$ pela Eq. (4.80) e pela Fig. 4.4?
+
+> Compare o sinal de $\psi$ com o de $\mathrm{d}^2\psi/\mathrm{d}x^2$.
+
+- $\psi$ e $\mathrm{d}^2\psi/\mathrm{d}x^2$ teriam o mesmo sinal, a curva se afastaria do eixo $x$ e a função não seria normalizável.
+
+  > Exatamente: $E < V$ dá $\mathrm{d}^2\psi/\mathrm{d}x^2 = \frac{2m}{\hbar^2}(V-E)\psi$ com o mesmo sinal de $\psi$, e a curva diverge.
+
+- $\psi$ seria zero em todo o poço, mas ainda normalizável.
+
+  > A função nula não representa nenhum estado físico, e o problema não é esse: é a divergência da solução.
+
+- $k$ seria complexo, mas $\psi$ continuaria normalizável.
+
+  > Com $k$ imaginário a solução é exponencial real, que cresce sem limite: não é normalizável.
+:::
+:::
+
+A Eq. (4.80) corresponde ao oscilador harmônico simples, cuja solução é dada por:
+
+$$
+\psi(x) = A\sin(kx) + B\cos(kx) \tag{4.81}
+$$
+
+A continuidade de $\psi(x)$ requer que
+
+$$
+\psi(0) = \psi(a) = 0 \tag{4.82}
+$$
+
+Avaliando $\psi(x)$ em $x = 0$:
+
+$$
+\psi(0) = A\sin 0 + B\cos 0 = B \tag{4.83}
+$$
+
+logo $B = 0$ e portanto,
+
+$$
+\psi(x) = A\sin(kx) \tag{4.84}
+$$
+
+Avaliando $\psi(x)$ em $x = a$:
+
+$$
+\psi(a) = A\sin(ka) \tag{4.85}
+$$
+
+Como $\psi(a) = 0$, temos duas soluções: $A = 0$ (solução trivial, não normalizável) e $\sin(ka) = 0$, implicando que:
+
+$$
+ka = 0,\ \pm\pi,\ \pm 2\pi, \ldots \tag{4.86}
+$$
+
+Mas $k = 0$ nos leva novamente à solução trivial [$\psi(x) = 0$ para todo $0 \le x \le a$] e valores negativos de $k$ não levam a novas soluções pois $\sin(-\theta) = -\sin(\theta)$, que corresponde fisicamente ao mesmo estado que $\sin(\theta)$. Portanto as soluções linearmente independentes correspondem a
+
+$$
+k_n = \frac{n\pi}{a} \qquad n = 1, 2, 3, \ldots \tag{4.87}
+$$
+
+Fixados os valores para $k$, os autovalores de energia serão dados por:
+
+$$
+E_n = \frac{\hbar^2 k_n^2}{2m} = \frac{n^2\pi^2\hbar^2}{2ma^2} \tag{4.88}
+$$
+
+Em contraste com o caso clássico, uma partícula quântica em um poço quadrado infinito não pode ter qualquer valor de energia. Resulta que o espectro é discreto e os valores de energia são portanto *quantizados*. A determinação da constante $A$ é feita pela normalização de $\psi(x)$:
+
+$$
+\int_0^a |A|^2 \sin^2(kx)\,\dd x = |A|^2\,\frac{a}{2} = 1 \Rightarrow |A| = \sqrt{\frac{2}{a}} \tag{4.89}
+$$
+
+Sem perda de generalidade podemos escolher $A$ real:
+
+$$
+A = \sqrt{\frac{2}{a}} \tag{4.90}
+$$
+
+Logo, dentro do poço, as soluções da equação de Schrödinger independente do tempo, Eq. (4.79), são dadas por:
+
+$$
+\psi_n(x) = \sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right) \tag{4.91}
+$$
+
+As três primeiras soluções são mostradas na Fig. 4.5. $\psi_1(x)$, correspondente ao estado de mais baixa energia, é denominado *estado fundamental* enquanto que os outros, cujas energias crescem com $n^2$, são denominados *estados excitados*.
+
+![Figura 4.5: As três primeiras soluções estacionárias do poço quadrado infinito.](figuras/f4-5.png){width=85%}
+
+::: {.callout-tip title="Confira"}
+Pela Eq. (4.88), a energia do terceiro nível é $E_3 = \kappa\,E_1$, com $\kappa =$ {{< qinput 9 hints="E_n cresce com n ao quadrado: 3 ao quadrado." >}}. Olhando a Fig. 4.5, o número de nós de $\psi_n(x)$ no interior do poço (sem contar $x = 0$ e $x = a$) é {{< qselect "n − 1|n|n + 1|2n" >}}.
+:::
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Em relação ao centro do poço, $x = a/2$, a função $\psi_n(x) = \sqrt{2/a}\,\sin(n\pi x/a)$ é par (simétrica) quando:
+
+> Veja a Fig. 4.5: $\psi_1$ e $\psi_3$ têm a forma de arcos simétricos; $\psi_2$ muda de sinal no meio. Ou use $\sin(n\pi - \theta) = -(-1)^n\sin\theta$.
+
+- $n$ é ímpar.
+
+  > Isso: $\psi_n(a - x) = (-1)^{n+1}\psi_n(x)$, que vale $+\psi_n(x)$ para $n$ ímpar.
+
+- $n$ é par.
+
+  > Para $n$ par (por exemplo $\psi_2$) a função é antissimétrica em relação ao centro.
+
+- para todo $n$.
+
+  > $\psi_2$ vale zero no centro e tem sinais opostos dos dois lados: não é par.
+:::
+:::
+
+A solução geral da equação de Schrödinger dependente do tempo será dada pela combinação linear das soluções estacionárias, conhecendo-se o estado inicial $\Psi(x,t_0)$:
+
+$$
+\begin{aligned}
+\Psi(x,t) &= \sum_n c_n(t_0)\,\psi_n(x)\,e^{-iE_n(t-t_0)/\hbar}\\
+&= \sum_n c_n(t_0)\sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right)e^{-i\frac{n^2\pi^2\hbar}{2ma^2}(t-t_0)}
+\end{aligned}
+\tag{4.92}
+$$
+
+onde
+
+$$
+\begin{aligned}
+c_n(t_0) &= \int_0^a \psi_n^*(x)\,\Psi(x,t_0)\,\dd x\\
+&= \int_0^a \sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right)\Psi(x,t_0)\,\dd x
+\end{aligned}
+\tag{4.93}
+$$
+
+::: {.callout-tip title="Confira"}
+Se o estado inicial for exatamente $\Psi(x,t_0) = \psi_3(x)$, os coeficientes são {{< qselect "c_n = \delta_{n,3};; c_n = \tfrac13 \text{ para todo } n;; c_3 = 0 \text{ e } c_n = 1 \text{ para } n \ne 3;; c_n = \sqrt{2/a} \text{ para todo } n" latex=true >}}, pois os $\psi_n$ são ortonormais.
+:::
+
+::::: {.pagebypage}
+###### Enunciado
+
+Exemplo:
+
+Um partícula em um poço quadrado infinito está no seguinte estado inicial em $t = 0$:
+
+$$
+\psi(x,0) = N x(a - x), \qquad (0 \le x \le a)
+$$
+
+onde N é uma constante real, como mostra a Fig. 4.6.
+
+![Figura 4.6: Estado inicial.](figuras/f4-6.png){width=40%}
+
+###### a. Constante de normalização
+
+a. Determine a constante de normalização $N$.
+
+$$
+\int_0^a |\Psi(x,0|^2\,\dd x = 1
+$$
+
+$$
+\int_0^a N^2 x^2 (a-x)^2\,\dd x = 1 \Rightarrow N = \sqrt{\frac{30}{a^5}}
+$$
+
+Confira: $\displaystyle\int_0^a x^2(a-x)^2\,\dd x = \dfrac{a^5}{\kappa}$, com $\kappa =$ {{< qinput 30 hints="Expanda x²(a−x)² = a²x² − 2a x³ + x⁴ e integre termo a termo: a⁵(1/3 − 1/2 + 1/5)." >}}
+
+###### b. Coeficientes $c_n(0)$
+
+b. Determine o n-ésimo coeficiente $c_n(0)$ da solução geral $\Psi(x,t)$.
+
+$$
+c_n(t_0) = \int_0^a \psi_n^*(x)\,\Psi(x,t_0)\,\dd x
+$$
+
+$$
+c_n(0) = \int_0^a \sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right)\sqrt{\frac{30}{a^5}}\,x(a-x)\,\dd x
+$$
+
+$$
+c_n(0) = \frac{4\sqrt{15}}{(n\pi)^3}\left[1 - \cos(n\pi)\right] = \begin{cases} 0, & \text{se } n \text{ é par}\\[1mm] \dfrac{8\sqrt{15}}{(n\pi)^3}, & \text{se } n \text{ é ímpar} \end{cases}
+$$
+
+Confira: o estado fundamental tem peso $c_1 = 8\sqrt{15}/\pi^3 \approx$ {{< qinput 0.999 tol=0.001 hints="8 vezes 3,873 dividido por 31,006." >}}, ou seja, o estado inicial é quase igual a $\psi_1(x)$.
+
+###### c. A função $\Psi(x,t)$
+
+c. Determine $\Psi(x,t)$.
+
+$$
+\Psi(x,t) = \sum_n c_n(t_0)\sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right)e^{-i\frac{n^2\pi^2\hbar}{2ma^2}(t-t_0)}
+$$
+
+$$
+\Psi(x,t) = \sqrt{\frac{30}{a}}\left(\frac{2}{\pi}\right)^3 \sum_{n=1,3,5,\ldots}\frac{1}{n^3}\,\sin\left(\frac{n\pi x}{a}\right)e^{-i\frac{n^2\pi^2\hbar}{2ma^2}t}
+$$
+
+Confira: na soma só aparecem os valores de $n$ {{< qselect "ímpares, pois os coeficientes de índice par são nulos|pares, pois os coeficientes de índice ímpar são nulos|primos|múltiplos de 3" >}}.
+
+###### d. Valores médios e incertezas
+
+d. Calcule $\langle\hat X\rangle$, $\langle\hat X^2\rangle$, $\langle\hat P_x\rangle$, $\langle\hat P_x^2\rangle$, $(\Delta\hat X)^2$ e $(\Delta\hat P_x)^2$ para o n-ésimo estado estacionário $\psi_n(x)$.
+
+$$
+\langle\hat X\rangle = \int_0^a \psi_n^*(x)\,x\,\psi_n(x)\,\dd x
+$$
+
+$$
+\langle\hat X\rangle = \int_0^a x\,\frac{2}{a}\,\sin\left(\frac{n\pi x}{a}\right)^2 \dd x = \frac{a}{2}
+$$
+
+$$
+\langle\hat X^2\rangle = \int_0^a \psi_n^*(x)\,x^2\,\psi_n(x)\,\dd x
+$$
+
+$$
+\langle\hat X^2\rangle = \int_0^a x^2\sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right)^2 \dd x = \frac{1}{6}\,a^2\left(2 - \frac{3}{(n\pi)^2}\right)
+$$
+
+$$
+\langle\hat P_x\rangle = \int_0^a \psi_n^*(x)\,\frac{\hbar}{i}\frac{\mathrm{d}}{\mathrm{d}x}\psi_n(x)\,\dd x
+$$
+
+$$
+\langle\hat P_x\rangle = \frac{2\hbar n\pi}{i a^2}\int_0^a \sin\left(\frac{n\pi x}{a}\right)\cos\left(\frac{n\pi x}{a}\right)\dd x = 0
+$$
+
+$$
+\langle\hat P_x^2\rangle = \int_0^a \psi_n^*(x)\left(-\hbar^2\frac{\mathrm{d}^2}{\mathrm{d}x^2}\right)\psi_n(x)\,\dd x
+$$
+
+$$
+\langle\hat P_x^2\rangle = \frac{2(n\pi\hbar)^2}{a^3}\int_0^a \sin^2\left(\frac{n\pi x}{a}\right)\dd x = \left(\frac{n\pi\hbar}{a}\right)^2 = 2m\langle\hat H\rangle = 2mE_n
+$$
+
+$$
+(\Delta\hat X)^2 = \langle\hat X^2\rangle - \langle\hat X\rangle^2 = a^2\left(\frac{1}{12} - \frac{1}{2(n\pi)^2}\right)
+$$
+
+$$
+(\Delta\hat P_x)^2 = \langle\hat P_x^2\rangle - \langle\hat P_x\rangle^2 = \left(\frac{n\pi\hbar}{a}\right)^2
+$$
+
+Confira: com $\langle\hat P_x\rangle = 0$ e $\langle\hat P_x^2\rangle = 2mE_n$, a energia do estado é {{< qselect "E_n = \langle\hat P_x^2\rangle/2m;; E_n = \langle\hat P_x^2\rangle;; E_n = 2m\langle\hat P_x^2\rangle;; E_n = \langle\hat P_x\rangle^2/2m" latex=true >}}: toda a energia do poço (onde $V = 0$) é cinética.
+:::::
+
+:::: {.exercicio}
+[Lista 4 · Exercício 3]{.lista} O n-ésimo estado estacionário de uma partícula quântica dentro de um poço de potencial infinito é dado por ($t_0 = 0$):
+$$
+\psi_n(x,t) = e^{-iE_nt/\hbar}\sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi}{a}\,x\right)
+$$
+Calcule $\langle\hat X\rangle$, $\langle\hat X^2\rangle$, $\langle\hat P_x\rangle$, $\langle\hat P_x^2\rangle$, $\Delta\hat X$ e $\Delta\hat P_x$ para este estado.
+
+::::: {.pagebypage}
+###### a. O valor médio $\langle\hat X\rangle$
+
+Calcule $\langle\hat X\rangle$ no estado $\psi_n(x,t)$, com $0 \le x \le a$. Antes da conta, responda: por simetria, onde você espera que a posição média esteja?
+
+{{< qselect "no centro do poço, em a/2|perto da parede x = 0|perto da parede x = a|depende de n" >}}
+
+::: {.qsolution}
+1. **Monte a integral.** O operador $\hat X$ é a multiplicação por $x$. Os fatores de fase $e^{\pm iE_nt/\hbar}$ de $\psi_n^*$ e $\psi_n$ se cancelam, e sobra a densidade $\frac{2}{a}\sin^2\left(\frac{n\pi x}{a}\right)$:
+   $$
+   \begin{aligned}
+   \langle\hat X\rangle &= \int_0^a \psi_n^*(x,t)\,x\,\psi_n(x,t)\,\dd x\\
+   &= \frac{2}{a}\int_0^a x\,\sin^2\left(\frac{n\pi x}{a}\right)\dd x
+   \end{aligned}
+   $$
+2. **Reduza o seno ao quadrado.** Use $\sin^2\theta = \frac{1}{2}(1 - \cos 2\theta)$ e defina $k \equiv 2n\pi/a$:
+   $$
+   \begin{aligned}
+   \langle\hat X\rangle &= \frac{1}{a}\int_0^a x\,\left[1 - \cos(kx)\right]\dd x\\
+   &= \frac{1}{a}\int_0^a x\,\dd x - \frac{1}{a}\int_0^a x\cos(kx)\,\dd x
+   \end{aligned}
+   $$
+3. **A primeira integral é elementar.**
+   $$
+   \frac{1}{a}\int_0^a x\,\dd x = \frac{1}{a}\left[\frac{x^2}{2}\right]_0^a = \frac{1}{a}\cdot\frac{a^2}{2} = \frac{a}{2}
+   $$
+4. **A segunda sai por partes.** Com $u = x$ e $\dd v = \cos(kx)\,\dd x$, ou seja, $\dd u = \dd x$ e $v = \sin(kx)/k$:
+   $$
+   \begin{aligned}
+   \int_0^a x\cos(kx)\,\dd x &= \left[\frac{x\sin(kx)}{k}\right]_0^a - \frac{1}{k}\int_0^a \sin(kx)\,\dd x\\
+   &= \frac{a\sin(2n\pi)}{k} + \frac{1}{k}\left[\frac{\cos(kx)}{k}\right]_0^a\\
+   &= 0 + \frac{\cos(2n\pi) - 1}{k^2}\\
+   &= 0
+   \end{aligned}
+   $$
+5. **Resultado.** Somando os dois pedaços, e conferindo com a resposta da lista:
+   $$
+   \langle\hat X\rangle = \frac{a}{2} - 0 = \frac{a}{2}
+   $$
+   É o centro do poço, como a simetria $|\psi_n(a-x)|^2 = |\psi_n(x)|^2$ sugere. $\blacksquare$
+:::
+
+###### b. O valor médio $\langle\hat X^2\rangle$
+
+Calcule $\langle\hat X^2\rangle$ no mesmo estado. Antes da conta: se a partícula estivesse distribuída uniformemente no poço, $\langle\hat X^2\rangle$ valeria $a^2/3$. Para $n$ grande, você espera que $\langle\hat X^2\rangle$ tenda a
+
+{{< qselect "a^2/3;; a^2/4;; a^2/2;; 0" latex=true >}}
+
+::: {.qsolution}
+1. **Monte a integral.** O operador é a multiplicação por $x^2$; de novo as fases se cancelam e $\sin^2\theta = \frac{1}{2}(1-\cos 2\theta)$, com $k = 2n\pi/a$:
+   $$
+   \begin{aligned}
+   \langle\hat X^2\rangle &= \frac{2}{a}\int_0^a x^2\sin^2\left(\frac{n\pi x}{a}\right)\dd x\\
+   &= \frac{1}{a}\int_0^a x^2\,\dd x - \frac{1}{a}\int_0^a x^2\cos(kx)\,\dd x
+   \end{aligned}
+   $$
+2. **A primeira integral.**
+   $$
+   \frac{1}{a}\int_0^a x^2\,\dd x = \frac{1}{a}\left[\frac{x^3}{3}\right]_0^a = \frac{a^2}{3}
+   $$
+3. **A segunda, por partes duas vezes.** Primeira vez, com $u = x^2$ e $\dd v = \cos(kx)\,\dd x$; o termo de fronteira se anula porque $\sin(ka) = \sin(2n\pi) = 0$:
+   $$
+   \begin{aligned}
+   \int_0^a x^2\cos(kx)\,\dd x &= \left[\frac{x^2\sin(kx)}{k}\right]_0^a - \frac{2}{k}\int_0^a x\sin(kx)\,\dd x\\
+   &= -\frac{2}{k}\int_0^a x\sin(kx)\,\dd x
+   \end{aligned}
+   $$
+4. **A integral que sobrou.** Segunda vez, com $u = x$ e $\dd v = \sin(kx)\,\dd x$, isto é, $v = -\cos(kx)/k$:
+   $$
+   \begin{aligned}
+   \int_0^a x\sin(kx)\,\dd x &= \left[-\frac{x\cos(kx)}{k}\right]_0^a + \frac{1}{k}\int_0^a \cos(kx)\,\dd x\\
+   &= -\frac{a\cos(2n\pi)}{k} + \frac{1}{k}\left[\frac{\sin(kx)}{k}\right]_0^a\\
+   &= -\frac{a}{k}
+   \end{aligned}
+   $$
+5. **Junte.** Com $k = 2n\pi/a$, isto é, $k^2 = 4(n\pi)^2/a^2$:
+   $$
+   \begin{aligned}
+   \int_0^a x^2\cos(kx)\,\dd x &= -\frac{2}{k}\left(-\frac{a}{k}\right)\\
+   &= \frac{2a}{k^2}\\
+   &= \frac{a^3}{2(n\pi)^2}
+   \end{aligned}
+   $$
+6. **Resultado.** Subtraindo o segundo pedaço do primeiro:
+   $$
+   \begin{aligned}
+   \langle\hat X^2\rangle &= \frac{a^2}{3} - \frac{1}{a}\cdot\frac{a^3}{2(n\pi)^2}\\
+   &= a^2\left[\frac{1}{3} - \frac{1}{2(n\pi)^2}\right]
+   \end{aligned}
+   $$
+   Confere com a lista; para $n\to\infty$ tende a $a^2/3$, o valor uniforme. $\blacksquare$
+:::
+
+###### c. O valor médio $\langle\hat P_x\rangle$
+
+Calcule $\langle\hat P_x\rangle$. O operador momento é $\hat P_x = \frac{\hbar}{i}\frac{\mathrm{d}}{\mathrm{d}x}$ e a função espacial $\sqrt{2/a}\,\sin(n\pi x/a)$ é real. O valor médio de $\hat P_x$ deve ser então
+
+{{< qselect "0;; \frac{n\pi\hbar}{a};; \frac{n\pi\hbar}{ia};; \frac{\hbar}{a}" latex=true >}}
+
+::: {.qsolution}
+1. **Derive a função de onda.** Com $\kappa \equiv n\pi/a$, a fase temporal se cancela no produto $\psi_n^*\,\psi_n$ e só a parte espacial é derivada:
+   $$
+   \frac{\mathrm{d}}{\mathrm{d}x}\left[\sqrt{\frac{2}{a}}\,\sin(\kappa x)\right] = \sqrt{\frac{2}{a}}\,\kappa\cos(\kappa x)
+   $$
+2. **Monte a integral.**
+   $$
+   \begin{aligned}
+   \langle\hat P_x\rangle &= \int_0^a \psi_n^*(x,t)\,\frac{\hbar}{i}\frac{\mathrm{d}}{\mathrm{d}x}\psi_n(x,t)\,\dd x\\
+   &= \frac{\hbar}{i}\,\frac{2}{a}\,\kappa\int_0^a \sin(\kappa x)\cos(\kappa x)\,\dd x\\
+   &= \frac{2\hbar n\pi}{i\,a^2}\int_0^a \sin(\kappa x)\cos(\kappa x)\,\dd x
+   \end{aligned}
+   $$
+3. **Calcule a integral.** O integrando é a derivada de $\sin^2(\kappa x)/(2\kappa)$:
+   $$
+   \begin{aligned}
+   \int_0^a \sin(\kappa x)\cos(\kappa x)\,\dd x &= \left[\frac{\sin^2(\kappa x)}{2\kappa}\right]_0^a\\
+   &= \frac{\sin^2(n\pi) - \sin^2(0)}{2\kappa}\\
+   &= 0
+   \end{aligned}
+   $$
+4. **Resultado.**
+   $$
+   \langle\hat P_x\rangle = 0
+   $$
+   Em um estado estacionário real (a menos de uma fase global) a partícula "vai e volta" com a mesma probabilidade, e o momento médio é nulo. $\blacksquare$
+:::
+
+###### d. O valor médio $\langle\hat P_x^2\rangle$
+
+Calcule $\langle\hat P_x^2\rangle$, com $\hat P_x^2 = -\hbar^2\frac{\mathrm{d}^2}{\mathrm{d}x^2}$. Dentro do poço $V = 0$, então $\hat H = \hat P_x^2/2m$. Usando isso, $\langle\hat P_x^2\rangle$ vale
+
+{{< qselect "2mE_n;; E_n/2m;; E_n;; 2m/E_n" latex=true >}}
+
+::: {.qsolution}
+1. **Derive duas vezes.** Com $\kappa = n\pi/a$, $\frac{\mathrm{d}^2}{\mathrm{d}x^2}\sin(\kappa x) = -\kappa^2\sin(\kappa x)$, ou seja, a função é autofunção do operador $-\hbar^2\frac{\mathrm{d}^2}{\mathrm{d}x^2}$:
+   $$
+   -\hbar^2\frac{\mathrm{d}^2}{\mathrm{d}x^2}\left[\sqrt{\frac{2}{a}}\,\sin(\kappa x)\right] = \hbar^2\kappa^2\sqrt{\frac{2}{a}}\,\sin(\kappa x)
+   $$
+2. **Monte a integral.**
+   $$
+   \begin{aligned}
+   \langle\hat P_x^2\rangle &= \int_0^a \psi_n^*(x,t)\left(-\hbar^2\frac{\mathrm{d}^2}{\mathrm{d}x^2}\right)\psi_n(x,t)\,\dd x\\
+   &= \hbar^2\kappa^2\,\frac{2}{a}\int_0^a \sin^2(\kappa x)\,\dd x\\
+   &= \frac{2(n\pi\hbar)^2}{a^3}\int_0^a \sin^2(\kappa x)\,\dd x
+   \end{aligned}
+   $$
+3. **Calcule a integral.** Com $\sin^2\theta = \frac{1}{2}(1 - \cos 2\theta)$:
+   $$
+   \begin{aligned}
+   \int_0^a \sin^2(\kappa x)\,\dd x &= \left[\frac{x}{2} - \frac{\sin(2\kappa x)}{4\kappa}\right]_0^a\\
+   &= \frac{a}{2} - \frac{\sin(2n\pi)}{4\kappa}\\
+   &= \frac{a}{2}
+   \end{aligned}
+   $$
+4. **Resultado.** Substituindo:
+   $$
+   \begin{aligned}
+   \langle\hat P_x^2\rangle &= \frac{2(n\pi\hbar)^2}{a^3}\cdot\frac{a}{2}\\
+   &= \left(\frac{n\pi\hbar}{a}\right)^2\\
+   &= 2m\,E_n
+   \end{aligned}
+   $$
+   A última igualdade usa $E_n = n^2\pi^2\hbar^2/2ma^2$ (Eq. 4.88). $\blacksquare$
+:::
+
+###### e. As incertezas $\Delta\hat X$ e $\Delta\hat P_x$
+
+Calcule $\Delta\hat X$ e $\Delta\hat P_x$ a partir dos itens anteriores, com $(\Delta\hat A)^2 = \langle\hat A^2\rangle - \langle\hat A\rangle^2$. Para $n = 1$, o produto $\Delta\hat X\,\Delta\hat P_x/\hbar$ vale aproximadamente {{< qinput 0.568 tol=0.01 hints="Use ΔX ΔP = (ħ/2) √(n²π²/3 − 2) e π² ≈ 9,870." >}} (maior que $1/2$, como exige o princípio de incerteza).
+
+::: {.qsolution}
+1. **Variância de $\hat X$.** Subtraia o quadrado de $\langle\hat X\rangle = a/2$ de $\langle\hat X^2\rangle$:
+   $$
+   \begin{aligned}
+   (\Delta\hat X)^2 &= \langle\hat X^2\rangle - \langle\hat X\rangle^2\\
+   &= a^2\left[\frac{1}{3} - \frac{1}{2(n\pi)^2}\right] - \frac{a^2}{4}\\
+   &= a^2\left[\frac{1}{12} - \frac{1}{2(n\pi)^2}\right]\\
+   &= \frac{a^2}{4}\left[\frac{1}{3} - \frac{2}{(n\pi)^2}\right]
+   \end{aligned}
+   $$
+2. **Desvio padrão de $\hat X$.** Tirando a raiz quadrada:
+   $$
+   \Delta\hat X = \frac{a}{2}\sqrt{\frac{1}{3} - \frac{2}{(n\pi)^2}}
+   $$
+3. **Variância e desvio de $\hat P_x$.** Como $\langle\hat P_x\rangle = 0$:
+   $$
+   \begin{aligned}
+   (\Delta\hat P_x)^2 &= \langle\hat P_x^2\rangle - \langle\hat P_x\rangle^2\\
+   &= \left(\frac{n\pi\hbar}{a}\right)^2 - 0\\
+   \Delta\hat P_x &= \frac{n\pi\hbar}{a}
+   \end{aligned}
+   $$
+4. **Produto das incertezas.** Multiplicando os dois desvios, o fator $a$ se cancela:
+   $$
+   \begin{aligned}
+   \Delta\hat X\,\Delta\hat P_x &= \frac{a}{2}\sqrt{\frac{1}{3} - \frac{2}{(n\pi)^2}}\cdot\frac{n\pi\hbar}{a}\\
+   &= \frac{\hbar}{2}\sqrt{\frac{n^2\pi^2}{3} - 2}
+   \end{aligned}
+   $$
+   Para $n = 1$: $\sqrt{\pi^2/3 - 2} \approx 1{,}136$, então $\Delta\hat X\,\Delta\hat P_x \approx 0{,}568\,\hbar > \hbar/2$, de acordo com a desigualdade de Heisenberg. Os resultados conferem com as respostas da lista. $\blacksquare$
+:::
+:::::
+::::
+
+### Oscilador harmônico unidimensional
+
+Um número elevado de sistemas são governados (pelo menos aproximadamente) pelas equações do oscilador harmônico. Em geral, quando se estuda o comportamento de um sistema na vizinhança de um ponto de equilíbrio estável, chega-se a equações que, no limite de pequenas oscilações, são equações do oscilador harmônico. Portanto, os resultados obtidos serão aplicáveis a toda uma série de fenômenos físicos importantes. Por exemplo: as vibrações dos átomos em um molécula em torno da posição de equilíbrio, as oscilações de átomos ou íons em uma rede cristalina (fónons). O oscilador harmônico também está envolvido na quantização do campo eletromagnético.
+
+#### Propriedades gerais do operador hamiltoniano {.unnumbered}
+
+Na mecânica quântica, as grandezas clássicas $x$ e $p$ são substituídas por seus observáveis correspondentes $\hat X$ e $\hat P$, respectivamente, que satisfazem a relação de comutação[^s08-1]:
+
+$$
+[\hat X, \hat P] = i\hbar \tag{4.94}
+$$
+
+[^s08-1]: Nesta seção usaremos a notação $\hat P$ para designar $\hat P_x$.
+
+O operador hamiltoniano será dado por:
+
+$$
+\hat H = \frac{\hat P^2}{2m} + \frac{1}{2}m\omega^2\hat X^2 \tag{4.95}
+$$
+
+Como $\hat H$ é independente do tempo (sistema conservativo), o problema de encontrar as soluções para o oscilador harmônico se reduz a resolver a equação de autovalores:
+
+$$
+\hat H\ket{\phi} = E\ket{\phi} \tag{4.96}
+$$
+
+que pode ser escrita na representação $\{\ket{x}\}$ como:
+
+$$
+\left[-\frac{\hbar^2}{2m}\frac{\mathrm{d}^2}{\mathrm{d}x^2} + \frac{1}{2}m\omega^2x^2\right]\phi(x) = E\phi(x) \tag{4.97}
+$$
+
+Propriedades:
+
+(i) Os autovalores $E$ de $\hat H$ são positivos.\
+(ii) As autofunções $\phi(x)$ têm paridade bem definida.\
+(iii) O espectro de energia é discreto e não degenerado.
+
+::: {.callout-tip title="Confira"}
+Na Eq. (4.95), cada termo de $\hat H$ é o quadrado de um observável hermitiano multiplicado por uma constante {{< qselect "positiva|negativa|imaginária|nula" >}}, o que está de acordo com a propriedade (i).
+
+::: {.qmulti}
+Qual característica do potencial $V(x) = \frac{1}{2}m\omega^2x^2$ está por trás da propriedade (ii), a paridade bem definida das autofunções?
+
+> Compare $V(-x)$ com $V(x)$.
+
+- O potencial é uma função par: $V(-x) = V(x)$.
+
+  > Isso: com $V$ simétrico, as soluções de (4.97) são pares ou ímpares.
+
+- O potencial se anula na origem.
+
+  > Isso vale para o oscilador, mas não é o que garante a paridade: um potencial pode se anular na origem e ser assimétrico.
+
+- O potencial é sempre positivo.
+
+  > Ser positivo não impõe simetria alguma sobre as autofunções.
+:::
+:::
+
+#### Autovalores de $\hat H$ {.unnumbered}
+
+O espectro de $\hat H$ descrito na Eq. (4.95) será obtido usando unicamente a relação de comutação canônica da Eq. (4.94).
+
+Se $\hat X$ e $\hat P$ fossem números poderíamos escrever $\hat H = \frac{\hat P^2}{2m} + \frac{1}{2}m\omega^2\hat X^2$ como:
+
+$$
+\left(\sqrt{\frac{m}{2}}\,\omega\hat X + i\,\frac{1}{\sqrt{2m}}\,\hat P\right)\left(\sqrt{\frac{m}{2}}\,\omega\hat X - i\,\frac{1}{\sqrt{2m}}\,\hat P\right)
+$$
+
+Como $\hat X$ e $\hat P$ não comutam, $\hat H$ não corresponde à equação acima. Entretanto, veremos que a introdução de operadores proporcionais a $\left(\sqrt{\frac{m}{2}}\,\omega\hat X + i\,\frac{1}{\sqrt{2m}}\,\hat P\right)$ e $\left(\sqrt{\frac{m}{2}}\,\omega\hat X - i\,\frac{1}{\sqrt{2m}}\,\hat P\right)$ permitem simplificar consideravelmente a busca dos autovalores e autovetores de $\hat H$.
+Sendo assim, definimos:
+
+$$
+\hat a \equiv \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X + i\,\frac{\hat P}{m\omega}\right) \tag{4.98}
+$$
+
+$$
+\hat a^\dagger \equiv \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X - i\,\frac{\hat P}{m\omega}\right) \tag{4.99}
+$$
+
+::: {.callout-tip title="Confira"}
+Como $\hat X$ e $\hat P$ são hermitianos, o adjunto de $\hat a$ só troca o sinal do termo com $i$, e por isso as duas definições acima são mesmo adjuntas uma da outra. Mas $\hat a^\dagger \neq \hat a$, então $\hat a$ {{< qselect "não é hermitiano|é hermitiano|é anti-hermitiano|é um projetor" >}}. Além disso, $\hat a$ e $\hat a^\dagger$ são {{< qselect "adimensionais|medidos em unidades de comprimento|medidos em unidades de momento|medidos em unidades de energia" >}}, pois $\sqrt{m\omega/2\hbar}$ tem dimensão de inverso de comprimento e $\hat X + i\hat P/m\omega$ tem dimensão de comprimento.
+:::
+
+Usando a relação de comutação de $\hat X$ e $\hat P$ da Eq. (4.94), pode-se calcular o comutador de $\hat a$ e $\hat a^\dagger$:
+
+$$
+\left[\hat a, \hat a^\dagger\right] = 1 \tag{4.100}
+$$
+
+:::: {.exercicio}
+[Lista 5 · Exercício 1]{.lista} Mostre, usando a relação de comutação entre $\hat X$ e $\hat P$, que $[\hat a, \hat a^\dagger] = 1$.
+
+**Confira.** Tirando a constante $\frac{m\omega}{2\hbar}$, o comutador que sobra é $\left[\hat X + i\frac{\hat P}{m\omega},\ \hat X - i\frac{\hat P}{m\omega}\right] =$ {{< qselect "\frac{2\hbar}{m\omega};; 0;; \frac{\hbar}{m\omega};; 2i\hbar" latex=true >}}
+
+::: {.qsolution}
+1. **Tire a constante.** Comutadores são lineares, então as raízes que multiplicam $\hat a$ e $\hat a^\dagger$ saem do comutador:
+   $$
+   [\hat a,\hat a^\dagger] = \frac{m\omega}{2\hbar}\left[\hat X + i\frac{\hat P}{m\omega},\ \hat X - i\frac{\hat P}{m\omega}\right]
+   $$
+2. **Abra em quatro termos.** O comutador é linear em cada entrada, e $[\hat X,\hat X] = [\hat P,\hat P] = 0$:
+   $$
+   \begin{aligned}
+   \left[\hat X + i\tfrac{\hat P}{m\omega},\ \hat X - i\tfrac{\hat P}{m\omega}\right] &= [\hat X,\hat X] - \frac{i}{m\omega}[\hat X,\hat P] + \frac{i}{m\omega}[\hat P,\hat X] + \frac{1}{m^2\omega^2}[\hat P,\hat P]\\
+   &= -\frac{i}{m\omega}[\hat X,\hat P] + \frac{i}{m\omega}[\hat P,\hat X]
+   \end{aligned}
+   $$
+3. **Use a relação canônica.** Com $[\hat X,\hat P] = i\hbar$ e $[\hat P,\hat X] = -i\hbar$:
+   $$
+   \begin{aligned}
+   -\frac{i}{m\omega}[\hat X,\hat P] + \frac{i}{m\omega}[\hat P,\hat X] &= -\frac{i}{m\omega}(i\hbar) + \frac{i}{m\omega}(-i\hbar)\\
+   &= \frac{\hbar}{m\omega} + \frac{\hbar}{m\omega}\\
+   &= \frac{2\hbar}{m\omega}
+   \end{aligned}
+   $$
+4. **Multiplique pela constante.** Recolocando $\frac{m\omega}{2\hbar}$:
+   $$
+   \begin{aligned}
+   [\hat a,\hat a^\dagger] &= \frac{m\omega}{2\hbar}\cdot\frac{2\hbar}{m\omega}\\
+   &= 1
+   \end{aligned}
+   $$
+   $\blacksquare$
+:::
+::::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 2]{.lista} Obtenha as expressões para $\hat X$ e $\hat P$ em função de $\hat a$ e $\hat a^\dagger$.
+
+**Confira** o resultado:
+
+- $\hat X =$ {{< qselect "\sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger + \hat a);; \sqrt{\frac{m\omega}{2\hbar}}\,(\hat a^\dagger + \hat a);; \sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger - \hat a);; \frac12(\hat a^\dagger + \hat a)" latex=true >}}
+- $\hat P =$ {{< qselect "i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a);; i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a - \hat a^\dagger);; \sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a);; i\sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger - \hat a)" latex=true >}}
+
+::: {.qsolution}
+1. **Some as definições.** Em $\hat a + \hat a^\dagger$, os termos com $\hat P$ têm sinais opostos e se cancelam:
+   $$
+   \begin{aligned}
+   \hat a + \hat a^\dagger &= \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X + i\frac{\hat P}{m\omega} + \hat X - i\frac{\hat P}{m\omega}\right)\\
+   &= 2\sqrt{\frac{m\omega}{2\hbar}}\,\hat X
+   \end{aligned}
+   $$
+2. **Isole $\hat X$.** Divida pelo fator na frente de $\hat X$ e ponha o $\tfrac12$ dentro da raiz (vira $\tfrac14$):
+   $$
+   \begin{aligned}
+   \hat X &= \frac12\sqrt{\frac{2\hbar}{m\omega}}\,(\hat a + \hat a^\dagger)\\
+   &= \sqrt{\frac{2\hbar}{4m\omega}}\,(\hat a + \hat a^\dagger)\\
+   &= \sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger + \hat a)
+   \end{aligned}
+   $$
+3. **Subtraia.** Em $\hat a - \hat a^\dagger$, agora são os termos com $\hat X$ que se cancelam:
+   $$
+   \begin{aligned}
+   \hat a - \hat a^\dagger &= \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X + i\frac{\hat P}{m\omega} - \hat X + i\frac{\hat P}{m\omega}\right)\\
+   &= 2i\sqrt{\frac{m\omega}{2\hbar}}\,\frac{\hat P}{m\omega}
+   \end{aligned}
+   $$
+4. **Isole $\hat P$.** Multiplique por $\dfrac{m\omega}{2i}\sqrt{\dfrac{2\hbar}{m\omega}}$, use $\tfrac1i = -i$ e junte tudo numa raiz:
+   $$
+   \begin{aligned}
+   \hat P &= \frac{m\omega}{2i}\sqrt{\frac{2\hbar}{m\omega}}\,(\hat a - \hat a^\dagger)\\
+   &= -i\sqrt{\frac{m^2\omega^2}{4}\cdot\frac{2\hbar}{m\omega}}\,(\hat a - \hat a^\dagger)\\
+   &= -i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a - \hat a^\dagger)\\
+   &= i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a)
+   \end{aligned}
+   $$
+5. **Teste rápido.** $\hat X$ e $\hat P$ têm que ser hermitianos. Tomando o adjunto ($i \to -i$ e troca de $\hat a$ por $\hat a^\dagger$ e vice-versa):
+   $$
+   \begin{aligned}
+   (\hat a^\dagger + \hat a)^\dagger &= \hat a + \hat a^\dagger\\
+   \big(i(\hat a^\dagger - \hat a)\big)^\dagger &= -i(\hat a - \hat a^\dagger)\\
+   &= i(\hat a^\dagger - \hat a)
+   \end{aligned}
+   $$
+   Os dois operadores são iguais aos seus adjuntos. Confere com as respostas da lista. $\blacksquare$
+:::
+::::
+
+Vamos definir também o operador $\hat N$:
+
+$$
+\hat N \equiv \hat a^\dagger\hat a \tag{4.101}
+$$
+
+Através do operador $\hat N$ podemos representar o operador $\hat H$, como:
+
+$$
+\hat H = \hbar\omega\left(\hat N + \frac{1}{2}\right) \tag{4.102}
+$$
+
+:::: {.exercicio}
+[Lista 5 · Exercício 3]{.lista} Mostre, pela definição dos operadores $\hat a$ e $\hat a^\dagger$ em função de $\hat X$ e $\hat P$, que:
+$$
+\hat H = \hbar\omega\left(\hat N + \frac{1}{2}\right)
+$$
+
+**Confira.** Ao multiplicar $\left(\hat X - i\frac{\hat P}{m\omega}\right)\left(\hat X + i\frac{\hat P}{m\omega}\right) = \hat X^2 + \frac{\hat P^2}{m^2\omega^2} + \frac{i}{m\omega}[\hat X,\hat P]$, o último termo vale {{< qselect "-\frac{\hbar}{m\omega};; \frac{\hbar}{m\omega};; 0;; \frac{i\hbar}{m\omega}" latex=true >}}
+
+::: {.qsolution}
+1. **Escreva o produto.** Por (4.101), (4.98) e (4.99), com $\hat a^\dagger$ à esquerda:
+   $$
+   \begin{aligned}
+   \hat N &= \hat a^\dagger\hat a\\
+   &= \frac{m\omega}{2\hbar}\left(\hat X - i\frac{\hat P}{m\omega}\right)\left(\hat X + i\frac{\hat P}{m\omega}\right)
+   \end{aligned}
+   $$
+2. **Distribua sem trocar a ordem.** São quatro produtos; no último, $(-i)(i) = 1$:
+   $$
+   \begin{aligned}
+   \left(\hat X - i\tfrac{\hat P}{m\omega}\right)\left(\hat X + i\tfrac{\hat P}{m\omega}\right) &= \hat X^2 + \frac{i}{m\omega}\hat X\hat P - \frac{i}{m\omega}\hat P\hat X + \frac{\hat P^2}{m^2\omega^2}\\
+   &= \hat X^2 + \frac{\hat P^2}{m^2\omega^2} + \frac{i}{m\omega}[\hat X,\hat P]
+   \end{aligned}
+   $$
+3. **O termo cruzado é um número.** Usando (4.94):
+   $$
+   \begin{aligned}
+   \frac{i}{m\omega}[\hat X,\hat P] &= \frac{i}{m\omega}(i\hbar)\\
+   &= -\frac{\hbar}{m\omega}
+   \end{aligned}
+   $$
+4. **Multiplique pela constante.** Distribua $\frac{m\omega}{2\hbar}$ e ponha $\frac{1}{\hbar\omega}$ em evidência:
+   $$
+   \begin{aligned}
+   \hat N &= \frac{m\omega}{2\hbar}\left(\hat X^2 + \frac{\hat P^2}{m^2\omega^2} - \frac{\hbar}{m\omega}\right)\\
+   &= \frac{m\omega}{2\hbar}\hat X^2 + \frac{\hat P^2}{2m\hbar\omega} - \frac12\\
+   &= \frac{1}{\hbar\omega}\left(\frac{\hat P^2}{2m} + \frac12 m\omega^2\hat X^2\right) - \frac12
+   \end{aligned}
+   $$
+5. **Reconheça $\hat H$.** O parêntese é (4.95):
+   $$
+   \begin{aligned}
+   \hat N &= \frac{\hat H}{\hbar\omega} - \frac12\\
+   \hat H &= \hbar\omega\left(\hat N + \frac12\right)
+   \end{aligned}
+   $$
+   $\blacksquare$
+:::
+::::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 4]{.lista} Mostre que se $\phi_n$ é autovetor de $\hat H$ do oscilador harmônico correspondente ao autovalor $E_n$, $\phi_n$ também é autovetor do operador $\hat N$. Obtenha o autovalor $n$ do operador $\hat N$, correspondente ao autovetor $\phi_n$, em função de $E_n$.
+
+O trecho da apostila logo abaixo resolve este exercício, por isso está trancado. Para abrir: se $\hat H\ket{\phi_n} = E_n\ket{\phi_n}$, então $\hat N\ket{\phi_n} =$ {{< qselect "\left(\frac{E_n}{\hbar\omega} - \frac12\right)\ket{\phi_n};; \left(\frac{E_n}{\hbar\omega} + \frac12\right)\ket{\phi_n};; \frac{E_n}{\hbar\omega}\ket{\phi_n};; \hbar\omega\left(E_n - \frac12\right)\ket{\phi_n}" latex=true gate=g-l5q4 >}}
+
+::: {.qsolution}
+1. **Isole $\hat N$.** De (4.102): $\hat N = \dfrac{\hat H}{\hbar\omega} - \dfrac12\,\hat 1$. Ou seja, $\hat N$ é uma função de $\hat H$.
+2. **Aplique a $\ket{\phi_n}$.** Use $\hat H\ket{\phi_n} = E_n\ket{\phi_n}$ e ponha $\ket{\phi_n}$ em evidência:
+   $$
+   \begin{aligned}
+   \hat N\ket{\phi_n} &= \frac{1}{\hbar\omega}\hat H\ket{\phi_n} - \frac12\ket{\phi_n}\\
+   &= \frac{E_n}{\hbar\omega}\ket{\phi_n} - \frac12\ket{\phi_n}\\
+   &= \left(\frac{E_n}{\hbar\omega} - \frac12\right)\ket{\phi_n}
+   \end{aligned}
+   $$
+3. **Leia o resultado.** O lado direito é um número vezes $\ket{\phi_n}$: $\ket{\phi_n}$ é autovetor de $\hat N$, com autovalor
+   $$
+   n = \frac{E_n}{\hbar\omega} - \frac12
+   $$
+4. **A volta também vale.** Se $\hat N\ket{\phi_n} = n\ket{\phi_n}$, então, por (4.102),
+   $$
+   \begin{aligned}
+   \hat H\ket{\phi_n} &= \hbar\omega\left(\hat N + \frac12\right)\ket{\phi_n}\\
+   &= \hbar\omega\left(n + \frac12\right)\ket{\phi_n}
+   \end{aligned}
+   $$
+   Os dois operadores têm exatamente os mesmos autovetores. $\blacksquare$
+:::
+::::
+
+::::: {.qgate name=g-l5q4}
+A Eq. (4.102) mostra que os autovetores de $\hat H$ são autovetores de $\hat N$. Vamos denotar os autoestados de $\hat N$ por $\ket{\phi_n}$ e os autovalores correspondentes de $n$:
+
+$$
+\hat N\ket{\phi_n} = n\ket{\phi_n} \tag{4.103}
+$$
+
+Logo pela Eq. (4.102), temos:
+
+$$
+\hat H\ket{\phi_n} = \hbar\omega\left(n + \frac{1}{2}\right)\ket{\phi_n} \tag{4.104}
+$$
+:::::
+
+::: {.callout-tip title="Confira"}
+Um autoestado de $\hat H$ com energia $E = \frac{7}{2}\hbar\omega$ tem $n =$ {{< qinput 3 hints="Use n = E/(ħω) − 1/2." >}}. E um autoestado com $n = 0$ tem energia {{< qselect "\tfrac12\hbar\omega;; 0;; \hbar\omega;; \tfrac32\hbar\omega" latex=true >}}.
+:::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 5]{.lista} Mostre que:
+$$
+\left[\hat N, \hat a\right] = -\hat a
+$$
+$$
+\left[\hat N, \hat a^\dagger\right] = \hat a^\dagger
+$$
+
+As duas linhas do trecho da apostila logo abaixo resolvem este exercício, por isso estão trancadas. Para abrir: com a identidade $[AB,C] = A[B,C] + [A,C]B$ para $A = \hat a^\dagger$, $B = \hat a$, $C = \hat a$, aparece o comutador $[\hat a^\dagger, \hat a] =$ {{< qselect "-1;; 1;; 0;; \hat N" latex=true gate=g-l5q5 >}}
+
+::: {.qsolution}
+1. **Uma identidade auxiliar.** Escreva a definição, some e subtraia $ACB$ e agrupe os termos dois a dois:
+   $$
+   \begin{aligned}
+   [AB,C] &= ABC - CAB\\
+   &= ABC - ACB + ACB - CAB\\
+   &= A(BC - CB) + (AC - CA)B\\
+   &= A[B,C] + [A,C]B
+   \end{aligned}
+   $$
+2. **Use a identidade em $[\hat N,\hat a]$** com $A = \hat a^\dagger$, $B = \hat a$, $C = \hat a$:
+   $$
+   \begin{aligned}
+   [\hat N,\hat a] &= [\hat a^\dagger\hat a,\hat a]\\
+   &= \hat a^\dagger[\hat a,\hat a] + [\hat a^\dagger,\hat a]\,\hat a
+   \end{aligned}
+   $$
+3. **Avalie os comutadores.** $[\hat a,\hat a] = 0$ (todo operador comuta consigo mesmo) e, trocando a ordem em (4.100), $[\hat a^\dagger,\hat a] = -[\hat a,\hat a^\dagger] = -1$:
+   $$
+   \begin{aligned}
+   [\hat N,\hat a] &= \hat a^\dagger\cdot 0 + (-1)\,\hat a\\
+   &= -\hat a
+   \end{aligned}
+   $$
+4. **Agora $\hat a^\dagger$**, com $A = \hat a^\dagger$, $B = \hat a$, $C = \hat a^\dagger$, usando $[\hat a,\hat a^\dagger] = 1$ e $[\hat a^\dagger,\hat a^\dagger] = 0$:
+   $$
+   \begin{aligned}
+   [\hat N,\hat a^\dagger] &= [\hat a^\dagger\hat a,\hat a^\dagger]\\
+   &= \hat a^\dagger[\hat a,\hat a^\dagger] + [\hat a^\dagger,\hat a^\dagger]\,\hat a\\
+   &= \hat a^\dagger\cdot 1 + 0\\
+   &= \hat a^\dagger
+   \end{aligned}
+   $$
+5. **Atalho para conferir.** Tome o adjunto de $[\hat N,\hat a] = -\hat a$, lembrando que $\hat N^\dagger = \hat N$ e $(AB)^\dagger = B^\dagger A^\dagger$:
+   $$
+   \begin{aligned}
+   (\hat N\hat a - \hat a\hat N)^\dagger &= \hat a^\dagger\hat N - \hat N\hat a^\dagger\\
+   &= -[\hat N,\hat a^\dagger]
+   \end{aligned}
+   $$
+   O adjunto do lado direito é $-\hat a^\dagger$, então $[\hat N,\hat a^\dagger] = \hat a^\dagger$. $\blacksquare$
+:::
+::::
+
+::::: {.qgate name=g-l5q5}
+Finalmente, vamos calcular os comutadores de $\hat N$ com $\hat a$ e $\hat a^\dagger$:
+
+$$
+\left[\hat N, \hat a\right] = \left[\hat a^\dagger\hat a, \hat a\right] = \hat a^\dagger\left[\hat a, \hat a\right] + \left[\hat a^\dagger, \hat a\right]\hat a = -\hat a \tag{4.105}
+$$
+
+$$
+\left[\hat N, \hat a^\dagger\right] = \left[\hat a^\dagger\hat a, \hat a^\dagger\right] = \hat a^\dagger\left[\hat a, \hat a^\dagger\right] + \left[\hat a^\dagger, \hat a^\dagger\right]\hat a = \hat a^\dagger \tag{4.106}
+$$
+:::::
+
+Antes de iniciarmos a obtenção dos autovetores e autovalores mostraremos algumas propriedades do espectro de $\hat N$.
+
+*Lema I: Os autovalores $n$ do operador $\hat N$ são não-negativos.*
+
+Considere um autovetor arbitrário não nulo $\ket{\phi_n}$ de $\hat N$. Sabemos que o quadrado da norma do vetor $\hat a\ket{\phi_n}$ é maior ou igual a 0:
+
+$$
+\bra{\phi_n}\hat a^\dagger\hat a\ket{\phi_n} \ge 0 \tag{4.107}
+$$
+
+Pela Eq. (4.103) temos que:
+
+$$
+\bra{\phi_n}\hat a^\dagger\hat a\ket{\phi_n} = \bra{\phi_n}\hat N\ket{\phi_n} = n\braket{\phi_n}{\phi_n} \tag{4.108}
+$$
+
+Como $\braket{\phi_n}{\phi_n} > 0$, pelas Eq. (4.107) e (4.108):
+
+$$
+n \ge 0 \tag{4.109}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que o Lema I vale?
+
+> Veja o que a Eq. (4.107) diz sobre $\hat a\ket{\phi_n}$.
+
+- Porque $\bra{\phi_n}\hat a^\dagger\hat a\ket{\phi_n}$ é o quadrado da norma de $\hat a\ket{\phi_n}$, que nunca é negativo, e vale $n\braket{\phi_n}{\phi_n}$.
+
+  > Exatamente: de $n\braket{\phi_n}{\phi_n} \ge 0$ e $\braket{\phi_n}{\phi_n} > 0$ sai $n \ge 0$.
+
+- Porque $\hat N$ é um operador positivo por definição, sem precisar de mais nada.
+
+  > $\hat N = \hat a^\dagger\hat a$ só tem autovalores não negativos justamente por causa da norma ao quadrado de $\hat a\ket{\phi_n}$: é isso que prova a positividade.
+
+- Porque a energia $E_n$ é sempre positiva.
+
+  > Isso é consequência do Lema I (e de $E_n = \hbar\omega(n+\frac12)$), não a sua causa.
+:::
+:::
+
+*Lema II: Seja $\ket{\phi_n}$ um autovetor não nulo de $\hat N$ com autovalor $n$.*
+
+*(i) Se $n = 0$, o ket $\hat a\ket{\phi_n}$ é nulo.*
+
+De acordo com a Eq. (4.108), o quadrado da norma do vetor $a\ket{\phi_n}$ é zero se $n = 0$. Decorre que a norma de um vetor só é zero se o próprio vetor for nulo. Consequentemente:
+
+$$
+\hat a\ket{\phi_0} = 0 \tag{4.110}
+$$
+
+Vamos mostrar que a Eq. (4.110) é característica deste tipo de vetor. Considere um ket $\ket{\phi}$ que satisfaz:
+
+$$
+\hat a\ket{\phi} = 0 \tag{4.111}
+$$
+
+Multiplicando ambos os lados da Eq. (4.111) pela esquerda por $\hat a^\dagger$, vem:
+
+$$
+\hat a^\dagger\hat a\ket{\phi} = \hat N\ket{\phi} = 0 \ \Rightarrow\ \hat N\ket{\phi} = 0\ket{\phi} \tag{4.112}
+$$
+
+Todo vetor que satisfaz a Eq. (4.111) é portanto autovetor de $N$ com autovalor $n = 0$.
+
+*(ii) Se $n > 0$, o ket $\hat a\ket{\phi_n}$ é um autovetor não nulo de $\hat N$ com autovalor $n - 1$.*
+
+De acordo com a Eq. (4.108), o vetor $\hat a\ket{\phi_n}$ é não nulo, pois o quadrado de sua norma é diferente de zero. Vamos mostrar que $\hat a\ket{\phi_n}$ é um autovetor de $\hat N$. Para tal, aplicamos a Eq. (4.105) ao vetor $\ket{\phi_n}$:
+
+$$
+\begin{aligned}
+\left[\hat N, \hat a\right]\ket{\phi_n} &= -\hat a\ket{\phi_n}\\
+(\hat N\hat a - \hat a\hat N)\ket{\phi_n} &= -\hat a\ket{\phi_n}\\
+\hat N\hat a\ket{\phi_n} &= \hat a\hat N\ket{\phi_n} - \hat a\ket{\phi_n}\\
+\hat N\hat a\ket{\phi_n} &= \hat a n\ket{\phi_n} - \hat a\ket{\phi_n}
+\end{aligned}
+\tag{4.113}
+$$
+
+Finalmente,
+
+$$
+\hat N\left[\hat a\ket{\phi_n}\right] = (n - 1)\left[\hat a\ket{\phi_n}\right] \tag{4.114}
+$$
+
+que mostra que $\hat a\ket{\phi_n}$ é autovetor de $\hat N$ com autovalor n-1.
+
+*Lema III: Seja $\ket{\phi_n}$ um autovetor não nulo de $\hat N$ com autovalor $n$.*
+
+*(i) $\hat a^\dagger\ket{\phi_n}$ é sempre não nulo.*
+
+Usando as Eq. (4.100) e (4.101), temos:
+
+$$
+\bra{\phi_n}\hat a\hat a^\dagger\ket{\phi_n} = \bra{\phi_n}(\hat N + 1)\ket{\phi_n} = (n + 1)\braket{\phi_n}{\phi_n} \tag{4.115}
+$$
+
+Como, de acordo com o Lema I, $n \ge 0$, o ket $\hat a^\dagger\ket{\phi_n}$ tem sempre norma não nula e, portanto, nunca é nulo.
+
+*(ii) $\hat a^\dagger\ket{\phi_n}$ é autovetor de $\hat N$ com autovalor $n + 1$.*
+
+Aplicando a Eq. (4.106) em $\ket{\phi_n}$, vem:
+
+$$
+\begin{aligned}
+\left[\hat N, \hat a^\dagger\right]\ket{\phi_n} &= \hat a^\dagger\ket{\phi_n}\\
+(\hat N\hat a^\dagger - \hat a^\dagger\hat N)\ket{\phi_n} &= \hat a^\dagger\ket{\phi_n}\\
+\hat N\hat a^\dagger\ket{\phi_n} &= \hat a^\dagger\hat N\ket{\phi_n} + \hat a^\dagger\ket{\phi_n} = (n + 1)\hat a^\dagger\ket{\phi_n}
+\end{aligned}
+\tag{4.116}
+$$
+
+::: {.callout-tip title="Confira"}
+Se $\hat N\ket{\phi_n} = 5\ket{\phi_n}$, então $\hat a\ket{\phi_n}$ é autovetor de $\hat N$ com autovalor {{< qinput 4 hints="O operador a diminui o autovalor de uma unidade." >}} e $\hat a^\dagger\ket{\phi_n}$ é autovetor com autovalor {{< qinput 6 hints="O operador a† aumenta o autovalor de uma unidade." >}}.
+:::
+
+Vamos mostrar agora que o espectro de $\hat N$ é composto de inteiros não negativos.
+
+Considere um autovalor $n$ de $\hat N$ e um autovetor $\ket{\phi_n}$ não nulo associado a esse autovalor.
+
+De acordo com o Lema I, $n$ é não negativo. Vamos inicialmente supor que $n$ não é um número inteiro. Vamos mostrar que esta hipótese contradiz o Lema I. Se $n$ não é inteiro, sempre podemos encontrar um inteiro $m \ge 0$ tal que:
+
+$$
+m < n < m + 1 \tag{4.117}
+$$
+
+Considere agora a série de vetores:
+
+$$
+\ket{\phi_n},\ \hat a\ket{\phi_n},\ \ldots,\ \hat a^m\ket{\phi_n} \tag{4.118}
+$$
+
+De acordo com o Lema II, cada vetor $\hat a^p\ket{\phi_n}$ dessa série (com $0 \le p \le m$) é não nulo e é um autovetor de $\hat N$ com autovalor $n - p$. A prova é por iteração: $\ket{\phi_n}$ é não nulo por hipótese; $\hat a\ket{\phi_n}$ é não nulo (pois $n > 0$) e corresponde ao autovalor n-1 de $\hat N$, ..., $\hat a^p\ket{\phi_n}$ é obtido quando $\hat a$ age sobre $\hat a^{p-1}\ket{\phi_n}$, um autovetor de $\hat N$ com autovalor estritamente positivo $n - p + 1$, pois $p \le m$ e $n > m$.
+
+Agora, vamos atuar $\hat a$ no ket $\hat a^m\ket{\phi_n}$. Como $n - m > 0$ de acordo com a Eq. (4.117), a ação de $\hat a$ em $\hat a^m\ket{\phi_n}$ (um autovetor de $\hat N$ com autovalor $n - m > 0$) leva a um vetor não nulo (Lema II). Além disto, novamente de acordo com o Lema II, $\hat a^{m+1}\ket{\phi_n}$ é um autovetor de $\hat N$ com o autovalor $n - m - 1$, que é estritamente negativo, de acordo com a Eq. (4.117). Se $n$ não é inteiro podemos construir um autovetor de $\hat N$ com autovalor negativo, mas isto contradiz o Lema I, portanto $n$ tem que ser um número inteiro positivo.
+
+Se $n = m$, com $m$ positivo ou zero, na série de vetores da Eq. (4.118), $\hat a^m\ket{\phi_n}$ é não nulo com um autovalor de $\hat N$ igual a 0. De acordo com o Lema II, temos:
+
+$$
+\hat a^{m+1}\ket{\phi_n} = 0 \tag{4.119}
+$$
+
+A série de vetores obtida por repetidas atuações do operador $\hat a$ em $\ket{\phi_n}$ é portanto limitada quando $n$ é um inteiro. Torna-se impossível obter um autovetor não nulo de $\hat N$ que corresponda a um autovalor negativo.
+
+Concluindo, $n$ tem que ser um inteiro não negativo.
+
+O Lema III pode ser usado para mostrar que o espectro de $\hat N$ de fato inclui todos os inteiros não negativos. Construímos um autovetor de $\hat N$ com um autovalor zero ($a^n\ket{\phi_n}$). Então basta atuar $(\hat a^\dagger)^k$ em tal vetor para produzir um autovetor de $\hat N$ com autovalor $k$, onde $k$ é um inteiro positivo arbitrário.
+
+A Eq. (4.104) indica que os autovalores de $\hat H$ serão da forma:
+
+$$
+E_n = \hbar\omega\left(n + \frac{1}{2}\right) \qquad n = 0, 1, 2, \ldots \tag{4.120}
+$$
+
+::: {.callout-tip title="Confira"}
+O ket $\hat a^4\ket{\phi_3}$ é {{< qselect "o vetor nulo;; \ket{\phi_0};; \ket{\phi_{-1}};; 3\ket{\phi_0}" latex=true >}}: três aplicações de $\hat a$ levam a um vetor proporcional a $\ket{\phi_0}$, e a quarta dá zero pela Eq. (4.110).
+:::
+
+Portanto, na mecânica quântica, *a energia do oscilador harmônico é quantizada* e não pode assumir um valor arbitrário. Note que o menor valor de energia (estado fundamental) é $\hbar\omega/2$.
+
+Se iniciamos no estado $\ket{\phi_n}$ de $\hat H$ correspondente ao autovalor $E_n = \hbar\omega\left(n + \frac{1}{2}\right)$, a aplicação do operador $\hat a$ resulta em um autovetor com autovalor $E_{n-1} = \hbar\omega\left(n + \frac{1}{2}\right) - \hbar\omega$, e a aplicação de $\hat a^\dagger$ resulta em um autoestado de energia $E_{n+1} = \hbar\omega\left(n + \frac{1}{2}\right) + \hbar\omega$.
+
+Por esta razão, $\hat a$ é denominado de *operador de aniquilação* e $\hat a^\dagger$ de *operador de criação*, pois são responsáveis por um decréscimo ou acréscimo de um quantum de energia $\hbar\omega$, respectivamente.
+
+::: {.callout-tip title="Confira"}
+A energia do estado $n = 4$ é $E_4 = \kappa\,\hbar\omega$ com $\kappa =$ {{< qinput 9/2|4.5 tol=0.01 hints="E_n = (n + 1/2) ħω." >}}. A energia de ponto zero, a menor possível, é {{< qselect "\frac{\hbar\omega}{2};; 0;; \hbar\omega;; \frac{3\hbar\omega}{2}" latex=true >}}. E, como o espaçamento entre níveis vizinhos é $E_{n+1} - E_n = \hbar\omega$ para qualquer $n$, o espectro é {{< qselect "igualmente espaçado|mais espaçado nos níveis altos|menos espaçado nos níveis altos|contínuo" >}}.
+:::
+
+Vamos mostrar que os níveis de energia do oscilador harmônico unidimensional, dados na Eq. (4.120), são não degenerados.
+
+Se os autoestados de $\hat H$ correspondentes ao autovalor $E_0$ ($n = 0$) fossem degenerados, deveriam satisfazer, de acordo com o Lema II, à equação:
+
+$$
+\hat a\ket{\phi_0^i} = 0 \tag{4.121}
+$$
+
+onde $i$ seria o índice de degenerescência. Usando a Eq. (4.98), podemos escrever a Eq. (4.121) na forma:
+
+$$
+\sqrt{\frac{m\omega}{2\hbar}}\left(\hat X + i\,\frac{\hat P}{m\omega}\right)\ket{\phi_0^i} = 0 \tag{4.122}
+$$
+
+Na representação $\{\ket{x}\}$, $\hat P := \frac{\hbar}{i}\frac{\mathrm{d}}{\mathrm{d}x}$ e $\hat X := x$, e a Eq. (4.122) fica:
+
+$$
+\left(\frac{m\omega}{\hbar}\,x + \frac{\mathrm{d}}{\mathrm{d}x}\right)\phi_0^i(x) = 0 \tag{4.123}
+$$
+
+A solução dessa equação diferencial de primeira ordem é:
+
+$$
+\phi_0^i(x) = c^i\,e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2} \tag{4.124}
+$$
+
+onde $c^i$ é uma constante. Conclui-se que as várias soluções da Eq. (4.124) são proporcionais entre si. Consequentemente, a menos de um fator multiplicativo, existe apenas um único ket $\ket{\phi_0}$ que satisfaz a Eq. (4.124), ou seja, o estado fundamental correspondente a $E_0 = \hbar\omega/2$ é não degenerado.
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que a Eq. (4.124) mostra que o estado fundamental é não degenerado?
+
+> Compare as soluções $\phi_0^i(x)$ para valores diferentes do índice $i$.
+
+- Porque a equação diferencial de primeira ordem (4.123) só admite soluções que diferem por uma constante multiplicativa $c^i$, isto é, um único vetor independente.
+
+  > Exatamente: todas as $\phi_0^i$ são proporcionais entre si e representam o mesmo estado físico.
+
+- Porque a equação (4.123) não tem solução para $n = 0$.
+
+  > A solução existe e é a gaussiana da Eq. (4.124).
+
+- Porque a gaussiana é normalizável.
+
+  > Ser normalizável não garante não degenerescência. O ponto é que há uma única solução independente.
+:::
+:::
+
+Vamos mostrar por indução que todos os estados são não degenerados. Para tal, provaremos que, se o nível $E_n = (n + 1/2)\hbar\omega$ é não degenerado, o nível $E_{n+1} = (n + 1 + 1/2)\hbar\omega$ também não é. Então vamos considerar que exista, a menos de um fator constante, um único vetor $\ket{\phi_n}$ que satisfaz:
+
+$$
+\hat N\ket{\phi_n} = n\ket{\phi_n} \tag{4.125}
+$$
+
+Considere um autovetor $\ket{\phi_{n+1}^i}$, onde $i$ é o índice de degerescência, correspondente ao autovalor $n + 1$:
+
+$$
+\hat N\ket{\phi_{n+1}^i} = (n + 1)\ket{\phi_{n+1}^i} \tag{4.126}
+$$
+
+Sabemos que o ket $\hat a\ket{\phi_{n+1}^i}$ é não nulo e que é um autovetor de $\hat N$ com autovalor $n$. Como este ket é não degenerado por hipótese, existe um número $c^i$ tal que:
+
+$$
+\hat a\ket{\phi_{n+1}^i} = c^i\ket{\phi_n} \tag{4.127}
+$$
+
+Aplicando $\hat a^\dagger$ em ambos os lados, vem:
+
+$$
+\hat a^\dagger\hat a\ket{\phi_{n+1}^i} = c^i\hat a^\dagger\ket{\phi_n} \tag{4.128}
+$$
+
+Usando as Eq. (4.101) e (4.126), vem:
+
+$$
+\ket{\phi_{n+1}^i} = \frac{c^i}{n + 1}\,\hat a^\dagger\ket{\phi_n} \tag{4.129}
+$$
+
+Como $\hat a^\dagger\ket{\phi_n}$ é um autovetor de $\hat N$ com autovalor $n + 1$, observa-se que todos os kets $\ket{\phi_{n+1}^i}$ associados com o autovalor $n + 1$ são proporcionais a $\hat a^\dagger\ket{\phi_n}$. Conclui-se que os autovalores $n + 1$ não são degenerados.
+
+Portanto, como o autovalor $n = 0$ é não degenerado, o autovalor $n = 1$ também não é, e assim sucessivamente. Todos os autovalores de $\hat N$ e, consequentemente, todos os autovalores de $\hat H$ são não degenerados.
+
+::: {.callout-tip title="Confira"}
+Dizer que o nível de energia $E_n$ é não degenerado significa que, para esse valor de energia, existe {{< qselect "um único vetor de estado, a menos de um fator constante|dois vetores de estado linearmente independentes|infinitos vetores de estado independentes|nenhum vetor de estado" >}}.
+:::
+
+#### Autoestados de $\hat H$ {.unnumbered}
+
+Como $\hat H$ é um observável, e portanto $\hat N$ também é, seus autovetores constituem uma base no espaço $\mathcal{E}_x$. Como os autovalores de $\hat H$ (ou $\hat N$) são não degenerados, cada operador independentemente constituiu um C.C.O.C em $\mathcal{E}_x$.
+
+O vetor $\ket{\phi_0} \in \mathcal{E}_x$, associado com $n = 0$, satisfaz a seguinte relação:
+
+$$
+\hat a\ket{\phi_0} = 0 \tag{4.130}
+$$
+
+Vamos considerar $\ket{\phi_0}$ normalizado. De acordo com o Lema III, o vetor $\ket{\phi_1}$, que corresponde a $n = 1$, é proporcional a $\hat a^\dagger\ket{\phi_0}$:
+
+$$
+\ket{\phi_1} = c_1\hat a^\dagger\ket{\phi_0} \tag{4.131}
+$$
+
+Determinaremos $c_1$ de forma que $\ket{\phi_1}$ esteja normalizado e escolheremos a fase de $\ket{\phi_1}$ (relativa a $\ket{\phi_0}$) de modo que $c_1$ seja real e positivo. O quadrado da norma de $\ket{\phi_1}$, de acordo com a Eq. (4.131) é igual a:
+
+$$
+\begin{aligned}
+\braket{\phi_1}{\phi_1} &= |c_1|^2\bra{\phi_0}\hat a\hat a^\dagger\ket{\phi_0}\\
+&= |c_1|^2\bra{\phi_0}(\hat a^\dagger\hat a + 1)\ket{\phi_0}
+\end{aligned}
+\tag{4.132}
+$$
+
+onde usamos a Eq. (4.100). Como $\ket{\phi_0}$ é normalizado com autovalor $n = 0$, temos:
+
+$$
+\braket{\phi_1}{\phi_1} = |c_1|^2 = 1 \tag{4.133}
+$$
+
+Com a convenção de fase, temos $c_1 = 1$ e, consequentemente:
+
+$$
+\ket{\phi_1} = \hat a^\dagger\ket{\phi_0} \tag{4.134}
+$$
+
+Similarmente, podemos obter $\ket{\phi_2}$ a partir de $\ket{\phi_1}$:
+
+$$
+\ket{\phi_2} = c_2\hat a^\dagger\ket{\phi_1} \tag{4.135}
+$$
+
+Determinaremos $c_2$ de forma que $\ket{\phi_2}$ esteja normalizado e escolheremos sua fase de tal modo que $c_2$ seja real e positivo:
+
+$$
+\begin{aligned}
+\braket{\phi_2}{\phi_2} &= |c_2|^2\bra{\phi_1}\hat a\hat a^\dagger\ket{\phi_1}\\
+&= |c_2|^2\bra{\phi_1}(\hat a^\dagger\hat a + 1)\ket{\phi_1}\\
+&= 2|c_2|^2 = 1
+\end{aligned}
+\tag{4.136}
+$$
+
+Portanto:
+
+$$
+\ket{\phi_2} = \frac{1}{\sqrt{2}}\,\hat a^\dagger\ket{\phi_1} = \frac{1}{\sqrt{2}}\,(\hat a^\dagger)^2\ket{\phi_0} \tag{4.137}
+$$
+
+usando a Eq. (4.134). Este procedimento pode ser generalizado. Se soubermos o vetor normalizado $\ket{\phi_{n-1}}$, podemos obter o vetor normalizado $\ket{\phi_n}$:
+
+$$
+\ket{\phi_n} = c_n\hat a^\dagger\ket{\phi_{n-1}} \tag{4.138}
+$$
+
+Como:
+
+$$
+\begin{aligned}
+\braket{\phi_n}{\phi_n} &= |c_n|^2\bra{\phi_{n-1}}\hat a\hat a^\dagger\ket{\phi_{n-1}}\\
+&= |c_n|^2\bra{\phi_{n-1}}(\hat a^\dagger\hat a + 1)\ket{\phi_{n-1}}\\
+&= n|c_n|^2 = 1
+\end{aligned}
+\tag{4.139}
+$$
+
+::: {.callout-tip title="Confira"}
+Seguindo o mesmo raciocínio das Eqs. (4.136) a (4.139), $\ket{\phi_3} = c_3\,\hat a^\dagger\ket{\phi_2}$ com $c_3 =$ {{< qinput "\frac{1}{\sqrt{3}}" latex=true tol=0.002 hints="Com n = 3 na Eq. (4.139): 3|c|² = 1. Escreva em LaTeX (\frac, \sqrt) ou como decimal." >}}.
+:::
+
+Escolhendo a mesma convenção de fase, encontramos:
+
+$$
+c_n = \frac{1}{\sqrt{n}} \tag{4.140}
+$$
+
+Podemos obter $\ket{\phi_n}$, a partir de $\ket{\phi_0}$, aplicando sucessivamente o operador $\hat a^\dagger$:
+
+$$
+\ket{\phi_n} = \frac{1}{\sqrt{n}}\,\hat a^\dagger\ket{\phi_{n-1}} = \frac{1}{\sqrt{n}}\,\frac{1}{\sqrt{n-1}}\,(\hat a^\dagger)^2\ket{\phi_{n-2}} = \ldots = \frac{1}{\sqrt{n}}\,\frac{1}{\sqrt{n-1}}\ldots\frac{1}{\sqrt{2}}\,(\hat a^\dagger)^n\ket{\phi_0} \tag{4.141}
+$$
+
+Resulta:
+
+$$
+\ket{\phi_n} = \frac{1}{\sqrt{n!}}\,(\hat a^\dagger)^n\ket{\phi_0} \tag{4.142}
+$$
+
+::: {.callout-tip title="Confira"}
+O estado $\ket{\phi_3}$ é $\kappa\,(\hat a^\dagger)^3\ket{\phi_0}$ com $\kappa =$ {{< qinput "\frac{1}{\sqrt{6}}" latex=true tol=0.002 hints="κ = 1/√(3!). Escreva em LaTeX (\frac, \sqrt) ou como decimal." >}}.
+:::
+
+#### Relações de ortonormalização e completeza {.unnumbered}
+
+Como $\hat H$ é hermitiano, os ket $\ket{\phi_n}$ correspondentes a autovalores $n$ diferentes são ortogonais. Como são normalizados, satisfazem a relação de ortonormalização:
+
+$$
+\braket{\phi_{n'}}{\phi_n} = \delta_{nn'} \tag{4.143}
+$$
+
+Além disto, como $\hat H$ é um observável, o conjunto de vetores $\ket{\phi_n}$ constitui uma base em $\mathcal{E}_x$:
+
+$$
+\sum_n \ket{\phi_n}\bra{\phi_n} = \mathbb{I} \tag{4.144}
+$$
+
+:::: {.exercicio}
+[Lista 5 · Exercício 6]{.lista} Mostre a partir da relação:
+$$
+\ket{\phi_n} = \frac{1}{\sqrt{n!}}\,(\hat a^\dagger)^n\ket{\phi_0}
+$$
+que os autoestados de energia $\ket{\phi_n}$ são ortonormais.
+
+**Confira** antes de abrir a solução. O comutador $[\hat a,(\hat a^\dagger)^2]$ vale {{< qselect "2\hat a^\dagger;; 2;; (\hat a^\dagger)^2;; 0" latex=true >}}. Movendo os $\hat a$ para a direita, $\hat a^3(\hat a^\dagger)^5\ket{\phi_0} = \kappa\,(\hat a^\dagger)^2\ket{\phi_0}$ com $\kappa =$ {{< qinput 60 hints="Cada a que atravessa (a†)^k deixa um fator k: 5 · 4 · 3." >}}
+
+::: {.qsolution}
+1. **Escreva o produto escalar.** O bra de $(\hat a^\dagger)^m\ket{\phi_0}$ é $\bra{\phi_0}\hat a^m$. Então, com $\ket{\phi_0}$ normalizado,
+   $$
+   \braket{\phi_m}{\phi_n} = \frac{1}{\sqrt{m!\,n!}}\,\bra{\phi_0}\hat a^m(\hat a^\dagger)^n\ket{\phi_0}
+   $$
+2. **O comutador útil.** De $[\hat a,\hat a^\dagger] = 1$, por indução, $[\hat a,(\hat a^\dagger)^k] = k(\hat a^\dagger)^{k-1}$. Para $k = 1$ é a própria relação. Se vale para $k$, separe $(\hat a^\dagger)^{k+1} = (\hat a^\dagger)^k\hat a^\dagger$ e use $[A,BC] = [A,B]C + B[A,C]$:
+   $$
+   \begin{aligned}
+   [\hat a,(\hat a^\dagger)^{k+1}] &= [\hat a,(\hat a^\dagger)^k]\,\hat a^\dagger + (\hat a^\dagger)^k[\hat a,\hat a^\dagger]\\
+   &= k(\hat a^\dagger)^{k-1}\hat a^\dagger + (\hat a^\dagger)^k\\
+   &= (k+1)(\hat a^\dagger)^k
+   \end{aligned}
+   $$
+3. **Um $\hat a$ atravessa os $\hat a^\dagger$.** Escreva $\hat a(\hat a^\dagger)^k = [\hat a,(\hat a^\dagger)^k] + (\hat a^\dagger)^k\hat a$ e use $\hat a\ket{\phi_0} = 0$, Eq. (4.130):
+   $$
+   \begin{aligned}
+   \hat a(\hat a^\dagger)^k\ket{\phi_0} &= [\hat a,(\hat a^\dagger)^k]\ket{\phi_0} + (\hat a^\dagger)^k\hat a\ket{\phi_0}\\
+   &= k(\hat a^\dagger)^{k-1}\ket{\phi_0} + 0\\
+   &= k(\hat a^\dagger)^{k-1}\ket{\phi_0}
+   \end{aligned}
+   $$
+4. **Caso $m \le n$.** Aplique o passo 3 $m$ vezes, cada vez com um expoente uma unidade menor:
+   $$
+   \begin{aligned}
+   \hat a^m(\hat a^\dagger)^n\ket{\phi_0} &= \hat a^{m-1}\,n\,(\hat a^\dagger)^{n-1}\ket{\phi_0}\\
+   &= \hat a^{m-2}\,n(n-1)\,(\hat a^\dagger)^{n-2}\ket{\phi_0}\\
+   &= \ldots\\
+   &= n(n-1)\cdots(n-m+1)\,(\hat a^\dagger)^{n-m}\ket{\phi_0}
+   \end{aligned}
+   $$
+5. **Normalização ($m = n$).** O produto vira $n!$ e sobra $(\hat a^\dagger)^0 = 1$:
+   $$
+   \begin{aligned}
+   \braket{\phi_n}{\phi_n} &= \frac{1}{n!}\,\bra{\phi_0}\hat a^n(\hat a^\dagger)^n\ket{\phi_0}\\
+   &= \frac{n!}{n!}\braket{\phi_0}{\phi_0}\\
+   &= 1
+   \end{aligned}
+   $$
+6. **Ortogonalidade ($m < n$).** Sobra uma potência positiva de $\hat a^\dagger$ agindo no ket. O bra $\bra{\phi_0}\hat a^\dagger$ é o adjunto de $\hat a\ket{\phi_0} = 0$, logo é nulo, e cada fator $\hat a^\dagger$ pode ser empurrado para a esquerda até dar zero:
+   $$
+   \begin{aligned}
+   \braket{\phi_m}{\phi_n} &= \frac{n(n-1)\cdots(n-m+1)}{\sqrt{m!\,n!}}\,\bra{\phi_0}(\hat a^\dagger)^{n-m}\ket{\phi_0}\\
+   &= 0
+   \end{aligned}
+   $$
+7. **Caso $m > n$.** Aplicando o passo 3 $n$ vezes, sobra $\hat a^{m-n}\ket{\phi_0}$ com $m - n \ge 1$, que é nulo por (4.130):
+   $$
+   \hat a^m(\hat a^\dagger)^n\ket{\phi_0} = n!\,\hat a^{m-n}\ket{\phi_0} = 0
+   $$
+   Portanto $\braket{\phi_m}{\phi_n} = 0$ também aqui. Juntando os casos, $\braket{\phi_m}{\phi_n} = \delta_{mn}$. $\blacksquare$
+:::
+::::
+
+#### Ação dos operadores {.unnumbered}
+
+Os observáveis $\hat X$ e $\hat P$ são combinações lineares dos operadores $\hat a$ e $\hat a^\dagger$ e consequentemente todas as grandezas físicas podem ser expressas em termos de $\hat a$ e $\hat a^\dagger$. A ação dos operadores $\hat a$ e $\hat a^\dagger$ nos vetores $\ket{\phi_n}$ é direta, por isto, na maioria dos casos é conveniente utilizar a representação $\{\ket{\phi_n}\}$ para calcular os elementos de matriz e os valores médios dos vários observáveis.
+
+A ação dos operadores $\hat a$ e $\hat a^\dagger$ nos vetores da base $\{\ket{\phi_n}\}$ é dada por:
+
+$$
+\hat a^\dagger\ket{\phi_n} = \sqrt{n+1}\,\ket{\phi_{n+1}} \tag{4.145}
+$$
+
+$$
+\hat a\ket{\phi_n} = \sqrt{n}\,\ket{\phi_{n-1}} \tag{4.146}
+$$
+
+::: {.callout-tip title="Confira"}
+Pela Eq. (4.145), $\hat a^\dagger\ket{\phi_3} =$ {{< qselect "2\ket{\phi_4};; \sqrt{3}\ket{\phi_4};; \sqrt{3}\ket{\phi_2};; 4\ket{\phi_4}" latex=true >}} e, pela Eq. (4.146), $\hat a\ket{\phi_3} =$ {{< qselect "\sqrt{3}\ket{\phi_2};; 2\ket{\phi_2};; \sqrt{2}\ket{\phi_2};; 3\ket{\phi_2}" latex=true >}}. Aplicando primeiro $\hat a$ e depois $\hat a^\dagger$ a $\ket{\phi_3}$, obtém-se $\kappa\ket{\phi_3}$ com $\kappa =$ {{< qinput 3 hints="Desça com raiz de 3 e suba de volta com raiz de 3: o produto é o autovalor de N." >}}.
+:::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 7]{.lista} Mostre que:
+$$
+\hat a\ket{\phi_n} = \sqrt{n}\,\ket{\phi_{n-1}}
+$$
+
+**Confira** antes da solução: usando $\hat a\hat a^\dagger = \hat N + 1$, o vetor $\hat a\hat a^\dagger\ket{\phi_{n-1}}$ vale {{< qselect "n\ket{\phi_{n-1}};; (n-1)\ket{\phi_{n-1}};; (n+1)\ket{\phi_{n-1}};; \sqrt{n}\ket{\phi_n}" latex=true >}}
+
+::: {.qsolution}
+1. **Escreva $\ket{\phi_n}$ a partir do degrau de baixo.** Por (4.138) e (4.140), para $n \ge 1$,
+   $$
+   \ket{\phi_n} = \frac{1}{\sqrt{n}}\,\hat a^\dagger\ket{\phi_{n-1}}
+   $$
+2. **Aplique $\hat a$ e troque a ordem.** Use $\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1 = \hat N + 1$ (Eqs. 4.100 e 4.101) e o autovalor $n - 1$ de $\ket{\phi_{n-1}}$:
+   $$
+   \begin{aligned}
+   \hat a\ket{\phi_n} &= \frac{1}{\sqrt{n}}\,\hat a\hat a^\dagger\ket{\phi_{n-1}}\\
+   &= \frac{1}{\sqrt{n}}\,(\hat N + 1)\ket{\phi_{n-1}}\\
+   &= \frac{1}{\sqrt{n}}\,\big[(n-1) + 1\big]\ket{\phi_{n-1}}\\
+   &= \frac{n}{\sqrt{n}}\,\ket{\phi_{n-1}}\\
+   &= \sqrt{n}\,\ket{\phi_{n-1}}
+   \end{aligned}
+   $$
+3. **O caso $n = 0$.** A fórmula dá $\sqrt{0} = 0$, que é a Eq. (4.130): $\hat a\ket{\phi_0} = 0$. $\blacksquare$
+:::
+::::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 8]{.lista} Escreva explicitamente as matrizes que representam os operadores $\hat X$ e $\hat P$ na base $\{\ket{\phi_n}\}$ do autovetores do operador de energia do oscilador harmônico.
+
+**Confira** (linhas e colunas contadas a partir de zero):
+
+- $\bra{\phi_1}\hat X\ket{\phi_2} = \sqrt{\dfrac{\hbar}{2m\omega}}\;\kappa$ com $\kappa =$ {{< qinput "\sqrt{2}" latex=true tol=0.002 hints="Use X = √(ħ/2mω)(a + a†) e a|φ2> = √2 |φ1>." >}}
+- $\bra{\phi_0}\hat P\ket{\phi_1} =$ {{< qselect "-i\sqrt{\frac{m\hbar\omega}{2}};; i\sqrt{\frac{m\hbar\omega}{2}};; \sqrt{\frac{m\hbar\omega}{2}};; 0" latex=true >}}
+- A matriz de $\hat X$ é {{< qselect "real e simétrica|real e antissimétrica|imaginária e simétrica|diagonal" >}}, e a de $\hat P$ é {{< qselect "imaginária e antissimétrica|real e simétrica|imaginária e simétrica|diagonal" >}}.
+
+::: {.qsolution}
+1. **Use $\hat X$ e $\hat P$ em função de $\hat a$ e $\hat a^\dagger$** (resultado do Exercício 2 desta lista):
+   $$
+   \begin{aligned}
+   \hat X &= \sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger + \hat a)\\
+   \hat P &= i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a)
+   \end{aligned}
+   $$
+2. **Elementos de matriz de $\hat a$ e $\hat a^\dagger$.** Das Eqs. (4.145) e (4.146) e da ortonormalidade (4.143), com linha $n'$ e coluna $n$:
+   $$
+   \begin{aligned}
+   \bra{\phi_{n'}}\hat a\ket{\phi_n} &= \sqrt{n}\,\braket{\phi_{n'}}{\phi_{n-1}} = \sqrt{n}\,\delta_{n',n-1}\\
+   \bra{\phi_{n'}}\hat a^\dagger\ket{\phi_n} &= \sqrt{n+1}\,\braket{\phi_{n'}}{\phi_{n+1}} = \sqrt{n+1}\,\delta_{n',n+1}
+   \end{aligned}
+   $$
+   Logo $\hat a$ só tem elementos na diagonal logo acima da principal ($n' = n-1$) e $\hat a^\dagger$ na diagonal logo abaixo ($n' = n+1$).
+3. **Matrizes de $\hat a$ e $\hat a^\dagger$.** Numerando linhas e colunas a partir de zero:
+   $$
+   \hat a := \begin{pmatrix}
+   0 & \sqrt{1} & 0 & 0 & \cdots\\
+   0 & 0 & \sqrt{2} & 0 & \cdots\\
+   0 & 0 & 0 & \sqrt{3} & \cdots\\
+   \vdots & \vdots & \vdots & \vdots & \ddots
+   \end{pmatrix},
+   \qquad
+   \hat a^\dagger := \begin{pmatrix}
+   0 & 0 & 0 & \cdots\\
+   \sqrt{1} & 0 & 0 & \cdots\\
+   0 & \sqrt{2} & 0 & \cdots\\
+   0 & 0 & \sqrt{3} & \cdots\\
+   \vdots & \vdots & \vdots & \ddots
+   \end{pmatrix}
+   $$
+4. **Some para obter $\hat X$.** Como $\hat X = \sqrt{\frac{\hbar}{2m\omega}}(\hat a^\dagger + \hat a)$, os dois conjuntos de $\sqrt{1},\sqrt{2},\sqrt{3},\ldots$ ficam acima e abaixo da diagonal:
+   $$
+   \hat X := \sqrt{\frac{\hbar}{2m\omega}}\begin{pmatrix}
+   0 & \sqrt{1} & 0 & 0 & \cdots\\
+   \sqrt{1} & 0 & \sqrt{2} & 0 & \cdots\\
+   0 & \sqrt{2} & 0 & \sqrt{3} & \cdots\\
+   0 & 0 & \sqrt{3} & 0 & \cdots\\
+   \vdots & \vdots & \vdots & \vdots & \ddots
+   \end{pmatrix}
+   $$
+5. **Subtraia para obter $\hat P$.** Em $\hat P = i\sqrt{\frac{m\hbar\omega}{2}}(\hat a^\dagger - \hat a)$, a diagonal de baixo (de $\hat a^\dagger$) entra com $+$ e a de cima (de $\hat a$) com $-$:
+   $$
+   \hat P := i\sqrt{\frac{m\hbar\omega}{2}}\begin{pmatrix}
+   0 & -\sqrt{1} & 0 & 0 & \cdots\\
+   \sqrt{1} & 0 & -\sqrt{2} & 0 & \cdots\\
+   0 & \sqrt{2} & 0 & -\sqrt{3} & \cdots\\
+   0 & 0 & \sqrt{3} & 0 & \cdots\\
+   \vdots & \vdots & \vdots & \vdots & \ddots
+   \end{pmatrix}
+   $$
+6. **Confira a hermiticidade.** A matriz de $\hat X$ é real e simétrica. Em $\hat P$, a matriz $M$ entre parênteses é real e antissimétrica, $M^T = -M$; com o $i$ na frente:
+   $$
+   \begin{aligned}
+   (iM)^\dagger &= -i\,M^T\\
+   &= -i(-M)\\
+   &= iM
+   \end{aligned}
+   $$
+   As duas matrizes são hermitianas, como devem ser, e coincidem com as respostas da lista. $\blacksquare$
+:::
+::::

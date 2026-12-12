@@ -1,0 +1,11 @@
+{{< include _macros.qmd >}}
+
+# A equação de Schrödinger {#sec-cap4}
+
+{{< include secoes/s07_cap4a.qmd >}}
+
+{{< include secoes/s08_cap4b.qmd >}}
+
+{{< include secoes/s09_cap4c.qmd >}}
+
+{{< include secoes/s10_cap4d.qmd >}}

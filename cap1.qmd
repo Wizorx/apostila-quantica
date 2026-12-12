@@ -1,0 +1,5 @@
+{{< include _macros.qmd >}}
+
+# Conceitos Fundamentais {#sec-cap1}
+
+{{< include secoes/s01_cap1.qmd >}}

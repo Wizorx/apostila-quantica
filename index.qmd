@@ -1,0 +1,5 @@
+{{< include _macros.qmd >}}
+
+# Apresentação {.unnumbered}
+
+{{< include secoes/s00_front.qmd >}}

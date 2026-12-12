@@ -1,0 +1,62 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Red Hat Text", system-ui, sans-serif;
+$headings-font-family: "Red Hat Display", system-ui, sans-serif;
+$headings-font-weight: 700;
+$primary: #0b1f4b;
+$link-color: #c2104f;
+$body-color: #1b2233;
+$font-size-root: 17px;
+$code-color: #0b1f4b;
+
+/*-- scss:rules --*/
+h1.title, .chapter-title { letter-spacing: -0.01em; }
+.aposref { display:block; text-align:right; font-size:0.72rem; color:#6b7385; margin:-0.9em 0 0.6em; }
+.aposref::before { content:"↔ "; }
+.callout { border-radius: 6px; }
+.passo { border-left: 3px solid #0b1f4b; padding: 0.2em 0 0.2em 1em; margin: 1em 0; background: rgba(11,31,75,0.035); }
+.passo > p:first-child { font-weight: 600; color:#0b1f4b; margin-bottom:0.3em; }
+.escada { font-size: 0.8rem; text-transform: none; color:#c2104f; font-weight:600; margin-bottom:-0.4em; }
+.widget { border:1px solid #d6dbe6; border-radius:8px; padding:14px 16px 10px; margin:1.4em 0; background:#fbfcfe; }
+.widget .ctl { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; font-size:0.92rem; margin-bottom:8px; }
+.widget label { display:flex; align-items:center; gap:8px; }
+.widget input[type=range] { width:150px; accent-color:#c2104f; }
+.widget button { border:1px solid #0b1f4b; background:#fff; color:#0b1f4b; border-radius:5px; padding:4px 12px; min-height:34px; cursor:pointer; }
+.widget button:focus-visible, .widget input:focus-visible { outline:2px solid #c2104f; outline-offset:2px; }
+.widget .out { font-size:0.9rem; color:#33405c; margin-top:6px; }
+.widget svg { width:100%; height:auto; display:block; }
+.widget .val { font-variant-numeric: tabular-nums; min-width:2.6em; display:inline-block; font-weight:600; color:#c2104f; }
+@media (prefers-reduced-motion: reduce) { * { animation:none!important; transition:none!important; } }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; min-width: 0 !important; padding: 2px 0; }
+.tabela-rolavel { overflow-x: auto; }
+
+/* exercícios das listas e elementos do shortiquiz */
+.exercicio { border:1px solid #e3c7d3; border-left:4px solid #c2104f; border-radius:6px; padding:0.7em 1em 0.4em; margin:1.4em 0; background:#fdf7fa; }
+.exercicio > p:first-child { margin-top:0.2em; }
+.exercicio .lista { display:inline-block; font-size:0.78rem; font-weight:700; letter-spacing:0.03em; text-transform:uppercase; color:#fff; background:#c2104f; border-radius:4px; padding:0.05em 0.5em; margin-right:0.4em; }
+.exemplo-paginas { margin:1.4em 0; }
+.pbp h6 { font-size:1rem; color:#0b1f4b; text-transform:none; }
+.qselect__select { max-width:100%; }
+
+/* diagrams drawn as PNG keep their aspect ratio on narrow screens */
+img.figure-img[src*="mermaid-figure"] { height:auto !important; }
+
+/* KaTeX places \tag numbers at the right edge of a full-width box. In a
+   hover preview (only as wide as the formula) and in an equation too wide for
+   formula + number, the number would land on top of the formula: there, put
+   the number right after the formula. */
+.tippy-content .katex-display > .katex > .katex-html > .katex-tag,
+.tippy-content .katex-display > .katex > .katex-html > .tag,
+.katex-display.katex-wide > .katex > .katex-html > .katex-tag,
+.katex-display.katex-wide > .katex > .katex-html > .tag { position:static; margin-left:1.5em; }
+
+/* Long display equations scroll sideways inside the text column instead of
+   running past the margin (and widening the whole page). The padding keeps
+   tall limits and subscripts from being clipped by the scroll box. Equations
+   whose number doesn't fit beside them get .katex-wide from _katex-fast.html. */
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:0.4em 0 0.5em; }
+
+/* Wide tables and wide inline formulas scroll inside the text column
+   (the wrappers and classes come from _overflow.html). */
+.table-scroll { overflow-x:auto; margin-bottom:1rem; }
+.table-scroll > table { margin-bottom:0; }
+.katex.katex-inline-wide { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; padding:0.2em 0; }

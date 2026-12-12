@@ -1,0 +1,9 @@
+{{< include _macros.qmd >}}
+
+# Formalismo Matemático {#sec-cap2}
+
+{{< include secoes/s02_cap2a.qmd >}}
+
+{{< include secoes/s03_cap2b.qmd >}}
+
+{{< include secoes/s04_cap2c.qmd >}}

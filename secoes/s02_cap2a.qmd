@@ -1,0 +1,1634 @@
+## Introdução
+
+O objetivo deste capítulo é dar uma visão geral do formalismo matemático básico utilizado na mecânica quântica. Trataremos inicialmente de sistemas de variáveis discretas, como por exemplo a polarização, recorrendo sempre que possível aos conceitos apresentados na Seção 1.5 para ilustrar fisicamente a utilização do formalismo. A seguir passaremos, sob a forma de generalização dos conceitos apresentados, para a descrição de sistemas de variáveis contínuas, como posição e momento.
+
+## Espaço de estados. Notação de Dirac
+
+No formalismo de Dirac o estado quântico de um sistema será caracterizado em qualquer instante por um *vetor de estado*, pertencendo a um espaço abstrato $\mathcal{E}$ denominado *espaço de estados* do sistema[^s02-1].
+
+[^s02-1]: $\mathcal{E}$ é um subespaço do espaço de Hilbert, que será discutido posteriormente.
+
+![Figura 2.1: Paul Dirac, Inglaterra, 1902 -1984.](figuras/f2-1.png){width=22%}
+
+### Vetores “ket”e “bra”
+
+#### Elementos de $\mathcal{E}$: kets {.unnumbered}
+
+Qualquer elemento ou vetor do espaço $\mathcal{E}$ é denominado *vetor ket*, ou simplesmente, *ket* e é representado pelo símbolo $|\ \rangle$, dentro do qual é introduzido um sinal que permite distingui-lo univocamente.
+
+Por exemplo, no caso de um fóton podemos representar os estados de polarização horizontal e vertical por $\ket{H}$ e $\ket{V}$, respectivamente.
+
+\- Produto escalar
+
+Com um par de kets $\ket{\phi}$ e $\ket{\psi}$, nesta ordem, podemos associar um número complexo, que é o *produto escalar*, representado por $\left(\ket{\phi},\ket{\psi}\right)$.
+
+O produto escalar satisfaz às seguintes propriedades:
+
+$$
+\left(\ket{\phi},\ket{\psi}\right) = \left(\ket{\psi},\ket{\phi}\right)^*
+\tag{2.1}
+$$
+
+$$
+\left(\ket{\phi},\lambda_1\ket{\psi_1}+\lambda_2\ket{\psi_2}\right) = \lambda_1\left(\ket{\phi},\ket{\psi_1}\right)+\lambda_2\left(\ket{\phi},\ket{\psi_2}\right)
+\tag{2.2}
+$$
+
+$$
+\left(\lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2},\ket{\psi}\right) = \lambda_1^*\left(\ket{\phi_1},\ket{\psi}\right)+\lambda_2^*\left(\ket{\phi_2},\ket{\psi}\right)
+\tag{2.3}
+$$
+
+O produto escalar é *linear* com respeito ao segundo argumento do par e *antilinear* com respeito ao primeiro.
+
+::: {.callout-tip title="Confira"}
+Pela antilinearidade em relação ao primeiro argumento, $\left(\lambda\ket{\phi},\ket{\psi}\right) =$ {{< qselect "\lambda^*\left(\ket{\phi},\ket{\psi}\right);; \lambda\left(\ket{\phi},\ket{\psi}\right);; \left(\ket{\phi},\ket{\psi}\right);; \frac{1}{\lambda}\left(\ket{\phi},\ket{\psi}\right)" latex=true >}}.
+:::
+
+Se $\left(\ket{\phi},\ket{\psi}\right)=0$, $\ket{\phi}$ e $\ket{\psi}$ são *ortogonais*.
+
+$\left(\ket{\phi},\ket{\phi}\right)$ é um número *positivo, real* e igual a zero *se e somente se* $\ket{\phi}\equiv 0$.
+
+$\sqrt{\left(\ket{\phi},\ket{\phi}\right)}$ é denominada *norma* de $\ket{\phi}$.
+
+::: {.callout-tip title="Confira"}
+Como $\left(\ket{\phi},\ket{\phi}\right)$ é um número positivo (ou nulo, se o ket é nulo), a norma de um ket é {{< qselect "um número real não negativo|um número complexo qualquer|um ket|um operador" >}}.
+:::
+
+Finalmente,
+
+$$
+\left|\left(\ket{\phi},\ket{\psi}\right)\right|^2 \le \left(\ket{\phi},\ket{\phi}\right)\left(\ket{\psi},\ket{\psi}\right),
+\tag{2.4}
+$$
+
+denominada *desigualdade de Schwarz*. O sinal de igual é válido apenas se $\ket{\phi}$ e $\ket{\psi}$ forem proporcionais.
+
+#### Elementos do espaço dual $\mathcal{E}^*$ de $\mathcal{E}$: bras {.unnumbered}
+
+Inicialmente vamos estabelecer a definição de um *funcional linear* atuando sobre kets $\ket{\psi}$ de $\mathcal{E}$. Um funcional linear $\chi$ é uma operação linear que associa um número complexo com cada ket $\ket{\psi}$:
+
+$$
+\begin{gathered}
+\chi(\ket{\psi}) \;\to\; \text{número complexo}\\
+\chi(\lambda_1\ket{\psi_1}+\lambda_2\ket{\psi_2}) = \lambda_1\chi(\ket{\psi_1})+\lambda_2\chi(\ket{\psi_2})
+\end{gathered}
+\tag{2.5}
+$$
+
+O conjunto de funcionais lineares definido sobre kets $\ket{\psi}\in\mathcal{E}$ constitui um espaço vetorial, denominado *espaço dual* de $\mathcal{E}$, simbolizado por $\mathcal{E}^*$.
+
+Qualquer elemento ou vetor do espaço $\mathcal{E}^*$ é denominado *vetor bra*, ou simplesmente, *bra* e é representado pelo símbolo $\langle\ |$. Por exemplo, o bra $\bra{\chi}$ designa o funcional linear $\chi$ e usaremos a notação $\braket{\chi}{\psi}$ para denotar o *número* obtido pela atuação do funcional linear $\bra{\chi}\in\mathcal{E}^*$ atuando no ket $\ket{\psi}\in\mathcal{E}$:
+
+$$
+\chi(\ket{\psi}) = \braket{\chi}{\psi}
+\tag{2.6}
+$$
+
+A origem da terminologia bra e ket é a palavra inglesa “bracket”.
+
+::: {.callout-tip title="Confira"}
+O símbolo $\braket{\chi}{\psi}$ representa {{< qselect "um número complexo|um ket|um bra|um operador linear" >}}, obtido pela atuação do bra $\bra{\chi}$ no ket $\ket{\psi}$.
+:::
+
+#### Correspondência entre kets e bras {.unnumbered}
+
+A existência do produto escalar em $\mathcal{E}$ permite associar, a cada ket $\ket{\phi}$ em $\mathcal{E}$, um bra em $\mathcal{E}^*$ que será denotado por $\bra{\phi}$. O funcional linear $\bra{\phi}$ é definido pela relação:
+
+$$
+\braket{\phi}{\psi} = \left(\ket{\phi},\ket{\psi}\right)
+\tag{2.7}
+$$
+
+Vimos que no espaço $\mathcal{E}$, o produto escalar é antilinear com respeito ao primeiro vetor. Na notação da Eq. (2.7) isto pode ser expresso como:
+
+$$
+\begin{aligned}
+\left(\lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2},\ket{\psi}\right) &= \lambda_1^*\left(\ket{\phi_1},\ket{\psi}\right)+\lambda_2^*\left(\ket{\phi_2},\ket{\psi}\right)\\
+&= \lambda_1^*\braket{\phi_1}{\psi}+\lambda_2^*\braket{\phi_2}{\psi}\\
+&= \left(\lambda_1^*\bra{\phi_1}+\lambda_2^*\bra{\phi_2}\right)\ket{\psi}
+\end{aligned}
+\tag{2.8}
+$$
+
+Nota-se a partir da Eq.(2.8) que o bra associado com o ket $\lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2}$ é $\lambda_1^*\bra{\phi_1}+\lambda_2^*\bra{\phi_2}$:
+
+$$
+\lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2} \Leftrightarrow \lambda_1^*\bra{\phi_1}+\lambda_2^*\bra{\phi_2}
+\tag{2.9}
+$$
+
+::: {.callout-tip title="Confira"}
+O bra associado ao ket $3i\ket{\phi}$ é {{< qselect "-3i\bra{\phi};; 3i\bra{\phi};; -3\bra{\phi};; 3\bra{\phi}" latex=true >}}.
+:::
+
+Com efeito, temos duas notações para o produto escalar de $\ket{\phi}$ e $\ket{\psi}$: $\left(\ket{\phi},\ket{\psi}\right)$ ou $\braket{\phi}{\psi}$. A partir de agora adotaremos apenas a notação de Dirac: $\braket{\phi}{\psi}$.
+
+Embora para cada ket possamos associar um bra, a recíproca nem sempre é verdadeira.
+
+:::: {.exercicio}
+[Lista 1 · Exercício 1]{.lista} Demonstre a desigualdade de Schwarz:
+$$
+|\braket{\phi}{\psi}|^2 \le \braket{\phi}{\phi}\braket{\psi}{\psi}.
+$$
+
+A ideia é olhar para o ket $\ket{\chi} = \ket{\phi} - \lambda\ket{\psi}$, cuja norma ao quadrado nunca é negativa, e escolher bem o número $\lambda$.
+
+{{< qselect "proporcionais|ortogonais|normalizados|iguais" >}} é a condição para que valha o sinal de igualdade na desigualdade de Schwarz (os kets $\ket{\phi}$ e $\ket{\psi}$ são ...).
+
+::: {.qsolution}
+1. **Caso trivial.** Se $\ket{\psi}=0$, os dois lados da desigualdade são nulos e vale a igualdade. Daqui em diante suponha $\ket{\psi}\neq 0$, de modo que $\braket{\psi}{\psi}>0$.
+2. **Construa um ket auxiliar.** Para um número complexo $\lambda$ qualquer, defina $\ket{\chi}=\ket{\phi}-\lambda\ket{\psi}$. O bra associado é $\bra{\chi}=\bra{\phi}-\lambda^*\bra{\psi}$, por (2.9). Como a norma é não negativa:
+   $$
+   \begin{aligned}
+   0 \le \braket{\chi}{\chi} &= \left(\bra{\phi}-\lambda^*\bra{\psi}\right)\left(\ket{\phi}-\lambda\ket{\psi}\right)\\
+   &= \braket{\phi}{\phi} - \lambda\braket{\phi}{\psi} - \lambda^*\braket{\psi}{\phi} + |\lambda|^2\braket{\psi}{\psi}
+   \end{aligned}
+   $$
+3. **Escolha $\lambda$.** Tome $\lambda=\dfrac{\braket{\psi}{\phi}}{\braket{\psi}{\psi}}$, de modo que $\lambda^*=\dfrac{\braket{\phi}{\psi}}{\braket{\psi}{\psi}}$ (por (2.1)). Cada termo fica:
+   $$
+   \begin{aligned}
+   \lambda\braket{\phi}{\psi} &= \frac{\braket{\psi}{\phi}\braket{\phi}{\psi}}{\braket{\psi}{\psi}} = \frac{|\braket{\phi}{\psi}|^2}{\braket{\psi}{\psi}}\\
+   \lambda^*\braket{\psi}{\phi} &= \frac{\braket{\phi}{\psi}\braket{\psi}{\phi}}{\braket{\psi}{\psi}} = \frac{|\braket{\phi}{\psi}|^2}{\braket{\psi}{\psi}}\\
+   |\lambda|^2\braket{\psi}{\psi} &= \frac{|\braket{\psi}{\phi}|^2}{\braket{\psi}{\psi}^2}\,\braket{\psi}{\psi} = \frac{|\braket{\phi}{\psi}|^2}{\braket{\psi}{\psi}}
+   \end{aligned}
+   $$
+4. **Substitua e conclua.** Os dois últimos termos se cancelam com um dos termos negativos:
+   $$
+   0 \le \braket{\phi}{\phi} - \frac{|\braket{\phi}{\psi}|^2}{\braket{\psi}{\psi}} - \frac{|\braket{\phi}{\psi}|^2}{\braket{\psi}{\psi}} + \frac{|\braket{\phi}{\psi}|^2}{\braket{\psi}{\psi}} = \braket{\phi}{\phi} - \frac{|\braket{\phi}{\psi}|^2}{\braket{\psi}{\psi}}
+   $$
+   Multiplicando por $\braket{\psi}{\psi}>0$, o sentido da desigualdade se mantém:
+   $$
+   |\braket{\phi}{\psi}|^2 \le \braket{\phi}{\phi}\braket{\psi}{\psi}.
+   $$
+5. **Quando vale a igualdade.** Ela vale exatamente quando $\braket{\chi}{\chi}=0$, isto é, $\ket{\chi}=0$ e $\ket{\phi}=\lambda\ket{\psi}$: os kets são proporcionais. $\blacksquare$
+:::
+::::
+
+### Operadores lineares
+
+#### Definições {.unnumbered}
+
+Um *operador linear* $\hat{O}$ associa a cada ket $\ket{\psi}\in\mathcal{E}$ outro ket $\ket{\psi'}\in\mathcal{E}$, sendo a correspondência linear:
+
+$$
+\ket{\psi'} = \hat{O}\ket{\psi}
+\tag{2.10}
+$$
+
+$$
+\hat{O}\left(\lambda_1\ket{\psi_1}+\lambda_2\ket{\psi_2}\right) = \lambda_1\hat{O}\ket{\psi_1}+\lambda_2\hat{O}\ket{\psi_2}
+\tag{2.11}
+$$
+
+::: {.callout-tip title="Confira"}
+Seja $\hat{O}$ um operador linear tal que $\hat{O}\ket{H}=\ket{V}$ e $\hat{O}\ket{V}=\ket{H}$. Então $\hat{O}\left(3\ket{H}-\ket{V}\right) =$ {{< qselect "3\ket{V}-\ket{H};; 3\ket{H}-\ket{V};; \ket{V}-3\ket{H};; 3\ket{V}+\ket{H}" latex=true >}}.
+:::
+
+Um exemplo de operador linear no contexto de polarização é a placa de meia onda (HWP, da sigla em inglês de Half Wave Plate). A placa possui um eixo ótico e tem por efeito girar a polarização incidente em torno desse eixo por um ângulo $\pi$, como mostra a Fig. 2.2.2:
+
+![Figura 2.2: Placa de meia onda.](figuras/f2-2.png){width=55%}
+
+Resulta que a polarização inicial gira *no plano da placa* de um ângulo de $2\theta$, onde $\theta$ é o ângulo formado pela polarização incidente e o eixo da placa. Na Fig. 2.2.2, sendo a polarização incidente representada pelo ket $\ket{H}$, a polarização após a passagem pela placa será:
+
+$$
+\hat{P}\ket{H} = \cos 2\theta\,\ket{H} + \sin 2\theta\,\ket{V},
+\tag{2.12}
+$$
+
+onde $\hat{P}$ é o operador que descreve a ação da placa de onda.
+
+::: {.callout-tip title="Confira"}
+Se o eixo ótico da placa faz um ângulo $\theta=45^\circ$ com a polarização incidente $\ket{H}$, a polarização transmitida é {{< qselect "\ket{V};; \ket{H};; \frac{\ket{H}+\ket{V}}{\sqrt2};; \frac{\ket{H}-\ket{V}}{\sqrt2}" latex=true >}}.
+
+Se $\theta=15^\circ$, a polarização gira (em graus) de {{< qinput 30 tol=0.01 hints="A rotação é de 2θ." size=3 >}}.
+:::
+
+O produto de dois operadores lineares $\hat{A}$ e $\hat{B}$, denotado por $\hat{A}\hat{B}$, é definido da seguinte maneira:
+
+$$
+(\hat{A}\hat{B})\ket{\psi} = \hat{A}(\hat{B}\ket{\psi})
+\tag{2.13}
+$$
+
+$\hat{B}$ atua primeiro em $\ket{\psi}$ resultando no ket $\hat{B}\ket{\psi}$, $\hat{A}$ então atua no ket $\hat{B}\ket{\psi}$.
+
+Em geral, $\hat{A}\hat{B}\neq\hat{B}\hat{A}$.
+
+::: {.callout-tip title="Confira"}
+No produto $\hat{A}\hat{B}\ket{\psi}$, o primeiro operador a atuar sobre o ket $\ket{\psi}$ é {{< qselect "\hat{B};; \hat{A};; \hat{A}\hat{B}" latex=true >}}.
+:::
+
+Exemplos:
+
+Operadores de deslocamento
+
+![](figuras/f2-desl.png){width=85% fig-alt="Dois deslocamentos de uma placa, Dy seguido de Dx e Dx seguido de Dy, levam à mesma posição final."}
+
+Operadores de rotação finita em torno de eixos perpendiculares
+
+![](figuras/f2-rot.png){width=70% fig-alt="Rotações finitas de pi/2 em torno dos eixos z e x, aplicadas em ordens diferentes, levam a orientações finais diferentes da placa."}
+
+(Figura retirada do livro “Modern Quantum Mechanics - Sakurai”)
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Olhando as duas figuras acima, qual afirmação é correta?
+
+- Os deslocamentos $D_x$ e $D_y$ comutam, mas as rotações $R_z(\pi/2)$ e $R_x(\pi/2)$ não.
+
+  > Certo: nos deslocamentos a placa termina no mesmo lugar nas duas ordens; nas rotações, a orientação final depende da ordem.
+
+- As rotações $R_z(\pi/2)$ e $R_x(\pi/2)$ comutam, mas os deslocamentos $D_x$ e $D_y$ não.
+
+  > Ao contrário: na figura das rotações as orientações finais são diferentes.
+
+- Tanto os deslocamentos quanto as rotações comutam.
+
+  > As rotações em torno de eixos perpendiculares não comutam.
+
+- Nem os deslocamentos nem as rotações comutam.
+
+  > Os deslocamentos terminam na mesma posição, qualquer que seja a ordem.
+:::
+:::
+
+O *comutador* $\left[\hat{A},\hat{B}\right]$ de $\hat{A}$ e $\hat{B}$ é definido como:
+
+$$
+\left[\hat{A},\hat{B}\right] = \hat{A}\hat{B}-\hat{B}\hat{A}
+\tag{2.14}
+$$
+
+Denominamos *elemento de matriz* de $\hat{O}$ entre os kets $\ket{\phi}$ e $\ket{\psi}$, o produto escalar:
+
+$$
+\bra{\phi}\left(\hat{O}\ket{\psi}\right)
+\tag{2.15}
+$$
+
+que é *um número* que depende linearmente de $\ket{\psi}$ e antilinearmente de $\ket{\phi}$.
+
+#### Ordenação na notação de Dirac {.unnumbered}
+
+Se escrevemos $\bra{\phi}$ e $\ket{\psi}$ na ordem:
+
+$$
+\ket{\psi}\bra{\phi}
+\tag{2.16}
+$$
+
+teremos um operador. De fato, se escolhemos um ket $\ket{\chi}$ arbitrário:
+
+$$
+\ket{\psi}\braket{\phi}{\chi}
+\tag{2.17}
+$$
+
+Como $\braket{\phi}{\chi}$ é um número complexo, o resultado da operação é um ket, obtido da multiplicação de $\ket{\psi}$ pelo escalar $\braket{\phi}{\chi}$.
+
+::: {.callout-tip title="Confira"}
+Em $\ket{\psi}\bra{\phi}$, o produto de um ket por um bra (nesta ordem) é {{< qselect "um operador|um número|um ket|um bra" >}}, enquanto $\braket{\phi}{\psi}$, com o bra antes do ket, é {{< qselect "um número|um operador|um ket|um bra" >}}.
+:::
+
+Neste ponto é importante destacar que a *ordem* dos símbolos é fundamental. Somente números complexos podem ser movidos sem alterar o significado de uma expressão.
+
+De fato, se $\lambda$ é um número:
+
+$$
+\ket{\psi}\lambda = \lambda\ket{\psi}
+\tag{2.18}
+$$
+
+$$
+\bra{\psi}\lambda = \lambda\bra{\psi}
+\tag{2.19}
+$$
+
+$$
+\hat{O}\lambda\ket{\psi} = \lambda\hat{O}\ket{\psi}
+\tag{2.20}
+$$
+
+$$
+\bra{\phi}\lambda\ket{\psi} = \lambda\braket{\phi}{\psi} = \braket{\phi}{\psi}\lambda
+\tag{2.21}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Qual das manipulações abaixo é sempre permitida (com $\lambda$ um número complexo e $\hat{O}$ um operador)?
+
+> Lembre: somente números complexos podem ser movidos livremente.
+
+- $\hat{O}\lambda\ket{\psi}=\lambda\hat{O}\ket{\psi}$
+
+  > Certo, é a Eq. (2.20): o número $\lambda$ pode ser movido.
+
+- $\ket{\psi}\bra{\phi}=\bra{\phi}\ket{\psi}$
+
+  > O lado esquerdo é um operador e o direito é um número: a ordem de kets e bras importa.
+
+- $\hat{A}\hat{B}\ket{\psi}=\hat{B}\hat{A}\ket{\psi}$
+
+  > Em geral $\hat{A}\hat{B}\neq\hat{B}\hat{A}$.
+
+- $\hat{O}\ket{\psi}=\ket{\psi}\hat{O}$
+
+  > A expressão $\ket{\psi}\hat{O}$ nem sequer tem significado: operadores atuam à esquerda do ket.
+:::
+:::
+
+#### Projetores {.unnumbered}
+
+Seja um ket $\ket{\psi}$ cuja norma é um:
+
+$$
+\braket{\psi}{\psi} = 1
+\tag{2.22}
+$$
+
+Define-se como *projetor no estado* $\ket{\psi}$ o operador linear $\hat{P}_\psi$ dado por:
+
+$$
+\hat{P}_\psi = \ket{\psi}\bra{\psi}
+\tag{2.23}
+$$
+
+$\hat{P}_\psi$ atuando em um ket arbitrário $\ket{\phi}$ retorna um ket proporcional a $\ket{\psi}$. O coeficiente de proporcionalidade é o produto escalar $\braket{\psi}{\phi}$.
+
+O significado geométrico de $\hat{P}_\psi$ é claro: significa o operador *projeção ortogonal* no ket $\ket{\psi}$.
+
+::: {.callout-tip title="Confira"}
+Se $\ket{\psi}=\ket{H}$ e $\ket{\phi}=\dfrac{1}{\sqrt{2}}\left(\ket{H}+\ket{V}\right)$, então $\hat{P}_\psi\ket{\phi}=c\ket{H}$, com $c=$ {{< qinput "\frac{1}{\sqrt{2}}" latex=true hints="c é o produto escalar de H com phi." >}}.
+:::
+
+Sejam $\ket{\phi_1}$, $\ket{\phi_2}$, ..., $\ket{\phi_q}$ $q$ vetores normalizados (norma igual a um) e ortogonais entre si:
+
+$$
+\braket{\phi_i}{\phi_j} = \delta_{ij} \qquad i,j=1,2,...q
+\tag{2.24}
+$$
+
+Denotaremos de $\mathcal{E}_q$ ao subespaço de $\mathcal{E}$ expandido pelos $q$ vetores.
+
+Define-se como *projetor no subespaço* $\mathcal{E}_q$ o operador linear $\hat{P}_q$ dado por:
+
+$$
+\hat{P}_q = \sum_{i}^{q}\ket{\phi_i}\bra{\phi_i}
+\tag{2.25}
+$$
+
+:::: {.exercicio}
+[Lista 1 · Exercício 2]{.lista} Mostre por indução que $\hat{P}_\psi^{\,n} = \hat{P}_\psi$, onde $\hat{P}_\psi$ é o projetor no ket $\ket{\psi}$.
+
+Lembre que, pela definição (2.23), o ket $\ket{\psi}$ tem norma um.
+
+Na demonstração, o valor de $\braket{\psi}{\psi}$ que aparece em $\hat{P}_\psi\hat{P}_\psi$ é {{< qinput 1 tol=0.001 size=3 >}}.
+
+::: {.qsolution}
+1. **Base da indução ($n=1$).** $\hat{P}_\psi^{\,1}=\hat{P}_\psi$ vale trivialmente.
+2. **Hipótese de indução.** Suponha que, para algum $n\ge 1$, $\hat{P}_\psi^{\,n}=\hat{P}_\psi$.
+3. **Passo de indução.** Queremos mostrar que vale para $n+1$. Escrevendo $\hat{P}_\psi^{\,n+1}=\hat{P}_\psi\,\hat{P}_\psi^{\,n}$ e usando a hipótese:
+   $$
+   \hat{P}_\psi^{\,n+1} = \hat{P}_\psi\,\hat{P}_\psi^{\,n} = \hat{P}_\psi\,\hat{P}_\psi = \hat{P}_\psi^{\,2}
+   $$
+4. **Calcule $\hat{P}_\psi^{\,2}$.** Pela definição (2.23) e pela associatividade do produto:
+   $$
+   \begin{aligned}
+   \hat{P}_\psi^{\,2} &= \ket{\psi}\bra{\psi}\,\ket{\psi}\bra{\psi}\\
+   &= \ket{\psi}\left(\braket{\psi}{\psi}\right)\bra{\psi}\\
+   &= \ket{\psi}\bra{\psi} = \hat{P}_\psi
+   \end{aligned}
+   $$
+   onde usamos $\braket{\psi}{\psi}=1$ (2.22), e que o número $\braket{\psi}{\psi}$ pode ser movido livremente (2.18)–(2.21).
+5. **Conclusão.** Logo $\hat{P}_\psi^{\,n+1}=\hat{P}_\psi$ e, pelo princípio de indução, $\hat{P}_\psi^{\,n}=\hat{P}_\psi$ para todo $n\ge 1$. $\blacksquare$
+:::
+::::
+
+### Conjugado hermitiano
+
+#### Ação de um operador linear em um bra {.unnumbered}
+
+Até agora definimos a ação de um operador linear $\hat{O}$ em kets. Veremos agora como definir a ação do operador $\hat{O}$ em bras.
+
+Seja um bra $\bra{\phi}$ e considere todos os kets $\ket{\psi}$. Para cada ket podemos associar o número complexo $\bra{\phi}\left(\hat{O}\ket{\psi}\right)$, já definido como o elemento de matriz de $\hat{O}$ entre $\bra{\phi}$ e $\ket{\psi}$. Como $\hat{O}$ é linear e o produto escalar depende linearmente do ket, o número $\bra{\phi}\left(\hat{O}\ket{\psi}\right)$ depende linearmente de $\ket{\psi}$. Então, para um bra fixo $\bra{\phi}$ e um $\hat{O}$, podemos associar a todo ket $\ket{\psi}$ um número que depende linearmente de $\ket{\psi}$. A especificação de $\bra{\phi}$ e $\hat{O}$ define então um novo funcional linear nos kets de $\mathcal{E}$, ou seja, um novo bra pertencente a $\mathcal{E}^*$. Define-se $\bra{\phi}\hat{O}$ como:
+
+$$
+\left(\bra{\phi}\hat{O}\right)\ket{\psi} = \bra{\phi}\left(\hat{O}\ket{\psi}\right)
+\tag{2.26}
+$$
+
+O operador $\hat{O}$ associa a cada bra $\bra{\phi}$ um novo bra $\bra{\phi}\hat{O}$. Esta correspondência é linear, como vamos mostrar. Considere o bra $\bra{\chi}$ dado por uma combinação linear dos bras $\bra{\phi_1}$ e $\bra{\phi_2}$:
+
+$$
+\bra{\chi} = \lambda_1\bra{\phi_1}+\lambda_2\bra{\phi_2}
+\tag{2.27}
+$$
+
+Da Eq. (2.26), temos:
+
+$$
+\begin{aligned}
+\left(\bra{\chi}\hat{O}\right)\ket{\psi} &= \bra{\chi}\left(\hat{O}\ket{\psi}\right)\\
+&= \lambda_1\bra{\phi_1}\left(\hat{O}\ket{\psi}\right)+\lambda_2\bra{\phi_2}\left(\hat{O}\ket{\psi}\right)\\
+&= \lambda_1\left(\bra{\phi_1}\hat{O}\right)\ket{\psi}+\lambda_2\left(\bra{\phi_2}\hat{O}\right)\ket{\psi}
+\end{aligned}
+\tag{2.28}
+$$
+
+Como $\ket{\psi}$ é arbitrário, vem:
+
+$$
+\begin{aligned}
+\bra{\chi}\hat{O} &= \left(\lambda_1\bra{\phi_1}+\lambda_2\bra{\phi_2}\right)\hat{O}\\
+&= \lambda_1\bra{\phi_1}\hat{O}+\lambda_2\bra{\phi_2}\hat{O}
+\end{aligned}
+\tag{2.29}
+$$
+
+O bra $\bra{\phi}\hat{O}$ é o resultado da atuação do operador linear $\hat{O}$ no bra $\bra{\phi}$.
+
+Vemos da Eq. (2.26) que a posição dos parênteses no elemento de matriz entre $\ket{\phi}$ e $\ket{\psi}$ é irrelevante, portanto adotaremos a notação $\mel{\phi}{\hat{O}}{\psi}$, onde:
+
+$$
+\mel{\phi}{\hat{O}}{\psi} = \left(\bra{\phi}\hat{O}\right)\ket{\psi} = \bra{\phi}\left(\hat{O}\ket{\psi}\right)
+\tag{2.30}
+$$
+
+::: {.callout-tip title="Confira"}
+O elemento de matriz $\mel{\phi}{\hat{O}}{\psi}$ é {{< qselect "um número complexo|um ket|um bra|um operador" >}}, e a posição dos parênteses nele {{< qselect "é irrelevante|altera o resultado|só importa se O for hermitiano" >}}.
+:::
+
+#### O operador adjunto $\hat{O}^\dagger$ de um operador linear $\hat{O}$ {.unnumbered}
+
+Veremos a seguir que a correspondência entre kets e bras permite associar a cada operador linear $\hat{O}$ outro operador linear $\hat{O}^\dagger$, denominado operador *adjunto* ou *conjugado hermitiano* de $\hat{O}$.
+
+Seja um ket arbitrário $\ket{\psi}\in\mathcal{E}$. O operador $\hat{O}$ associa com este ket um outro ket $\ket{\psi'}=\hat{O}\ket{\psi}\in\mathcal{E}$. Assim como para cada ket $\ket{\psi}$ está associado um bra $\bra{\psi}$, $\ket{\psi'}$ corresponde a $\bra{\psi'}$. Esta correspondência permite definir a ação do operador $\hat{O}^\dagger$ nos bras:
+
+$$
+\ket{\psi'} = \hat{O}\ket{\psi} \Leftrightarrow \bra{\psi'} = \bra{\psi}\hat{O}^\dagger
+\tag{2.31}
+$$
+
+A relação $\bra{\psi'}=\bra{\psi}\hat{O}^\dagger$ é linear, como vamos mostrar.
+
+Sabemos que, ao bra $\lambda_1\bra{\psi_1}+\lambda_2\bra{\psi_2}$, corresponde o ket $\lambda_1^*\ket{\psi_1}+\lambda_2^*\ket{\psi_2}$. O operador $\hat{O}$ transforma $\lambda_1^*\ket{\psi_1}+\lambda_2^*\ket{\psi_2}$ em $\lambda_1^*\hat{O}\ket{\psi_1}+\lambda_2^*\hat{O}\ket{\psi_2}=\lambda_1^*\ket{\psi_1'}+\lambda_2^*\ket{\psi_2'}$. Finalmente, a este ket corresponde o bra:
+
+$$
+\lambda_1\bra{\psi_1'}+\lambda_2\bra{\psi_2'} = \lambda_1\bra{\psi_1}\hat{O}^\dagger+\lambda_2\bra{\psi_2}\hat{O}^\dagger
+\tag{2.32}
+$$
+
+De onde concluímos que:
+
+$$
+\left(\lambda_1\bra{\psi_1}+\lambda_2\bra{\psi_2}\right)\hat{O}^\dagger = \lambda_1\bra{\psi_1}\hat{O}^\dagger+\lambda_2\bra{\psi_2}\hat{O}^\dagger
+\tag{2.33}
+$$
+
+Pelas propriedades de produtos escalares temos que:
+
+$$
+\mel{\psi}{\hat{O}^\dagger}{\phi} = \mel{\phi}{\hat{O}}{\psi}^*
+\tag{2.34}
+$$
+
+::: {.callout-tip title="Confira"}
+Pela Eq. (2.34), $\mel{\psi}{\hat{O}^\dagger}{\phi} =$ {{< qselect "\mel{\phi}{\hat{O}}{\psi}^*;; \mel{\phi}{\hat{O}}{\psi};; \mel{\psi}{\hat{O}}{\phi}^*;; \mel{\psi}{\hat{O}}{\phi}" latex=true >}}.
+:::
+
+:::: {.exercicio}
+[Lista 1 · Exercício 3]{.lista} Mostre que o operador $\hat{O}^\dagger$ é linear.
+
+Aqui o que se quer mostrar é que $\hat{O}^\dagger\left(\lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2}\right)=\lambda_1\hat{O}^\dagger\ket{\phi_1}+\lambda_2\hat{O}^\dagger\ket{\phi_2}$. A ideia é projetar os dois lados num bra arbitrário $\bra{\chi}$ e usar (2.34).
+
+Ao projetar em $\bra{\chi}$ e usar (2.34), o elemento $\mel{\chi}{\hat{O}^\dagger}{\phi}$ vira {{< qselect "\mel{\phi}{\hat{O}}{\chi}^*;; \mel{\phi}{\hat{O}}{\chi};; \mel{\chi}{\hat{O}}{\phi}^*;; \mel{\phi}{\hat{O}^\dagger}{\chi}" latex=true >}}.
+
+::: {.qsolution}
+1. **Defina os kets auxiliares.** Seja $\ket{\Phi}=\lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2}$ e $\ket{\xi}=\hat{O}^\dagger\ket{\Phi}-\lambda_1\hat{O}^\dagger\ket{\phi_1}-\lambda_2\hat{O}^\dagger\ket{\phi_2}$. Basta provar que $\braket{\chi}{\xi}=0$ para todo $\ket{\chi}$. Começamos pelo primeiro termo, com (2.34):
+   $$
+   \mel{\chi}{\hat{O}^\dagger}{\Phi} = \mel{\Phi}{\hat{O}}{\chi}^*
+   $$
+2. **Use a antilinearidade em relação ao bra.** Por (2.9), o bra associado a $\ket{\Phi}$ é $\bra{\Phi}=\lambda_1^*\bra{\phi_1}+\lambda_2^*\bra{\phi_2}$:
+   $$
+   \begin{aligned}
+   \mel{\Phi}{\hat{O}}{\chi}^* &= \left[\lambda_1^*\mel{\phi_1}{\hat{O}}{\chi}+\lambda_2^*\mel{\phi_2}{\hat{O}}{\chi}\right]^*\\
+   &= \lambda_1\mel{\phi_1}{\hat{O}}{\chi}^*+\lambda_2\mel{\phi_2}{\hat{O}}{\chi}^*
+   \end{aligned}
+   $$
+3. **Volte a (2.34).** Cada elemento conjugado é um elemento de $\hat{O}^\dagger$:
+   $$
+   \lambda_1\mel{\phi_1}{\hat{O}}{\chi}^*+\lambda_2\mel{\phi_2}{\hat{O}}{\chi}^* = \lambda_1\mel{\chi}{\hat{O}^\dagger}{\phi_1}+\lambda_2\mel{\chi}{\hat{O}^\dagger}{\phi_2}
+   $$
+   Juntando os passos, $\mel{\chi}{\hat{O}^\dagger}{\Phi}=\bra{\chi}\left(\lambda_1\hat{O}^\dagger\ket{\phi_1}+\lambda_2\hat{O}^\dagger\ket{\phi_2}\right)$, ou seja, $\braket{\chi}{\xi}=0$.
+4. **Conclusão.** Como $\ket{\chi}$ é arbitrário, podemos tomar $\ket{\chi}=\ket{\xi}$, o que dá $\braket{\xi}{\xi}=0$ e portanto $\ket{\xi}=0$. Assim:
+   $$
+   \hat{O}^\dagger\left(\lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2}\right) = \lambda_1\hat{O}^\dagger\ket{\phi_1}+\lambda_2\hat{O}^\dagger\ket{\phi_2}
+   $$
+   isto é, $\hat{O}^\dagger$ é linear. $\blacksquare$
+:::
+::::
+
+#### Correspondência entre um operador e seu adjunto {.unnumbered}
+
+É fácil mostrar usando as Eqs (2.31) e (2.34) que:
+
+$$
+(\hat{O}^\dagger)^\dagger = \hat{O}
+\tag{2.35}
+$$
+
+$$
+(\lambda\hat{O})^\dagger = \lambda^*\hat{O}^\dagger \qquad \text{(onde } \lambda \text{ é um número)}
+\tag{2.36}
+$$
+
+$$
+(\hat{A}+\hat{B})^\dagger = \hat{A}^\dagger+\hat{B}^\dagger
+\tag{2.37}
+$$
+
+$$
+(\hat{A}\hat{B})^\dagger = \hat{B}^\dagger\hat{A}^\dagger
+\tag{2.38}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Qual é o adjunto de $\hat{A}\hat{B}\hat{C}$?
+
+> Aplique (2.38) duas vezes: a ordem dos fatores se inverte.
+
+- $\hat{C}^\dagger\hat{B}^\dagger\hat{A}^\dagger$
+
+  > Certo: $(\hat{A}\hat{B}\hat{C})^\dagger=\hat{C}^\dagger(\hat{A}\hat{B})^\dagger=\hat{C}^\dagger\hat{B}^\dagger\hat{A}^\dagger$.
+
+- $\hat{A}^\dagger\hat{B}^\dagger\hat{C}^\dagger$
+
+  > Faltou inverter a ordem dos fatores.
+
+- $\hat{C}\hat{B}\hat{A}$
+
+  > Faltou tomar o adjunto de cada operador.
+
+- $\hat{A}^\dagger+\hat{B}^\dagger+\hat{C}^\dagger$
+
+  > O adjunto de um produto não é uma soma.
+:::
+:::
+
+:::: {.exercicio}
+[Lista 1 · Exercício 4]{.lista} Mostre que:
+
+$$
+\begin{aligned}
+&(\hat{O}^\dagger)^\dagger = \hat{O}\\
+&(\lambda\hat{O})^\dagger = \lambda^*\hat{O}^\dagger \qquad (\text{onde } \lambda \text{ é um número})\\
+&(\hat{A}+\hat{B})^\dagger = \hat{A}^\dagger+\hat{B}^\dagger\\
+&(\hat{A}\hat{B})^\dagger = \hat{B}^\dagger\hat{A}^\dagger
+\end{aligned}
+$$
+
+Cada igualdade é um item. Em todos, a estratégia é comparar elementos de matriz entre dois kets arbitrários, usando (2.34): $\mel{\psi}{\hat{O}^\dagger}{\phi}=\mel{\phi}{\hat{O}}{\psi}^*$. Dois operadores com os mesmos elementos de matriz para todos os kets $\ket{\psi}$ e $\ket{\phi}$ são iguais.
+
+::::: {.pagebypage}
+###### a. $(\hat{O}^\dagger)^\dagger=\hat{O}$
+
+Mostre que o adjunto do adjunto de $\hat{O}$ é o próprio $\hat{O}$.
+
+O elemento de matriz $\mel{\psi}{(\hat{O}^\dagger)^\dagger}{\phi}$ é igual a {{< qselect "\mel{\psi}{\hat{O}}{\phi};; \mel{\phi}{\hat{O}}{\psi};; \mel{\psi}{\hat{O}}{\phi}^*;; -\mel{\psi}{\hat{O}}{\phi}" latex=true >}}.
+
+::: {.qsolution}
+1. **Aplique (2.34) ao operador $\hat{O}^\dagger$.** Com o papel de $\hat{O}$ feito por $\hat{O}^\dagger$:
+   $$
+   \mel{\psi}{(\hat{O}^\dagger)^\dagger}{\phi} = \mel{\phi}{\hat{O}^\dagger}{\psi}^*
+   $$
+2. **Aplique (2.34) outra vez**, agora ao $\hat{O}$, com os kets trocados: $\mel{\phi}{\hat{O}^\dagger}{\psi}=\mel{\psi}{\hat{O}}{\phi}^*$. Então:
+   $$
+   \mel{\psi}{(\hat{O}^\dagger)^\dagger}{\phi} = \left(\mel{\psi}{\hat{O}}{\phi}^*\right)^* = \mel{\psi}{\hat{O}}{\phi}
+   $$
+3. **Conclua.** Como isso vale para quaisquer $\ket{\psi}$ e $\ket{\phi}$, $(\hat{O}^\dagger)^\dagger=\hat{O}$. $\blacksquare$
+:::
+
+###### b. $(\lambda\hat{O})^\dagger=\lambda^*\hat{O}^\dagger$
+
+Mostre que o adjunto de $\lambda\hat{O}$, com $\lambda$ um número, é $\lambda^*\hat{O}^\dagger$.
+
+O número que sai do elemento de matriz $\mel{\phi}{\lambda\hat{O}}{\psi}$ é {{< qselect "\lambda;; \lambda^*;; |\lambda|^2;; 1/\lambda" latex=true >}}.
+
+::: {.qsolution}
+1. **Aplique (2.34) ao operador $\lambda\hat{O}$.**
+   $$
+   \mel{\psi}{(\lambda\hat{O})^\dagger}{\phi} = \mel{\phi}{\lambda\hat{O}}{\psi}^*
+   $$
+2. **Tire o número de dentro do elemento de matriz** (por (2.21), números se movem livremente) **e conjugue o produto:**
+   $$
+   \mel{\phi}{\lambda\hat{O}}{\psi}^* = \left(\lambda\mel{\phi}{\hat{O}}{\psi}\right)^* = \lambda^*\mel{\phi}{\hat{O}}{\psi}^*
+   $$
+3. **Volte a (2.34)** para reconhecer o elemento de $\hat{O}^\dagger$:
+   $$
+   \lambda^*\mel{\phi}{\hat{O}}{\psi}^* = \lambda^*\mel{\psi}{\hat{O}^\dagger}{\phi} = \mel{\psi}{\lambda^*\hat{O}^\dagger}{\phi}
+   $$
+   Como vale para $\ket{\psi}$ e $\ket{\phi}$ arbitrários, $(\lambda\hat{O})^\dagger=\lambda^*\hat{O}^\dagger$. $\blacksquare$
+:::
+
+###### c. $(\hat{A}+\hat{B})^\dagger=\hat{A}^\dagger+\hat{B}^\dagger$
+
+Mostre que o adjunto de uma soma é a soma dos adjuntos.
+
+::: {.qsolution}
+1. **Aplique (2.34) à soma.**
+   $$
+   \mel{\psi}{(\hat{A}+\hat{B})^\dagger}{\phi} = \mel{\phi}{\hat{A}+\hat{B}}{\psi}^*
+   $$
+2. **Separe a soma** (o elemento de matriz é linear no operador) **e conjugue termo a termo:**
+   $$
+   \mel{\phi}{\hat{A}+\hat{B}}{\psi}^* = \left(\mel{\phi}{\hat{A}}{\psi}+\mel{\phi}{\hat{B}}{\psi}\right)^* = \mel{\phi}{\hat{A}}{\psi}^*+\mel{\phi}{\hat{B}}{\psi}^*
+   $$
+3. **Volte a (2.34)** em cada parcela:
+   $$
+   \mel{\phi}{\hat{A}}{\psi}^*+\mel{\phi}{\hat{B}}{\psi}^* = \mel{\psi}{\hat{A}^\dagger}{\phi}+\mel{\psi}{\hat{B}^\dagger}{\phi} = \mel{\psi}{\hat{A}^\dagger+\hat{B}^\dagger}{\phi}
+   $$
+   Logo $(\hat{A}+\hat{B})^\dagger=\hat{A}^\dagger+\hat{B}^\dagger$. $\blacksquare$
+:::
+
+###### d. $(\hat{A}\hat{B})^\dagger=\hat{B}^\dagger\hat{A}^\dagger$
+
+Mostre que o adjunto de um produto é o produto dos adjuntos em ordem inversa.
+
+Na expressão $\mel{\phi}{\hat{A}\hat{B}}{\psi}$, o bra obtido pela ação de $\hat{A}$ sobre $\bra{\phi}$ corresponde ao ket $\hat{A}^\dagger\ket{\phi}$, por (2.31). O bra que corresponde ao ket $\hat{B}\ket{\psi}$ é {{< qselect "\bra{\psi}\hat{B}^\dagger;; \bra{\psi}\hat{B};; \hat{B}^\dagger\bra{\psi};; \bra{\psi}\hat{A}^\dagger" latex=true >}}.
+
+::: {.qsolution}
+1. **Aplique (2.34) ao produto.**
+   $$
+   \mel{\psi}{(\hat{A}\hat{B})^\dagger}{\phi} = \mel{\phi}{\hat{A}\hat{B}}{\psi}^*
+   $$
+2. **Interprete o elemento como produto escalar.** Por (2.31), $\bra{\phi}\hat{A}$ é o bra associado ao ket $\hat{A}^\dagger\ket{\phi}$, e $\hat{B}\ket{\psi}$ é um ket. Então
+   $$
+   \mel{\phi}{\hat{A}\hat{B}}{\psi} = \left(\bra{\phi}\hat{A}\right)\left(\hat{B}\ket{\psi}\right) = \left(\hat{A}^\dagger\ket{\phi},\;\hat{B}\ket{\psi}\right)
+   $$
+3. **Conjugue**, usando (2.1) ($\left(\ket{a},\ket{b}\right)^*=\left(\ket{b},\ket{a}\right)$):
+   $$
+   \mel{\phi}{\hat{A}\hat{B}}{\psi}^* = \left(\hat{B}\ket{\psi},\;\hat{A}^\dagger\ket{\phi}\right)
+   $$
+4. **Passe o bra de $\hat{B}\ket{\psi}$ para a esquerda.** Por (2.31), esse bra é $\bra{\psi}\hat{B}^\dagger$, logo:
+   $$
+   \left(\hat{B}\ket{\psi},\;\hat{A}^\dagger\ket{\phi}\right) = \bra{\psi}\hat{B}^\dagger\hat{A}^\dagger\ket{\phi} = \mel{\psi}{\hat{B}^\dagger\hat{A}^\dagger}{\phi}
+   $$
+5. **Conclua.** Comparando com o passo 1, $\mel{\psi}{(\hat{A}\hat{B})^\dagger}{\phi}=\mel{\psi}{\hat{B}^\dagger\hat{A}^\dagger}{\phi}$ para quaisquer $\ket{\psi},\ket{\phi}$, ou seja, $(\hat{A}\hat{B})^\dagger=\hat{B}^\dagger\hat{A}^\dagger$. $\blacksquare$
+:::
+:::::
+::::
+
+#### Conjugado hermitiano na notação de Dirac {.unnumbered}
+
+Introduzimos o conceito de operador adjunto usando a correspondência entre kets e bras. Um ket $\ket{\psi}$ e seu correspondente bra $\bra{\psi}$ são denominados *conjugados hermitianos*. Vamos mostrar agora que:
+
+$$
+\left(\ket{u}\bra{v}\right)^\dagger = \ket{v}\bra{u}
+\tag{2.39}
+$$
+
+Aplicando a Eq. (2.34) ao operador $\ket{u}\bra{v}$, vem:
+
+$$
+\mel{\psi}{\left(\ket{u}\bra{v}\right)^\dagger}{\phi} = \left[\bra{\phi}\left(\ket{u}\bra{v}\right)\ket{\psi}\right]^*
+\tag{2.40}
+$$
+
+Usando a Eq. (2.1) do produto escalar, temos:
+
+$$
+\begin{aligned}
+\left[\bra{\phi}\left(\ket{u}\bra{v}\right)\ket{\psi}\right]^* &= \braket{\phi}{u}^*\braket{v}{\psi}^* = \braket{u}{\phi}\braket{\psi}{v}\\
+&= \braket{\psi}{v}\braket{u}{\phi} = \bra{\psi}\left(\ket{v}\bra{u}\right)\ket{\phi}
+\end{aligned}
+\tag{2.41}
+$$
+
+Comparando as Eqs (2.40) e (2.41), derivamos a Eq. (2.39).
+
+Das Eqs. (2.9) e (2.36), temos que o conjugado hermitiano de uma contante $\lambda$ é dado por $\lambda^*$.
+
+Resumo das regras que devem ser aplicadas para se obter o conjugado hermitiano:
+
+1) Substitua:
+   - kets por bras;
+   - bras por kets;
+   - operadores por seus adjuntos;
+   - constantes por seus conjugados.
+
+2) Inverta a ordem dos fatores (a posição das constantes, no entanto, é irrelevante).
+
+::: {.callout-tip title="Confira"}
+Pelas regras acima, $\left(i\,\ket{a}\bra{b}\right)^\dagger =$ {{< qselect "-i\ket{b}\bra{a};; i\ket{b}\bra{a};; -i\ket{a}\bra{b};; i\ket{a}\bra{b}" latex=true >}}.
+:::
+
+Exercício Proposto
+
+Determine o conjugado hermitiano do seguinte operador:
+
+$$
+\lambda\mel{u}{\hat{O}}{v}\ket{w}\bra{\psi}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+O conjugado hermitiano do operador do exercício proposto é:
+
+> Troque kets por bras, operadores por adjuntos, constantes por conjugados e inverta a ordem dos fatores. O número $\mel{u}{\hat{O}}{v}$ é uma constante: seu conjugado é $\mel{u}{\hat{O}}{v}^*=\mel{v}{\hat{O}^\dagger}{u}$.
+
+- $\lambda^*\mel{v}{\hat{O}^\dagger}{u}\ket{\psi}\bra{w}$
+
+  > Certo. O ket $\ket{w}\bra{\psi}$ vira $\ket{\psi}\bra{w}$, $\lambda$ vira $\lambda^*$ e o número $\mel{u}{\hat{O}}{v}$ vira $\mel{u}{\hat{O}}{v}^*=\mel{v}{\hat{O}^\dagger}{u}$.
+
+- $\lambda\mel{v}{\hat{O}^\dagger}{u}\ket{\psi}\bra{w}$
+
+  > Faltou conjugar $\lambda$.
+
+- $\lambda^*\mel{u}{\hat{O}}{v}\ket{\psi}\bra{w}$
+
+  > Faltou conjugar o número $\mel{u}{\hat{O}}{v}$.
+
+- $\lambda^*\mel{v}{\hat{O}^\dagger}{u}\ket{w}\bra{\psi}$
+
+  > Faltou inverter $\ket{w}\bra{\psi}$ para $\ket{\psi}\bra{w}$.
+:::
+:::
+
+#### Operadores hermitianos {.unnumbered}
+
+Um operador é denominado *hermitiano* se for igual a seu adjunto:
+
+$$
+\hat{O}=\hat{O}^\dagger
+\tag{2.42}
+$$
+
+Combinando as Eqs. (2.34) e (2.42), temos:
+
+$$
+\mel{\psi}{\hat{O}}{\phi} = \mel{\phi}{\hat{O}}{\psi}^*
+\tag{2.43}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Quais dos operadores abaixo é hermitiano? Considere $\ket{\psi}$ normalizado e $\ket{\phi}$ ortogonal a $\ket{\psi}$ e normalizado.
+
+> Use $(\ket{a}\bra{b})^\dagger=\ket{b}\bra{a}$ e $(\lambda\hat{O})^\dagger=\lambda^*\hat{O}^\dagger$.
+
+- $\ket{\psi}\bra{\psi}$
+
+  > Certo: $(\ket{\psi}\bra{\psi})^\dagger=\ket{\psi}\bra{\psi}$.
+
+- $i\ket{\psi}\bra{\psi}$
+
+  > O adjunto é $-i\ket{\psi}\bra{\psi}$, que é o oposto do operador.
+
+- $\ket{\psi}\bra{\phi}$
+
+  > O adjunto é $\ket{\phi}\bra{\psi}$, que é outro operador.
+
+- $\ket{\psi}\bra{\phi}-\ket{\phi}\bra{\psi}$
+
+  > O adjunto é $\ket{\phi}\bra{\psi}-\ket{\psi}\bra{\phi}$, o oposto do operador (é anti-hermitiano).
+:::
+:::
+
+:::: {.exercicio}
+[Lista 1 · Exercício 5]{.lista} Estabeleça a condição para que o produto de dois operadores hermitianos $\hat{A}$ e $\hat{B}$ seja hermitiano.
+
+Para $\hat{A}$ e $\hat{B}$ hermitianos, o adjunto do produto é $(\hat{A}\hat{B})^\dagger=$ {{< qselect "\hat{B}\hat{A};; \hat{A}\hat{B};; \hat{A}^\dagger\hat{B}^\dagger\hat{A}\hat{B};; -\hat{A}\hat{B}" latex=true >}}.
+
+::: {.qsolution}
+1. **Escreva o adjunto do produto.** Por (2.38):
+   $$
+   (\hat{A}\hat{B})^\dagger = \hat{B}^\dagger\hat{A}^\dagger
+   $$
+2. **Use que $\hat{A}$ e $\hat{B}$ são hermitianos** ($\hat{A}^\dagger=\hat{A}$, $\hat{B}^\dagger=\hat{B}$), por (2.42):
+   $$
+   (\hat{A}\hat{B})^\dagger = \hat{B}\hat{A}
+   $$
+3. **Imponha a hermiticidade do produto.** $\hat{A}\hat{B}$ é hermitiano quando $(\hat{A}\hat{B})^\dagger=\hat{A}\hat{B}$, isto é:
+   $$
+   \hat{B}\hat{A} = \hat{A}\hat{B} \quad\Longleftrightarrow\quad \left[\hat{A},\hat{B}\right]=\hat{A}\hat{B}-\hat{B}\hat{A}=0
+   $$
+4. **Conclusão.** O produto de dois operadores hermitianos é hermitiano se, e somente se, os operadores comutam: $\left[\hat{A},\hat{B}\right]=0$ (resposta da lista). A volta vale pelas mesmas igualdades lidas em sentido contrário. $\blacksquare$
+:::
+::::
+
+## Representação no espaço de estados
+
+Escolher uma representação significa escolher uma base ortonormal no espaço $\mathcal{E}$. Vetores e operadores são então representados por *números*: componentes de vetores para kets e bras e elementos de matrizes para operadores.
+
+A escolha da base de representação, a princípio, é arbitrária. No entanto, dependendo da natureza do problema a ser tratado, pode existir uma escolha mais conveniente, no sentido de simplificar os cálculos.
+
+::: {.callout-tip title="Confira"}
+Escolher uma representação significa escolher {{< qselect "uma base ortonormal|um operador hermitiano|um ket qualquer|uma constante de normalização" >}} no espaço de estados.
+:::
+
+### Relações características de uma base ortonormal
+
+#### Relação de ortonormalidade {.unnumbered}
+
+Um conjunto de kets $\{\ket{u_i}\}$ é *ortonormal* se satisfazer a relação:
+
+$$
+\braket{u_i}{u_j} = \delta_{ij}
+\tag{2.44}
+$$
+
+#### Relação de completeza {.unnumbered}
+
+Um conjunto de kets $\{\ket{u_i}\}$ constitui uma *base* se todo ket $\ket{\psi}\in\mathcal{E}$ tem uma expansão única em $\ket{u_i}$:
+
+$$
+\ket{\psi} = \sum_i c_i\ket{u_i}
+\tag{2.45}
+$$
+
+Suponhamos agora que a base é ortonormal. Se realizarmos o produto escalar em ambos os lados da Eq. (2.45) com $\bra{u_j}$, obteremos as expressões para as componentes $c_j$:
+
+$$
+\braket{u_j}{\psi} = c_j
+\tag{2.46}
+$$
+
+Substituindo $c_i$ por $\braket{u_i}{\psi}$ na Eq. (2.45), vem:
+
+$$
+\begin{aligned}
+\ket{\psi} &= \sum_i c_i\ket{u_i} = \sum_i \braket{u_i}{\psi}\ket{u_i}\\
+&= \sum_i \ket{u_i}\braket{u_i}{\psi} = \left(\sum_i\ket{u_i}\bra{u_i}\right)\ket{\psi}
+\end{aligned}
+\tag{2.47}
+$$
+
+Sendo $\ket{\psi}$ arbitrário, resulta:
+
+$$
+\hat{P}_{\{u_i\}} = \sum_i\ket{u_i}\bra{u_i} = \mathbb{I}
+\tag{2.48}
+$$
+
+onde $\mathbb{I}$ representa o operador identidade em $\mathcal{E}$. Esta expressão recebe a designação de *relação de completeza*. Inversamente, a Eq. (2.48) expressa o fato que o conjunto $\{\ket{u_i}\}$ constitui uma base. Com efeito, para cada $\ket{\psi}\in\mathcal{E}$, podemos escrever:
+
+$$
+\ket{\psi} = \mathbb{I}\ket{\psi} = \hat{P}_{\{u_i\}}\ket{\psi} = \sum_i\ket{u_i}\braket{u_i}{\psi} = \sum_i c_i\ket{u_i}
+\tag{2.49}
+$$
+
+onde:
+
+$$
+c_i = \braket{u_i}{\psi}
+\tag{2.50}
+$$
+
+Então, todo ket $\ket{\psi}$ tem uma expansão única em $\ket{u_i}$.
+
+::: {.callout-tip title="Confira"}
+Numa base ortonormal, a componente $c_j$ do ket $\ket{\psi}$ é dada por $c_j =$ {{< qselect "\braket{u_j}{\psi};; \braket{\psi}{u_j};; \ket{u_j}\bra{\psi};; \sum_i\ket{u_i}\bra{u_i}" latex=true >}}.
+
+Se $\ket{\psi}=3\ket{u_1}-4\ket{u_2}$ (base ortonormal), então $\braket{u_2}{\psi}=$ {{< qinput "-4" tol=0.01 size=3 >}}.
+:::
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+A relação de completeza, para uma base ortonormal $\{\ket{u_i}\}$, afirma que:
+
+> É a soma dos projetores sobre todos os elementos da base.
+
+- $\sum_i\ket{u_i}\bra{u_i}=\mathbb{I}$
+
+  > Certo: é a Eq. (2.48), a soma dos projetores na base é o operador identidade.
+
+- $\sum_i\bra{u_i}\ket{u_i}=\mathbb{I}$
+
+  > Esta soma é um número (a dimensão do espaço), não um operador.
+
+- $\braket{u_i}{u_j}=\delta_{ij}$
+
+  > Esta é a relação de ortonormalidade, (2.44), não a de completeza.
+
+- $\ket{u_i}\bra{u_j}=\delta_{ij}$
+
+  > O lado esquerdo é um operador, e o direito é um número.
+:::
+:::
+
+### Representação de kets e bras
+
+#### Representação de kets {.unnumbered}
+
+Na base $\{\ket{u_i}\}$, o ket $\ket{\psi}$ é representado por um vetor coluna:
+
+$$
+\ket{\psi} := \begin{pmatrix}
+\braket{u_1}{\psi}\\
+\braket{u_2}{\psi}\\
+\vdots\\
+\braket{u_i}{\psi}\\
+\vdots
+\end{pmatrix}
+$$
+
+#### Representação de bras {.unnumbered}
+
+Seja $\bra{\phi}$ um bra arbitrário. Na base $\{\ket{u_i}\}$, podemos escrever:
+
+$$
+\bra{\phi} = \bra{\phi}\mathbb{I} = \bra{\phi}\hat{P}_{\{u_i\}} = \sum_i\braket{\phi}{u_i}\bra{u_i}
+\tag{2.51}
+$$
+
+O bra $\bra{\phi}$ tem uma expansão única nos bras $\bra{u_i}$. As componentes da expansão $\braket{\phi}{u_i}$ são os conjugados complexos das componentes $b_i=\braket{u_i}{\phi}$ do ket $\ket{\phi}$ associado a $\bra{\phi}$.
+
+Vimos que as componentes de um ket foram organizadas em um vetor coluna. Antes de descrevermos como organizar as componentes de um bra, vamos mostrar que a relação de completeza permite representar o produto escalar de uma forma simples em termos de suas componentes. Supondo:
+
+$$
+\ket{\psi} := \begin{pmatrix}
+\braket{u_1}{\psi}\\
+\braket{u_2}{\psi}\\
+\vdots\\
+\braket{u_i}{\psi}\\
+\vdots
+\end{pmatrix}
+= \begin{pmatrix}
+c_1\\
+c_2\\
+\vdots\\
+c_i\\
+\vdots
+\end{pmatrix}
+$$
+
+e
+
+$$
+\ket{\phi} := \begin{pmatrix}
+\braket{u_1}{\phi}\\
+\braket{u_2}{\phi}\\
+\vdots\\
+\braket{u_i}{\phi}\\
+\vdots
+\end{pmatrix}
+= \begin{pmatrix}
+b_1\\
+b_2\\
+\vdots\\
+b_i\\
+\vdots
+\end{pmatrix}
+$$
+
+$$
+\braket{\phi}{\psi} = \bra{\phi}\mathbb{I}\ket{\psi} = \mel{\phi}{\hat{P}_{\{u_i\}}}{\psi} = \sum_i\braket{\phi}{u_i}\braket{u_i}{\psi} = \sum_i b_i^*c_i
+\tag{2.52}
+$$
+
+Vamos organizar as componentes $\braket{\phi}{u_i}$ do bra $\bra{\phi}$ como um vetor linha:
+
+$$
+\begin{pmatrix}\braket{\phi}{u_1} & \braket{\phi}{u_2} & \dots & \braket{\phi}{u_i} & \dots\end{pmatrix}
+\tag{2.53}
+$$
+
+Com esta convenção, $\braket{\phi}{\psi}$ é o produto de um vetor linha que representa $\bra{\phi}$ por um vetor coluna que representa $\ket{\psi}$. O resultado é uma matriz tendo uma linha e uma coluna, ou seja, um *número*.
+
+Em uma dada representação, os vetores que representam um ket $\ket{\psi}$ e o bra associado $\bra{\psi}$ são conjugados hermitianos um do outro no sentido matricial: passa-se de um vetor para o outro intercambiando linha por coluna (vetor transposto) e tomando-se o complexo conjugado de cada componente.
+
+$$
+\ket{\psi} := \begin{pmatrix}
+c_1\\
+c_2\\
+\vdots\\
+c_i\\
+\vdots
+\end{pmatrix}
+\qquad
+\bra{\psi} := \begin{pmatrix}c_1^* & c_2^* & \dots & c_i^* & \dots\end{pmatrix}
+\tag{2.54}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Numa certa base, o ket $\ket{\psi}$ é representado pelo vetor coluna $\begin{pmatrix}1\\ i\end{pmatrix}$. O bra $\bra{\psi}$ é representado por:
+
+> Troque coluna por linha e tome o complexo conjugado de cada componente.
+
+- $\begin{pmatrix}1 & -i\end{pmatrix}$
+
+  > Certo: transposição mais conjugação complexa, como em (2.54).
+
+- $\begin{pmatrix}1 & i\end{pmatrix}$
+
+  > Faltou conjugar as componentes: $i\to -i$.
+
+- $\begin{pmatrix}-1 & -i\end{pmatrix}$
+
+  > A conjugação complexa não muda o sinal da parte real.
+
+- $\begin{pmatrix}1\\ -i\end{pmatrix}$
+
+  > Um bra é um vetor linha, não coluna.
+:::
+:::
+
+::: {.callout-tip title="Confira"}
+Seja $\ket{\psi}$ representado por $\begin{pmatrix}1\\ i\end{pmatrix}$ numa base ortonormal. Então $\braket{\psi}{\psi}=\sum_i c_i^*c_i=$ {{< qinput 2 tol=0.001 size=3 hints="Some o modulo ao quadrado de cada componente." >}}.
+:::
+
+Exercícios propostos
+
+1 - Calcule o produto escalar dos seguintes kets:
+
+$\ket{\phi}=\cos\theta\ket{H}+\sin\theta\ket{V}$
+
+$\ket{\psi}=\sin\theta\ket{H}-\cos\theta\ket{V}$
+
+2 - São ortogonais?
+
+3 - Determine a constante de normalização do seguinte ket:
+
+$$
+\ket{\psi} = \frac{1}{N}\left(3\ket{H}+4\ket{V}\right)
+$$
+
+::: {.callout-tip title="Confira"}
+Representando $\ket{\phi}$ e $\ket{\psi}$ na base $\{\ket{H},\ket{V}\}$ (ortonormal), o produto escalar $\braket{\phi}{\psi}=\cos\theta\sin\theta-\sin\theta\cos\theta=$ {{< qinput 0 tol=0.001 size=3 >}}, logo os kets {{< qselect "são ortogonais|não são ortogonais" >}}.
+
+A constante de normalização do ket $\ket{\psi}=\frac{1}{N}\left(3\ket{H}+4\ket{V}\right)$ é $N=$ {{< qinput 5 tol=0.001 size=3 hints="Imponha que a soma dos quadrados (9+16)/N^2 seja igual a 1." >}}.
+:::
+
+### Representação de operadores
+
+#### Representação de $\hat{O}$ por uma matriz quadrada {.unnumbered}
+
+Dado um operador linear $\hat{O}$, podemos, na base $\{\ket{u_i}\}$, associá-lo com uma série de números definida por:
+
+$$
+\hat{O}_{ij} = \mel{u_i}{\hat{O}}{u_j}
+\tag{2.55}
+$$
+
+Estes números dependem de dois índices e portanto podem ser organizados em uma matriz quadrada. O primeiro índice representará as linhas e o segundo as colunas. Então, na base $\{\ket{u_i}\}$, o operador $\hat{O}$ será representado pela matriz:
+
+$$
+\hat{O} := \begin{pmatrix}
+\hat{O}_{11} & \hat{O}_{12} & \dots & \hat{O}_{1j} & \dots\\
+\hat{O}_{21} & \hat{O}_{22} & \dots & \hat{O}_{2j} & \dots\\
+\vdots & \vdots & & \vdots & \\
+\hat{O}_{i1} & \hat{O}_{i2} & \dots & \hat{O}_{ij} & \dots\\
+\vdots & \vdots & & \vdots &
+\end{pmatrix}
+\tag{2.56}
+$$
+
+::: {.callout-tip title="Confira"}
+Se $\hat{O}\ket{u_1}=2\ket{u_1}+3\ket{u_2}$ (base ortonormal), o elemento de matriz $\hat{O}_{21}=\mel{u_2}{\hat{O}}{u_1}$ vale {{< qinput 3 tol=0.001 size=3 hints="O primeiro indice e a linha: O_21 e o produto escalar de u2 com O u1." >}}.
+:::
+
+A relação de completeza pode ser usada para calcular a matriz que representa o operador $\hat{A}\hat{B}$ na base $\{\ket{u_i}\}$:
+
+$$
+\begin{aligned}
+\mel{u_i}{\hat{A}\hat{B}}{u_j} &= \mel{u_i}{\hat{A}\,\mathbb{I}\,\hat{B}}{u_j} = \mel{u_i}{\hat{A}\hat{P}_{\{u_k\}}\hat{B}}{u_j}\\
+&= \bra{u_i}\hat{A}\sum_k\ket{u_k}\bra{u_k}\hat{B}\ket{u_j} = \sum_k\mel{u_i}{\hat{A}}{u_k}\mel{u_k}{\hat{B}}{u_j}\\
+&= \sum_k\hat{A}_{ik}\hat{B}_{kj}
+\end{aligned}
+\tag{2.57}
+$$
+
+Resulta que, pela convenção utilizada para organizar os elementos $\hat{O}_{ij}$ em linhas e colunas, a representação matricial do operador $\hat{A}\hat{B}$ é obtida pelo produto das matrizes associadas a $\hat{A}$ e $\hat{B}$.
+
+$$
+\begin{aligned}
+\hat{A}\hat{B} &:= \begin{pmatrix}
+(\hat{A}\hat{B})_{11} & (\hat{A}\hat{B})_{12} & \dots & (\hat{A}\hat{B})_{1j} & \dots\\
+(\hat{A}\hat{B})_{21} & (\hat{A}\hat{B})_{22} & \dots & (\hat{A}\hat{B})_{2j} & \dots\\
+\vdots & \vdots & & \vdots & \\
+(\hat{A}\hat{B})_{i1} & (\hat{A}\hat{B})_{i2} & \dots & (\hat{A}\hat{B})_{ij} & \dots\\
+\vdots & \vdots & & \vdots &
+\end{pmatrix}\\[1ex]
+&= \begin{pmatrix}
+\hat{A}_{11} & \hat{A}_{12} & \dots & \hat{A}_{1j} & \dots\\
+\hat{A}_{21} & \hat{A}_{22} & \dots & \hat{A}_{2j} & \dots\\
+\vdots & \vdots & & \vdots & \\
+\hat{A}_{i1} & \hat{A}_{i2} & \dots & \hat{A}_{ij} & \dots\\
+\vdots & \vdots & & \vdots &
+\end{pmatrix}
+\begin{pmatrix}
+\hat{B}_{11} & \hat{B}_{12} & \dots & \hat{B}_{1j} & \dots\\
+\hat{B}_{21} & \hat{B}_{22} & \dots & \hat{B}_{2j} & \dots\\
+\vdots & \vdots & & \vdots & \\
+\hat{B}_{i1} & \hat{B}_{i2} & \dots & \hat{B}_{ij} & \dots\\
+\vdots & \vdots & & \vdots &
+\end{pmatrix}
+\end{aligned}
+\tag{2.58}
+$$
+
+::: {.callout-tip title="Confira"}
+O elemento de matriz do produto é $(\hat{A}\hat{B})_{ij}=$ {{< qselect "\sum_k\hat{A}_{ik}\hat{B}_{kj};; \sum_k\hat{B}_{ik}\hat{A}_{kj};; \hat{A}_{ij}\hat{B}_{ij};; \sum_k\hat{A}_{ki}\hat{B}_{jk}" latex=true >}}.
+:::
+
+#### Representação matricial do ket $|\psi'\rangle = \hat{\mathbf{O}}|\psi\rangle$ {.unnumbered}
+
+Sabendo as componentes de $\ket{\psi}$ e os elementos de matriz de $\hat{O}$ em uma dada representação, podemos calcular as componentes de $\ket{\psi'}=\hat{O}\ket{\psi}$ na mesma representação. Na base $\{\ket{u_i}\}$ as coordenadas $c_i'$ de $\ket{\psi'}$ são dadas por:
+
+$$
+c_i' = \braket{u_i}{\psi'} = \mel{u_i}{\hat{O}}{\psi}
+\tag{2.59}
+$$
+
+Inserindo a relação de completeza entre $\hat{O}$ e $\ket{\psi}$, vem:
+
+$$
+\begin{aligned}
+c_i' = \mel{u_i}{\hat{O}\,\mathbb{I}}{\psi} &= \mel{u_i}{\hat{O}\hat{P}_{\{u_j\}}}{\psi}\\
+&= \bra{u_i}\hat{O}\sum_j\ket{u_j}\braket{u_j}{\psi} = \sum_j\mel{u_i}{\hat{O}}{u_j}\braket{u_j}{\psi}\\
+&= \sum_j\hat{O}_{ij}c_j
+\end{aligned}
+\tag{2.60}
+$$
+
+Vemos da Eq. (2.60) que o vetor coluna representando $\ket{\psi'}$ é igual ao produto da matriz que representa $\hat{O}$ pelo vetor coluna que representa $\ket{\psi}$:
+
+$$
+\ket{\psi'} := \begin{pmatrix}
+c_1'\\
+c_2'\\
+\vdots\\
+c_i'\\
+\vdots
+\end{pmatrix}
+= \begin{pmatrix}
+\hat{O}_{11} & \hat{O}_{12} & \dots & \hat{O}_{1j} & \dots\\
+\hat{O}_{21} & \hat{O}_{22} & \dots & \hat{O}_{2j} & \dots\\
+\vdots & \vdots & & \vdots & \\
+\hat{O}_{i1} & \hat{O}_{i2} & \dots & \hat{O}_{ij} & \dots\\
+\vdots & \vdots & & \vdots &
+\end{pmatrix}
+\begin{pmatrix}
+c_1\\
+c_2\\
+\vdots\\
+c_j\\
+\vdots
+\end{pmatrix}
+\tag{2.61}
+$$
+
+::: {.callout-tip title="Confira"}
+Numa base $\{\ket{u_1},\ket{u_2}\}$, seja $\hat{O}$ representado por $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ e $\ket{\psi}$ por $\begin{pmatrix}2\\5\end{pmatrix}$. Então a primeira componente de $\hat{O}\ket{\psi}$ é $c_1'=$ {{< qinput 5 tol=0.001 size=3 hints="c1 linha = O11 c1 + O12 c2." >}}.
+:::
+
+#### Expressão para o número $\langle\phi|\hat{\mathbf{O}}|\psi\rangle$ {.unnumbered}
+
+Inserindo a relação de completeza na base $\{\ket{u_i}\}$ entre $\bra{\phi}$ e $\hat{O}$ e novamente entre $\hat{O}$ e $\ket{\psi}$, vem:
+
+$$
+\begin{aligned}
+\mel{\phi}{\hat{O}}{\psi} &= \mel{\phi}{\hat{P}_{\{u_i\}}\hat{O}\hat{P}_{\{u_j\}}}{\psi} = \bra{\phi}\sum_i\ket{u_i}\bra{u_i}\hat{O}\sum_j\ket{u_j}\braket{u_j}{\psi}\\
+&= \sum_{ij}\braket{\phi}{u_i}\mel{u_i}{\hat{O}}{u_j}\braket{u_j}{\psi}\\
+&= \sum_{ij}b_i^*\hat{O}_{ij}c_j
+\end{aligned}
+\tag{2.62}
+$$
+
+Com efeito, no formalismo matricial $\mel{\phi}{\hat{O}}{\psi}$ pode ser obtido multiplicando-se o vetor linha que representa $\bra{\phi}$ pelo produto da matriz que representa $\hat{O}$ pelo vetor coluna que representa $\ket{\psi}$:
+
+$$
+\mel{\phi}{\hat{O}}{\psi} = \begin{pmatrix}b_1^* & b_2^* & \dots & b_i^* & \dots\end{pmatrix}
+\begin{pmatrix}
+\hat{O}_{11} & \hat{O}_{12} & \dots & \hat{O}_{1j} & \dots\\
+\hat{O}_{21} & \hat{O}_{22} & \dots & \hat{O}_{2j} & \dots\\
+\vdots & \vdots & & \vdots & \\
+\hat{O}_{i1} & \hat{O}_{i2} & \dots & \hat{O}_{ij} & \dots\\
+\vdots & \vdots & & \vdots &
+\end{pmatrix}
+\begin{pmatrix}
+c_1\\
+c_2\\
+\vdots\\
+c_j\\
+\vdots
+\end{pmatrix}
+\tag{2.63}
+$$
+
+As regras de multiplicação matricial podem ser estendidas para o cálculo de expressões análogas no formalismo de Dirac.
+
+#### Representação matricial do adjunto $\hat{O}^\dagger$ de $\hat{O}$ {.unnumbered}
+
+Usando a Eq. (2.34), obtemos:
+
+$$
+(\hat{O}^\dagger)_{ij} = \mel{u_i}{\hat{O}^\dagger}{u_j} = \mel{u_j}{\hat{O}}{u_i}^* = (\hat{O})_{ji}^*
+\tag{2.64}
+$$
+
+Portanto, as matrizes representando $\hat{O}$ e $\hat{O}^\dagger$ são conjugadas hermitianas: para obter uma através da outra basta intercambiar linhas com colunas (matriz transposta) e tomar o complexo conjugado dos elementos.
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Numa base ortonormal, o operador $\hat{O}$ é representado por $\begin{pmatrix}1 & i\\ 2 & 3\end{pmatrix}$. O operador $\hat{O}^\dagger$ é representado por:
+
+> $(\hat{O}^\dagger)_{ij}=(\hat{O}_{ji})^*$: troque linhas por colunas e conjugue.
+
+- $\begin{pmatrix}1 & 2\\ -i & 3\end{pmatrix}$
+
+  > Certo: transposta com os elementos conjugados.
+
+- $\begin{pmatrix}1 & 2\\ i & 3\end{pmatrix}$
+
+  > Faltou conjugar os elementos ($i\to -i$).
+
+- $\begin{pmatrix}1 & -i\\ 2 & 3\end{pmatrix}$
+
+  > Isto é só o complexo conjugado; faltou transpor.
+
+- $\begin{pmatrix}3 & i\\ 2 & 1\end{pmatrix}$
+
+  > Isto não corresponde a nenhuma operação de adjunção.
+:::
+:::
+
+:::: {.exercicio}
+[Lista 1 · Exercício 6]{.lista} Demonstre que os elementos da diagonal de uma matriz hermitiana são números reais.
+
+Para uma matriz hermitiana $H$, o elemento diagonal satisfaz $H_{ii}=$ {{< qselect "H_{ii}^*;; -H_{ii}^*;; H_{ii}^2;; 0" latex=true >}}.
+
+::: {.qsolution}
+1. **Use a hermiticidade.** Uma matriz hermitiana é igual a seu adjunto, $H=H^\dagger$, por (2.42). Em componentes, $H_{ij}=(H^\dagger)_{ij}$.
+2. **Escreva o adjunto em componentes.** Por (2.64), $(H^\dagger)_{ij}=H_{ji}^*$. Então:
+   $$
+   H_{ij} = H_{ji}^*
+   $$
+3. **Tome $i=j$ (elementos da diagonal).**
+   $$
+   H_{ii} = H_{ii}^*
+   $$
+4. **Conclua.** Escrevendo $H_{ii}=a+ib$, com $a,b$ reais, a igualdade fica $a+ib=a-ib$, o que dá $2ib=0$ e portanto $b=0$. Logo $H_{ii}=a$ é real. $\blacksquare$
+:::
+::::
+
+:::: {.exercicio}
+[Lista 1 · Exercício 7]{.lista} O espaço de estados de um sistema físico é tridimensional. Seja $\{\ket{u_1},\ket{u_2},\ket{u_3}\}$ uma base ortonormal neste espaço. Os kets $\ket{\psi_0}$ e $\ket{\psi_1}$ são definidos como:
+
+$$
+\begin{aligned}
+\ket{\psi_0} &= \frac{1}{\sqrt{2}}\ket{u_1}+\frac{i}{2}\ket{u_2}+\frac{1}{2}\ket{u_3}\\
+\ket{\psi_1} &= \sqrt{\frac{2}{3}}\ket{u_1}+\frac{i}{\sqrt{3}}\ket{u_3}
+\end{aligned}
+$$
+
+Cada item está numa página.
+
+::::: {.pagebypage}
+###### a. Normalização
+
+Verifique se os kets estão normalizados.
+
+Na base $\{\ket{u_i}\}$, $\ket{\psi_1}$ é representado por $\begin{pmatrix}\sqrt{2/3}\\ 0\\ i/\sqrt{3}\end{pmatrix}$, e $\braket{\psi_1}{\psi_1}=$ {{< qinput 1 tol=0.001 size=3 >}}
+
+::: {.qsolution}
+1. **Componentes dos kets.** Na base ortonormal, $\ket{\psi_0}\to\begin{pmatrix}1/\sqrt{2}\\ i/2\\ 1/2\end{pmatrix}$ e $\ket{\psi_1}\to\begin{pmatrix}\sqrt{2/3}\\ 0\\ i/\sqrt{3}\end{pmatrix}$.
+2. **Calcule $\braket{\psi_0}{\psi_0}$** como a soma dos módulos ao quadrado das componentes, por (2.52):
+   $$
+   \braket{\psi_0}{\psi_0} = \left|\frac{1}{\sqrt{2}}\right|^2+\left|\frac{i}{2}\right|^2+\left|\frac{1}{2}\right|^2 = \frac{1}{2}+\frac{1}{4}+\frac{1}{4} = 1
+   $$
+3. **Calcule $\braket{\psi_1}{\psi_1}$:**
+   $$
+   \braket{\psi_1}{\psi_1} = \left|\sqrt{\frac{2}{3}}\right|^2+|0|^2+\left|\frac{i}{\sqrt{3}}\right|^2 = \frac{2}{3}+0+\frac{1}{3} = 1
+   $$
+   Os dois kets estão normalizados (resposta da lista). $\blacksquare$
+:::
+
+###### b. Produto escalar
+
+Calcule o produto escalar $\braket{\psi_0}{\psi_1}$ e determine se os kets são ortogonais.
+
+$\braket{\psi_0}{\psi_1}=$ {{< qselect "\frac{1}{\sqrt{3}}\left(1+\frac{i}{2}\right);; \frac{1}{\sqrt{3}}\left(1-\frac{i}{2}\right);; 0;; \frac{2}{\sqrt{3}}\left(1+\frac{i}{2}\right)" latex=true >}}
+
+::: {.qsolution}
+1. **Use (2.52).** O produto escalar é a soma $\sum_i b_i^*c_i$, com $b_i$ as componentes de $\ket{\psi_0}$ (conjugadas) e $c_i$ as de $\ket{\psi_1}$:
+   $$
+   \braket{\psi_0}{\psi_1} = \begin{pmatrix}\dfrac{1}{\sqrt{2}} & -\dfrac{i}{2} & \dfrac{1}{2}\end{pmatrix}\begin{pmatrix}\sqrt{2/3}\\ 0\\ i/\sqrt{3}\end{pmatrix}
+   $$
+2. **Efetue a soma.**
+   $$
+   \begin{aligned}
+   \braket{\psi_0}{\psi_1} &= \frac{1}{\sqrt{2}}\sqrt{\frac{2}{3}}+\left(-\frac{i}{2}\right)\cdot 0+\frac{1}{2}\,\frac{i}{\sqrt{3}}\\
+   &= \frac{1}{\sqrt{3}}+\frac{i}{2\sqrt{3}} = \frac{1}{\sqrt{3}}\left(1+\frac{i}{2}\right)
+   \end{aligned}
+   $$
+3. **Conclua.** O produto escalar não é nulo, então os kets **não são ortogonais** (resposta da lista). $\blacksquare$
+:::
+
+###### c. Projetores
+
+Calcule as matrizes dos projetores $\hat{P}_{\psi_0}$ e $\hat{P}_{\psi_1}$.
+
+O elemento $(\hat{P}_{\psi_1})_{33}=\mel{u_3}{\hat{P}_{\psi_1}}{u_3}=|\braket{u_3}{\psi_1}|^2=$ {{< qselect "\frac{1}{3};; \frac{2}{3};; \frac{1}{\sqrt{3}};; -\frac{1}{3}" latex=true >}}
+
+::: {.qsolution}
+1. **Elemento de matriz de um projetor.** Com $\hat{P}_\psi=\ket{\psi}\bra{\psi}$ e as componentes $c_i=\braket{u_i}{\psi}$, por (2.55):
+   $$
+   (\hat{P}_\psi)_{ij} = \braket{u_i}{\psi}\braket{\psi}{u_j} = c_i\,c_j^*
+   $$
+2. **Projetor $\hat{P}_{\psi_0}$**, com $c=\left(\tfrac{1}{\sqrt{2}},\ \tfrac{i}{2},\ \tfrac{1}{2}\right)$. Por exemplo, $(\hat{P}_{\psi_0})_{12}=\tfrac{1}{\sqrt{2}}\left(\tfrac{i}{2}\right)^*=-\tfrac{i}{2\sqrt{2}}$ e $(\hat{P}_{\psi_0})_{23}=\tfrac{i}{2}\cdot\tfrac{1}{2}=\tfrac{i}{4}$. Completando todos os elementos:
+   $$
+   \hat{P}_{\psi_0} := \begin{pmatrix}
+   1/2 & -i/(2\sqrt{2}) & 1/(2\sqrt{2})\\
+   i/(2\sqrt{2}) & 1/4 & i/4\\
+   1/(2\sqrt{2}) & -i/4 & 1/4
+   \end{pmatrix}
+   $$
+3. **Projetor $\hat{P}_{\psi_1}$**, com $d=\left(\sqrt{\tfrac{2}{3}},\ 0,\ \tfrac{i}{\sqrt{3}}\right)$. Por exemplo, $(\hat{P}_{\psi_1})_{13}=\sqrt{\tfrac{2}{3}}\left(\tfrac{i}{\sqrt{3}}\right)^*=-\tfrac{i\sqrt{2}}{3}$ e $(\hat{P}_{\psi_1})_{33}=\tfrac{1}{3}$. A segunda linha e a segunda coluna são nulas, pois $d_2=0$:
+   $$
+   \hat{P}_{\psi_1} := \begin{pmatrix}
+   2/3 & 0 & -i\sqrt{2}/3\\
+   0 & 0 & 0\\
+   i\sqrt{2}/3 & 0 & 1/3
+   \end{pmatrix}
+   $$
+   Conferem com a resposta da lista. $\blacksquare$
+:::
+
+###### d. Hermiticidade
+
+Verifique se as matrizes são hermitianas.
+
+Numa matriz hermitiana, os elementos da diagonal são {{< qselect "reais|imaginários puros|nulos|complexos quaisquer" >}}.
+
+::: {.qsolution}
+1. **Critério.** Pela (2.64), a matriz é hermitiana quando $M_{ij}=M_{ji}^*$ para todo $i,j$.
+2. **Diagonal.** Em $\hat{P}_{\psi_0}$: $\tfrac{1}{2},\tfrac{1}{4},\tfrac{1}{4}$; em $\hat{P}_{\psi_1}$: $\tfrac{2}{3},0,\tfrac{1}{3}$. Todos reais, como deve ser (Exercício 6).
+3. **Fora da diagonal, $\hat{P}_{\psi_0}$:**
+   $$
+   \begin{aligned}
+   (P_{12})^* &= \left(-\tfrac{i}{2\sqrt{2}}\right)^* = \tfrac{i}{2\sqrt{2}} = P_{21}\\
+   (P_{13})^* &= \tfrac{1}{2\sqrt{2}} = P_{31}\\
+   (P_{23})^* &= \left(\tfrac{i}{4}\right)^* = -\tfrac{i}{4} = P_{32}
+   \end{aligned}
+   $$
+4. **Fora da diagonal, $\hat{P}_{\psi_1}$:** $(P_{13})^*=\left(-\tfrac{i\sqrt{2}}{3}\right)^*=\tfrac{i\sqrt{2}}{3}=P_{31}$, e os demais elementos fora da diagonal são nulos.
+5. **Conclusão.** Ambas as matrizes são hermitianas (resposta da lista). Isso já era esperado, pois $(\ket{\psi}\bra{\psi})^\dagger=\ket{\psi}\bra{\psi}$ por (2.39). $\blacksquare$
+:::
+
+###### e. Comutador
+
+Calcule a matriz do comutador $[\hat{P}_{\psi_0},\hat{P}_{\psi_1}]$.
+
+O elemento $(1,1)$ do comutador é {{< qselect "\frac{i}{3};; 0;; -\frac{i}{3};; \frac{1}{3}" latex=true >}}
+
+::: {.qsolution}
+1. **Defina o comutador** por (2.14): $[\hat{P}_{\psi_0},\hat{P}_{\psi_1}]=\hat{P}_{\psi_0}\hat{P}_{\psi_1}-\hat{P}_{\psi_1}\hat{P}_{\psi_0}$. Os produtos são produtos de matrizes, por (2.58).
+2. **Calcule $\hat{P}_{\psi_0}\hat{P}_{\psi_1}$** (linha por coluna). Por exemplo, o elemento $(1,1)$:
+   $$
+   \tfrac{1}{2}\cdot\tfrac{2}{3}+\left(-\tfrac{i}{2\sqrt{2}}\right)\cdot 0+\tfrac{1}{2\sqrt{2}}\cdot\tfrac{i\sqrt{2}}{3} = \tfrac{1}{3}+\tfrac{i}{6} = \tfrac{2+i}{6}
+   $$
+   Calculando os demais:
+   $$
+   \hat{P}_{\psi_0}\hat{P}_{\psi_1} = \begin{pmatrix}
+   \frac{2+i}{6} & 0 & \frac{1-2i}{6\sqrt{2}}\\[1ex]
+   -\frac{1-2i}{6\sqrt{2}} & 0 & \frac{2+i}{12}\\[1ex]
+   \frac{2+i}{6\sqrt{2}} & 0 & \frac{1-2i}{12}
+   \end{pmatrix}
+   $$
+3. **Obtenha $\hat{P}_{\psi_1}\hat{P}_{\psi_0}$.** Como os dois projetores são hermitianos, $\hat{P}_{\psi_1}\hat{P}_{\psi_0}=\left(\hat{P}_{\psi_0}\hat{P}_{\psi_1}\right)^\dagger$ por (2.38), isto é, a transposta conjugada da matriz anterior:
+   $$
+   \hat{P}_{\psi_1}\hat{P}_{\psi_0} = \begin{pmatrix}
+   \frac{2-i}{6} & -\frac{1+2i}{6\sqrt{2}} & \frac{2-i}{6\sqrt{2}}\\[1ex]
+   0 & 0 & 0\\[1ex]
+   \frac{1+2i}{6\sqrt{2}} & \frac{2-i}{12} & \frac{1+2i}{12}
+   \end{pmatrix}
+   $$
+4. **Subtraia, elemento a elemento.** Por exemplo, $(1,1)$: $\frac{2+i}{6}-\frac{2-i}{6}=\frac{i}{3}$; $(1,3)$: $\frac{1-2i}{6\sqrt{2}}-\frac{2-i}{6\sqrt{2}}=-\frac{1+i}{6\sqrt{2}}$; $(3,3)$: $\frac{1-2i}{12}-\frac{1+2i}{12}=-\frac{i}{3}$. O resultado completo é:
+   $$
+   [\hat{P}_{\psi_0},\hat{P}_{\psi_1}] := \begin{pmatrix}
+   \frac{i}{3} & \frac{1+2i}{6\sqrt{2}} & -\frac{1+i}{6\sqrt{2}}\\[1ex]
+   -\frac{1-2i}{6\sqrt{2}} & 0 & \frac{2+i}{12}\\[1ex]
+   \frac{1-i}{6\sqrt{2}} & \frac{-2+i}{12} & -\frac{i}{3}
+   \end{pmatrix}
+   $$
+   que confere com a resposta da lista. Os projetores não comutam. $\blacksquare$
+:::
+:::::
+::::
+
+:::: {.exercicio}
+[Lista 1 · Exercício 8]{.lista} Suponha que o eixo ótico de uma placa de meia onda forme um ângulo $\theta$ com a direção horizontal.
+
+Em cada item, a placa é descrita pelo operador $\hat{P}_\theta$, que gira a polarização como na Fig. 2.2 (Eq. 2.12). Cada item está numa página.
+
+::::: {.pagebypage}
+###### a. Matriz da placa
+
+**a.** Obtenha a matriz que representa o operador da placa de onda $\hat{P}_\theta$ na base $\{\ket{H},\ket{V}\}$.
+
+*Sugestão:* determine inicialmente os kets resultantes da atuação da placa de onda nos vetores da base, ou seja, $\hat{P}_\theta\ket{H}$ e $\hat{P}_\theta\ket{V}$.
+
+O elemento $(\hat{P}_\theta)_{11}=\mel{H}{\hat{P}_\theta}{H}$ vale {{< qselect "\cos 2\theta;; \sin 2\theta;; \cos\theta;; -\cos 2\theta" latex=true >}}
+
+::: {.qsolution}
+1. **Ação em $\ket{H}$.** Dada em (2.12): $\hat{P}_\theta\ket{H}=\cos 2\theta\,\ket{H}+\sin 2\theta\,\ket{V}$.
+2. **Ação em $\ket{V}$.** A placa reflete a direção de polarização em torno do eixo ótico: uma polarização a um ângulo $\alpha$ da horizontal sai a um ângulo $2\theta-\alpha$ (a rotação é $2\times$ o ângulo entre a polarização e o eixo, $\theta-\alpha$). Para $\ket{H}$, $\alpha=0$ e recuperamos (2.12). Para $\ket{V}$, $\alpha=\pi/2$:
+   $$
+   \hat{P}_\theta\ket{V} = \cos\!\left(2\theta-\tfrac{\pi}{2}\right)\ket{H}+\sin\!\left(2\theta-\tfrac{\pi}{2}\right)\ket{V} = \sin 2\theta\,\ket{H}-\cos 2\theta\,\ket{V}
+   $$
+3. **Monte a matriz.** Por (2.55), $(\hat{P}_\theta)_{ij}=\mel{u_i}{\hat{P}_\theta}{u_j}$: a coluna $j$ contém as componentes de $\hat{P}_\theta\ket{u_j}$. Com $u_1=H$, $u_2=V$:
+   $$
+   \hat{P}_\theta := \begin{pmatrix}
+   \cos 2\theta & \sin 2\theta\\
+   \sin 2\theta & -\cos 2\theta
+   \end{pmatrix}
+   $$
+   Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### b. Ação num estado qualquer
+
+**b.** Obtenha o ket $\ket{\psi'}=\hat{P}_\theta\ket{\psi}$, resultante da atuação da placa no estado de polarização representado por $\ket{\psi}=\cos\phi\ket{H}+\sin\phi\ket{V}$, onde $\phi$ é o ângulo entre a direção de polarização de $\ket{\psi}$ e a horizontal.
+
+A polarização transmitida faz com a horizontal o ângulo {{< qselect "2\theta-\phi;; 2\theta+\phi;; \theta-\phi;; \phi-\theta" latex=true >}}
+
+::: {.qsolution}
+1. **Escreva o ket como coluna.** $\ket{\psi}\to\begin{pmatrix}\cos\phi\\ \sin\phi\end{pmatrix}$.
+2. **Multiplique a matriz do item a), por (2.61):**
+   $$
+   \ket{\psi'} = \begin{pmatrix}
+   \cos 2\theta & \sin 2\theta\\
+   \sin 2\theta & -\cos 2\theta
+   \end{pmatrix}
+   \begin{pmatrix}\cos\phi\\ \sin\phi\end{pmatrix}
+   = \begin{pmatrix}
+   \cos 2\theta\cos\phi+\sin 2\theta\sin\phi\\
+   \sin 2\theta\cos\phi-\cos 2\theta\sin\phi
+   \end{pmatrix}
+   $$
+3. **Simplifique** com $\cos(a-b)=\cos a\cos b+\sin a\sin b$ e $\sin(a-b)=\sin a\cos b-\cos a\sin b$:
+   $$
+   \ket{\psi'} = \cos(2\theta-\phi)\ket{H}+\sin(2\theta-\phi)\ket{V}
+   $$
+   Ou seja, a placa devolve a polarização refletida em torno do eixo: ângulo $2\theta-\phi$. Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### c. Casos particulares
+
+**c.** Determine $\ket{\psi'}$ explicitamente para os casos:
+
+i) $\theta=45^\circ$ e $\phi=0^\circ$;
+ii) $\theta=45^\circ$ e $\phi=90^\circ$;
+iii) $\theta=22{,}5^\circ$ e $\phi=0^\circ$;
+iv) $\theta=22{,}5^\circ$ e $\phi=90^\circ$.
+
+No caso iii), $2\theta-\phi=$ {{< qinput 45 tol=0.01 size=3 hints="Calcule 2 vezes 22,5 menos 0, em graus." >}} graus.
+
+::: {.qsolution}
+1. **Use $\ket{\psi'}=\cos(2\theta-\phi)\ket{H}+\sin(2\theta-\phi)\ket{V}$** (item b).
+2. **i) $\theta=45^\circ$, $\phi=0^\circ$:** $2\theta-\phi=90^\circ$:
+   $$
+   \ket{\psi'} = \cos 90^\circ\ket{H}+\sin 90^\circ\ket{V} = \begin{pmatrix}0\\ 1\end{pmatrix} = \ket{V}
+   $$
+3. **ii) $\theta=45^\circ$, $\phi=90^\circ$:** $2\theta-\phi=0^\circ$:
+   $$
+   \ket{\psi'} = \cos 0^\circ\ket{H}+\sin 0^\circ\ket{V} = \begin{pmatrix}1\\ 0\end{pmatrix} = \ket{H}
+   $$
+4. **iii) $\theta=22{,}5^\circ$, $\phi=0^\circ$:** $2\theta-\phi=45^\circ$:
+   $$
+   \ket{\psi'} = \cos 45^\circ\ket{H}+\sin 45^\circ\ket{V} = \frac{1}{\sqrt{2}}\begin{pmatrix}1\\ 1\end{pmatrix} = \frac{1}{\sqrt{2}}\left(\ket{H}+\ket{V}\right)
+   $$
+5. **iv) $\theta=22{,}5^\circ$, $\phi=90^\circ$:** $2\theta-\phi=-45^\circ$:
+   $$
+   \ket{\psi'} = \cos(-45^\circ)\ket{H}+\sin(-45^\circ)\ket{V} = \frac{1}{\sqrt{2}}\begin{pmatrix}1\\ -1\end{pmatrix} = \frac{1}{\sqrt{2}}\left(\ket{H}-\ket{V}\right)
+   $$
+   Todos conferem com as respostas da lista. $\blacksquare$
+:::
+
+###### d. Ordem das placas
+
+**d.** Verifique se a sequência em que duas placas de meia onda são colocadas é importante.
+
+*Sugestão:* Calcule o comutador $[\hat{P}_\theta,\hat{P}_{\theta'}]$.
+
+Se o comutador for diferente de zero, a ordem das placas {{< qselect "importa|não importa" >}}.
+
+::: {.qsolution}
+1. **Matrizes.** Abreviando $c=\cos 2\theta$, $s=\sin 2\theta$, $c'=\cos 2\theta'$, $s'=\sin 2\theta'$:
+   $$
+   \hat{P}_\theta=\begin{pmatrix}c & s\\ s & -c\end{pmatrix},\qquad
+   \hat{P}_{\theta'}=\begin{pmatrix}c' & s'\\ s' & -c'\end{pmatrix}
+   $$
+2. **Produto $\hat{P}_\theta\hat{P}_{\theta'}$.** Com $\cos a\cos b+\sin a\sin b=\cos(a-b)$ e $\sin a\cos b-\cos a\sin b=\sin(a-b)$, e $\Delta=2(\theta-\theta')$:
+   $$
+   \hat{P}_\theta\hat{P}_{\theta'} = \begin{pmatrix}
+   cc'+ss' & cs'-sc'\\
+   sc'-cs' & ss'+cc'
+   \end{pmatrix}
+   = \begin{pmatrix}
+   \cos\Delta & -\sin\Delta\\
+   \sin\Delta & \cos\Delta
+   \end{pmatrix}
+   $$
+3. **Produto $\hat{P}_{\theta'}\hat{P}_\theta$.** Trocando $\theta$ por $\theta'$ e vice-versa (isto é, $\Delta\to-\Delta$):
+   $$
+   \hat{P}_{\theta'}\hat{P}_\theta = \begin{pmatrix}
+   \cos\Delta & \sin\Delta\\
+   -\sin\Delta & \cos\Delta
+   \end{pmatrix}
+   $$
+4. **Comutador.**
+   $$
+   \begin{aligned}
+   [\hat{P}_\theta,\hat{P}_{\theta'}] &= \hat{P}_\theta\hat{P}_{\theta'}-\hat{P}_{\theta'}\hat{P}_\theta = \begin{pmatrix}
+   0 & -2\sin\Delta\\
+   2\sin\Delta & 0
+   \end{pmatrix}\\
+   &= \begin{pmatrix}
+   0 & -2\sin[2(\theta-\theta')]\\
+   2\sin[2(\theta-\theta')] & 0
+   \end{pmatrix}
+   \end{aligned}
+   $$
+   Em geral isso é diferente de zero: a ordem das placas importa. $\blacksquare$
+:::
+
+###### e. Condição para comutar
+
+**e.** Em que condições as placas comutam?
+
+As placas comutam quando $\sin[2(\theta-\theta')]=0$, isto é, quando $\theta-\theta'=$ {{< qselect "n\,\frac{\pi}{2};; n\,\pi;; n\,\frac{\pi}{4};; (2n+1)\,\frac{\pi}{4}" latex=true >}} com $n$ inteiro.
+
+::: {.qsolution}
+1. **Anule o comutador.** Pelo item d), o comutador é nulo se, e somente se, $\sin[2(\theta-\theta')]=0$.
+2. **Resolva.** O seno se anula quando o argumento é múltiplo de $\pi$:
+   $$
+   2(\theta-\theta') = n\pi \quad\Longrightarrow\quad \theta-\theta' = n\,\frac{\pi}{2},\qquad n\in\mathbb{Z}
+   $$
+3. **Interprete.** Módulo $\pi$ (os eixos $\theta$ e $\theta+\pi$ são o mesmo), as condições são $\theta=\theta'$ e $\theta=\theta'+\dfrac{\pi}{2}$ (resposta da lista): as placas comutam se os eixos ópticos são paralelos ou perpendiculares. No caso perpendicular, $\hat{P}_{\theta+\pi/2}=-\hat{P}_\theta$, que difere de $\hat{P}_\theta$ apenas por uma fase global. $\blacksquare$
+:::
+:::::
+::::
+
+### Mudança de representação
+
+Em uma dada base, um ket (ou um bra) é representado por um dado vetor e um operador por uma determinada matriz. Se mudarmos a base, o mesmo ket (ou bra) será representado por um vetor diferente e o operador por uma matriz diferente. Veremos agora como estes vetores ou matrizes estão relacionados.
+
+Consideraremos que estamos mudando da base ortonormal $\{\ket{u_i}\}$ para outra base ortonormal $\{\ket{t_k}\}$.
+
+A matriz de mudança de base $S$ é definida por:
+
+$$
+S_{ik} = \braket{u_i}{t_k}
+\tag{2.65}
+$$
+
+Sendo $S^\dagger$ sua conjugada hermitiana, temos:
+
+$$
+(S^\dagger)_{ki} = (S_{ik})^* = \braket{t_k}{u_i}
+\tag{2.66}
+$$
+
+#### Transformação das componentes de um ket {.unnumbered}
+
+Para obter as componentes $\braket{t_k}{\psi}$ de um ket $\ket{\psi}$ na nova base a partir das componentes $\braket{u_i}{\psi}$ na base antiga, inserimos a relação de completeza na base $\{\ket{u_i}\}$ entre $\bra{t_k}$ e $\ket{\psi}$:
+
+$$
+\begin{aligned}
+\braket{t_k}{\psi} &= \mel{t_k}{\hat{P}_{\{u_i\}}}{\psi} = \bra{t_k}\sum_i\ket{u_i}\braket{u_i}{\psi} = \sum_i\braket{t_k}{u_i}\braket{u_i}{\psi}\\
+&= \sum_i S^\dagger_{ki}\braket{u_i}{\psi}
+\end{aligned}
+\tag{2.67}
+$$
+
+A expressão inversa pode ser derivada de forma análoga:
+
+$$
+\begin{aligned}
+\braket{u_i}{\psi} &= \mel{u_i}{\hat{P}_{\{t_k\}}}{\psi} = \bra{u_i}\sum_k\ket{t_k}\braket{t_k}{\psi} = \sum_k\braket{u_i}{t_k}\braket{t_k}{\psi}\\
+&= \sum_k S_{ik}\braket{t_k}{\psi}
+\end{aligned}
+\tag{2.68}
+$$
+
+::: {.callout-tip title="Confira"}
+Para passar das componentes de um ket na base antiga $\{\ket{u_i}\}$ para as componentes na nova base $\{\ket{t_k}\}$, multiplica-se o vetor coluna das componentes antigas pela matriz {{< qselect "S^\dagger;; S;; S^T;; S^*" latex=true >}}, por (2.67).
+:::
+
+#### Transformação das componentes de um bra {.unnumbered}
+
+O princípio é o mesmo utilizado para o ket:
+
+$$
+\begin{aligned}
+\braket{\psi}{t_k} &= \mel{\psi}{\hat{P}_{\{u_i\}}}{t_k} = \sum_i\braket{\psi}{u_i}\braket{u_i}{t_k}\\
+&= \sum_i\braket{\psi}{u_i}S_{ik}
+\end{aligned}
+\tag{2.69}
+$$

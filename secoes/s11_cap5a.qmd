@@ -1,0 +1,1306 @@
+## Momento Angular
+
+### Introdução
+
+A importância do momento angular na mecânica quântica se estende por vários domínios da física: a classificação atômica, o espectro molecular e nuclear, o spin de partículas elementares, magnetismo, entre outros.
+
+Na mecânica clássica, o momento angular de um sistema isolado de partículas é uma *constante de movimento*. Além disto, o momento angular pode ser uma grandeza conservada mesmo no caso de sistemas não isolados. Por exemplo, considere uma partícula pontual $P$, de massa $m$, se movendo sob uma força central, ou seja, que só depende da distância entre $P$ e um ponto fixo $O$. A força à qual $P$ está sujeita está sempre direcionada para $O$, o que significa que seu torque com respeito a $O$ é zero.
+
+A conservação de momento angular implica que:
+
+$$
+\frac{\dd}{\dd t}\,\mathbf{L} = \mathbf{0} \tag{5.1}
+$$
+
+onde $\mathbf{L}$ é o momento angular de $P$ com relação a $O$.
+
+Este fato tem consequências importantes: o movimento da partícula $P$ é limitado a um plano fixo que passa por $O$ e é perpendicular ao momento angular $\mathbf{L}$ e seu movimento obedece a lei de velocidade areal constante (segunda lei de Kepler).
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Uma partícula se move sob uma força central, dirigida sempre para o ponto fixo $O$. Por que o momento angular dela em relação a $O$ se conserva?
+
+> Pense no torque $\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F}$ com respeito a $O$ e em como ele se relaciona com $\dd\mathbf{L}/\dd t$.
+
+- Porque o torque da força em relação a $O$ é zero, já que a força é paralela ao vetor posição.
+
+  > Isso mesmo: $\dd\mathbf{L}/\dd t$ é igual ao torque, e $\mathbf{r}\times\mathbf{F} = \mathbf{0}$ quando $\mathbf{F}$ é paralela a $\mathbf{r}$.
+
+- Porque a energia cinética da partícula é constante.
+
+  > A energia cinética não é necessariamente constante numa força central, e isso não tem relação direta com a conservação de $\mathbf{L}$.
+
+- Porque o módulo da força é constante.
+
+  > O módulo da força central pode variar com a distância. O que importa é a direção da força, não o módulo.
+:::
+:::
+
+Com o momento angular $\mathbf{L}$ de um sistema clássico podemos associar um observável $\hat{\mathbf{L}}$, cujas componentes são os observáveis $\hat{L}_x$, $\hat{L}_y$ e $\hat{L}_z$ que correspondem às três componentes de $\mathbf{L}$ em um sistema cartesiano.
+
+Se o sistema físico é um ponto se movendo em um potencial central, veremos que $\hat{L}_x$, $\hat{L}_y$ e $\hat{L}_z$ são constantes de movimento no sentido da mecânica quântica, isto é, comutam com o operador hamiltoniano $\hat{H}$ descrevendo a partícula no potencial central $V(r)$. Esta propriedade simplifica a determinação e a classificação dos autoestados de $\hat{H}$.
+
+O momento angular é quantizado. O experimento de Stern-Gerlach, ilustrado na Fig. 5.1.1, revela que a componente ao longo de um eixo fixo do momento angular intrínseco de um átomo só pode assumir valores discretos.
+
+![Figura 5.1: Experimento de Stern-Gerlach.](figuras/f5-1.png){width=40%}
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Na Fig. 5.1, a previsão clássica é uma mancha contínua e alongada no anteparo. O resultado experimental mostra duas manchas separadas. Isso significa que a componente do momento angular intrínseco ao longo do eixo do campo:
+
+> Releia a frase que antecede a figura.
+
+- só pode assumir valores discretos.
+
+  > Correto: duas manchas separadas correspondem a dois valores possíveis da componente, e não a um contínuo de valores.
+
+- pode assumir qualquer valor, como previa a física clássica.
+
+  > Se qualquer valor fosse possível, veríamos a mancha contínua da previsão clássica.
+
+- é sempre nula.
+
+  > Se fosse sempre nula, não haveria desvio do feixe e veríamos uma única mancha no centro.
+:::
+:::
+
+O momento angular nos permite entender o magnetismo atômico, o efeito Zeeman, etc... Além disto, para analisar todos estes fenômenos, vamos introduzir um tipo de momento angular que não possui equivalente clássico.
+
+Denotaremos de *momento angular orbital* qualquer momento que possua um equivalente clássico e por $\hat{\mathbf{L}}$, o observável correspondente, e por *momento angular de spin* o momento angular intrínseco de uma partícula elementar cujo observável será denotado por $\hat{\mathbf{S}}$.
+
+Em sistemas mais complexos como um átomo, núcleo ou molécula, os momentos angulares orbitais $\hat{\mathbf{L}}_i$ das várias partículas elementares que constituem o sistema (elétrons, prótons, neutrons, etc...)  são combinados com os momentos angulares de spin $\hat{\mathbf{S}}_i$ para formar o *momento angular total* do sistema, cujo observável é denotado por $\hat{\mathbf{J}}$. Finalmente, $\hat{\mathbf{J}}$ também será utilizado para denotar um momento angular arbitrário quando, não se fizer necessário detalhar se trata-se de momento angular orbital ou de spin, ou uma combinação de vários momentos angulares.
+
+![Figura 5.2: Walther Gerlach, Alemanha, 1889 -1979 e Otto Stern, Polônia, 1888 -1969.](figuras/f5-2.png){width=43%}
+
+### Propriedades gerais
+
+As propriedades a seguir decorrem das relações de comutação satisfeitas pelos observáveis $\hat{J}_x$, $\hat{J}_y$ e $\hat{J}_z$, as componentes de um momento angular arbitrário $\hat{\mathbf{J}}$. Para o momento angular orbital, as relações de comutação decorrem das regras de quantização apresentadas no *Postulado Adicional* do Módulo 3 e das relações de comutação canônicas da Eq. (2.203) do Módulo 2. No caso do momento angular de spin, que não possui equivalente clássico, as relações servirão como *definição* dos observáveis correspondentes.
+
+#### Relações de comutação do momento angular {.unnumbered}
+
+(i)\ Momento angular orbital
+
+Para obter os observáveis $\hat{L}_x$, $\hat{L}_y$ e $\hat{L}_z$, associados com as três componentes do momento angular $\mathbf{L}$ de uma partícula sem spin, simplesmente aplicamos as regras de quantização. Classicamente, o momento angular de uma partícula em relação a ponto $O$, é definido como:
+
+$$
+\mathbf{L} = \mathbf{r}\times\mathbf{p} = (yp_z - zp_y)\,\mathbf{e}_x + (zp_x - xp_z)\,\mathbf{e}_y + (xp_y - yp_x)\,\mathbf{e}_z \tag{5.2}
+$$
+
+onde $\mathbf{r}$ é o vetor de posição da partícula e $\mathbf{p}$ o momento canônico. Associamos com as variáveis de posição $x$, $y$ e $z$, os observáveis $\hat{X}$, $\hat{Y}$ e $\hat{Z}$ e com as variáveis de momento $p_x$, $p_y$ e $p_z$, os observáveis $\hat{P}_x$, $\hat{P}_y$ e $\hat{P}_z$, respectivamente.
+
+Embora a Eq. (5.2) envolva produtos de duas variáveis clássicas, não há necessidade de simetrização por substituí-las por seus observáveis correspondentes, dado que eles comutam em cada fator. Logo, podemos definir o operador hermitiano:
+
+$$
+\begin{aligned}
+\hat{\mathbf{L}} = \hat{\mathbf{R}}\times\hat{\mathbf{P}} = {} & (\hat{Y}\hat{P}_z - \hat{Z}\hat{P}_y)\,\mathbf{e}_x + (\hat{Z}\hat{P}_x - \hat{X}\hat{P}_z)\,\mathbf{e}_y \\
+& + (\hat{X}\hat{P}_y - \hat{Y}\hat{P}_x)\,\mathbf{e}_z
+\end{aligned}
+\tag{5.3}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que não é preciso simetrizar os produtos ao passar de (5.2) para (5.3)?
+
+> Olhe quais operadores aparecem em cada produto, por exemplo $\hat{Y}\hat{P}_z$.
+
+- Porque em cada produto aparecem operadores que comutam (uma coordenada com o momento de outra coordenada).
+
+  > Correto: $[\hat{Y},\hat{P}_z] = 0$, então $\hat{Y}\hat{P}_z = \hat{P}_z\hat{Y}$ e a ordem não importa.
+
+- Porque todos os operadores de posição e de momento comutam entre si.
+
+  > Não: $[\hat{X},\hat{P}_x] = i\hbar \neq 0$. Mas esses pares não aparecem juntos em nenhum produto de $\hat{\mathbf{L}}$.
+
+- Porque $\hat{\mathbf{L}}$ é sempre nulo em mecânica quântica.
+
+  > Não: $\hat{\mathbf{L}}$ é um observável não trivial, e veremos que seus autovalores são quantizados.
+:::
+:::
+
+Como conhecemos as relações de comutação entre os observáveis de posição $\hat{\mathbf{R}}$ e momento $\hat{\mathbf{P}}$, podemos calcular os comutadores dos operadores $\hat{L}_x$, $\hat{L}_y$ e $\hat{L}_z$.
+
+Por exemplo, vamos calcular $[\hat{L}_x, \hat{L}_y]$:
+
+$$
+\begin{aligned}
+[\hat{L}_x, \hat{L}_y] &= [\hat{Y}\hat{P}_z - \hat{Z}\hat{P}_y,\; \hat{Z}\hat{P}_x - \hat{X}\hat{P}_z] \\
+&= [\hat{Y}\hat{P}_z, \hat{Z}\hat{P}_x] + [\hat{Z}\hat{P}_y, \hat{X}\hat{P}_z] \\
+&= \hat{Y}[\hat{P}_z, \hat{Z}]\hat{P}_x + \hat{X}[\hat{Z}, \hat{P}_z]\hat{P}_y
+\end{aligned}
+\tag{5.4}
+$$
+
+$$
+\begin{aligned}
+[\hat{L}_x, \hat{L}_y] &= -i\hbar\hat{Y}\hat{P}_x + i\hbar\hat{X}\hat{P}_y \\
+&= i\hbar\hat{L}_z
+\end{aligned}
+\tag{5.5}
+$$
+
+::: {.callout-tip title="Confira"}
+Na terceira linha de (5.4) aparece o comutador $[\hat{P}_z, \hat{Z}] =$ {{< qselect "-i\hbar;; i\hbar;; 0;; \hbar" latex=true >}}, que explica o sinal $-i\hbar\hat{Y}\hat{P}_x$ na primeira linha de (5.5).
+:::
+
+Cálculos semelhantes levam às seguintes relações de comutação:
+
+$$
+\begin{aligned}
+\left[\hat{L}_x, \hat{L}_y\right] &= i\hbar\hat{L}_z \\
+\left[\hat{L}_y, \hat{L}_z\right] &= i\hbar\hat{L}_x \\
+\left[\hat{L}_z, \hat{L}_x\right] &= i\hbar\hat{L}_y
+\end{aligned}
+\tag{5.6}
+$$
+
+::: {.callout-tip title="Confira"}
+Pela antissimetria do comutador ($[A,B] = -[B,A]$) e por (5.6), $[\hat{L}_y, \hat{L}_x] =$ {{< qselect "-i\hbar\hat{L}_z;; i\hbar\hat{L}_z;; 0;; i\hbar\hat{L}_x" latex=true >}} e $[\hat{L}_x, \hat{L}_x] =$ {{< qselect "0;; i\hbar\hat{L}_x;; i\hbar;; -i\hbar\hat{L}_x" latex=true >}}.
+:::
+
+:::: {.exercicio}
+[Lista 8 · Exercício 3]{.lista} Mostre que as relações de comutação para o momento angular de uma partícula são válidas para o momento angular total de um sistema de $N$ partículas.
+
+O trecho da apostila logo abaixo resolve este exercício, por isso está trancado. Para abri-lo, responda: ao escrever $[\hat{L}_x,\hat{L}_y] = \sum_i\sum_j[\hat{L}_{ix},\hat{L}_{jy}]$, cada termo com $i\neq j$ vale {{< qselect "0;; i\hbar\hat{L}_{iz};; i\hbar\hat{L}_{z};; -i\hbar\hat{L}_{jz}" latex=true gate=g-l8q3 >}}.
+
+::: {.qsolution}
+1. **Comece pela definição.** O momento angular total é a soma dos momentos angulares das partículas, $\hat{\mathbf{L}} = \sum_{i=1}^{N}\hat{\mathbf{L}}_i$, com $\hat{\mathbf{L}}_i = \hat{\mathbf{R}}_i\times\hat{\mathbf{P}}_i$. Como o comutador é linear em cada entrada, abrimos as duas somas:
+   $$
+   [\hat{L}_x, \hat{L}_y] = \left[\sum_{i=1}^{N}\hat{L}_{ix},\; \sum_{j=1}^{N}\hat{L}_{jy}\right] = \sum_{i=1}^{N}\sum_{j=1}^{N}\left[\hat{L}_{ix}, \hat{L}_{jy}\right]
+   $$
+2. **Partículas diferentes.** Se $i\neq j$, o operador $\hat{L}_{ix}$ só envolve posição e momento da partícula $i$, e $\hat{L}_{jy}$ só envolve os da partícula $j$. Operadores que agem sobre partículas diferentes comutam, então
+   $$
+   [\hat{L}_{ix}, \hat{L}_{jy}] = 0 \qquad (i\neq j)
+   $$
+3. **Mesma partícula.** Sobram apenas os termos com $i = j$. Cada $\hat{\mathbf{L}}_i$ é o momento angular de uma única partícula e obedece a (5.6):
+   $$
+   \begin{aligned}
+   [\hat{L}_x, \hat{L}_y] &= \sum_{i=1}^{N}\left[\hat{L}_{ix}, \hat{L}_{iy}\right] \\
+   &= \sum_{i=1}^{N} i\hbar\,\hat{L}_{iz} \\
+   &= i\hbar\sum_{i=1}^{N}\hat{L}_{iz} \\
+   &= i\hbar\,\hat{L}_z
+   \end{aligned}
+   $$
+4. **As outras duas relações.** A mesma conta, com a troca cíclica $x\to y\to z\to x$, dá $[\hat{L}_y,\hat{L}_z] = i\hbar\hat{L}_x$ e $[\hat{L}_z,\hat{L}_x] = i\hbar\hat{L}_y$. Logo as três relações de (5.6) valem para o momento angular total. $\blacksquare$
+:::
+::::
+
+::::: {.qgate name=g-l8q3}
+Este resultado pode ser generalizado para um sistema de $N$ partículas sem spin. Neste caso, o momento angular total é dado por:
+
+$$
+\hat{\mathbf{L}} = \sum_{i}^{N}\hat{\mathbf{L}}_i \tag{5.7}
+$$
+
+onde
+
+$$
+\hat{\mathbf{L}}_i = \hat{\mathbf{R}}_i\times\hat{\mathbf{P}}_i \tag{5.8}
+$$
+
+O momento angular de cada partícula $\hat{\mathbf{L}}_i$, satisfaz as relações de comutação da Eq. (5.6) e comuta com $\hat{\mathbf{L}}_j$ quando $i$ é diferente de $j$. Portanto as relações de comutação permanecem válidas para o momento angular total $\hat{\mathbf{L}}$.
+:::::
+
+(ii)\ Generalização: definição de momento angular
+
+Os três operadores associados com as componentes de um momento angular arbitrário satisfazem às relações de comutação da Eq. (5.6). Pode-se mostrar que a origem destas relações está nas propriedades geométricas das rotações no espaço tridimensional. Em virtude disto, adotaremos um ponto de vista mais geral e definiremos um momento angular $\hat{\mathbf{J}}$ como um conjunto de três observáveis $\hat{J}_x$, $\hat{J}_y$ e $\hat{J}_z$ que satisfaz:
+
+$$
+\begin{aligned}
+\left[\hat{J}_x, \hat{J}_y\right] &= i\hbar\hat{J}_z \\
+\left[\hat{J}_y, \hat{J}_z\right] &= i\hbar\hat{J}_x \\
+\left[\hat{J}_z, \hat{J}_x\right] &= i\hbar\hat{J}_y
+\end{aligned}
+\tag{5.9}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Com base nas relações (5.9), é possível medir ao mesmo tempo, com precisão arbitrária, as três componentes $J_x$, $J_y$ e $J_z$ de um momento angular?
+
+> Se dois observáveis não comutam, existe um limite para a precisão com que se podem conhecer ambos simultaneamente.
+
+- Não, porque as componentes não comutam entre si.
+
+  > Correto: $[\hat{J}_x,\hat{J}_y] = i\hbar\hat{J}_z \neq 0$, e relações análogas valem para os outros pares.
+
+- Sim, porque cada componente é um observável hermitiano.
+
+  > Ser hermitiano garante autovalores reais, mas não garante que dois observáveis sejam compatíveis. Para isso eles precisam comutar.
+
+- Sim, porque o comutador é proporcional a $\hbar$, que é muito pequeno.
+
+  > O comutador ser pequeno não o torna nulo: em sistemas atômicos, $\hbar$ é a escala relevante.
+:::
+:::
+
+Vamos introduzir o operador:
+
+$$
+\hat{\mathbf{J}}^2 = \hat{J}_x^2 + \hat{J}_y^2 + \hat{J}_z^2 \tag{5.10}
+$$
+
+Este operador é hermitiano, pois $\hat{J}_x$, $\hat{J}_y$ e $\hat{J}_z$ são hermitianos. Vamos supor que $\hat{\mathbf{J}}^2$ é um observável. Verifica-se que $\hat{\mathbf{J}}^2$ comuta com as três componentes de $\hat{\mathbf{J}}$:
+
+$$
+[\hat{\mathbf{J}}^2, \hat{\mathbf{J}}] = 0 \tag{5.11}
+$$
+
+Vamos ilustrar calculando $[\hat{\mathbf{J}}^2, \hat{J}_x]$:
+
+$$
+\begin{aligned}
+[\hat{\mathbf{J}}^2, \hat{J}_x] &= [\hat{J}_x^2 + \hat{J}_y^2 + \hat{J}_z^2,\; \hat{J}_x] \\
+&= [\hat{J}_y^2, \hat{J}_x] + [\hat{J}_z^2, \hat{J}_x]
+\end{aligned}
+\tag{5.12}
+$$
+
+pois $\hat{J}_x$ obviamente comuta com $\hat{J}_x^2$. As outras relações de comutação podem ser obtidas a partir da Eq. (5.9).
+
+$$
+\begin{aligned}
+[\hat{J}_y^2, \hat{J}_x] &= \hat{J}_y[\hat{J}_y, \hat{J}_x] + [\hat{J}_y, \hat{J}_x]\hat{J}_y \\
+&= -i\hbar\hat{J}_y\hat{J}_z - i\hbar\hat{J}_z\hat{J}_y
+\end{aligned}
+\tag{5.13}
+$$
+
+$$
+\begin{aligned}
+[\hat{J}_z^2, \hat{J}_x] &= \hat{J}_z[\hat{J}_z, \hat{J}_x] + [\hat{J}_z, \hat{J}_x]\hat{J}_z \\
+&= i\hbar\hat{J}_z\hat{J}_y + i\hbar\hat{J}_y\hat{J}_z
+\end{aligned}
+\tag{5.14}
+$$
+
+E vemos que a soma dos dois comutadores da Eq. (5.12) é de fato igual a zero.
+
+::: {.callout-tip title="Confira"}
+Como $\hat{\mathbf{J}}^2$ comuta com as três componentes de $\hat{\mathbf{J}}$, o comutador $[\hat{\mathbf{J}}^2, \hat{J}_z] =$ {{< qselect "0;; i\hbar\hat{J}_z;; i\hbar\hat{\mathbf{J}}^2;; \hbar\hat{J}_x" latex=true >}}. Isso quer dizer que $\hat{\mathbf{J}}^2$ e qualquer componente de $\hat{\mathbf{J}}$ são {{< qselect "compatíveis|incompatíveis|antiunitários" >}}.
+:::
+
+A teoria da mecânica quântica do momento angular é derivada inteiramente das relações de comutação da Eq. (5.9). Note que estas relações implicam em ser impossível medir simultaneamente as três componentes do momento angular; entretanto, $\hat{\mathbf{J}}^2$ e qualquer componente de $\hat{\mathbf{J}}$ são compatíveis.
+
+Como mencionamos anteriormente, quando uma partícula sem spin está em um potencial central, as componentes do momento angular $\hat{\mathbf{L}}$ comutam com o hamiltoniano $\hat{H}$; portanto o mesmo se aplica ao operador $\hat{\mathbf{L}}^2$. Temos então quatro constantes de movimento: $\hat{\mathbf{L}}^2$, $\hat{L}_x$, $\hat{L}_y$ e $\hat{L}_z$. Mas estes quatro operadores não comutam completamente entre si.
+
+Para formar um conjunto completo de observáveis que comutam com $\hat{H}$, vamos escolher $\hat{\mathbf{L}}^2$ e um dos três operadores, por exemplo, $\hat{L}_z$. Para uma partícula sujeita a um potencial central, vamos procurar autoestados do hamiltoniano $\hat{H}$ que também sejam autovetores de $\hat{\mathbf{L}}^2$ e $\hat{L}_z$, sem perda de generalização. Claramente, é impossível obter uma base de autovetores comuns às três componentes de $\hat{\mathbf{L}}$, uma vez que os três observáveis não comutam.
+
+A situação é a mesma para o caso geral: como as componentes de um momento angular arbitrário $\hat{\mathbf{J}}$ não comutam, não são diagonalizáveis simultaneamente. Então procuraremos o sistema de autovetores comuns a $\hat{\mathbf{J}}^2$ e $\hat{J}_z$, observáveis que correspondem ao quadrado do valor absoluto do momento angular e sua componente ao longo do eixo $Oz$.
+
+### Teoria geral do momento angular
+
+Vamos obter o espectro de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ para o caso geral e estudar seus autovetores comuns. O procedimento empregado será análogo ao desenvolvido para o oscilador harmônico.
+
+#### Operadores $\hat{J}_+$ e $\hat{J}_-$ {.unnumbered}
+
+Em lugar de usar as componentes $\hat{J}_x$ e $\hat{J}_y$ do momento angular $\hat{\mathbf{J}}$, é conveniente introduzir as seguintes combinações lineares dos dois operadores:
+
+$$
+\begin{aligned}
+\hat{J}_+ &= \hat{J}_x + i\hat{J}_y \\
+\hat{J}_- &= \hat{J}_x - i\hat{J}_y
+\end{aligned}
+\tag{5.15}
+$$
+
+Como os operadores $\hat{a}$ e $\hat{a}^\dagger$ do oscilador harmônico, $\hat{J}_+$ e $\hat{J}_-$ não são hermitianos: são adjuntos um do outro.
+
+::: {.callout-tip title="Confira"}
+Os operadores $\hat{J}_+$ e $\hat{J}_-$ são {{< qselect "adjuntos um do outro|hermitianos|iguais entre si" >}}, ou seja, $\hat{J}_+^\dagger = \hat{J}_-$.
+:::
+
+:::: {.exercicio}
+[Lista 8 · Exercício 4]{.lista} Mostre que:
+
+$$
+\begin{aligned}
+[\hat{\mathbf{J}}^2, \hat{\mathbf{J}}] &= 0 \\
+[\hat{J}_z, \hat{J}_+] &= \hbar\hat{J}_+ \\
+[\hat{J}_z, \hat{J}_-] &= -\hbar\hat{J}_- \\
+[\hat{J}_+, \hat{J}_-] &= 2\hbar\hat{J}_z \\
+[\hat{\mathbf{J}}^2, \hat{J}_+] = [\hat{\mathbf{J}}^2, \hat{J}_-] &= [\hat{\mathbf{J}}^2, \hat{J}_z] = 0
+\end{aligned}
+$$
+
+O trecho da apostila logo abaixo traz estas relações, por isso está trancado. Para abri-lo, responda: ao calcular $[\hat{J}_z, \hat{J}_+] = [\hat{J}_z, \hat{J}_x] + i[\hat{J}_z, \hat{J}_y]$, você precisa de $[\hat{J}_z, \hat{J}_y] =$ {{< qselect "-i\hbar\hat{J}_x;; i\hbar\hat{J}_x;; i\hbar\hat{J}_z;; -i\hbar\hat{J}_z" latex=true gate=g-l8q4 >}}
+
+::: {.qsolution}
+1. **Uma identidade auxiliar.** Para operadores quaisquer $A$ e $B$, somando e subtraindo $ABA$:
+   $$
+   \begin{aligned}
+   [A^2, B] &= AAB - BAA \\
+   &= AAB - ABA + ABA - BAA \\
+   &= A(AB - BA) + (AB - BA)A \\
+   &= A[A,B] + [A,B]A
+   \end{aligned}
+   $$
+2. **$[\hat{\mathbf{J}}^2, \hat{J}_x] = 0$.** O termo $[\hat{J}_x^2, \hat{J}_x]$ é zero. Usando a identidade com $[\hat{J}_y, \hat{J}_x] = -i\hbar\hat{J}_z$ e $[\hat{J}_z, \hat{J}_x] = i\hbar\hat{J}_y$:
+   $$
+   \begin{aligned}
+   [\hat{\mathbf{J}}^2, \hat{J}_x] &= [\hat{J}_y^2, \hat{J}_x] + [\hat{J}_z^2, \hat{J}_x] \\
+   &= \hat{J}_y[\hat{J}_y, \hat{J}_x] + [\hat{J}_y, \hat{J}_x]\hat{J}_y + \hat{J}_z[\hat{J}_z, \hat{J}_x] + [\hat{J}_z, \hat{J}_x]\hat{J}_z \\
+   &= -i\hbar\hat{J}_y\hat{J}_z - i\hbar\hat{J}_z\hat{J}_y + i\hbar\hat{J}_z\hat{J}_y + i\hbar\hat{J}_y\hat{J}_z \\
+   &= 0
+   \end{aligned}
+   $$
+   Pela troca cíclica $x\to y\to z\to x$, $[\hat{\mathbf{J}}^2, \hat{J}_y] = [\hat{\mathbf{J}}^2, \hat{J}_z] = 0$.
+3. **$[\hat{J}_z, \hat{J}_\pm] = \pm\hbar\hat{J}_\pm$.** Abrimos por linearidade, com $[\hat{J}_z,\hat{J}_x] = i\hbar\hat{J}_y$ e $[\hat{J}_z,\hat{J}_y] = -i\hbar\hat{J}_x$:
+   $$
+   \begin{aligned}
+   [\hat{J}_z, \hat{J}_+] &= [\hat{J}_z, \hat{J}_x] + i[\hat{J}_z, \hat{J}_y] \\
+   &= i\hbar\hat{J}_y + i(-i\hbar\hat{J}_x) \\
+   &= \hbar\hat{J}_x + i\hbar\hat{J}_y \\
+   &= \hbar(\hat{J}_x + i\hat{J}_y) = \hbar\hat{J}_+
+   \end{aligned}
+   $$
+   $$
+   \begin{aligned}
+   [\hat{J}_z, \hat{J}_-] &= [\hat{J}_z, \hat{J}_x] - i[\hat{J}_z, \hat{J}_y] \\
+   &= i\hbar\hat{J}_y - i(-i\hbar\hat{J}_x) \\
+   &= -\hbar\hat{J}_x + i\hbar\hat{J}_y \\
+   &= -\hbar(\hat{J}_x - i\hat{J}_y) = -\hbar\hat{J}_-
+   \end{aligned}
+   $$
+4. **$[\hat{J}_+, \hat{J}_-] = 2\hbar\hat{J}_z$.** Abrindo em quatro termos, $[\hat{J}_x,\hat{J}_x] = [\hat{J}_y,\hat{J}_y] = 0$:
+   $$
+   \begin{aligned}
+   [\hat{J}_+, \hat{J}_-] &= [\hat{J}_x + i\hat{J}_y,\; \hat{J}_x - i\hat{J}_y] \\
+   &= -i[\hat{J}_x, \hat{J}_y] + i[\hat{J}_y, \hat{J}_x] \\
+   &= -i(i\hbar\hat{J}_z) + i(-i\hbar\hat{J}_z) \\
+   &= \hbar\hat{J}_z + \hbar\hat{J}_z = 2\hbar\hat{J}_z
+   \end{aligned}
+   $$
+5. **$[\hat{\mathbf{J}}^2, \hat{J}_\pm] = 0$.** $\hat{J}_\pm$ são combinações lineares de $\hat{J}_x$ e $\hat{J}_y$, e $\hat{\mathbf{J}}^2$ comuta com ambos pelo passo 2:
+   $$
+   [\hat{\mathbf{J}}^2, \hat{J}_\pm] = [\hat{\mathbf{J}}^2, \hat{J}_x] \pm i[\hat{\mathbf{J}}^2, \hat{J}_y] = 0
+   $$
+   Com o passo 2 para $\hat{J}_z$, ficam provadas todas as relações do enunciado. $\blacksquare$
+:::
+::::
+
+::::: {.qgate name=g-l8q4}
+Usando as Eqs (5.9) e (5.11) pode-se mostrar que estes operadores satisfazem às seguintes relações de comutação:
+
+$$
+[\hat{J}_z, \hat{J}_+] = \hbar\hat{J}_+ \tag{5.16}
+$$
+
+$$
+[\hat{J}_z, \hat{J}_-] = -\hbar\hat{J}_- \tag{5.17}
+$$
+
+$$
+[\hat{J}_+, \hat{J}_-] = 2\hbar\hat{J}_z \tag{5.18}
+$$
+
+$$
+[\hat{\mathbf{J}}^2, \hat{J}_+] = [\hat{\mathbf{J}}^2, \hat{J}_-] = [\hat{\mathbf{J}}^2, \hat{J}_z] = 0 \tag{5.19}
+$$
+:::::
+
+::: {.callout-tip title="Confira"}
+Se $\hat{J}_z\ket{\psi} = m\hbar\ket{\psi}$, então, por (5.16), $\hat{J}_z\hat{J}_+\ket{\psi} = (m + x)\hbar\,\hat{J}_+\ket{\psi}$ com $x =$ {{< qinput 1 size=3 hints="Use [Jz,J+] = ħJ+, isto é, Jz J+ = J+ Jz + ħ J+." >}}.
+:::
+
+Vamos calcular os produtos $\hat{J}_+\hat{J}_-$ e $\hat{J}_-\hat{J}_+$:
+
+$$
+\begin{aligned}
+\hat{J}_+\hat{J}_- &= (\hat{J}_x + i\hat{J}_y)(\hat{J}_x - i\hat{J}_y) \\
+&= \hat{J}_x^2 + \hat{J}_y^2 - i[\hat{J}_x, \hat{J}_y] \\
+&= \hat{J}_x^2 + \hat{J}_y^2 + \hbar\hat{J}_z
+\end{aligned}
+\tag{5.20}
+$$
+
+$$
+\begin{aligned}
+\hat{J}_-\hat{J}_+ &= (\hat{J}_x - i\hat{J}_y)(\hat{J}_x + i\hat{J}_y) \\
+&= \hat{J}_x^2 + \hat{J}_y^2 + i[\hat{J}_x, \hat{J}_y] \\
+&= \hat{J}_x^2 + \hat{J}_y^2 - \hbar\hat{J}_z
+\end{aligned}
+\tag{5.21}
+$$
+
+Usando a Eq. (5.10) do operador $\hat{\mathbf{J}}^2$, podemos escrever estas expressões da forma:
+
+$$
+\hat{J}_+\hat{J}_- = \hat{\mathbf{J}}^2 - \hat{J}_z^2 + \hbar\hat{J}_z \tag{5.22}
+$$
+
+$$
+\hat{J}_-\hat{J}_+ = \hat{\mathbf{J}}^2 - \hat{J}_z^2 - \hbar\hat{J}_z \tag{5.23}
+$$
+
+Somando as Eqs (5.22) e (5.23), obtemos:
+
+$$
+\hat{\mathbf{J}}^2 = \frac{1}{2}(\hat{J}_+\hat{J}_- + \hat{J}_-\hat{J}_+) + \hat{J}_z^2 \tag{5.24}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Quanto vale $\hat{J}_+\hat{J}_-$ em termos de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$?
+
+> Parta de (5.20) e use $\hat{J}_x^2 + \hat{J}_y^2 = \hat{\mathbf{J}}^2 - \hat{J}_z^2$.
+
+- $\hat{\mathbf{J}}^2 - \hat{J}_z^2 + \hbar\hat{J}_z$
+
+  > Correto: é a Eq. (5.22).
+
+- $\hat{\mathbf{J}}^2 - \hat{J}_z^2 - \hbar\hat{J}_z$
+
+  > Esse é o resultado de $\hat{J}_-\hat{J}_+$, Eq. (5.23). A ordem dos operadores troca o sinal do termo em $\hbar\hat{J}_z$.
+
+- $\hat{\mathbf{J}}^2 + \hat{J}_z^2 + \hbar\hat{J}_z$
+
+  > O sinal de $\hat{J}_z^2$ está errado: $\hat{J}_x^2+\hat{J}_y^2 = \hat{\mathbf{J}}^2 - \hat{J}_z^2$.
+:::
+:::
+
+#### Notação para os autovalores de $\hat{\mathbf{J}}^2$ e $\hat{J}_{\mathbf{z}}$ {.unnumbered}
+
+De acordo com a Eq. (5.10), $\hat{\mathbf{J}}^2$ é a soma dos quadrados de três operadores hermitianos. Consequentemente, para qualquer ket $\ket{\psi}$, o elemento de matriz $\mel{\psi}{\hat{\mathbf{J}}^2}{\psi}$ é positivo ou zero:
+
+$$
+\begin{aligned}
+\mel{\psi}{\hat{\mathbf{J}}^2}{\psi} &= \mel{\psi}{\hat{J}_x^2}{\psi} + \mel{\psi}{\hat{J}_y^2}{\psi} + \mel{\psi}{\hat{J}_z^2}{\psi} \\
+&= \|\hat{J}_x\ket{\psi}\|^2 + \|\hat{J}_y\ket{\psi}\|^2 + \|\hat{J}_z\ket{\psi}\|^2 \geq 0
+\end{aligned}
+\tag{5.25}
+$$
+
+Note que este resultado seria esperado, pois $\hat{\mathbf{J}}^2$ corresponde ao quadrado do valor absoluto do momento angular $\hat{\mathbf{J}}$. Resulta que *todos os autovalores de $\hat{\mathbf{J}}^2$ são positivos ou zero*, pois se $\ket{\psi}$ é um autovetor de $\hat{\mathbf{J}}^2$, o valor médio é o produto do autovalor correspondente pelo quadrado da norma de $\ket{\psi}$ que é sempre positiva.
+
+Por conveniência, escreveremos os autovalores de $\hat{\mathbf{J}}^2$ na forma $j(j+1)\hbar^2$, com a convenção:
+
+$$
+j \geq 0 \tag{5.26}
+$$
+
+Essa notação tem por objetivo simplificar os argumentos que se seguem; não altera de forma alguma o resultado final. Pelas relações de comutação da Eq. (5.9), verifica-se que $\hat{\mathbf{J}}$ tem dimensão de $\hbar$, portanto um autovalor de $\hat{\mathbf{J}}^2$ é necessariamente da forma $\lambda\hbar^2$, onde $\lambda$ é um número real adimensional que deve ser positivo ou zero.
+
+A equação de segundo grau em $j$:
+
+$$
+j(j+1) = \lambda \tag{5.27}
+$$
+
+tem uma e apenas uma raiz positiva ou zero. Portanto, se considerarmos a Eq. (5.26), a especificação de $\lambda$ determina univocamente $j$; qualquer autovalor de $\hat{\mathbf{J}}^2$ pode ser escrito como $j(j+1)\hbar^2$ com $j$ positivo ou zero. Como $\hat{J}_z$ tem dimensão de $\hbar$, seus autovalores são tradicionalmente escritos como $m\hbar$, onde $m$ é um número adimensional.
+
+::: {.callout-tip title="Confira"}
+Os autovalores de $\hat{\mathbf{J}}^2$ são sempre {{< qselect "positivos ou nulos|negativos|imaginários" >}}. Se um autovalor de $\hat{\mathbf{J}}^2$ vale $6\hbar^2$, então $j =$ {{< qinput 2 size=3 hints="Resolva j(j+1) = 6." >}}; se vale $\frac{15}{4}\hbar^2$, então $j =$ {{< qinput 3/2|1.5 tol=0.001 size=3 hints="Resolva j(j+1) = 15/4." >}}.
+:::
+
+#### Equação de autovalores para $\hat{\mathbf{J}}^2$ e $\hat{J}_{\mathbf{z}}$ {.unnumbered}
+
+Identificaremos os autovetores comuns de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ pelos índices $j$ e $m$ que servirão para caracterizar os autovalores associados. Entretanto, $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ em geral não constituí um C.C.O.C, fazendo-se necessário introduzir um terceiro índice a fim de distinguir entre diferentes autovetores correspondendo aos mesmos autovalores $j(j+1)\hbar^2$ e $m\hbar$ de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$, respectivamente. Denominaremos este índice de $k$ (não implicando que se trata sempre de um índice discreto).
+
+Vamos resolver as seguintes equações de autovalores:
+
+$$
+\begin{aligned}
+\hat{\mathbf{J}}^2\ket{k,j,m} &= j(j+1)\hbar^2\ket{k,j,m} \\
+\hat{J}_z\ket{k,j,m} &= m\hbar\ket{k,j,m}
+\end{aligned}
+\tag{5.28}
+$$
+
+Vamos introduzir alguns lemas que nos permitirão determinar o espectro de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$.
+
+*Lema I: Se $j(j+1)\hbar^2$ e $m\hbar$ são autovalores de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ associados com o mesmo autovetor $\ket{k,j,m}$, então devem satisfazer a desigualdade:*
+
+$$
+-j \leq m \leq j \tag{5.29}
+$$
+
+Para provar o lema, considere os vetores $\hat{J}_+\ket{k,j,m}$ e $\hat{J}_-\ket{k,j,m}$ e note que o quadrado das suas normas é positivo ou zero:
+
+$$
+\|\hat{J}_+\ket{k,j,m}\|^2 = \mel{k,j,m}{\hat{J}_-\hat{J}_+}{k,j,m} \geq 0 \tag{5.30}
+$$
+
+$$
+\|\hat{J}_-\ket{k,j,m}\|^2 = \mel{k,j,m}{\hat{J}_+\hat{J}_-}{k,j,m} \geq 0 \tag{5.31}
+$$
+
+Para calcular o lado esquerdo destas desigualdades, usaremos as Eqs (5.22) e (5.23). Considerando $\ket{k,j,m}$ normalizado, obtemos:
+
+$$
+\begin{aligned}
+\mel{k,j,m}{\hat{J}_-\hat{J}_+}{k,j,m} &= \mel{k,j,m}{(\hat{\mathbf{J}}^2 - \hat{J}_z^2 - \hbar\hat{J}_z)}{k,j,m} \\
+&= j(j+1)\hbar^2 - m^2\hbar^2 - m\hbar^2 \\
+&= j(j+1) - m(m+1)\hbar^2 \\
+&= (j-m)(j+m+1)\hbar^2
+\end{aligned}
+\tag{5.32}
+$$
+
+$$
+\begin{aligned}
+\mel{k,j,m}{\hat{J}_+\hat{J}_-}{k,j,m} &= \mel{k,j,m}{(\hat{\mathbf{J}}^2 - \hat{J}_z^2 + \hbar\hat{J}_z)}{k,j,m} \\
+&= j(j+1)\hbar^2 - m^2\hbar^2 + m\hbar^2 \\
+&= j(j+1) - m(m-1)\hbar^2 \\
+&= (j-m+1)(j+m)\hbar^2
+\end{aligned}
+\tag{5.33}
+$$
+
+::: {.callout-tip title="Confira"}
+Para $j = 1$ e $m = 1$, $\|\hat{J}_+\ket{k,j,m}\|^2/\hbar^2 =$ {{< qinput 0 size=3 hints="Use (5.32): (j-m)(j+m+1)." >}} e $\|\hat{J}_-\ket{k,j,m}\|^2/\hbar^2 =$ {{< qinput 2 size=3 hints="Use (5.33): (j-m+1)(j+m)." >}}.
+:::
+
+Substituindo estas expressões nas desigualdades das Eqs (5.30) e (5.31), vem:
+
+$$
+(j-m)(j+m+1) \geq 0 \tag{5.34}
+$$
+
+$$
+(j-m+1)(j+m) \geq 0 \tag{5.35}
+$$
+
+Para satisfazer a cada uma destas desigualdades temos duas possibilidades.
+
+Usando a Eq. (5.34), temos:
+
+(i)\ $j - m \geq 0$ e $j + m + 1 \geq 0 \Rightarrow -(j+1) \leq m \leq j$
+
+(ii)\ $j - m \leq 0$ e $j + m + 1 \leq 0 \Rightarrow j \leq m \leq -(j+1)$, como $j \geq 0$ esta desigualdade nunca será satisfeita.
+
+Usando a Eq. (5.35), temos:
+
+(iii)\ $(j - m + 1) \geq 0$ e $(j + m) \geq 0 \Rightarrow -j \leq m \leq j+1$
+
+(iv)\ $(j - m + 1) \leq 0$ e $(j + m) \leq 0 \Rightarrow j+1 \leq m \leq -j$, como $j \geq 0$ esta desigualdade nunca será satisfeita.
+
+Resulta que temos que satisfazer duas condições (i) e (iii):
+
+$$
+-(j+1) \leq m \leq j \tag{5.36}
+$$
+
+$$
+-j \leq m \leq j+1 \tag{5.37}
+$$
+
+Estas duas condições são satisfeitas simultaneamente se $m$ satisfaz a desigualdade da Eq. (5.29).
+
+*Lema II: Seja $\ket{k,j,m}$ um autovetor de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ com autovalores $j(j+1)\hbar^2$ e $m\hbar$, respectivamente.*
+
+*(i) Se $m = -j$, $\hat{J}_-\ket{k,j,-j} = 0$.*
+
+De acordo com a Eq. (5.33), o quadrado da norma de $\hat{J}_-\ket{k,j,m}$ é igual a $(j-m+1)(j+m)\hbar^2$ e portanto é igual a zero para $m = -j$. Se a norma de um vetor é zero, o vetor é nulo, então concluímos que todos os vetores $\hat{J}_-\ket{k,j,-j}$ são nulos:
+
+$$
+m = -j \Rightarrow \hat{J}_-\ket{k,j,-j} = 0 \tag{5.38}
+$$
+
+A recíproca também é verdadeira:
+
+$$
+\hat{J}_-\ket{k,j,m} = 0 \Rightarrow m = -j \tag{5.39}
+$$
+
+Atuando $\hat{J}_+$ em ambos os lados da Eq. (5.39) e usando a Eq. (5.22), obtemos:
+
+$$
+\begin{aligned}
+&[j(j+1) - m^2 + m]\hbar^2\ket{k,j,m} \\
+&\qquad = (j+m)(j-m+1)\hbar^2\ket{k,j,m} = 0
+\end{aligned}
+\tag{5.40}
+$$
+
+Esta expressão só é válida para $j + m = 0 \Rightarrow m = -j$ ou $j - m + 1 = 0 \Rightarrow m = j + 1$, mas sabemos que a segunda alternativa não é possível pois pelo Lema I, $m \leq j$, o que prova a Eq. (5.39).
+
+*(ii) Se $m > -j$, $\hat{J}_-\ket{k,j,m}$ é um autovetor não nulo de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ com os autovalores $j(j+1)\hbar^2$ e $(m-1)\hbar$, respectivamente.*
+
+Vamos considerar que $m$ seja maior que $-j$. De acordo com a Eq. (5.33), $\hat{J}_-\ket{k,j,m}$ é um vetor não nulo, pois o quadrado de sua norma é diferente de zero (lembrando que é igual a zero se e somente se $m = -j$).
+
+Vamos mostrar que é um autovetor de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$. Os operador $\hat{J}_-$ e $\hat{\mathbf{J}}^2$ comutam, consequentemente:
+
+$$
+[\hat{\mathbf{J}}^2, \hat{J}_-]\ket{k,j,m} = 0 \tag{5.41}
+$$
+
+$$
+\hat{\mathbf{J}}^2\hat{J}_-\ket{k,j,m} = \hat{J}_-\hat{\mathbf{J}}^2\ket{k,j,m} = j(j+1)\hbar^2\hat{J}_-\ket{k,j,m} \tag{5.42}
+$$
+
+De acordo com a Eq. (5.42), $\hat{J}_-\ket{k,j,m}$ é autovetor de $\hat{\mathbf{J}}^2$ com autovalor $j(j+1)\hbar^2$.
+
+Se aplicarmos o comutador da Eq. (5.17) em $\ket{k,j,m}$, obtemos:
+
+$$
+[\hat{J}_z, \hat{J}_-]\ket{k,j,m} = -\hbar\hat{J}_-\ket{k,j,m} \tag{5.43}
+$$
+
+$$
+\begin{aligned}
+\hat{J}_z\hat{J}_-\ket{k,j,m} &= \hat{J}_-\hat{J}_z\ket{k,j,m} - \hbar\hat{J}_-\ket{k,j,m} \\
+&= m\hbar\hat{J}_-\ket{k,j,m} - \hbar\hat{J}_-\ket{k,j,m} \\
+&= (m-1)\hbar\hat{J}_-\ket{k,j,m}
+\end{aligned}
+\tag{5.44}
+$$
+
+De acordo com a Eq. (5.44), $\hat{J}_-\ket{k,j,m}$ é autovetor de $\hat{J}_z$ com autovalor $(m-1)\hbar$.
+
+::: {.callout-tip title="Confira"}
+Se $\ket{k,j,m}$ tem $\hat{J}_z$ igual a $m\hbar$, então $\hat{J}_-\ket{k,j,m}$ é autovetor de $\hat{J}_z$ com autovalor {{< qselect "(m-1)\hbar;; (m+1)\hbar;; m\hbar;; -m\hbar" latex=true >}}. Por isso $\hat{J}_-$ é chamado operador de {{< qselect "abaixamento|levantamento|inversão" >}}.
+:::
+
+*Lema III: Seja $\ket{k,j,m}$ um autovetor de $\hat{\mathbf{J}}^2$ e de $\hat{J}_z$ com autovalores $j(j+1)\hbar^2$ e $m\hbar$, respectivamente.*
+
+*(i) Se $m = j$, $\hat{J}_+\ket{k,j,j} = 0$.*
+
+De acordo com a Eq. (5.32), o quadrado da norma de $\hat{J}_+\ket{k,j,m}$ é igual a $(j-m)(j+m+1)\hbar^2$ e portanto é igual a zero para $m = j$. Se a norma de um vetor é zero, o vetor é nulo, então concluímos que todos os vetores $\hat{J}_+\ket{k,j,j}$ são nulos:
+
+$$
+m = j \Rightarrow \hat{J}_+\ket{k,j,j} = 0 \tag{5.45}
+$$
+
+A recíproca também é verdadeira:
+
+$$
+\hat{J}_+\ket{k,j,m} = 0 \Rightarrow m = j \tag{5.46}
+$$
+
+Atuando $\hat{J}_-$ em ambos os lados da Eq. (5.46) e usando a Eq. (5.23), obtemos:
+
+$$
+\begin{aligned}
+&[j(j+1) - m^2 + m]\hbar^2\ket{k,j,m} \\
+&\qquad = (j-m)(j+m+1)\hbar^2\ket{k,j,m} = 0
+\end{aligned}
+\tag{5.47}
+$$
+
+Esta expressão só é válida para $j - m = 0 \Rightarrow j = m$ ou $j + m + 1 = 0 \Rightarrow m = -(j+1)$, mas sabemos que a segunda alternativa não é possível pois pelo Lema I, $m \geq -j$, o que prova a Eq. (5.46).
+
+*(ii) Se $m < j$, $\hat{J}_+\ket{k,j,m}$ é um vetor não nulo de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ com autovalores $j(j+1)\hbar^2$ e $(m+1)\hbar$, respectivamente.*
+
+Vamos considerar que $m$ seja menor que $j$. De acordo com a Eq. (5.32), $\hat{J}_+\ket{k,j,m}$ é um vetor não nulo, pois o quadrado de sua norma é diferente de zero (lembrando que é igual a zero se e somente se $m = j$).
+
+Vamos mostrar que é um autovetor de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$. Os operador $\hat{J}_+$ e $\hat{\mathbf{J}}^2$ comutam, consequentemente:
+
+$$
+[\hat{\mathbf{J}}^2, \hat{J}_+]\ket{k,j,m} = 0 \tag{5.48}
+$$
+
+$$
+\hat{\mathbf{J}}^2\hat{J}_+\ket{k,j,m} = \hat{J}_+\hat{\mathbf{J}}^2\ket{k,j,m} = j(j+1)\hbar^2\hat{J}_+\ket{k,j,m} \tag{5.49}
+$$
+
+De acordo com a Eq. (5.49), $\hat{J}_+\ket{k,j,m}$ é autovetor de $\hat{\mathbf{J}}^2$ com autovalor $j(j+1)\hbar^2$.
+
+Se aplicarmos o comutador da Eq. (5.16) em $\ket{k,j,m}$, obtemos:
+
+$$
+[\hat{J}_z, \hat{J}_+]\ket{k,j,m} = \hbar\hat{J}_+\ket{k,j,m} \tag{5.50}
+$$
+
+$$
+\begin{aligned}
+\hat{J}_z\hat{J}_+\ket{k,j,m} &= \hat{J}_+\hat{J}_z\ket{k,j,m} + \hbar\hat{J}_+\ket{k,j,m} \\
+&= m\hbar\hat{J}_+\ket{k,j,m} + \hbar\hat{J}_+\ket{k,j,m} \\
+&= (m+1)\hbar\hat{J}_+\ket{k,j,m}
+\end{aligned}
+\tag{5.51}
+$$
+
+De acordo com a Eq. (5.51), $\hat{J}_+\ket{k,j,m}$ é autovetor de $\hat{J}_z$ com autovalor $(m+1)\hbar$.
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+O que resulta de aplicar $\hat{J}_+$ ao estado de maior $m$, $\ket{k,j,j}$?
+
+> Veja o Lema III (i).
+
+- O vetor nulo, $\hat{J}_+\ket{k,j,j} = 0$.
+
+  > Correto: a norma de $\hat{J}_+\ket{k,j,m}$ ao quadrado é $(j-m)(j+m+1)\hbar^2$, que se anula em $m = j$.
+
+- Um estado com $m = j+1$.
+
+  > Isso contradiria o Lema I, que exige $m\leq j$.
+
+- O próprio estado $\ket{k,j,j}$, multiplicado por $\hbar$.
+
+  > Isso exigiria $[\hat{J}_z,\hat{J}_+]$ nulo, mas $[\hat{J}_z,\hat{J}_+] = \hbar\hat{J}_+$.
+:::
+:::
+
+#### Determinação do espectro de $\hat{\mathbf{J}}^2$ e $\hat{J}_{\mathbf{z}}$ {.unnumbered}
+
+Utilizaremos os três lemas para determinar os possíveis valores de $j$ e $m$.
+
+Seja $\ket{k,j,m}$ um autovetor não nulo de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ com autovalores $j(j+1)\hbar^2$ e $m\hbar$, respectivamente. De acordo com o Lema I, $-j \leq m \leq j$. Portanto existe um inteiro $p$ positivo ou zero tal que:
+
+$$
+-j \leq m - p < -j + 1 \tag{5.52}
+$$
+
+Agora considere a série de vetores:
+
+$$
+\ket{k,j,m},\; \hat{J}_-\ket{k,j,m},\; \ldots,\; (\hat{J}_-)^p\ket{k,j,m} \tag{5.53}
+$$
+
+De acordo com o Lema II, cada um dos vetores $(\hat{J}_-)^n\ket{k,j,m}$ desta série ($n = 0, 1, \ldots, p$) é um autovetor não nulo de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ com autovalores $j(j+1)\hbar^2$ e $(m-n)\hbar$, respectivamente. $(\hat{J}_-)^n\ket{k,j,m}$ é obtido pela ação de $\hat{J}_-$ em $(\hat{J}_-)^{n-1}\ket{k,j,m}$, que é um autovetor de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ com autovalores $j(j+1)\hbar^2$ e $(m-n+1)\hbar$, respectivamente, sendo o último autovalor maior que $-j\hbar$, pois de acordo com a Eq. (5.52):
+
+$$
+m - n + 1 \geq m - p + 1 \geq -j + 1 \tag{5.54}
+$$
+
+Segue, de acordo com o item (ii) do Lema II, que $(\hat{J}_-)^n\ket{k,j,m}$ é um autovetor não nulo de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ com autovalores $j(j+1)\hbar^2$ e $(m-n)\hbar$, respectivamente.
+
+Agora atuaremos $\hat{J}_-$ em $(\hat{J}_-)^p\ket{k,j,m}$. Vamos inicialmente considerar que o autovalor $(m-p)\hbar$ de $\hat{J}_z$ associado com $(\hat{J}_-)^p\ket{k,j,m}$ é maior que $-j\hbar$, ou seja, que:
+
+$$
+m - p > -j \tag{5.55}
+$$
+
+Pelo item (ii) do Lema II, $\hat{J}_-(\hat{J}_-)^p\ket{k,j,m}$ é então não nulo e corresponde aos autovalores $j(j+1)\hbar^2$ e $(m-p-1)\hbar$, o que contradiz o Lema I, pois de acordo com a Eq. (5.52):
+
+$$
+m - p - 1 < -j \tag{5.56}
+$$
+
+Então devemos ter $m - p = -j$. Neste caso, $(\hat{J}_-)^p\ket{k,j,m}$ corresponde ao autovalor $-j\hbar$ de $\hat{J}_z$ e, de acordo com o item (i) do Lema II, $\hat{J}_-(\hat{J}_-)^p\ket{k,j,m}$ é zero. A série de vetores da Eq. (5.53) obtida pela repetida ação de $\hat{J}_-$ em $\ket{k,j,m}$ é portanto limitada e a contradição com o Lema I é removida.
+
+Mostramos que existe um número inteiro positivo ou zero tal que:
+
+$$
+m - p = -j \tag{5.57}
+$$
+
+Um argumento completamente análogo, baseado no Lema III, mostra que existe um inteiro positivo ou zero $q$ tal que:
+
+$$
+m + q = j \tag{5.58}
+$$
+
+pois a série de vetores:
+
+$$
+\ket{k,j,m},\; \hat{J}_+\ket{k,j,m},\; \ldots,\; (\hat{J}_+)^p\ket{k,j,m} \tag{5.59}
+$$
+
+deve ser limitada de modo a não haver contradição com o Lema I.
+
+Combinando as Eqs (5.57) e (5.58), obtemos
+
+$$
+p + q = 2j \tag{5.60}
+$$
+
+e portanto $j$ é igual a um inteiro positivo ou zero dividido por 2. Resulta que $j$ é inteiro ou semi-inteiro.
+
+Além disto, se existe um vetor não nulo $\ket{k,j,m}$, todos os vetores das séries das Eqs (5.53) e (5.59) são também autovetores não nulos de $\hat{\mathbf{J}}^2$ com autovalores $j(j+1)\hbar^2$ e também de $\hat{J}_z$ com autovalores:
+
+$$
+-j\hbar,\; (-j+1)\hbar,\; (-j+2)\hbar,\; \ldots,\; (j-2)\hbar,\; (j-1)\hbar,\; j\hbar \tag{5.61}
+$$
+
+Os resultados são resumidos a seguir.
+
+Seja $\hat{\mathbf{J}}$ um momento angular arbitrário, obedecendo as relações de comutação da Eq. (5.9). Se $j(j+1)\hbar^2$ e $m\hbar$ denotam os autovalores de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$, então:
+
+- os únicos valores possíveis para $j$ são inteiros ou semi-inteiros positivos ou zero, ou seja:
+
+  $$
+  j = 0, 1/2, 1, 3/2, 2, \ldots \tag{5.62}
+  $$
+
+- para um valor fixo de $j$, os únicos valores possíveis para $m$ são $(2j+1)$ números:
+
+  $$
+  m = -j, -j+1, \ldots, j-1, j \tag{5.63}
+  $$
+
+Portanto, $m$ é inteiro se $j$ for inteiro e semi-inteiro se $j$ for semi-inteiro.
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Qual dos valores abaixo **não** é permitido para $j$?
+
+> Os valores permitidos são $0, 1/2, 1, 3/2, 2, \ldots$
+
+- $j = 2/3$
+
+  > Correto: $j$ só pode ser inteiro ou semi-inteiro, e $2/3$ não é nenhum dos dois.
+
+- $j = 0$
+
+  > Permitido: é o caso em que $\hat{\mathbf{J}}^2$ tem autovalor zero.
+
+- $j = 5/2$
+
+  > Permitido: é semi-inteiro.
+
+- $j = 3$
+
+  > Permitido: é inteiro.
+:::
+:::
+
+::: {.callout-tip title="Confira"}
+Para $j = 3/2$ há {{< qinput 4 size=3 hints="São 2j+1 valores de m." >}} valores possíveis de $m$, e o maior deles é $m =$ {{< qinput 3/2|1.5 tol=0.001 size=3 >}}. Para $j=2$, os valores de $m$ são {{< qselect "inteiros|semi-inteiros|apenas positivos" >}}.
+:::
+
+#### Autovetores de $\hat{\mathbf{J}}^2$ e $\hat{J}_{\mathbf{z}}$ {.unnumbered}
+
+Por hipótese, $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ são observáveis, portanto seus autovetores comuns formam uma base para o espaço de estados.
+
+Considere um momento angular $\hat{\mathbf{J}}$ atuando no espaço $\mathcal{E}$. Vamos mostrar como construir uma base ortonormal em $\mathcal{E}$ composta de autovetores comuns de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$.
+
+O conjunto de autovetores associados com o par de autovalores $j(j+1)\hbar^2$ e $m\hbar$ forma um subespaço vetorial de $\mathcal{E}$ que será denotado por $\mathcal{E}(j,m)$; A dimensão $g(j,m)$ deste subespaço pode ser maior que 1, pois em geral $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ não constituem um C.C.O.C. Escolhemos em $\mathcal{E}(j,m)$ uma base ortonormal arbitrária $\{\ket{k,j,m};\; k = 1, 2, \ldots g(j,m)\}$.
+
+Se $m \neq j$, existe um outro subespaço $\mathcal{E}(j,m+1)$ em $\mathcal{E}$ composto por autovetores de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ associados com os autovalores $j(j+1)\hbar^2$ e $(m+1)\hbar$. Analogamente, se $m \neq -j$, existe um subespaço $\mathcal{E}(j,m-1)$ em $\mathcal{E}$ composto por autovetores de $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ associados com os autovalores $j(j+1)\hbar^2$ e $(m-1)\hbar$. No caso de $m \neq j$ e $m \neq -j$, podemos construir bases ortonormais em $\mathcal{E}(j,m+1)$ e em $\mathcal{E}(j,m-1)$, a partir da base escolhida em $\mathcal{E}(j,m)$.
+
+Inicialmente, vamos mostrar que, se $k_1 \neq k_2$, $\hat{J}_+\ket{k_1,j,m}$ e $\hat{J}_+\ket{k_2,j,m}$ são ortogonais, bem como $\hat{J}_-\ket{k_1,j,m}$ e $\hat{J}_-\ket{k_2,j,m}$.
+
+O produto escalar de $\hat{J}_\pm\ket{k_1,j,m}$ e $\hat{J}_\pm\ket{k_2,j,m}$ pode ser determinado usando as Eqs (5.22) e (5.23):
+
+$$
+\begin{aligned}
+\mel{k_2,j,m}{\hat{J}_\mp\hat{J}_\pm}{k_1,j,m} &= \mel{k_2,j,m}{(\hat{\mathbf{J}}^2 - \hat{J}_z^2 \mp \hbar\hat{J}_z)}{k_1,j,m} \\
+&= [j(j+1) - m(m\pm1)]\hbar^2\braket{k_2,j,m}{k_1,j,m}
+\end{aligned}
+\tag{5.64}
+$$
+
+Se $k_1 \neq k_2$, os produtos escalares são zero, pois a base de $\mathcal{E}(j,m)$ é ortonormal; Se $k_1 = k_2$, o quadrado da norma de $\hat{J}_\pm\ket{k_1,j,m}$ é igual a:
+
+$$
+[j(j+1) - m(m\pm1)]\hbar^2 \tag{5.65}
+$$
+
+Vamos considerar agora o conjunto de $g(j,m)$ vetores definidos por:
+
+$$
+\ket{k,j,m+1} = \frac{1}{\hbar\sqrt{j(j+1) - m(m+1)}}\,\hat{J}_+\ket{k,j,m} \tag{5.66}
+$$
+
+Pelo que foi discutido, estes vetores são ortonormais. Vamos mostrar agora que estes vetores constituem uma base em $\mathcal{E}(j,m+1)$. Suponha que exista em $\mathcal{E}(j,m+1)$ um vetor $\ket{\alpha,j,m+1}$ ortogonal a todos os vetores $\ket{k,j,m+1}$ da Eq. (5.66). O vetor $\hat{J}_-\ket{\alpha,j,m+1}$ não pode ser nulo pois $(m+1)$ não pode ser igual a $-j$; este vetor pertenceria a $\mathcal{E}(j,m)$ e seria ortogonal a todos os vetores $\hat{J}_-\ket{k,j,m+1}$.
+
+De acordo com a Eq. (5.66) $\hat{J}_-\ket{k,j,m+1}$ é proporcional a $\hat{J}_-\hat{J}_+\ket{k,j,m}$, ou seja, proporcional a $\ket{k,j,m}$ de acordo com a Eq. (5.23). Logo, $\hat{J}_-\ket{\alpha,j,m+1}$ seria um vetor não nulo de $\mathcal{E}(j,m)$ ortogonal a todos os vetores da base $\{\ket{k,j,m}\}$. Mas isto é impossível. Consequentemente, o conjunto de vetores da Eq. (5.66) constitui uma base em $\mathcal{E}(j,m+1)$.
+
+Pode ser mostrado, usando argumentos análogos, que os vetores $\ket{k,j,m-1}$ definidos por:
+
+$$
+\ket{k,j,m-1} = \frac{1}{\hbar\sqrt{j(j+1) - m(m-1)}}\,\hat{J}_-\ket{k,j,m} \tag{5.67}
+$$
+
+formam uma base ortonormal em $\mathcal{E}(j,m-1)$.
+
+::: {.callout-tip title="Confira"}
+Para $j = 1$ e $m = 0$, o fator de normalização em (5.66) é $\hbar\sqrt{j(j+1) - m(m+1)} =$ {{< qselect "\hbar\sqrt{2};; \hbar;; 2\hbar;; \frac{\hbar}{\sqrt{2}}" latex=true >}}, de modo que $\hat{J}_+\ket{k,1,0} = $ esse valor $\times\,\ket{k,1,1}$.
+:::
+
+Concluímos que a dimensão dos subespaços $\mathcal{E}(j,m+1)$ e $\mathcal{E}(j,m-1)$ é igual a dimensão de $\mathcal{E}(j,m)$, ou seja, não depende de $m$:
+
+$$
+g(j,m+1) = g(j,m-1) = g(j,m) = g(j) \tag{5.68}
+$$
+
+Para cada valor de $j$ do problema considerado escolhemos um dos subespaços associados com este valor de $j$, por exemplo, $\mathcal{E}(j,j)$, que corresponde a $m = j$. Neste subespaço, escolhemos uma base arbitrária ortonormal, $\{\ket{k,j,j};\; k = 1, 2, \ldots g(j)\}$. Então usando a Eq. (5.67), construímos, por iteração, as bases associadas aos outros $2j$ subespaços $\mathcal{E}(j,m)$, de acordo com a Tabela da Fig. 5.3.
+
+![Figura 5.3: Representação padrão para o espaço $\mathcal{E}$.](figuras/f5-3.png){width=85%}
+
+Temos $2j+1$ subespaços $\mathcal{E}(j,m)$[^s11-1]. Para cada valor de $j$ encontrado no problema, podemos construir uma tabela semelhante e formar o que se denomina *base padrão* para o espaço de estados $\mathcal{E}$.
+
+[^s11-1]: Número de termos de uma P.A. de razão 1 cujo primeiro termo é $-j$ e o último $+j$.
+
+::: {.callout-tip title="Confira"}
+Para $j = 2$ há {{< qinput 5 size=3 hints="São 2j+1 subespaços E(j,m)." >}} subespaços $\mathcal{E}(j,m)$, um para cada valor de $m$, e cada um deles é obtido do anterior aplicando {{< qselect "Ĵ₋|Ĵ₊|Ĵz" >}} na Tabela da Fig. 5.3.
+:::
+
+As relações de ortonormalização e completeza para tal base são dadas por:
+
+$$
+\braket{k,j,m}{k',j',m'} = \delta_{kk'}\delta_{jj'}\delta_{mm'} \tag{5.69}
+$$
+
+$$
+\sum_{j}\sum_{m=-j}^{+j}\sum_{k=1}^{g(j)}\ket{k,j,m}\bra{k,j,m} = \mathbb{I} \tag{5.70}
+$$
+
+Qualquer estado pode ser representado na base padrão como uma soma direta de todos os espaços ortogonais $\mathcal{E}(j,m)$, onde $m$ varia em passos inteiros de $-j$ a $+j$ e $j$ assume todos os valores encontrados no problema. Isto significa que qualquer vetor de $\mathcal{E}$ pode ser escrito por uma e apenas uma soma de vetores, cada um pertencendo a um subespaço particular $\mathcal{E}(j,m)$.
+
+Entretanto, o uso dos subespaços $\mathcal{E}(j,m)$ apresenta certas desvantagens. Primeiro, a dimensão $g(j)$ depende do sistema físico considerado e não é necessariamente conhecida. Além disto, os subespaços $\mathcal{E}(j,m)$ não são invariantes sob a ação de $\hat{\mathbf{J}}$ pois, pela maneira de construir os vetores $\ket{k,j,m}$, $\hat{J}_+$ e $\hat{J}_-$, combinações de $\hat{J}_x$ e $\hat{J}_y$, têm elementos de matriz não nulos entre os vetores de $\mathcal{E}(j,m)$ e $\mathcal{E}(j,m\pm1)$.
+
+Em virtude disto, vamos introduzir outros subespaços de $\mathcal{E}$, os subespaços $\mathcal{E}(k,j)$. Em lugar de agrupar os kets $\ket{k,j,m}$ com índices fixos $j$ e $m$ (que expandem $\mathcal{E}(j,m)$), vamos agora agrupar os vetores para os quais $k$ e $j$ têm valores fixos e denominaremos este subespaço de $\mathcal{E}(k,j)$. Isto significa agrupar na Tabela da Fig. 5.3, os $(2j+1)$ vetores de uma coluna, em lugar dos $g(j)$ vetores de uma linha.
+
+$\mathcal{E}$ pode ser visto como a soma direta dos subespaços ortogonais $\mathcal{E}(k,j)$, que possuem propriedades mais simples:
+
+- a dimensão de $\mathcal{E}(k,j)$ é $(2j+1)$, independentemente do valor de $k$ e do sistema físico considerado.
+
+- $\mathcal{E}(k,j)$ é globalmente invariante sob a ação de $\hat{\mathbf{J}}$: qualquer componente $\hat{J}_u$ de $\hat{\mathbf{J}}$ [ou função $F(\hat{\mathbf{J}})$] atuando no ket de $\mathcal{E}(k,j)$, resulta em outro ket pertencente a $\mathcal{E}(k,j)$[^s11-2].
+
+[^s11-2]: Pode-se mostrar que $\mathcal{E}(k,j)$ é irredutível com respeito a $\hat{\mathbf{J}}$: não há outro subespaço de $\mathcal{E}(k,j)$, além do próprio $\mathcal{E}(k,j)$, que seja globalmente invariante sob a ação dos vários componentes de $\hat{\mathbf{J}}$.
+
+Este resultado não é difícil de ser estabelecido, pois $\hat{J}_u$ [ou $F(\hat{\mathbf{J}})$] pode ser sempre expresso em termos de $\hat{J}_z$, $\hat{J}_+$ e $\hat{J}_-$. De fato, $\hat{J}_z$ atuando em $\ket{k,j,m}$ resulta em um ket proporcional a $\ket{k,j,m}$, $\hat{J}_+$, um ket proporcional a $\ket{k,j,m+1}$ e $\hat{J}_-$, um ket proporcional a $\ket{k,j,m-1}$.
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Qual é a dimensão do subespaço $\mathcal{E}(k,j)$?
+
+> Ele agrupa os kets $\ket{k,j,m}$ com $k$ e $j$ fixos, e $m$ percorrendo todos os valores permitidos.
+
+- $2j+1$, independentemente de $k$ e do sistema físico.
+
+  > Correto: é o número de valores de $m$, de $-j$ a $j$.
+
+- $g(j)$, que depende do sistema físico.
+
+  > $g(j)$ é a dimensão de $\mathcal{E}(j,m)$ (agrupa os valores de $k$ com $j$ e $m$ fixos), não a de $\mathcal{E}(k,j)$.
+
+- $2j$
+
+  > Esqueceu de contar o valor de $m$ extra: de $-j$ a $+j$ em passos de 1 há $2j+1$ valores.
+:::
+:::
+
+#### Matrizes representando os operadores de momento angular {.unnumbered}
+
+Usar os subespaços $\mathcal{E}(k,j)$ simplifica consideravelmente a determinação da matriz que representa, na base padrão, uma componente $\hat{J}_u$ ou $\hat{\mathbf{J}}$ [ou uma função arbitrária $F(\hat{\mathbf{J}})$]. Os elementos de matriz entre dois kets pertencendo a dois subespaços $\mathcal{E}(k,j)$ diferentes são zero. A matriz portanto tem a forma mostrada na Fig. 5.4.
+
+![Figura 5.4: Representação da matriz de $\hat{J}_u$, $\hat{\mathbf{J}}$ ou uma função arbitrária $F(\hat{\mathbf{J}})$.](figuras/f5-4.png){width=55%}
+
+Sendo assim, só precisamos calcular as matrizes dimensionalmente finitas que representam o operador considerado dentro de cada um dos subespaços $\mathcal{E}(k,j)$.
+
+Outra simplificação importante é o fato de que cada uma destas submatrizes finitas são independentes de $k$ e do sistema físico considerado. As submatrizes só dependem de $j$ e, obviamente, do operador que estão representando. Para verificar isto, note que a definição de $\ket{k,j,m}$ [veja as Eqs. (5.28), (5.66) e (5.67)] implica que:
+
+$$
+\begin{aligned}
+\hat{J}_z\ket{k,j,m} &= m\hbar\ket{k,j,m} \\
+\hat{J}_+\ket{k,j,m} &= \hbar\sqrt{j(j+1) - m(m+1)}\,\ket{k,j,m+1} \\
+\hat{J}_-\ket{k,j,m} &= \hbar\sqrt{j(j+1) - m(m-1)}\,\ket{k,j,m-1}
+\end{aligned}
+\tag{5.71}
+$$
+
+ou seja,
+
+$$
+\begin{aligned}
+\mel{k,j,m}{\hat{J}_z}{k',j',m'} &= m\hbar\,\delta_{kk'}\delta_{j,j'}\delta_{mm'} \\
+\mel{k,j,m}{\hat{J}_\pm}{k',j',m'} &= \hbar\sqrt{j(j+1) - m'(m'\pm1)}\,\delta_{kk'}\delta_{jj'}\delta_{m,m'\pm1}
+\end{aligned}
+\tag{5.72}
+$$
+
+Estas relações mostram que os elementos de matriz representando as componentes de $\hat{\mathbf{J}}$ dependem apenas de $j$ e $m$ e não de $k$.
+
+A fim de saber, em todos os casos, a matriz associada a uma componente arbitrária $\hat{J}_u$ em uma base padrão, tudo o que necessitamos fazer, portanto, é calcular, apenas uma única vez, as matrizes “universais” $(\hat{J}_u)^{(j)}$ que representam $\hat{J}_u$ dentro de cada subespaço $\mathcal{E}(k,j)$ para os possíveis valores de $j$ ($j = 0, 1/2, 1, 3/2, \ldots$).
+
+::: {.callout-tip title="Confira"}
+Na base padrão, a matriz de $\hat{J}_z$ dentro de cada $\mathcal{E}(k,j)$ é {{< qselect "diagonal|triangular superior|nula" >}}, com os $(2j+1)$ valores de $m\hbar$ na diagonal; já os elementos de $\hat{J}_\pm$ são não nulos apenas quando $m = m' \pm 1$, isto é, logo {{< qselect "acima ou abaixo da diagonal|na diagonal|nos cantos" >}}.
+:::
+
+Quando estudamos um sistema físico particular e seu momento angular $\hat{\mathbf{J}}$, devemos determinar os valores de $j$ encontrados no problema, bem como o número de subespaços $\mathcal{E}(k,j)$ associados com cada um, ou seja, seu grau de degenerescência $(2j+1)g(j)$. Sabemos que a matriz representando $\hat{J}_u$ neste caso particular é diagonal por blocos na forma da Fig. 5.4 e portanto podemos construí-la a partir das matrizes “universais” que acabamos de definir: para cada valor de $j$, teremos $g(j)$ blocos idênticos a $(\hat{J}_u)^{(j)}$.
+
+Vamos ver alguns exemplos de matrizes $(\hat{J}_u)^{(j)}$:
+
+(i)\ $j = 0$
+
+Os subespaços $(k, j=0)$ são unidimensionais, pois zero é a único valor possível para $m$. As matrizes $(\hat{J}_u)^{(0)}$ se reduzem a números que, de acordo com a Eq. (5.72), são zero.
+
+(ii)\ $j = 1/2$
+
+O subespaços $(k, j=1/2)$ são bidimensionais ($m = 1/2$ ou $-1/2$). Se escolhermos os vetores de base na ordem ($m = 1/2, -1/2$), obteremos, usando a Eq. (5.72):
+
+$$
+(\hat{J}_z)^{(1/2)} := \frac{\hbar}{2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \tag{5.73}
+$$
+
+e
+
+$$
+(\hat{J}_+)^{(1/2)} := \hbar\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \qquad\qquad (\hat{J}_-)^{(1/2)} := \hbar\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \tag{5.74}
+$$
+
+Usando a Eq. (5.15) obtemos também:
+
+$$
+(\hat{J}_x)^{(1/2)} := \frac{\hbar}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \qquad\qquad (\hat{J}_y)^{(1/2)} := \frac{\hbar}{2}\begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix} \tag{5.75}
+$$
+
+A matriz representando $\hat{\mathbf{J}}^2$ é portanto:
+
+$$
+(\hat{\mathbf{J}}^2)^{(1/2)} := \frac{3}{4}\hbar^2\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \tag{5.76}
+$$
+
+::: {.callout-tip title="Confira"}
+Em (5.74), $(\hat{J}_+)^{(1/2)}$ aplicada ao vetor-coluna $\begin{pmatrix}0\\1\end{pmatrix}$ (o estado $m=-1/2$) resulta em {{< qselect "\hbar\begin{pmatrix}1\\0\end{pmatrix};; \hbar\begin{pmatrix}0\\1\end{pmatrix};; \begin{pmatrix}0\\0\end{pmatrix};; \frac{\hbar}{2}\begin{pmatrix}1\\0\end{pmatrix}" latex=true >}}, isto é, ela leva o estado $m=-1/2$ ao estado $m=+1/2$.
+:::
+
+(iii)\ $j = 1$
+
+Temos agora (ordem dos vetores da base: $m = 1, m = 0, m = -1$):
+
+$$
+(\hat{J}_z)^{(1)} := \hbar\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix} \tag{5.77}
+$$
+
+::: {.callout-tip title="Confira"}
+Para $j = 1$, o autovalor de $\hat{\mathbf{J}}^2$ é {{< qselect "2\hbar^2;; \hbar^2;; \frac{3}{4}\hbar^2;; 6\hbar^2" latex=true >}} e a matriz de $\hat{J}_z$ tem dimensão {{< qselect "3 x 3|2 x 2|4 x 4" >}}.
+:::
+
+:::: {.exercicio}
+[Lista 8 · Exercício 6]{.lista} Considere um sistema de momento angular $j = 1$, cujo espaço de estados é expandido pela base $\{\ket{+1}, \ket{0}, \ket{-1}\}$ dos três autovetores comuns de $\hat{\mathbf{J}}^2$ (autovalor $2\hbar^2$) e $\hat{J}_z$ (respectivos autovalores $+\hbar$, $0$ e $-\hbar$). O estado do sistema é:
+
+$$
+\ket{\psi} = i\frac{1}{\sqrt{6}}\ket{+1} + \frac{1}{\sqrt{3}}\ket{0} - i\frac{1}{\sqrt{2}}\ket{-1}
+$$
+
+::::: {.pagebypage}
+###### a. Valor esperado de $\hat{\mathbf{J}}$
+
+Calcule o valor esperado $\ev{\hat{\mathbf{J}}}$ do momento angular.
+
+O valor esperado de $\hat{J}_z$ é {{< qselect "-\frac{\hbar}{3};; \frac{\hbar}{3};; 0;; -\frac{2\hbar}{3}" latex=true >}}.
+
+::: {.qsolution}
+1. **Representação matricial.** Na base ordenada $\{\ket{+1},\ket{0},\ket{-1}\}$, $\hat{J}_z$ é diagonal. Por (5.71) com $j=1$, $\hat{J}_+\ket{0} = \hbar\sqrt{2}\ket{+1}$, $\hat{J}_+\ket{-1} = \hbar\sqrt{2}\ket{0}$ e $\hat{J}_+\ket{+1} = 0$, e $\hat{J}_- = \hat{J}_+^\dagger$. O estado é o vetor-coluna $(a,b,c)^T$:
+   $$
+   \hat{J}_z = \hbar\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix},\quad
+   \hat{J}_+ = \hbar\sqrt{2}\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{pmatrix},\quad
+   \ket{\psi} = \begin{pmatrix} a \\ b \\ c \end{pmatrix} = \begin{pmatrix} i/\sqrt{6} \\ 1/\sqrt{3} \\ -i/\sqrt{2} \end{pmatrix}
+   $$
+   O estado está normalizado: $|a|^2+|b|^2+|c|^2 = \frac16+\frac13+\frac12 = 1$.
+2. **Valor esperado de $\hat{J}_z$.** Como $\hat{J}_z$ é diagonal, o resultado é $\hbar$ vezes a diferença entre as probabilidades de $m=+1$ e $m=-1$:
+   $$
+   \ev{\hat{J}_z} = \hbar\left(|a|^2 - |c|^2\right) = \hbar\left(\frac{1}{6} - \frac{1}{2}\right) = -\frac{\hbar}{3}
+   $$
+3. **Valor esperado de $\hat{J}_+$.** Como $\hat{J}_+\ket{\psi} = \hbar\sqrt{2}\,(b, c, 0)^T$,
+   $$
+   \begin{aligned}
+   \ev{\hat{J}_+} &= \hbar\sqrt{2}\,(a^*b + b^*c) \\
+   &= \hbar\sqrt{2}\left[\left(\frac{-i}{\sqrt{6}}\right)\frac{1}{\sqrt{3}} + \frac{1}{\sqrt{3}}\left(\frac{-i}{\sqrt{2}}\right)\right] \\
+   &= -i\hbar\sqrt{2}\left(\frac{1}{3\sqrt{2}} + \frac{1}{\sqrt{6}}\right) \\
+   &= -i\hbar\left(\frac{1}{3} + \frac{1}{\sqrt{3}}\right) = -i\hbar\,\frac{1+\sqrt{3}}{3}
+   \end{aligned}
+   $$
+4. **Componentes $x$ e $y$.** De (5.15), $\hat{J}_x = (\hat{J}_++\hat{J}_-)/2$ e $\hat{J}_y = (\hat{J}_+-\hat{J}_-)/2i$. Como $\ev{\hat{J}_-} = \ev{\hat{J}_+}^*$, $\ev{\hat{J}_x} = \operatorname{Re}\ev{\hat{J}_+}$ e $\ev{\hat{J}_y} = \operatorname{Im}\ev{\hat{J}_+}$:
+   $$
+   \ev{\hat{J}_x} = 0, \qquad \ev{\hat{J}_y} = -\frac{\hbar}{3}(1+\sqrt{3})
+   $$
+5. **Resultado.** Juntando as três componentes (confere com a resposta da lista):
+   $$
+   \ev{\hat{\mathbf{J}}} = -\frac{1}{3}\left(1+\sqrt{3}\right)\hbar\,\mathbf{e}_y - \frac{\hbar}{3}\,\mathbf{e}_z \qquad\blacksquare
+   $$
+:::
+
+###### b. Valores esperados de $\hat{J}_x^2$, $\hat{J}_y^2$ e $\hat{J}_z^2$
+
+Calcule os três valores esperados $\ev{\hat{J}_x^2}$, $\ev{\hat{J}_y^2}$ e $\ev{\hat{J}_z^2}$.
+
+O valor esperado $\ev{\hat{J}_x^2}$ é {{< qselect "\frac{4-\sqrt{3}}{6}\hbar^2;; \frac{4+\sqrt{3}}{6}\hbar^2;; \frac{2}{3}\hbar^2;; \frac{\hbar^2}{2}" latex=true >}}.
+
+::: {.qsolution}
+1. **Matrizes de $\hat{J}_x$ e $\hat{J}_y$.** Com $\hat{J}_x = (\hat{J}_++\hat{J}_-)/2$ e $\hat{J}_y = (\hat{J}_+-\hat{J}_-)/2i$ e as matrizes do item a:
+   $$
+   \hat{J}_x = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix},\qquad
+   \hat{J}_y = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{pmatrix}
+   $$
+2. **Quadrados.** Multiplicando as matrizes:
+   $$
+   \hat{J}_x^2 = \frac{\hbar^2}{2}\begin{pmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & 1 \end{pmatrix},\qquad
+   \hat{J}_y^2 = \frac{\hbar^2}{2}\begin{pmatrix} 1 & 0 & -1 \\ 0 & 2 & 0 \\ -1 & 0 & 1 \end{pmatrix},\qquad
+   \hat{J}_z^2 = \hbar^2\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+   $$
+3. **Produto $a^*c$.** Aparece nos termos fora da diagonal:
+   $$
+   a^*c = \left(\frac{-i}{\sqrt{6}}\right)\left(\frac{-i}{\sqrt{2}}\right) = \frac{i^2}{\sqrt{12}} = -\frac{1}{2\sqrt{3}}
+   $$
+4. **Valores esperados de $\hat{J}_x^2$ e $\hat{J}_y^2$.** Usando $|a|^2+|c|^2+2|b|^2 = \frac16+\frac12+\frac23 = \frac43$ e $a^*c + c^*a = 2a^*c = -\frac{1}{\sqrt{3}}$ (real):
+   $$
+   \begin{aligned}
+   \ev{\hat{J}_x^2} &= \frac{\hbar^2}{2}\left(\frac{4}{3} - \frac{1}{\sqrt{3}}\right) = \left(\frac{2}{3} - \frac{\sqrt{3}}{6}\right)\hbar^2 = \frac{4-\sqrt{3}}{6}\hbar^2 \\
+   \ev{\hat{J}_y^2} &= \frac{\hbar^2}{2}\left(\frac{4}{3} + \frac{1}{\sqrt{3}}\right) = \left(\frac{2}{3} + \frac{\sqrt{3}}{6}\right)\hbar^2 = \frac{4+\sqrt{3}}{6}\hbar^2
+   \end{aligned}
+   $$
+5. **Valor esperado de $\hat{J}_z^2$.**
+   $$
+   \ev{\hat{J}_z^2} = \hbar^2\left(|a|^2 + |c|^2\right) = \hbar^2\left(\frac{1}{6} + \frac{1}{2}\right) = \frac{2}{3}\hbar^2
+   $$
+6. **Conferência.** A soma deve ser $\ev{\hat{\mathbf{J}}^2} = j(j+1)\hbar^2 = 2\hbar^2$:
+   $$
+   \frac{4-\sqrt{3}}{6}\hbar^2 + \frac{4+\sqrt{3}}{6}\hbar^2 + \frac{2}{3}\hbar^2 = \frac{4}{3}\hbar^2 + \frac{2}{3}\hbar^2 = 2\hbar^2 \qquad\blacksquare
+   $$
+:::
+:::::
+::::
+
+:::: {.exercicio}
+[Lista 8 · Exercício 7]{.lista} Considere um sistema físico arbitrário cujo espaço de estados quadridimensional é expandido por uma base de quatro autovetores $\ket{j,m}_z$ comuns a $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ ($j = 0$ ou $1$; $-j \leq m \leq +j$), de autovalores $j(j+1)\hbar^2$ e $m\hbar$ tal que:
+
+$$
+\begin{aligned}
+\hat{J}_\pm\ket{j,m}_z &= \hbar\sqrt{j(j+1) - m(m\pm1)}\,\ket{j,m\pm1}_z \\
+\hat{J}_+\ket{j,j}_z &= \hat{J}_-\ket{j,-j}_z = 0
+\end{aligned}
+$$
+
+::::: {.pagebypage}
+###### a. Autoestados de $\hat{\mathbf{J}}^2$ e $\hat{J}_x$
+
+Expresse em termos dos kets $\ket{j,m}_z$, os autoestados comuns a $\hat{\mathbf{J}}^2$ e $\hat{J}_x$, que será denotado de $\ket{j,m}_x$.
+
+Os autovalores de $\hat{J}_x$ no subespaço $j=1$ são {{< qselect "+\hbar, 0, -\hbar;; +\hbar/2, -\hbar/2;; +2\hbar, 0, -2\hbar;; 0, \hbar, 2\hbar" latex=true >}}.
+
+::: {.qsolution}
+1. **Ação de $\hat{J}_x$.** $\hat{\mathbf{J}}^2$ comuta com $\hat{J}_x$, então os autoestados comuns têm $j$ definido e $\hat{J}_x$ age dentro de cada subespaço. Para $j=0$, $\hat{J}_\pm\ket{0,0}_z = 0$, logo $\hat{J}_x\ket{0,0}_z = 0$. Para $j = 1$, de $\hat{J}_x = (\hat{J}_++\hat{J}_-)/2$ e da fórmula do enunciado (os fatores são $\hbar\sqrt{2}$):
+   $$
+   \begin{aligned}
+   \hat{J}_x\ket{1,1}_z &= \frac{\hbar}{\sqrt{2}}\ket{1,0}_z \\
+   \hat{J}_x\ket{1,0}_z &= \frac{\hbar}{\sqrt{2}}\left(\ket{1,1}_z + \ket{1,-1}_z\right) \\
+   \hat{J}_x\ket{1,-1}_z &= \frac{\hbar}{\sqrt{2}}\ket{1,0}_z
+   \end{aligned}
+   $$
+2. **Matriz e autovalores.** Na base $\{\ket{1,1}_z,\ket{1,0}_z,\ket{1,-1}_z\}$, $\hat{J}_x = \frac{\hbar}{\sqrt{2}}M$ com $M$ abaixo. A equação característica de $M$ é $-\lambda^3 + 2\lambda = 0$, isto é, $\lambda = 0, \pm\sqrt{2}$, e os autovalores de $\hat{J}_x$ são $\lambda\hbar/\sqrt{2} = 0, \pm\hbar$:
+   $$
+   M = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad \det(M - \lambda\mathbb{I}) = -\lambda^3 + 2\lambda = 0
+   $$
+3. **Autovetor $+\hbar$ ($\lambda = \sqrt{2}$).** Resolvendo $M(x,y,z)^T = \sqrt{2}\,(x,y,z)^T$: $y = \sqrt{2}x$ e $z = x$. Normalizando ($x^2 + 2x^2 + x^2 = 1$, $x = \frac12$):
+   $$
+   \ket{1,1}_x = \frac{1}{2}\left(\ket{1,1}_z + \sqrt{2}\ket{1,0}_z + \ket{1,-1}_z\right)
+   $$
+4. **Autovetor $0$ ($\lambda = 0$).** $M(x,y,z)^T = 0$ dá $y = 0$ e $z = -x$. Normalizando e escolhendo a fase da resposta da lista:
+   $$
+   \ket{1,0}_x = \frac{1}{\sqrt{2}}\left(-\ket{1,1}_z + \ket{1,-1}_z\right)
+   $$
+5. **Autovetor $-\hbar$ ($\lambda = -\sqrt{2}$).** Agora $y = -\sqrt{2}x$ e $z = x$:
+   $$
+   \ket{1,-1}_x = \frac{1}{2}\left(\ket{1,1}_z - \sqrt{2}\ket{1,0}_z + \ket{1,-1}_z\right)
+   $$
+6. **O caso $j=0$.** Como $\hat{J}_x\ket{0,0}_z = 0$, o estado $\ket{0,0}_z$ é autoestado de $\hat{J}_x$ com autovalor $0$ e $j=0$:
+   $$
+   \ket{0,0}_x = \ket{0,0}_z \qquad\blacksquare
+   $$
+:::
+
+###### b (i). Probabilidade de $2\hbar^2$ e $\hbar$
+
+Considere o sistema no estado:
+
+$$
+\ket{\psi} = \frac{1}{2\sqrt{2}}\ket{1,1}_z + i\frac{1}{2}\ket{1,0}_z - i\frac{1}{2}\ket{1,-1}_z + \frac{\sqrt{6}}{4}\ket{0,0}_z
+$$
+
+Qual é a probabilidade de encontrar $2\hbar^2$ e $\hbar$ se $\hat{\mathbf{J}}^2$ e $\hat{J}_z$ forem medidos simultaneamente?
+
+A probabilidade é {{< qinput 1/8|0.125 tol=0.001 size=5 hints="É o módulo ao quadrado do coeficiente de |1,1>_z." >}}.
+
+::: {.qsolution}
+1. **Normalização.** Confira que $\ket{\psi}$ está normalizado:
+   $$
+   \frac{1}{8} + \frac{1}{4} + \frac{1}{4} + \frac{6}{16} = \frac{2+4+4+6}{16} = 1
+   $$
+2. **Autovalores pedidos.** $2\hbar^2$ e $\hbar$ correspondem a $j=1$ e $m=1$, isto é, ao estado $\ket{1,1}_z$. A probabilidade é o módulo ao quadrado do coeficiente dele em $\ket{\psi}$:
+   $$
+   P(2\hbar^2, \hbar) = \left|{}_z\braket{1,1}{\psi}\right|^2 = \left|\frac{1}{2\sqrt{2}}\right|^2 = \frac{1}{8}
+   $$
+   Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### b (ii). Probabilidade de $2\hbar^2$
+
+Qual a probabilidade de encontrar $2\hbar^2$ se apenas $\hat{\mathbf{J}}^2$ for medido?
+
+A probabilidade é {{< qinput 5/8|0.625 tol=0.001 size=5 hints="Some as probabilidades de todos os estados com j = 1." >}}.
+
+::: {.qsolution}
+1. **Quais estados.** O autovalor $2\hbar^2$ de $\hat{\mathbf{J}}^2$ corresponde a $j=1$, que inclui os três estados $m=1,0,-1$ (o estado $\ket{0,0}_z$ tem $j=0$).
+2. **Soma das probabilidades.**
+   $$
+   \begin{aligned}
+   P(2\hbar^2) &= \left|\frac{1}{2\sqrt{2}}\right|^2 + \left|\frac{i}{2}\right|^2 + \left|\frac{-i}{2}\right|^2 \\
+   &= \frac{1}{8} + \frac{1}{4} + \frac{1}{4} = \frac{5}{8}
+   \end{aligned}
+   $$
+   Também vale $1 - \left|\frac{\sqrt{6}}{4}\right|^2 = 1 - \frac{3}{8} = \frac{5}{8}$, como na resposta da lista. $\blacksquare$
+:::
+
+###### b (iii). Medida de $\hat{J}_z$
+
+Quais as probabilidades dos vários valores possíveis para uma medida de $\hat{J}_z$? Usando estes valores, determine o valor médio de $\hat{J}_z$.
+
+O valor médio $\ev{\hat{J}_z}$ é {{< qselect "-\frac{\hbar}{8};; \frac{\hbar}{8};; \frac{\hbar}{4};; 0" latex=true >}}.
+
+::: {.qsolution}
+1. **Valores possíveis.** $\hat{J}_z$ tem autovalores $\hbar$ (só $\ket{1,1}_z$), $0$ (os estados $\ket{1,0}_z$ e $\ket{0,0}_z$) e $-\hbar$ (só $\ket{1,-1}_z$).
+2. **Probabilidades.** Somando os módulos ao quadrado dos coeficientes dos estados com cada valor de $m$:
+   $$
+   \begin{aligned}
+   P(\hbar) &= \frac{1}{8} \\
+   P(0) &= \left|\frac{i}{2}\right|^2 + \left|\frac{\sqrt{6}}{4}\right|^2 = \frac{1}{4} + \frac{3}{8} = \frac{5}{8} \\
+   P(-\hbar) &= \left|\frac{-i}{2}\right|^2 = \frac{1}{4} = \frac{2}{8}
+   \end{aligned}
+   $$
+   A soma é $\frac18+\frac58+\frac28 = 1$.
+3. **Valor médio.**
+   $$
+   \ev{\hat{J}_z} = \hbar\cdot\frac{1}{8} + 0\cdot\frac{5}{8} + (-\hbar)\cdot\frac{2}{8} = -\frac{\hbar}{8} \qquad\blacksquare
+   $$
+:::
+
+###### b (iv). Medida de $\hat{J}_x$
+
+Repita o item anterior para $\hat{J}_x$.
+
+A probabilidade de obter $0$ numa medida de $\hat{J}_x$ é {{< qinput 9/16|0.5625 tol=0.001 size=5 hints="Os estados |1,0>_x e |0,0>_x têm autovalor 0." >}}.
+
+::: {.qsolution}
+1. **Estratégia.** Os autovalores de $\hat{J}_x$ são $\hbar$ ($\ket{1,1}_x$), $0$ ($\ket{1,0}_x$ e $\ket{0,0}_x$) e $-\hbar$ ($\ket{1,-1}_x$). Precisamos das amplitudes $\,{}_x\braket{j,m}{\psi}$, usando os autovetores do item a. Os coeficientes do estado na parte $j=1$ são $c_+ = \frac{1}{2\sqrt{2}}$, $c_0 = \frac{i}{2}$ e $c_- = -\frac{i}{2}$.
+2. **Autovalor $+\hbar$.** Como os coeficientes dos autovetores são reais, o bra não altera os sinais:
+   $$
+   \begin{aligned}
+   {}_x\braket{1,1}{\psi} &= \frac{1}{2}\left(c_+ + \sqrt{2}\,c_0 + c_-\right) \\
+   &= \frac{1}{2}\left(\frac{1}{2\sqrt{2}} + \frac{i\sqrt{2}}{2} - \frac{i}{2}\right) = \frac{1}{2}\left(\frac{1}{2\sqrt{2}} + i\,\frac{\sqrt{2}-1}{2}\right) \\
+   P(\hbar) &= \frac{1}{4}\left[\frac{1}{8} + \frac{(\sqrt{2}-1)^2}{4}\right] = \frac{1}{4}\cdot\frac{1 + 6 - 4\sqrt{2}}{8} = \frac{7-4\sqrt{2}}{32}
+   \end{aligned}
+   $$
+3. **Autovalor $-\hbar$.** Troca-se o sinal do termo com $\sqrt{2}$:
+   $$
+   \begin{aligned}
+   {}_x\braket{1,-1}{\psi} &= \frac{1}{2}\left(c_+ - \sqrt{2}\,c_0 + c_-\right) = \frac{1}{2}\left(\frac{1}{2\sqrt{2}} - i\,\frac{\sqrt{2}+1}{2}\right) \\
+   P(-\hbar) &= \frac{1}{4}\left[\frac{1}{8} + \frac{(\sqrt{2}+1)^2}{4}\right] = \frac{1}{4}\cdot\frac{1 + 6 + 4\sqrt{2}}{8} = \frac{7+4\sqrt{2}}{32}
+   \end{aligned}
+   $$
+4. **Autovalor $0$.** Contribuem $\ket{1,0}_x$ e $\ket{0,0}_x = \ket{0,0}_z$:
+   $$
+   \begin{aligned}
+   {}_x\braket{1,0}{\psi} &= \frac{1}{\sqrt{2}}\left(-c_+ + c_-\right) = \frac{1}{\sqrt{2}}\left(-\frac{1}{2\sqrt{2}} - \frac{i}{2}\right) \\
+   P(0) &= \frac{1}{2}\left(\frac{1}{8} + \frac{1}{4}\right) + \left|\frac{\sqrt{6}}{4}\right|^2 = \frac{3}{16} + \frac{6}{16} = \frac{9}{16}
+   \end{aligned}
+   $$
+   Conferência: $\frac{7-4\sqrt{2}}{32} + \frac{7+4\sqrt{2}}{32} + \frac{18}{32} = \frac{32}{32} = 1$.
+5. **Valor médio.**
+   $$
+   \ev{\hat{J}_x} = \hbar\left[P(\hbar) - P(-\hbar)\right] = \hbar\,\frac{(7-4\sqrt{2}) - (7+4\sqrt{2})}{32} = -\frac{8\sqrt{2}}{32}\hbar = -\frac{\sqrt{2}}{4}\hbar \qquad\blacksquare
+   $$
+:::
+
+###### b (v). Valor médio de $\hat{J}_z^2$
+
+Qual o valor médio de $\hat{J}_z^2$?
+
+O valor médio $\ev{\hat{J}_z^2}$ é {{< qselect "\frac{3\hbar^2}{8};; \frac{\hbar^2}{8};; \frac{5\hbar^2}{8};; \frac{\hbar^2}{2}" latex=true >}}.
+
+::: {.qsolution}
+1. **Autovalores de $\hat{J}_z^2$.** $\hat{J}_z^2$ vale $\hbar^2$ para $m=\pm1$ e $0$ para $m=0$.
+2. **Média com as probabilidades do item (iii).**
+   $$
+   \ev{\hat{J}_z^2} = \hbar^2 P(\hbar) + 0\cdot P(0) + \hbar^2 P(-\hbar) = \hbar^2\left(\frac{1}{8} + \frac{2}{8}\right) = \frac{3\hbar^2}{8}
+   $$
+   Confere com a resposta da lista. $\blacksquare$
+:::
+:::::
+::::

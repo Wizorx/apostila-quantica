@@ -1,0 +1,12 @@
+/.quarto/
+/_site/
+/.claude/
+*_files/
+
+**/*.quarto_ipynb
+/_book/
+index.aux
+index.log
+index.tex
+index.toc
+/_rascunho/

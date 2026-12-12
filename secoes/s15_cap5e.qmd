@@ -1,0 +1,996 @@
+![Figura 5.14: Série de Balmer do hidrogênio.](figuras/f5-14.png){width=60%}
+
+::: {.callout-tip title="Confira"}
+Use $E_n = -13{,}6/n^2$ eV e $hc \simeq 1240$ eV$\cdot$nm. A linha H$_\alpha$ da Fig. 5.14 corresponde à transição $n=3 \to n=2$, com comprimento de onda $\lambda \simeq$ {{< qinput 656 tol=3 size=4 hints="Energia do fóton: 13,6 (1/4 − 1/9) eV ≈ 1,89 eV; λ = hc/E." >}} nm. O limite da série de Balmer ($n\to\infty \to n=2$) fica em $\lambda \simeq$ {{< qinput 365 tol=2 size=4 hints="Energia do fóton: 13,6/4 eV = 3,4 eV." >}} nm.
+:::
+
+Na representação $\{\ket{\mathbf r}\}$, a equação de autovalores do hamiltoniano $\hat H$ é dada por:
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\nabla^2 - \frac{e^2}{r}\right]\phi(\mathbf r) = E\phi(\mathbf r) \tag{5.311}
+$$
+
+Como o potencial $-e^2/r$ é central, as autofunções $\phi(\mathbf r)$ são da forma:
+
+$$
+\phi_{k,l,m}(\mathbf r) = \frac{1}{r}\,u_{k,l}(r)\,Y_l^m(\theta,\phi) \tag{5.312}
+$$
+
+$u_{k,l}(r)$ é dada pela equação radial [Eq. (5.237)], com $V(r) = -e^2/r$, ou seja:
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd r^2} + \frac{l(l+1)\hbar^2}{2\mu r^2} - \frac{e^2}{r}\right]u_{k,l}(r) = E_{k,l}\,u_{k,l}(r) \tag{5.313}
+$$
+
+Acrescentamos a esta equação a condição da Eq. (5.242):
+
+$$
+u_{k,l}(0) = 0 \tag{5.314}
+$$
+
+O espectro de $\hat H$ inclui uma parte discreta (autovalores negativos) e uma parte contínua (autovalores positivos). Considere a Fig. 5.2.4 que mostra o potencial efetivo para um dado valor de $l$ (a figura foi traçada para $l \neq 0$, mas o argumento permanece válido para $l = 0$).
+
+![Figura 5.15: Potencial efetivo para o átomo de hidrogênio.](figuras/f5-15.png){width=45%}
+
+Para uma energia $E$ positiva, o movimento clássico não é limitado. O espectro do hamiltoniano $\hat H$ é contínuo para $E > 0$ e as autofunções correspondentes não são normalizáveis.
+
+Para valores de energia $E$ negativos, o movimento clássico é limitado ao intervalo $BC$. O espectro de $\hat H$ é portanto discreto para $E < 0$ e as autofunções correspondentes são normalizáveis.
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Na Fig. 5.15, por que o espectro de $\hat H$ é discreto para $E<0$ e contínuo para $E>0$?
+
+- Para $E<0$ o movimento clássico fica confinado ao intervalo $BC$ (estados ligados, normalizáveis); para $E>0$ o elétron pode escapar para $r\to\infty$.
+
+  > Correto: a quantização vem do confinamento, e as autofunções do espectro contínuo não são normalizáveis.
+
+- Porque o potencial efetivo $V_{\text{eff}}(r)$ só existe para $E<0$.
+
+  > O potencial efetivo existe para qualquer energia; o que muda é a região classicamente permitida.
+
+- Porque para $E>0$ o potencial coulombiano deixa de ser central.
+
+  > O potencial $-e^2/r$ é central para qualquer energia.
+
+- Porque as autofunções com $E<0$ não satisfazem $u_{k,l}(0)=0$.
+
+  > A condição $u_{k,l}(0)=0$ vale para todas as autofunções, de qualquer energia.
+:::
+::::
+
+:::: {.exercicio}
+[Lista 10 · Exercício 2]{.lista} A partir da equação radial na variável $r$:
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd r^2} + \frac{l(l+1)\hbar^2}{2\mu r^2} - \frac{e^2}{r}\right]u_{k,l}(r) = E_{k,l}\,u_{k,l}(r)
+$$
+
+e das definições:
+
+$$
+E_I = \frac{\mu e^4}{2\hbar^2} \qquad a_0 = \frac{\hbar^2}{\mu e^2} \qquad \rho \equiv \frac{r}{a_0} \qquad \lambda_{k,l} \equiv \sqrt{\frac{-E_{k,l}}{E_I}}
+$$
+
+obtenha a equação radial na variável $\rho$:
+
+$$
+\left[\frac{\dd^2}{\dd\rho^2} - \frac{l(l+1)}{\rho^2} + \frac{2}{\rho} - \lambda_{k,l}^2\right]u_{k,l}(\rho) = 0
+$$
+
+A seguir, considerando a definição:
+
+$$
+u_{k,l}(\rho) = e^{-\rho\lambda_{k,l}}\,y_{k,l}(\rho)
+$$
+
+Obtenha a equação para a função $y_{k,l}(\rho)$:
+
+$$
+\left\{\frac{\dd^2}{\dd\rho^2} - 2\lambda_{k,l}\frac{\dd}{\dd\rho} + \left[\frac{2}{\rho} - \frac{l(l+1)}{\rho^2}\right]\right\}y_{k,l}(\rho) = 0
+$$
+
+Finalmente, expandindo $y_{k,l}(\rho)$ em série de potências, com $c_0 \neq 0$:
+
+$$
+y_{k,l}(\rho) = \rho^s\sum_{q=0}^{\infty}c_q\rho^q
+$$
+
+e substituindo na equação diferencial para $y_{k,l}(\rho)$, obtenha a equação:
+
+$$
+\begin{aligned}
+&[s(s-1) - l(l+1)]\,c_0\,\rho^{s-2}\\
+&\quad+ \sum_{q=1}^{\infty}\Big\{[(q+s)(q+s-1) - l(l+1)]\,c_q + [-2\lambda_{k,l}(q+s-1) + 2]\,c_{q-1}\Big\}\rho^{q+s-2} = 0
+\end{aligned}
+$$
+
+Este exercício é exatamente a dedução que a apostila faz logo a seguir (adimensionalização, mudança de função e série de potências). Por isso o texto da apostila fica trancado até você responder: ao trocar $r$ por $\rho = r/a_0$, o coeficiente $\dfrac{\hbar^2}{2\mu a_0^2}$ que multiplica a derivada segunda vale {{< qselect "E_I;; 2E_I;; \frac{E_I}{2};; \frac{e^2}{a_0}" latex=true gate=g-l10q2 >}}.
+
+::::: {.pagebypage}
+###### 1. A equação radial em $\rho$
+
+Com $E_I$, $a_0$, $\rho = r/a_0$ e $\lambda_{k,l}$, obtenha a equação radial na variável $\rho$.
+
+Confira: o termo de Coulomb $\dfrac{e^2}{a_0}$ vale $\kappa\,E_I$ com $\kappa =$ {{< qinput 2 hints="e²/a₀ = e² · μe²/ħ² = μe⁴/ħ²." >}}
+
+::: {.qsolution}
+1. **Passo 1.** Trocar a variável. Como $r = a_0\rho$, a derivada fica $\dfrac{\dd}{\dd r} = \dfrac{1}{a_0}\dfrac{\dd}{\dd\rho}$, e então:
+   $$
+   \frac{\dd^2}{\dd r^2} = \frac{1}{a_0^2}\frac{\dd^2}{\dd\rho^2},\qquad \frac{1}{r^2} = \frac{1}{a_0^2\rho^2},\qquad \frac{e^2}{r} = \frac{e^2}{a_0\rho}
+   $$
+   A equação radial passa a ser
+   $$
+   \left[-\frac{\hbar^2}{2\mu a_0^2}\frac{\dd^2}{\dd\rho^2} + \frac{\hbar^2}{2\mu a_0^2}\frac{l(l+1)}{\rho^2} - \frac{e^2}{a_0\rho}\right]u_{k,l}(\rho) = E_{k,l}\,u_{k,l}(\rho)
+   $$
+2. **Passo 2.** Identificar o coeficiente $\dfrac{\hbar^2}{2\mu a_0^2}$. Com $a_0^2 = \dfrac{\hbar^4}{\mu^2e^4}$:
+   $$
+   \begin{aligned}
+   \frac{\hbar^2}{2\mu a_0^2} &= \frac{\hbar^2}{2\mu}\cdot\frac{\mu^2e^4}{\hbar^4}\\
+   &= \frac{\mu e^4}{2\hbar^2} = E_I
+   \end{aligned}
+   $$
+3. **Passo 3.** Identificar o termo de Coulomb. Com $\dfrac{1}{a_0} = \dfrac{\mu e^2}{\hbar^2}$:
+   $$
+   \begin{aligned}
+   \frac{e^2}{a_0} &= e^2\cdot\frac{\mu e^2}{\hbar^2}\\
+   &= \frac{\mu e^4}{\hbar^2} = 2E_I
+   \end{aligned}
+   $$
+4. **Passo 4.** Substituir e isolar. A equação fica $E_I\left[-\dfrac{\dd^2}{\dd\rho^2} + \dfrac{l(l+1)}{\rho^2} - \dfrac{2}{\rho}\right]u = E_{k,l}\,u$. Dividindo por $-E_I$ e usando $-E_{k,l}/E_I = \lambda_{k,l}^2$:
+   $$
+   \begin{aligned}
+   \left[\frac{\dd^2}{\dd\rho^2} - \frac{l(l+1)}{\rho^2} + \frac{2}{\rho}\right]u_{k,l} &= -\frac{E_{k,l}}{E_I}\,u_{k,l} = \lambda_{k,l}^2\,u_{k,l}\\
+   \left[\frac{\dd^2}{\dd\rho^2} - \frac{l(l+1)}{\rho^2} + \frac{2}{\rho} - \lambda_{k,l}^2\right]u_{k,l}(\rho) &= 0
+   \end{aligned}
+   $$
+   que é a equação pedida. $\blacksquare$
+:::
+
+###### 2. A equação para $y_{k,l}(\rho)$
+
+Com $u_{k,l}(\rho) = e^{-\rho\lambda_{k,l}}\,y_{k,l}(\rho)$, obtenha a equação para $y_{k,l}(\rho)$. Escreva $\lambda = \lambda_{k,l}$ e use $\prime$ para $\dd/\dd\rho$.
+
+Confira: pela regra do produto, $u^{\prime\prime} =$ {{< qselect "e^{-\lambda\rho}\left(y^{\prime\prime} - 2\lambda y^{\prime} + \lambda^2 y\right);; e^{-\lambda\rho}\left(y^{\prime\prime} - \lambda y^{\prime}\right);; e^{-\lambda\rho}\left(y^{\prime\prime} + 2\lambda y^{\prime} + \lambda^2 y\right);; e^{-\lambda\rho}\left(y^{\prime\prime} - \lambda^2 y\right)" latex=true >}}
+
+::: {.qsolution}
+1. **Passo 1.** Derivar $u = e^{-\lambda\rho}y$ uma vez, pela regra do produto:
+   $$
+   \begin{aligned}
+   u^{\prime} &= -\lambda e^{-\lambda\rho}y + e^{-\lambda\rho}y^{\prime}\\
+   &= e^{-\lambda\rho}\left(y^{\prime} - \lambda y\right)
+   \end{aligned}
+   $$
+2. **Passo 2.** Derivar de novo:
+   $$
+   \begin{aligned}
+   u^{\prime\prime} &= -\lambda e^{-\lambda\rho}\left(y^{\prime} - \lambda y\right) + e^{-\lambda\rho}\left(y^{\prime\prime} - \lambda y^{\prime}\right)\\
+   &= e^{-\lambda\rho}\left(y^{\prime\prime} - 2\lambda y^{\prime} + \lambda^2 y\right)
+   \end{aligned}
+   $$
+3. **Passo 3.** Substituir na equação radial em $\rho$ e dividir por $e^{-\lambda\rho}$, que nunca se anula:
+   $$
+   y^{\prime\prime} - 2\lambda y^{\prime} + \lambda^2 y - \frac{l(l+1)}{\rho^2}\,y + \frac{2}{\rho}\,y - \lambda^2 y = 0
+   $$
+4. **Passo 4.** Os termos $\lambda^2 y$ se cancelam, e sobra
+   $$
+   \left\{\frac{\dd^2}{\dd\rho^2} - 2\lambda_{k,l}\frac{\dd}{\dd\rho} + \left[\frac{2}{\rho} - \frac{l(l+1)}{\rho^2}\right]\right\}y_{k,l}(\rho) = 0
+   $$
+   que é a equação pedida. $\blacksquare$
+:::
+
+###### 3. A série de potências
+
+Com $y_{k,l}(\rho) = \rho^s\sum_{q=0}^{\infty}c_q\rho^q$ e $c_0\neq 0$, substitua na equação para $y_{k,l}$ e obtenha a equação do enunciado.
+
+Confira: na soma geral em $\rho^{q+s-2}$, o termo $-2\lambda y^{\prime}$ contribui com {{< qselect "-2\lambda(q+s-1)\,c_{q-1};; -2\lambda(q+s)\,c_q;; -2\lambda(q+s-1)\,c_q;; -2\lambda(q+s-2)\,c_{q-1}" latex=true >}}
+
+::: {.qsolution}
+1. **Passo 1.** Calcular as derivadas da série, derivando termo a termo:
+   $$
+   y = \sum_{q=0}^{\infty}c_q\rho^{q+s},\qquad y^{\prime} = \sum_{q=0}^{\infty}(q+s)\,c_q\rho^{q+s-1},\qquad y^{\prime\prime} = \sum_{q=0}^{\infty}(q+s)(q+s-1)\,c_q\rho^{q+s-2}
+   $$
+2. **Passo 2.** Substituir na equação para $y$ (com $\lambda = \lambda_{k,l}$), distribuindo os fatores $\dfrac{2}{\rho}$ e $-\dfrac{l(l+1)}{\rho^2}$:
+   $$
+   \sum_{q=0}^{\infty}(q+s)(q+s-1)c_q\rho^{q+s-2} - 2\lambda\sum_{q=0}^{\infty}(q+s)c_q\rho^{q+s-1} + 2\sum_{q=0}^{\infty}c_q\rho^{q+s-1} - l(l+1)\sum_{q=0}^{\infty}c_q\rho^{q+s-2} = 0
+   $$
+3. **Passo 3.** Colocar tudo na mesma potência $\rho^{q+s-2}$. Na segunda e na terceira somas, trocamos $q \to q-1$ (o índice passa a começar em $q=1$):
+   $$
+   \sum_{q=0}^{\infty}(q+s)c_q\rho^{q+s-1} = \sum_{q=1}^{\infty}(q+s-1)\,c_{q-1}\rho^{q+s-2},\qquad \sum_{q=0}^{\infty}c_q\rho^{q+s-1} = \sum_{q=1}^{\infty}c_{q-1}\rho^{q+s-2}
+   $$
+4. **Passo 4.** Separar o termo $q=0$ da primeira e da quarta somas (só eles chegam a $\rho^{s-2}$) e juntar os termos com $q\geq 1$ em uma única soma:
+   $$
+   \begin{aligned}
+   &\left[s(s-1) - l(l+1)\right]c_0\rho^{s-2}\\
+   &\quad+ \sum_{q=1}^{\infty}\Big\{\left[(q+s)(q+s-1) - l(l+1)\right]c_q + \left[-2\lambda_{k,l}(q+s-1) + 2\right]c_{q-1}\Big\}\rho^{q+s-2} = 0
+   \end{aligned}
+   $$
+   que é a equação pedida. Anular cada coeficiente dá a condição sobre $s$ e a relação de recorrência, que a apostila obtém a seguir. $\blacksquare$
+:::
+:::::
+::::
+
+::::: {.qgate name=g-l10q2}
+Para simplificar, vamos escolher $E_I$ e $a_0$ das Eqs (5.306) e (5.307), respectivamente, como unidades de energia e comprimento. Vamos portanto introduzir as grandezas adimensionais:
+
+$$
+\rho \equiv \frac{r}{a_0} \tag{5.315}
+$$
+
+$$
+\lambda_{k,l} \equiv \sqrt{\frac{-E_{k,l}}{E_I}} \tag{5.316}
+$$
+
+Note que o termo dentro da raiz é positivo uma vez que vamos tratar de estados ligados, ou seja com energia negativa.
+
+Usando as Eqs (5.306) e (5.307) para $E_I$ e $a_0$, a a Eq. (5.313) fica:
+
+$$
+\left[\frac{\dd^2}{\dd\rho^2} - \frac{l(l+1)}{\rho^2} + \frac{2}{\rho} - \lambda_{k,l}^2\right]u_{k,l}(\rho) = 0 \tag{5.317}
+$$
+
+Para resolver a Eq. (5.317) vamos usar expandir $u_{k,l}(\rho)$ em série de potências.
+
+Inicialmente vamos determinar o comportamento assintótico de $u_{k,l}(\rho)$ qualitativamente. Quando $\rho$ tende a infinito, os termos $1/\rho$ e $1/\rho^2$ se tornam desprezíveis comparados ao termo constante $\lambda_{k,l}^2$, de modo que a Eq. (5.317) praticamente se reduz a:
+
+$$
+\left[\frac{\dd^2}{\dd\rho^2} - \lambda_{k,l}^2\right]u_{k,l}(\rho) = 0 \tag{5.318}
+$$
+
+cujas soluções são $e^{\pm\rho\lambda_{k,l}}$. Este argumento não é rigoroso, pois desprezamos completamente os termos envolvendo $1/\rho$ e $1/\rho^2$; de fato, pode-se mostrar que $u_{k,l}(\rho)$ é igual a $e^{\pm\rho\lambda_{k,l}}$ multiplicado por um potência de $\rho$.
+
+Posteriormente, seremos levados por considerações físicas a exigir que a função $u_{k,l}(\rho)$ seja limitada no infinito, e portanto, rejeitaremos soluções da Eq. (5.317) cujo comportamento assintótico seja governado por $e^{+\rho\lambda_{k,l}}$. Decorre disto que realizaremos uma mudança de função:
+
+$$
+u_{k,l}(\rho) = e^{-\rho\lambda_{k,l}}\,y_{k,l}(\rho) \tag{5.319}
+$$
+
+Embora esta mudança de função ponha em evidência $e^{-\rho\lambda_{k,l}}$, claramente ela não elimina soluções $e^{\rho\lambda_{k,l}}$, que devem ser identificadas e rejeitadas no final dos cálculos.
+
+A equação diferencial que $y_{k,l}(\rho)$ deve satisfazer pode ser obtida da Eq. (5.317):
+
+$$
+\left\{\frac{\dd^2}{\dd\rho^2} - 2\lambda_{k,l}\frac{\dd}{\dd\rho} + \left[\frac{2}{\rho} - \frac{l(l+1)}{\rho^2}\right]\right\}y_{k,l}(\rho) = 0 \tag{5.320}
+$$
+
+A condição da Eq. (5.314) deve ser associada com esta equação, isto é:
+
+$$
+y_{k,l}(0) = 0 \tag{5.321}
+$$
+
+Considere a expansão de $y_{k,l}(\rho)$ em série de potências de $\rho$:
+
+$$
+y_{k,l}(\rho) = \rho^s\sum_{q=0}^{\infty}c_q\rho^q \tag{5.322}
+$$
+
+Por definição, $c_0$ é o primeiro coeficiente não nulo desta expansão:
+
+$$
+c_0 \neq 0 \tag{5.323}
+$$
+
+A condição da Eq. (5.321) implica que $s$ é estritamente positivo. Podemos calcular $\dfrac{\dd}{\dd\rho}y_{k,l}(\rho)$ e $\dfrac{\dd^2}{\dd\rho^2}y_{k,l}(\rho)$ da Eq. (5.322):
+
+$$
+\frac{\dd}{\dd\rho}y_{k,l}(\rho) = \sum_{q=0}^{\infty}(q+s)\,c_q\rho^{q+s-1} \tag{5.324}
+$$
+
+$$
+\frac{\dd^2}{\dd\rho^2}y_{k,l}(\rho) = \sum_{q=0}^{\infty}(q+s)(q+s-1)\,c_q\rho^{q+s-2} \tag{5.325}
+$$
+
+Para obter o lado esquerdo da Eq. (5.320), multiplicamos as Eqs (5.322), (5.324) e (5.325) respectivamente pelos fatores $\left[\dfrac{2}{\rho} - \dfrac{l(l+1)}{\rho^2}\right]$, $-2\lambda_{k,l}$ e $1$. De acordo com a Eq. (5.320), a série assim determinada deve ser identicamente nula, ou seja, todos os coeficientes devem ser zero. O termo de menor ordem é $\rho^{s-2}$. Igualando este coeficiente a zero, obtemos:
+
+$$
+\left[-l(l+1) + s(s-1)\right]c_0 = 0 \tag{5.326}
+$$
+
+Considerando a Eq. (5.323), concluímos que $s$ só pode assumir um entre dois valores:
+
+$$
+\begin{cases}
+s = l+1\\
+s = -l
+\end{cases} \tag{5.327}
+$$
+
+Vimos que apenas $s = l+1$ tem um comportamento na origem que pode levar a uma solução aceitável de acordo com a Eq. (5.321). Igualando o coeficiente do termo geral em $\rho^{q+s-2}$ a zero, obtemos (com $s = l+1$) a seguinte relação de recorrência:
+
+$$
+q(q+2l+1)\,c_q = 2\left[(q+l)\lambda_{k,l} - 1\right]c_{q-1} \tag{5.328}
+$$
+
+Se fixarmos $c_0$, esta relação nos permite calcular $c_1$, e então $c_2$, e por recorrência, todos os coeficientes $c_q$. Como $c_q/c_{q-1}$ tende para zero quando $q \to \infty$, a série correspondente é convergente para todo $\rho$. Então determinamos, para qualquer valor de $\lambda_{k,l}$, a solução da Eq. (5.320) que satisfaz a condição da Eq. (5.321).
+:::::
+
+:::: {.callout-tip title="Confira"}
+Para $l=2$, a série de (5.322) com $s=l+1$ começa em $\rho^{s}$ com $s=$ {{< qinput 3 >}}. Para $l=0$ e $\lambda_{k,l}=1$, a relação (5.328) com $q=1$ dá $c_1 = \kappa\,c_0$ com $\kappa=$ {{< qinput 0 hints="Com q = 1 e l = 0: 1·2·c₁ = 2[(1+0)·1 − 1]c₀." >}}: nesse caso a série termina logo no primeiro termo.
+
+::: {.qmulti}
+Por que a apostila descarta $s=-l$ na Eq. (5.327)?
+
+- Porque $y_{k,l}(\rho) \propto \rho^{-l}$ não satisfaz $y_{k,l}(0)=0$ (diverge para $l>0$ e vale constante para $l=0$).
+
+  > Correto: só $s=l+1$ é compatível com a condição na origem.
+
+- Porque $s=-l$ não satisfaz a equação para o termo de menor ordem $\rho^{s-2}$.
+
+  > Satisfaz sim: ambos os valores anulam $s(s-1)-l(l+1)$.
+
+- Porque $s$ precisa ser negativo.
+
+  > A condição $y_{k,l}(0)=0$ exige $s$ estritamente positivo.
+
+- Porque a série não converge para $s=-l$.
+
+  > A convergência não é o problema: o problema é o comportamento na origem.
+:::
+::::
+
+#### Quantização de energia e as funções radiais {.unnumbered}
+
+Vamos agora exigir que a solução anterior tenha um comportamento assintótico aceitável do ponto de vista físico. Isto envolve a quantização do valores possíveis de $\lambda_{k,l}$.
+
+Se o termo entre colchetes no lado direito da Eq. (5.328) não for para zero, para algum inteiro $q$, a Eq. (5.322) é uma série infinita para a qual:
+
+$$
+\frac{c_q}{c_{q-1}} \underset{q\to\infty}{\sim} \frac{2\lambda_{k,l}}{q} \tag{5.329}
+$$
+
+A expansão em série de potências da função $e^{2\rho\lambda_{k,l}}$ pode ser escrita como:
+
+$$
+\begin{cases}
+e^{2\rho\lambda_{k,l}} = \displaystyle\sum_{q=0}^{\infty}d_q\rho^q\\[2ex]
+d_q = \dfrac{(2\lambda_{k,l})^q}{q!}
+\end{cases} \tag{5.330}
+$$
+
+que implica em:
+
+$$
+\frac{d_q}{d_{q-1}} = \frac{2\lambda_{k,l}}{q} \tag{5.331}
+$$
+
+Se compararmos as Eqs (5.329) e (5.331), concluímos que, para valores elevados de $\rho$, a série considerada se comporta como $e^{2\rho\lambda_{k,l}}$. A função $u_{k,l}$ correspondente dada na Eq. (5.319) é então proporcional a $e^{+\rho\lambda_{k,l}}$, que não é fisicamente aceitável. Consequentemente, devemos rejeitar todos os casos nos quais a expansão da Eq. (5.322) corresponde a uma série infinita.
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Se a série de $y_{k,l}$ fosse infinita, o que aconteceria com $u_{k,l}(\rho)=e^{-\rho\lambda_{k,l}}y_{k,l}(\rho)$ para $\rho$ grande?
+
+- Cresceria como $e^{+\rho\lambda_{k,l}}$, pois $y_{k,l}\sim e^{2\rho\lambda_{k,l}}$.
+
+  > Correto: $e^{-\rho\lambda}e^{2\rho\lambda}=e^{+\rho\lambda}$, que diverge e não é normalizável.
+
+- Decairia como $e^{-\rho\lambda_{k,l}}$, e a solução seria aceitável para qualquer $\lambda_{k,l}$.
+
+  > Isso só ocorre se $y_{k,l}$ for um polinômio; para a série infinita, a razão (5.329) mostra que $y_{k,l}\sim e^{2\rho\lambda_{k,l}}$.
+
+- Seria constante.
+
+  > Nada na razão $c_q/c_{q-1}\sim 2\lambda_{k,l}/q$ leva a um comportamento constante.
+
+- Oscilaria, como uma onda plana.
+
+  > As soluções oscilantes aparecem para $E>0$ (espectro contínuo), não para estados ligados.
+:::
+::::
+
+Os únicos valores possíveis para $\lambda_{k,l}$ são aqueles para os quais a Eq. (5.322) tem apenas um número finito de termos, ou seja, aqueles para os quais $y_{k,l}$ se reduz a um polinômio. As funções $u_{k,l}$ correspondentes são fisicamente aceitáveis, pois seu comportamento assintótico é dominado por $e^{-\rho\lambda_{k,l}}$. Desta forma, tudo o que necessitamos é um inteiro $k$ de tal modo que o termo entre colchetes do lado direito da Eq. (5.328) se anule para $q = k$: o coeficiente correspondente $c_k$ será então zero, assim como todos os de ordem mais alta, pois se $c_k$ é zero, $c_{k+1}$ também o é, e assim sucessivamente.
+
+Para $l$ fixo, rotulamos os valores correspondentes de $\lambda_{k,l}$ pelo inteiro $k$ (note que $k$ é maior ou igual a 1, pois $c_0$ nunca se anula). Temos, portanto, de acordo com a Eq. (5.328):
+
+$$
+\lambda_{k,l} = \frac{1}{k+l} \tag{5.332}
+$$
+
+Para um dado $l$, as energias negativas possíveis são portanto, de acordo com Eq. (5.316):
+
+$$
+E_{k,l} = \frac{-E_I}{(k+l)^2};\quad k = 1,2,3,\dots \tag{5.333}
+$$
+
+:::: {.callout-tip title="Confira"}
+Para $k=1$ e $l=1$, a energia do estado ligado é $E_{1,1} =$ {{< qselect "-\frac{E_I}{4};; -\frac{E_I}{2};; -E_I;; -\frac{E_I}{9}" latex=true >}}. Para $k=1$ e $l=0$, vale $E_{1,0}=$ {{< qselect "-E_I;; -\frac{E_I}{4};; -2E_I;; 0" latex=true >}}.
+::::
+
+Logo, $y_{k,l}$ é um polinômio, cujo termo de menor ordem é $\rho^{l+1}$ e cujo termo de maior ordem é $\rho^{l+k}$. Seus vários coeficientes podem ser calculados em termos de $c_0$ pela relação de recorrência da Eq. (5.328), que pode ser escrita usando a Eq. (5.332):
+
+$$
+c_q = -\frac{2(k-q)}{q(q+2l+1)(k+l)}\,c_{q-1} \tag{5.334}
+$$
+
+:::: {.exercicio}
+[Lista 10 · Exercício 3]{.lista} Mostre, a partir da relação de recorrência:
+
+$$
+c_q = -\frac{2(k-q)}{q(q+2l+1)(k+l)}\,c_{q-1}
+$$
+
+que a expressão para $c_q$ em função de $c_0$ é dada por:
+
+$$
+c_q = (-1)^q\left(\frac{2}{k+l}\right)^q\frac{(k-1)!}{(k-q-1)!}\,\frac{(2l+1)!}{q!\,(q+2l+1)!}\,c_0
+$$
+
+A apostila apenas enuncia este resultado logo a seguir (e o texto fica trancado até você responder). Para abrir: o produto $\prod_{p=1}^{q}(p+2l+1)$ vale {{< qselect "\frac{(q+2l+1)!}{(2l+1)!};; (q+2l+1)!;; \frac{(q+2l)!}{(2l)!};; \frac{(2l+1)!}{(q+2l+1)!}" latex=true gate=g-l10q3 >}}.
+
+Confira com $k=3$ e $l=0$. Pela recorrência, $c_1/c_0 =$ {{< qinput "-\frac{2}{3}" latex=true tol=0.005 hints="q = 1: −2(3 − 1) / [1 · 2 · 3]." >}}. Pela fórmula fechada, $c_2/c_0 =$ {{< qinput "\frac{2}{27}" latex=true tol=0.002 hints="(2/3)² · 2!/0! · 1!/(2! · 3!)." >}}, que é o mesmo que aplicar a recorrência duas vezes.
+
+::: {.qsolution}
+1. **Passo 1.** Aplicar a recorrência $q$ vezes seguidas, de $p=1$ até $p=q$, para ligar $c_q$ a $c_0$ (cada passo troca $c_p$ por $c_{p-1}$ vezes uma razão):
+   $$
+   \frac{c_q}{c_0} = \prod_{p=1}^{q}\left[-\frac{2}{k+l}\cdot\frac{k-p}{p\,(p+2l+1)}\right]
+   $$
+2. **Passo 2.** Separar os produtos. O fator constante aparece $q$ vezes:
+   $$
+   \prod_{p=1}^{q}\left(-\frac{2}{k+l}\right) = (-1)^q\left(\frac{2}{k+l}\right)^q
+   $$
+3. **Passo 3.** O produto dos fatores $k-p$ é um fatorial "truncado":
+   $$
+   \begin{aligned}
+   \prod_{p=1}^{q}(k-p) &= (k-1)(k-2)\cdots(k-q)\\
+   &= \frac{(k-1)!}{(k-q-1)!}
+   \end{aligned}
+   $$
+4. **Passo 4.** Os dois produtos do denominador:
+   $$
+   \prod_{p=1}^{q}p = q!,\qquad \prod_{p=1}^{q}(p+2l+1) = (2l+2)(2l+3)\cdots(2l+1+q) = \frac{(q+2l+1)!}{(2l+1)!}
+   $$
+5. **Passo 5.** Juntar tudo. Dividir por $\dfrac{(q+2l+1)!}{(2l+1)!}$ é multiplicar por $\dfrac{(2l+1)!}{(q+2l+1)!}$:
+   $$
+   \begin{aligned}
+   \frac{c_q}{c_0} &= \frac{(-1)^q\left(\frac{2}{k+l}\right)^q\dfrac{(k-1)!}{(k-q-1)!}}{q!\,\dfrac{(q+2l+1)!}{(2l+1)!}}\\
+   &= (-1)^q\left(\frac{2}{k+l}\right)^q\frac{(k-1)!}{(k-q-1)!}\,\frac{(2l+1)!}{q!\,(q+2l+1)!}
+   \end{aligned}
+   $$
+6. **Passo 6.** Observação sobre o alcance. A fórmula vale para $q\leq k-1$ (é preciso $(k-q-1)!$). Para $q=k$ o fator $(k-q)$ da recorrência se anula e $c_k=0$, e todos os seguintes também: o polinômio $y_{k,l}$ tem exatamente os termos $c_0,\dots,c_{k-1}$. $\blacksquare$
+:::
+::::
+
+::::: {.qgate name=g-l10q3}
+Pode-se mostrar que:
+
+$$
+c_q = (-1)^q\left(\frac{2}{k+l}\right)^q\frac{(k-1)!}{(k-q-1)!}\,\frac{(2l+1)!}{q!\,(q+2l+1)!}\,c_0 \tag{5.335}
+$$
+:::::
+
+$u_{k,l}(\rho)$ é então dado pela Eq. (5.319) e $c_0$ é determinado (a menos de uma fator de fase) pela condição de normalização da Eq. (5.246) [devendo antes, retornar para a variável $r$ usando a Eq. (5.315). Finalmente, obtemos a função $R_{k,l}(r)$ dividindo $u_{k,l}(r)$ por $r$.
+
+Os três exemplos seguintes dão uma ideia da forma das funções radiais:
+
+$$
+R_{1,0}(r) = 2(a_0)^{-3/2}e^{-r/a_0} \tag{5.336}
+$$
+
+$$
+R_{2,0}(r) = 2(2a_0)^{-3/2}\left(1 - \frac{r}{2a_0}\right)e^{-r/2a_0} \tag{5.337}
+$$
+
+$$
+R_{1,1}(r) = (2a_0)^{-3/2}\,\frac{1}{\sqrt3}\,\frac{r}{a_0}\,e^{-r/2a_0} \tag{5.338}
+$$
+
+:::: {.exercicio}
+[Lista 10 · Exercício 4]{.lista} Determine explicitamente as seguintes funções radiais normalizadas:
+
+::::: {.pagebypage}
+###### a. $R_{2,0}(r)$
+
+Determine $R_{2,0}(r)$, normalizada. (Aqui os índices são $(k,l)$.)
+
+Confira: para $k=2$ e $l=0$, a recorrência dá $c_1/c_0 =$ {{< qinput "-\frac{1}{2}" latex=true tol=0.005 hints="c₁ = −2(k − 1)/[1·(2l + 2)·(k + l)] c₀ com k = 2, l = 0." >}}
+
+::: {.qsolution}
+1. **Passo 1.** Parâmetros: $k=2$, $l=0$ dão $\lambda_{k,l} = \dfrac{1}{k+l} = \dfrac12$ e $s=l+1=1$.
+2. **Passo 2.** Coeficientes pela recorrência (5.334). Com $q=1$ e, depois, $q=2$ (onde $k-q=0$):
+   $$
+   \begin{aligned}
+   c_1 &= -\frac{2(2-1)}{1\cdot(1+0+1)\cdot(2+0)}\,c_0 = -\frac{2}{4}\,c_0 = -\frac{c_0}{2}\\
+   c_2 &= -\frac{2(2-2)}{2\cdot 3\cdot 2}\,c_1 = 0
+   \end{aligned}
+   $$
+3. **Passo 3.** Montar $y$ e $u$. Com $y = \rho^{s}\left(c_0 + c_1\rho\right)$:
+   $$
+   \begin{aligned}
+   y_{2,0}(\rho) &= c_0\,\rho\left(1 - \frac{\rho}{2}\right)\\
+   u_{2,0}(\rho) &= e^{-\rho/2}\,y_{2,0}(\rho) = c_0\,\rho\left(1-\frac{\rho}{2}\right)e^{-\rho/2}
+   \end{aligned}
+   $$
+4. **Passo 4.** Voltar para $r$ ($\rho = r/a_0$) e dividir por $r$, com $N$ uma constante a fixar:
+   $$
+   R_{2,0}(r) = \frac{u}{r} = N\left(1 - \frac{r}{2a_0}\right)e^{-r/2a_0}
+   $$
+5. **Passo 5.** Normalizar: $\int_0^\infty r^2|R_{2,0}|^2\,\dd r = 1$. Abrindo o quadrado e usando $\int_0^\infty r^n e^{-r/a_0}\,\dd r = n!\,a_0^{n+1}$, ou seja, $2a_0^3$, $6a_0^4$ e $24a_0^5$ para $n=2,3,4$:
+   $$
+   \begin{aligned}
+   N^2\int_0^\infty\left(1 - \frac{r}{2a_0}\right)^2 r^2 e^{-r/a_0}\,\dd r &= N^2\int_0^\infty\left(r^2 - \frac{r^3}{a_0} + \frac{r^4}{4a_0^2}\right)e^{-r/a_0}\,\dd r\\
+   &= N^2\left(2a_0^3 - \frac{6a_0^4}{a_0} + \frac{24a_0^5}{4a_0^2}\right)\\
+   &= N^2\,(2 - 6 + 6)\,a_0^3 = 2a_0^3N^2 = 1
+   \end{aligned}
+   $$
+6. **Passo 6.** Logo $N = \dfrac{1}{\sqrt2}\,a_0^{-3/2}$. Como $(2a_0)^{-3/2} = \dfrac{1}{2\sqrt2}\,a_0^{-3/2}$, isto é $N = 2(2a_0)^{-3/2}$, e
+   $$
+   R_{2,0}(r) = 2(2a_0)^{-3/2}\left(1 - \frac{r}{2a_0}\right)e^{-r/2a_0}
+   $$
+   que coincide com a resposta da lista (e com (5.337)). $\blacksquare$
+:::
+
+###### b. $R_{1,1}(r)$
+
+Determine $R_{1,1}(r)$, normalizada.
+
+Confira: na normalização aparece $\int_0^\infty\dfrac{r^2}{a_0^2}\,r^2e^{-r/a_0}\,\dd r = \kappa\,a_0^3$ com $\kappa =$ {{< qinput 24 hints="É r⁴ e^(−r/a₀) dividido por a₀²: 4! a₀⁵ / a₀²." >}}
+
+::: {.qsolution}
+1. **Passo 1.** Parâmetros: $k=1$, $l=1$ dão $\lambda_{k,l} = \dfrac{1}{k+l} = \dfrac12$ e $s=l+1=2$.
+2. **Passo 2.** Coeficientes. Com $q=1$ o fator $(k-q)=0$ anula $c_1$, e então todos os seguintes: o polinômio tem só o termo $c_0$.
+   $$
+   c_1 = -\frac{2(1-1)}{1\cdot(1+2+1)\cdot 2}\,c_0 = 0
+   $$
+3. **Passo 3.** Montar $y$ e $u$:
+   $$
+   y_{1,1}(\rho) = c_0\,\rho^2,\qquad u_{1,1}(\rho) = c_0\,\rho^2 e^{-\rho/2}
+   $$
+4. **Passo 4.** Voltar para $r$ e dividir por $r$:
+   $$
+   R_{1,1}(r) = \frac{u}{r} = N\,\frac{r}{a_0}\,e^{-r/2a_0}
+   $$
+5. **Passo 5.** Normalizar, com $\int_0^\infty r^4 e^{-r/a_0}\,\dd r = 24a_0^5$:
+   $$
+   \begin{aligned}
+   N^2\int_0^\infty\frac{r^2}{a_0^2}\,r^2 e^{-r/a_0}\,\dd r &= \frac{N^2}{a_0^2}\cdot 24a_0^5\\
+   &= 24a_0^3N^2 = 1
+   \end{aligned}
+   $$
+6. **Passo 6.** Logo $N = \dfrac{1}{2\sqrt6}\,a_0^{-3/2}$. Como $(2a_0)^{-3/2}\dfrac{1}{\sqrt3} = \dfrac{1}{2\sqrt2\,\sqrt3}\,a_0^{-3/2} = \dfrac{1}{2\sqrt6}\,a_0^{-3/2}$:
+   $$
+   R_{1,1}(r) = (2a_0)^{-3/2}\,\frac{1}{\sqrt3}\,\frac{r}{a_0}\,e^{-r/2a_0}
+   $$
+   que coincide com a resposta da lista (e com (5.338)). $\blacksquare$
+:::
+:::::
+::::
+
+:::: {.callout-tip title="Confira"}
+Como $y_{k,l}=\rho^{l+1}\times(\text{polinômio})$, o polinômio tem grau {{< qselect "k-1;; k;; k+l;; l+1" latex=true >}} em $\rho$. Por exemplo, em $R_{2,0}$ ele vale $1-\rho/2$, que se anula em $r=$ {{< qinput 2 hints="1 − r/(2a₀) = 0." >}} $a_0$ (um nó radial).
+::::
+
+#### Ordem de magnitude dos parâmetros atômicos {.unnumbered}
+
+As Eqs (5.333), (5.336), (5.337) e (5.338) mostram que, para o átomo de hidrogênio, a energia de ionização $E_I$, definida pela Eq. (5.306), e o raio de Bohr, dado pela Eq. (5.307), desempenham um papel importante. estas grandezas dão uma ordem de magnitude para as energias e para as extensões espaciais das funções de onda associadas aos estados ligados do átomo de hidrogênio.
+
+As Eqs (5.306) e (5.307) podem ser escritas da forma:
+
+$$
+E_I = \frac{1}{2}\alpha^2\mu c^2 \tag{5.339}
+$$
+
+$$
+a_0 = \frac{1}{\alpha}\,\bar{\lambda}_c \tag{5.340}
+$$
+
+onde $\alpha$ é a constante de estrutura fina, que é adimensional, e dada por:
+
+$$
+\alpha = \frac{e^2}{\hbar c} = \frac{q^2}{4\pi\epsilon_0\hbar c} \simeq \frac{1}{137} \tag{5.341}
+$$
+
+e onde $\bar{\lambda}$ é definido como:
+
+$$
+\bar{\lambda} = \frac{\hbar}{\mu c} \tag{5.342}
+$$
+
+Como $\mu$ é praticamente o mesmo que $m_e$, a massa de repouso do elétron, $\bar{\lambda}$ é praticamente igual ao comprimento de onda Compton do elétron, dado por:
+
+$$
+\frac{\hbar}{m_e c} \simeq 3.8\times 10^{-3}\,\text{Å} \tag{5.343}
+$$
+
+A Eq. (5.340) portanto indica que $a_0$ é da ordem de cem vezes o comprimento de onda Compton do elétron. A Eq. (5.339) mostra que a ordem de magnitude da energia de ligação do elétron está entre $10^{-4}\mu c^2$ e $10^{-5}\mu c^2$, onde $\mu c^2$ é praticamente igual a energia de repouso do elétron:
+
+$$
+m_e c^2 \simeq 0.51\times 10^6\ \text{eV} \tag{5.344}
+$$
+
+Resulta que:
+
+$$
+E_I \leqslant m_e c^2 \tag{5.345}
+$$
+
+O que justifica a escolha da equação não relativística de Schrödinger para descrever o átomo de hidrogênio. Naturalmente, embora pequenos, existem efeitos relativísticos que serão estudados através da teoria de perturbação.
+
+:::: {.callout-tip title="Confira"}
+Com $\alpha = 1/137$ e $m_ec^2 = 0{,}51\times10^6$ eV, a Eq. (5.339) dá $E_I \simeq$ {{< qinput 13.6 tol=0.3 size=4 hints="E_I = ½ α² m_e c² = 0,5 × (1/137)² × 0,51×10⁶ eV." >}} eV. Pela Eq. (5.340), $a_0 \simeq$ {{< qinput 0.52 tol=0.02 size=4 hints="a₀ = 137 × 3,8×10⁻³ Å." >}} Å.
+::::
+
+#### Níveis de energia {.unnumbered}
+
+Para um $l$ fixo, há um número infinito de valores possíveis de energia de acordo com Eq. (5.333), correspondendo a $k+1, 2, 3,\dots$. Para cada valor de $l$ temos no mínimo uma degenerescência $2l+1$: esta é a *degenerescência essencial* relacionada ao fato de que a equação radial depende apenas no número quânticos $l$, mas não de $m$. Entretanto, existem as *degenerescências acidentais*: a Eq. (5.333) indica que dois autovalores $E_{k,l}$ e $E_{k',l'}$ correspondendo a duas equações radiais diferentes ($l' \neq l$) são iguais se $k+l = k'+l'$. Como no caso especial do átomo de hidrogênio, $E_{k,l}$ não depende de $k$ e $l$ separadamente, mas da sua soma, vamos denotar:
+
+$$
+n = k + l \tag{5.346}
+$$
+
+:::: {.callout-tip title="Confira"}
+O estado com $k=1$ e $l=2$ tem a mesma energia que os estados com ($k=3,l=0$) e ($k=2,l=1$), porque a soma $k+l$ é {{< qinput 3 >}} nos três casos. Esta coincidência entre valores diferentes de $l$ é uma degenerescência {{< qselect "acidental|essencial|de spin|de troca" >}}.
+::::
+
+A Fig. 5.2.4, na qual os primeiros autovalores associados com $l = 0, 1, 2$ e $3$ são apresentados em uma escala de energia comum, ilustra várias degenerescências acidentais. Os vários autoestados são rotulados pelo inteiro $n$ (maior ou igual a 1), e a Eq. (5.333) se torna:
+
+$$
+E_n = -\frac{1}{n^2}\,E_I \tag{5.347}
+$$
+
+De acordo com a a Eq. (5.346), é equivalente especificar $k$ e $l$ ou $n$ e $l$ para determinar as autofunções. Seguindo a convenção, usaremos a partir de agora os números quânticos $n$ e $l$. A energia será fixada por $n$, denominado *número quântico principal*; um dado valor de $n$ caracteriza uma dada *camada eletrônica*.
+
+Como $k$ é necessariamente um inteiro maior ou igual a 1, existe apenas um número finito de valores de $l$ associados com o mesmo valor de $n$. De acordo com a Eq. (5.346), para um dado $n$, teremos:
+
+$$
+l = 0, 1, 2, \dots, n-1 \tag{5.348}
+$$
+
+:::: {.callout-tip title="Confira"}
+Para $n=3$, a energia vale $E_3 =$ {{< qinput -1.51 tol=0.02 size=5 hints="E₃ = −13,6/9 eV." >}} eV, e o número de valores possíveis de $l$ é {{< qinput 3 >}} (a saber, $l=0,1,2$).
+::::
+
+![Figura 5.16: Níveis de energia do átomo de hidrogênio.](figuras/f5-16.png){width=50%}
+
+Cada camada caracterizada por $n$ contém $n$ subcamadas, cada uma correspondendo a um dos valores de $l$ dados pela Eq. (5.346). Finalmente, cada subcamadas contém $(2l+1)$ estados distintos, associados com os possíveis valores de $m$ para um dado $l$.
+
+A degenerescência total para o nível de energia $n$ é portanto:
+
+$$
+g_n = \sum_{l=0}^{n-1}(2l+1) = 2\,\frac{(n-1)n}{2} + n = n^2 \tag{5.349}
+$$
+
+Considerando o spin $1/2$ do elétron e do próton, este número fica multiplicado por 4.
+
+:::: {.callout-tip title="Confira"}
+Sem contar o spin, o nível $n=4$ tem degenerescência $g_4=$ {{< qinput 16 hints="g_n = n²; ou 1 + 3 + 5 + 7." >}}; contando o spin do elétron e do próton, o número fica {{< qinput 64 hints="Multiplique por 4." >}}.
+::::
+
+#### Notação espectroscópica {.unnumbered}
+
+Por razões históricas (datadas do período, antes do desenvolvimento da mecânica quântica, no qual o estudo do espectro resultou em uma classificação empírica das várias linhas observadas), letras do alfabeto são associadas com os vários valores de $l$. A correspondência é a seguinte:
+
+$$
+\begin{array}{ccc}
+l=0 & \longleftrightarrow & s\\
+l=1 & \longleftrightarrow & p\\
+l=2 & \longleftrightarrow & d\\
+l=3 & \longleftrightarrow & f\\
+l=4 & \longleftrightarrow & g\\
+ & \vdots &
+\end{array} \tag{5.350}
+$$
+
+$$
+\text{ordem alfabética}
+$$
+
+Portanto, a *notação espectroscópica* rotula as subcamadas pelo número $n$ correspondente seguido da letra que caracteriza o valor de $l$. Desta forma, o nível fundamental [que é não degenerado de acordo com a Eq. (5.349)], algumas vezes denominado “camada K”, inclui somente a subcamada $1s$; o primeiro nível excitado, ou “camada L”, inclui as subcamadas $2s$ e $2p$; o segundo nível excitado, ou “camada M”, inclui as subcamadas $3s$, $3p$ e $3d$, e assim sucessivamente. As letras maiúsculas são associadas com as camadas sucessivas seguindo a ordem alfabética, iniciando pela letra K.
+
+:::: {.callout-tip title="Confira"}
+A subcamada $4f$ tem $n=$ {{< qinput 4 >}} e $l=$ {{< qinput 3 >}}, e portanto contém {{< qinput 7 hints="2l + 1 valores de m." >}} estados distintos. A camada N ($n=4$) inclui as subcamadas {{< qselect "4s, 4p, 4d e 4f|4s, 4p e 4d|4p, 4d, 4f e 4g|4s e 4p" >}}.
+::::
+
+#### Funções de onda {.unnumbered}
+
+As funções de onda associadas com os autoestados comuns de $\hat{\mathbf L}^2$, $\hat L_z$ e do hamiltoniano $\hat H$ do átomo de hidrogênio são em geral rotuladas, não pelos números quânticos, $k$, $l$, e $m$, como foi feito até agora, mas pelos números $n$, $l$, e $m$, de acordo com a Eq. (5.346). Como os operadores $\hat H$, $\hat{\mathbf L}^2$ e $\hat L_z$ constituem um C.C.O.C., a especificação dos três inteiros $n$, $l$, e $m$, que é equivalente a dos autovalores de $\hat H$, $\hat{\mathbf L}^2$ e $\hat L_z$, determinam univocamente as autofunções correspondentes $\phi_{n,l,m}(\mathbf r)$.
+
+Como no caso do potencial central, as funções $\phi_{n,l,m}(\mathbf r)$ são produtos de uma função radial por um harmônico esférico $Y_l^m(\theta,\phi)$. Para visualizar a dependência angular, podemos medir a distância no eixo caracterizado pelos ângulos $\theta$ e $\phi$ que é proporcional a $|\phi_{n,l,m}(\mathbf r)|^2$, para um $r$ *fixo*, ou seja, proporcional a $|Y_l^m(\theta,\phi)|^2$. Assim, podemos obter a superfície de revolução em torno do eixo $Oz$, pois como $Y_l^m(\theta,\phi)$ depende de $\phi$ apenas através do fator $e^{im\phi}$, consequentemente, $|Y_l^m(\theta,\phi)|^2$ é independente de $\phi$.
+
+A Fig. 5.2.4 representa a interseção da superfície de revolução com um plano contendo o eixo $Oz$, para $m=0$ e $l=0,1$ e $2$: $Y_0^0$ é uma constante e portanto esfericamente simétrico; $|Y_1^0|^2$ é proporcional a $\cos^2\theta$ e $|Y_2^0|^2$ a $(3\cos^2\theta - 1)^2$.
+
+![Figura 5.17: Dependência angular, $Y_l^m(\theta,\phi)$, de algumas funções estacionárias do átomo de hidrogênio.](figuras/f5-17.png){width=50%}
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Como $|Y_1^0|^2\propto\cos^2\theta$, em quais direções a probabilidade angular de um estado $l=1$, $m=0$ é nula?
+
+- No plano $xy$ ($\theta=\pi/2$): o elétron nunca é encontrado nele (a menos da origem).
+
+  > Correto: $\cos^2(\pi/2)=0$, e por isso a figura mostra dois lóbulos separados, um para $z>0$ e outro para $z<0$.
+
+- Ao longo do eixo $z$ ($\theta=0$ e $\theta=\pi$).
+
+  > É o contrário: aí $\cos^2\theta=1$, o valor máximo.
+
+- Em nenhuma direção: a distribuição é esférica.
+
+  > Esfericamente simétrico é o caso $l=0$ ($Y_0^0$ constante), não $l=1$.
+
+- Em todas as direções com $\phi=0$.
+
+  > $|Y_1^0|^2$ não depende de $\phi$.
+:::
+::::
+
+Para ilustrar a dependência em $r$, a Fig. 5.2.4 apresenta as três funções radiais $R_{n,l}(r)$ dadas nas Eqs. (5.336), (5.337) e (5.338). O comportamento de $R_{n,l}(r)$ nas vizinhanças de $r=0$ é de $r^l$, consequentemente, *somente estados pertencentes às camadas $s$ ($l=0$) têm uma probabilidade não nula na origem*. Quanto maior $l$, maior é a região em torno do próton na qual a probabilidade de posição do elétron é desprezível.
+
+![Figura 5.18: Dependência radial, $R_{n,l}(r)$ das autofunções dos três primeiros níveis de energia do átomo de hidrogênio.](figuras/f5-18.png){width=50%}
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Perto de $r=0$, $R_{n,l}(r)\sim r^l$. Qual dos estados abaixo tem probabilidade de densidade não nula na origem?
+
+- $2s$ ($n=2$, $l=0$).
+
+  > Correto: $R_{2,0}(0)\neq 0$, como mostra a curva da Fig. 5.18.
+
+- $2p$ ($n=2$, $l=1$).
+
+  > $R_{2,1}\sim r$ se anula na origem.
+
+- $3d$ ($n=3$, $l=2$).
+
+  > $R_{3,2}\sim r^2$ se anula na origem.
+
+- $4f$ ($n=4$, $l=3$).
+
+  > $R_{4,3}\sim r^3$ se anula na origem.
+:::
+::::
+
+Finalmente, podemos derivar a Eq. (5.304) para os sucessivos raios de Bohr. Para tal, considere os vários estados para os quais $l=n-1$. Calculamos a variação com $r$ da densidade de probabilidade para cada nível precedente em um ângulo sólido infinitesimal $\dd\Omega$ em torno de uma direção fixa de ângulos $\theta$ e $\phi$. Em geral, a probabilidade de posição de um elétron no elemento de volume $\dd^3r = r^2\dd r\,\dd\Omega$ situado no ponto $(r,\theta,\phi)$ é dada por:
+
+$$
+\begin{aligned}
+\dd^3\mathcal P_{n,l,m}(r,\theta,\phi) &= |\phi_{n,l,m}(r,\theta,\phi)|^2\,r^2\,\dd r\,\dd\Omega\\
+&= |R_{n,l}|^2\,r^2\,\dd r\times|Y_l^m(\theta,\phi)|^2\,\dd\Omega
+\end{aligned} \tag{5.351}
+$$
+
+Neste caso, fixamos $\theta$, $\phi$ e $\dd\Omega$. A probabilidade de encontrar o elétron entre $r$ e $r+\dd r$, dentro do ângulo sólido sob consideração, é então proporcional a $r^2|R_{n,l}|^2\dd r$. A densidade correspondente é portanto, a menos de um fator constante, $r^2|R_{n,l}|^2$. Os casos que nos interessam são aqueles para os quais $l=n-1$, ou seja, $k=n-l=1$; os polinômios que aparecem em $R_{n,l}(r)$ contêm apenas um único termo em $(r/a_0)^{n-1}$. A densidade de probabilidade é portanto proporcional a:
+
+$$
+\begin{aligned}
+f_n(r) &= \frac{r^2}{a_0^2}\left[\left(\frac{r}{a_0}\right)^{n-1}e^{-r/na_0}\right]^2\\
+&= \left(\frac{r}{a_0}\right)^{2n}e^{-2r/na_0}
+\end{aligned} \tag{5.352}
+$$
+
+Esta função tem um máximo em:
+
+$$
+r = r_n = n^2a_0 \tag{5.353}
+$$
+
+que é o raio da órbita de Bohr correspondente à energia $E_n$.
+
+:::: {.callout-tip title="Confira"}
+O máximo da densidade radial do estado $3d$ ($n=3$, $l=2=n-1$) fica em $r=$ {{< qinput 9 >}} $a_0$. Para $n=2$, $r_2 = 4a_0 \simeq$ {{< qinput 2.1 tol=0.1 hints="4 × 0,53 Å." >}} Å. Já o número de zeros radiais de $R_{n,l}$ (nós) é {{< qselect "n-l-1|n-l|n+l|l" >}}: por exemplo, o estado $3p$ tem {{< qinput 1 >}} nó radial.
+::::
+
+Finalmente, a tabela da Fig. 5.2.4 apresenta as expressões para as funções de onda dos primeiros níveis de energia.
+
+![Figura 5.19: Autofunções dos primeiros níveis do átomo de hidrogênio.](figuras/f5-19.png){width=65%}
+
+:::::: {.exercicio}
+[Lista 10 · Exercício 5]{.lista} Considere um átomo de hidrogênio cuja função de onda em $t=0$ é dada pela seguinte superposição de autoestados normalizados de energia $\phi_{nlm}(r,\theta,\phi)$:
+
+$$
+\psi(r,\theta,\phi,t=0) = \frac{1}{\sqrt{14}}\left[2\phi_{100}(r,\theta,\phi) - 3\phi_{200}(r,\theta,\phi) + \phi_{322}(r,\theta,\phi)\right]
+$$
+
+::::: {.pagebypage}
+###### a. Probabilidades de cada nível
+
+Qual a probabilidade de encontrar o sistema no estado fundamental? E no primeiro excitado? E no segundo excitado? E em outro estado?
+
+$\mathcal P(n=1) =$ {{< qinput "\frac{2}{7}" latex=true tol=0.002 >}}, $\;\mathcal P(n=2) =$ {{< qinput "\frac{9}{14}" latex=true tol=0.002 >}}, $\;\mathcal P(n=3) =$ {{< qinput "\frac{1}{14}" latex=true tol=0.002 >}}, $\;\mathcal P(\text{outro}) =$ {{< qinput 0 >}}
+
+::: {.qsolution}
+1. **Passo 1.** Conferir a normalização. Os $\phi_{nlm}$ são ortonormais, então $\braket{\psi}{\psi}$ é a soma dos quadrados dos coeficientes:
+   $$
+   \braket{\psi}{\psi} = \frac{2^2 + (-3)^2 + 1^2}{14} = \frac{14}{14} = 1
+   $$
+2. **Passo 2.** Agrupar por energia. Pela Eq. (5.347), a energia só depende de $n$. Cada nível aparece em um único termo da superposição: $n=1$ em $\phi_{100}$, $n=2$ em $\phi_{200}$ e $n=3$ em $\phi_{322}$ (o estado fundamental, o primeiro e o segundo estados excitados).
+3. **Passo 3.** A probabilidade de cada nível é o quadrado do módulo do seu coeficiente:
+   $$
+   \mathcal P(n=1) = \frac{2^2}{14} = \frac{2}{7},\qquad \mathcal P(n=2) = \frac{(-3)^2}{14} = \frac{9}{14},\qquad \mathcal P(n=3) = \frac{1}{14}
+   $$
+4. **Passo 4.** As três probabilidades somam $\frac{4+9+1}{14} = 1$, então qualquer outro nível tem probabilidade zero: $\mathcal P(n\neq 1,2,3) = 0$, como na resposta da lista. $\blacksquare$
+:::
+
+###### b. Valores esperados de $\hat H$, $\hat{\mathbf L}^2$ e $\hat L_z$
+
+Qual o valor esperado de $\hat H$, $\hat{\mathbf L}^2$ e $\hat L_z$?
+
+$\ev{\hat H} = \kappa\,E_I$ com $\kappa =$ {{< qinput "-\frac{229}{504}" latex=true tol=0.001 hints="Some P(n) · (−1/n²)." >}}, $\;\ev{\hat{\mathbf L}^2} = \kappa'\hbar^2$ com $\kappa' =$ {{< qinput "\frac{3}{7}" latex=true tol=0.002 >}}, $\;\ev{\hat L_z} = \kappa''\hbar$ com $\kappa'' =$ {{< qinput "\frac{1}{7}" latex=true tol=0.002 >}}
+
+::: {.qsolution}
+1. **Passo 1.** A regra. Cada $\phi_{nlm}$ é autoestado comum de $\hat H$, $\hat{\mathbf L}^2$ e $\hat L_z$, com autovalores $-E_I/n^2$, $l(l+1)\hbar^2$ e $m\hbar$. O valor esperado é a média dos autovalores pesada pelas probabilidades $\frac{4}{14}$, $\frac{9}{14}$ e $\frac{1}{14}$ do item a.
+2. **Passo 2.** Energia. Com o denominador comum $504 = 14\cdot 36$:
+   $$
+   \begin{aligned}
+   \ev{\hat H} &= \frac{4}{14}\left(-E_I\right) + \frac{9}{14}\left(-\frac{E_I}{4}\right) + \frac{1}{14}\left(-\frac{E_I}{9}\right)\\
+   &= -E_I\,\frac{144 + 81 + 4}{504} = -\frac{229}{504}\,E_I
+   \end{aligned}
+   $$
+3. **Passo 3.** $\hat{\mathbf L}^2$. $\phi_{100}$ e $\phi_{200}$ têm $l=0$ (autovalor nulo); só $\phi_{322}$ tem $l=2$, com $l(l+1)=6$:
+   $$
+   \ev{\hat{\mathbf L}^2} = \frac{4}{14}\cdot 0 + \frac{9}{14}\cdot 0 + \frac{1}{14}\cdot 6\hbar^2 = \frac{3}{7}\hbar^2
+   $$
+4. **Passo 4.** $\hat L_z$. Só $\phi_{322}$ tem $m\neq 0$, com $m=2$:
+   $$
+   \ev{\hat L_z} = \frac{1}{14}\cdot 2\hbar = \frac{1}{7}\hbar
+   $$
+   Os três resultados coincidem com a resposta da lista. $\blacksquare$
+:::
+
+###### c. Onde a probabilidade se anula
+
+Suponha que uma medida de energia colapse o estado em $\phi_{200}(r,\theta,\phi)$. Indique todas as posições $(r,\theta,\phi)$ em torno das quais a probabilidade de encontrar o elétron é nula.
+
+A função de onda se anula na esfera $r=\kappa\,a_0$ com $\kappa=$ {{< qinput 2 >}} (para todo $\theta$ e todo $\phi$).
+
+::: {.qsolution}
+1. **Passo 1.** A função, pela Fig. 5.19:
+   $$
+   \phi_{200}(r,\theta,\phi) = \frac{1}{\sqrt{8\pi a_0^3}}\left(1 - \frac{r}{2a_0}\right)e^{-r/2a_0}
+   $$
+   Ela não depende de $\theta$ nem de $\phi$.
+2. **Passo 2.** O nó radial. A exponencial nunca se anula, então $\phi_{200}=0$ apenas quando
+   $$
+   1 - \frac{r}{2a_0} = 0 \;\Rightarrow\; r = 2a_0
+   $$
+   Como não há dependência angular, é a esfera inteira: $\mathbf r = (2a_0,\theta,\phi)$, com $0\leq\theta\leq\pi$ e $0\leq\phi<2\pi$.
+3. **Passo 3.** A origem. A resposta da lista também inclui $\mathbf r=(0,\theta,\phi)$. Lá a densidade por volume não é nula: $|\phi_{200}(0)|^2 = \frac{1}{8\pi a_0^3}$ (é um estado $s$). O que se anula na origem é a probabilidade de achar o elétron em uma casca entre $r$ e $r+\dd r$, que é proporcional a $r^2|R_{2,0}|^2\,\dd r$: o fator $r^2$ (o volume da casca) a anula em $r=0$. Assim, a probabilidade em torno de $r=0$ e de $r=2a_0$ é nula, com $a$ na lista sendo o raio de Bohr $a_0$. $\blacksquare$
+:::
+
+###### d. O segundo estado excitado
+
+Especifique todos os autoestados de energia $\phi_{nlm}(r,\theta,\phi)$ possíveis para o átomo de hidrogênio com energia igual ao segundo estado excitado. Qual a degenerescência deste nível de energia?
+
+São {{< qinput 9 >}} estados, dos quais {{< qinput 5 >}} têm $l=2$.
+
+::: {.qsolution}
+1. **Passo 1.** Qual nível. O estado fundamental é $n=1$, o primeiro excitado $n=2$ e o segundo excitado $n=3$, com $E_3 = -E_I/9$.
+2. **Passo 2.** Os valores de $l$. Pela Eq. (5.348), para $n=3$: $l=0,1,2$.
+3. **Passo 3.** Os valores de $m$. Para cada $l$, $m=-l,\dots,l$:
+   $$
+   \begin{aligned}
+   l=0&:\ \phi_{300}\\
+   l=1&:\ \phi_{311},\ \phi_{310},\ \phi_{31-1}\\
+   l=2&:\ \phi_{322},\ \phi_{321},\ \phi_{320},\ \phi_{32-1},\ \phi_{32-2}
+   \end{aligned}
+   $$
+4. **Passo 4.** A degenerescência, pela Eq. (5.349):
+   $$
+   g_3 = 1 + 3 + 5 = 9 = 3^2
+   $$
+   (sem contar o spin), como na resposta da lista. $\blacksquare$
+:::
+
+###### e. A evolução no tempo
+
+Determine $\psi(r,\theta,\phi,t)$.
+
+$\psi(r,\theta,\phi,t) = \dfrac{1}{\sqrt{14}}\left[\cdots\right]$ com {{< qselect "2\phi_{100}e^{iE_It/\hbar} - 3\phi_{200}e^{iE_It/4\hbar} + \phi_{322}e^{iE_It/9\hbar};; 2\phi_{100}e^{-iE_It/\hbar} - 3\phi_{200}e^{-iE_It/4\hbar} + \phi_{322}e^{-iE_It/9\hbar};; 2\phi_{100}e^{iE_It/\hbar} - 3\phi_{200}e^{4iE_It/\hbar} + \phi_{322}e^{9iE_It/\hbar};; \left(2\phi_{100} - 3\phi_{200} + \phi_{322}\right)e^{iE_It/\hbar}" latex=true >}}
+
+::: {.qsolution}
+1. **Passo 1.** A regra. Cada autoestado de energia só ganha uma fase, $\phi_{nlm}\to\phi_{nlm}\,e^{-iE_nt/\hbar}$, e a equação de Schrödinger é linear: a superposição evolui termo a termo.
+2. **Passo 2.** O sinal da fase. Com $E_n = -E_I/n^2$:
+   $$
+   e^{-iE_nt/\hbar} = e^{+iE_It/(n^2\hbar)}
+   $$
+3. **Passo 3.** Aplicar a $n=1,2,3$ (os níveis de $\phi_{100}$, $\phi_{200}$ e $\phi_{322}$):
+   $$
+   \psi(r,\theta,\phi,t) = \frac{1}{\sqrt{14}}\left[2\phi_{100}\,e^{iE_It/\hbar} - 3\phi_{200}\,e^{iE_It/4\hbar} + \phi_{322}\,e^{iE_It/9\hbar}\right]
+   $$
+4. **Passo 4.** Sobre a resposta da lista. A lista escreve as três fases com $-i$ no expoente, como se as energias fossem $+E_I/n^2$. Como as energias dos estados ligados são negativas, o sinal correto é $+i$ (as probabilidades e os valores esperados dos itens a e b não mudam, pois só entram os módulos dos coeficientes). $\blacksquare$
+:::
+:::::
+::::::
+
+:::::: {.exercicio}
+[Lista 10 · Exercício 6]{.lista} Considere um elétron no estado fundamental do átomo de hidrogênio. (A lista escreve $a$ para o raio de Bohr $a_0$.)
+
+::::: {.pagebypage}
+###### a. $\ev{r}$ e $\ev{r^2}$
+
+Determine $\ev{r}$ e $\ev{r^2}$.
+
+$\ev{r} = \kappa\,a_0$ com $\kappa =$ {{< qinput 1.5|3/2|1,5 size=4 >}}, $\;\ev{r^2} = \kappa'\,a_0^2$ com $\kappa' =$ {{< qinput 3 hints="(4/a₀³) · 4! / (2/a₀)⁵." >}}
+
+::: {.qsolution}
+1. **Passo 1.** O estado fundamental é $\phi_{100} = R_{1,0}(r)\,Y_0^0$, com $R_{1,0}(r) = 2a_0^{-3/2}e^{-r/a_0}$ [Eq. (5.336)] e $\int|Y_0^0|^2\,\dd\Omega = 1$. Então, para qualquer potência $n$:
+   $$
+   \ev{r^n} = \int_0^\infty r^n\,r^2|R_{1,0}|^2\,\dd r = \frac{4}{a_0^3}\int_0^\infty r^{n+2}e^{-2r/a_0}\,\dd r
+   $$
+2. **Passo 2.** A integral que resolve tudo é $\int_0^\infty r^m e^{-\beta r}\,\dd r = \dfrac{m!}{\beta^{m+1}}$, aqui com $\beta = 2/a_0$.
+3. **Passo 3.** $\ev{r}$, com $m=3$:
+   $$
+   \begin{aligned}
+   \ev{r} &= \frac{4}{a_0^3}\int_0^\infty r^3e^{-2r/a_0}\,\dd r = \frac{4}{a_0^3}\cdot\frac{3!}{(2/a_0)^4}\\
+   &= \frac{4}{a_0^3}\cdot\frac{6a_0^4}{16} = \frac{3}{2}\,a_0
+   \end{aligned}
+   $$
+4. **Passo 4.** $\ev{r^2}$, com $m=4$:
+   $$
+   \begin{aligned}
+   \ev{r^2} &= \frac{4}{a_0^3}\int_0^\infty r^4e^{-2r/a_0}\,\dd r = \frac{4}{a_0^3}\cdot\frac{4!}{(2/a_0)^5}\\
+   &= \frac{4}{a_0^3}\cdot\frac{24a_0^5}{32} = 3a_0^2
+   \end{aligned}
+   $$
+   Os dois resultados coincidem com as respostas da lista. $\blacksquare$
+:::
+
+###### b. $\ev{x}$ e $\ev{x^2}$
+
+Determine $\ev{x}$ e $\ev{x^2}$.
+
+Sugestão: note que $r^2 = x^2 + y^2 + z^2$ e explore a simetria do estado fundamental.
+
+$\ev{x} =$ {{< qinput 0 >}}, $\;\ev{x^2} = \kappa\,a_0^2$ com $\kappa =$ {{< qinput 1 >}}
+
+::: {.qsolution}
+1. **Passo 1.** $\ev{x}$. A densidade $|\phi_{100}|^2$ só depende de $r$, então é par sob $x\to -x$. O integrando $x\,|\phi_{100}|^2$ é ímpar e a integral sobre todo o espaço é nula. Em coordenadas esféricas, o mesmo resultado vem da integral em $\phi$:
+   $$
+   \int_0^{2\pi}\cos\phi\,\dd\phi = \Big[\sin\phi\Big]_0^{2\pi} = 0 \;\Rightarrow\; \ev{x}=0
+   $$
+2. **Passo 2.** $\ev{x^2}$ pela simetria. O estado é esfericamente simétrico, nenhuma direção é privilegiada: $\ev{x^2}=\ev{y^2}=\ev{z^2}$. Somando as três:
+   $$
+   3\ev{x^2} = \ev{x^2+y^2+z^2} = \ev{r^2} = 3a_0^2 \;\Rightarrow\; \ev{x^2} = a_0^2
+   $$
+3. **Passo 3.** Conferência por integração direta, com $x = r\sin\theta\cos\phi$, $\dd^3r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$ e $|\phi_{100}|^2 = \dfrac{1}{\pi a_0^3}e^{-2r/a_0}$. A integral separa em três fatores, com $\int_0^\infty r^4e^{-2r/a_0}\,\dd r = \dfrac{3}{4}a_0^5$, $\int_0^\pi\sin^3\theta\,\dd\theta = \dfrac{4}{3}$ e $\int_0^{2\pi}\cos^2\phi\,\dd\phi = \pi$:
+   $$
+   \begin{aligned}
+   \ev{x^2} &= \frac{1}{\pi a_0^3}\int_0^\infty r^4e^{-2r/a_0}\,\dd r\int_0^\pi\sin^3\theta\,\dd\theta\int_0^{2\pi}\cos^2\phi\,\dd\phi\\
+   &= \frac{1}{\pi a_0^3}\cdot\frac{3a_0^5}{4}\cdot\frac{4}{3}\cdot\pi = a_0^2
+   \end{aligned}
+   $$
+   Na lista, a resposta do item é escrita como "$\ev{x}=0$ e $\ev{r^2}=a^2$": o segundo valor é o de $\ev{x^2}$, que é $a_0^2$. $\blacksquare$
+:::
+
+###### c. $\ev{x^2}$ num estado sem simetria esférica
+
+Calcule $\ev{x^2}$ para o estado com $n=2$, $l=1$ e $m=1$. Observe que este estado não é simétrico. Utilize $x = r\sin\theta\cos\phi$.
+
+As três integrais: $\int_0^\infty r^6e^{-r/a_0}\,\dd r = \kappa\,a_0^7$ com $\kappa =$ {{< qinput 720 hints="6!" >}}, $\;\int_0^\pi\sin^5\theta\,\dd\theta =$ {{< qinput "\frac{16}{15}" latex=true tol=0.005 >}}, $\;\int_0^{2\pi}\cos^2\phi\,\dd\phi =$ {{< qinput "\pi" latex=true tol=0.005 >}}. O resultado é $\ev{x^2} = \kappa'\,a_0^2$ com $\kappa' =$ {{< qinput 12 >}}
+
+::: {.qsolution}
+1. **Passo 1.** A função, pela Fig. 5.19, e sua densidade (o fator $|e^{i\phi}|^2=1$ some):
+   $$
+   \begin{aligned}
+   \phi_{211} &= -\frac{1}{8\sqrt{\pi a_0^3}}\,\frac{r}{a_0}\,e^{-r/2a_0}\sin\theta\,e^{i\phi}\\
+   |\phi_{211}|^2 &= \frac{1}{64\pi a_0^5}\,r^2e^{-r/a_0}\sin^2\theta
+   \end{aligned}
+   $$
+2. **Passo 2.** Montar a integral, com $x^2 = r^2\sin^2\theta\cos^2\phi$ e $\dd^3r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$. Ela separa em três fatores:
+   $$
+   \begin{aligned}
+   \ev{x^2} &= \frac{1}{64\pi a_0^5}\int_0^\infty\int_0^\pi\int_0^{2\pi}r^2\sin^2\theta\cos^2\phi\cdot r^2e^{-r/a_0}\sin^2\theta\cdot r^2\sin\theta\,\dd\phi\,\dd\theta\,\dd r\\
+   &= \frac{1}{64\pi a_0^5}\int_0^\infty r^6e^{-r/a_0}\,\dd r\int_0^\pi\sin^5\theta\,\dd\theta\int_0^{2\pi}\cos^2\phi\,\dd\phi
+   \end{aligned}
+   $$
+3. **Passo 3.** A integral radial, com $\int_0^\infty r^ne^{-r/a_0}\,\dd r = n!\,a_0^{n+1}$:
+   $$
+   \int_0^\infty r^6e^{-r/a_0}\,\dd r = 6!\,a_0^7 = 720\,a_0^7
+   $$
+4. **Passo 4.** A integral em $\theta$, com $u=\cos\theta$ e $\sin^2\theta = 1-u^2$:
+   $$
+   \begin{aligned}
+   \int_0^\pi\sin^5\theta\,\dd\theta &= \int_{-1}^{1}\left(1-u^2\right)^2\dd u = \int_{-1}^{1}\left(1 - 2u^2 + u^4\right)\dd u\\
+   &= 2 - \frac{4}{3} + \frac{2}{5} = \frac{16}{15}
+   \end{aligned}
+   $$
+5. **Passo 5.** A integral em $\phi$, com $\cos^2\phi = \frac{1+\cos2\phi}{2}$:
+   $$
+   \int_0^{2\pi}\cos^2\phi\,\dd\phi = \int_0^{2\pi}\frac{1+\cos2\phi}{2}\,\dd\phi = \pi
+   $$
+6. **Passo 6.** Juntar:
+   $$
+   \ev{x^2} = \frac{720\,a_0^7\cdot\frac{16}{15}\cdot\pi}{64\pi a_0^5} = \frac{768}{64}\,a_0^2 = 12\,a_0^2
+   $$
+   que coincide com a resposta da lista.
+7. **Passo 7.** Por que não é simétrico. A mesma conta com $r^2$ no lugar de $x^2$ (troca $\sin^5\theta\cos^2\phi$ por $\sin^3\theta$, que integra $\frac{4}{3}\cdot 2\pi$) dá $\ev{r^2} = 30\,a_0^2$. Então $\ev{x^2}=\ev{y^2}=12\,a_0^2$ e $\ev{z^2} = 30a_0^2 - 24a_0^2 = 6\,a_0^2$: com $|Y_1^1|^2\propto\sin^2\theta$, o elétron se espalha mais no plano $xy$ do que ao longo de $z$. $\blacksquare$
+:::
+:::::
+::::::

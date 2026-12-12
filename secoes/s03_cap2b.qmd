@@ -1,0 +1,1498 @@
+#### Transformação dos elementos de matriz de um operador {.unnumbered}
+
+Se, em $\mel{t_k}{\hat O}{t_l}$, inserimos a relação de completeza na base $\{\ket{u_i}\}$ entre $\bra{t_k}$ e $\hat O$ e entre $\hat O$ e $\ket{t_l}$, obtemos:
+
+$$
+\begin{aligned}
+\mel{t_k}{\hat O}{t_l} &= \mel{t_k}{\hat P_{\{u_i\}}\hat O\hat P_{\{u_j\}}}{t_l} = \bra{t_k}\sum_i \ket{u_i}\bra{u_i}\hat O\sum_j \ket{u_j}\braket{u_j}{t_l}\\
+&= \sum_{ij}\braket{t_k}{u_i}\mel{u_i}{\hat O}{u_j}\braket{u_j}{t_l}\\
+&= \sum_{ij} S^\dagger_{ki}\,\hat O_{ij}\,S_{jl}
+\end{aligned}
+\tag{2.70}
+$$
+
+Analogamente:
+
+$$
+\begin{aligned}
+\mel{u_i}{\hat O}{u_j} &= \mel{u_i}{\hat P_{\{t_k\}}\hat O\hat P_{\{t_l\}}}{u_j} = \bra{u_i}\sum_k \ket{t_k}\bra{t_k}\hat O\sum_l \ket{t_l}\braket{t_l}{u_j}\\
+&= \sum_{kl}\braket{u_i}{t_k}\mel{t_k}{\hat O}{t_l}\braket{t_l}{u_j}\\
+&= \sum_{kl} S_{ik}\,\hat O_{kl}\,S^\dagger_{lj}
+\end{aligned}
+\tag{2.71}
+$$
+
+::: {.callout-tip title="Confira"}
+Chamando de $\mathcal O^{(u)}$ e $\mathcal O^{(t)}$ as matrizes de $\hat O$ nas bases $\{\ket{u_i}\}$ e $\{\ket{t_k}\}$, a Eq. (2.70) diz que $\mathcal O^{(t)} =$ {{< qselect "S^\dagger\,\mathcal O^{(u)}\,S;; S\,\mathcal O^{(u)}\,S^\dagger;; S\,\mathcal O^{(u)}\,S;; S^\dagger\,\mathcal O^{(u)}\,S^\dagger" latex=true >}}.
+:::
+
+## Equações de autovalores. Observáveis
+
+### Autovalores e autovetores de um operador
+
+#### Definições {.unnumbered}
+
+O ket $\ket{\psi}$ é um *autovetor* ou *autoket* do operador linear $\hat O$ se
+
+$$
+\hat O\ket{\psi} = \lambda\ket{\psi}
+\tag{2.72}
+$$
+
+onde $\lambda$ é um número complexo. A Eq. (2.72) é denominada *equação de autovalores do operador linear $\hat O$*.
+
+Em geral, a equação possui solução apenas para certos valores de $\lambda$, denominados *autovalores* de $\hat O$.
+
+O conjunto de autovalores denomina-se *espectro* do operador $\hat O$.
+
+Note que, se $\ket{\psi}$ é um autovetor de $\hat O$ com o autovalor $\lambda$, então $\alpha\ket{\psi}$ também é autovetor de $\hat O$ com o mesmo autovalor:
+
+$$
+\hat O(\alpha\ket{\psi}) = \alpha\hat O\ket{\psi} = \alpha\lambda\ket{\psi} = \lambda(\alpha\ket{\psi})
+\tag{2.73}
+$$
+
+Para evitar esta ambiguidade trataremos apenas com autovetores normalizados. Esta solução, no entanto, não remove completamente a ambiguidade pois $e^{i\theta}\ket{\psi}$, onde $\theta$ é um número arbitrário real, tem a mesma norma que $\ket{\psi}$. Com efeito, veremos que as predições físicas obtidas através de $\ket{\psi}$ e $e^{i\theta}\ket{\psi}$ são as mesmas.
+
+O autovalor $\lambda$ é denominado *não degenerado* se seu autovetor correspondente for único a menos de um fator constante.
+
+Por outro lado, um autovalor é denominado *degenerado* se corresponde a pelo menos dois autovetores linearmente independentes.
+
+O número de autovetores linearmente independentes associados com um determinado autovalor é denominado *grau* ou *ordem* de degenerescência.
+
+O conjunto de autovetores de $\hat O$ associados ao mesmo autovalor $\lambda$ constitui o *autosubespaço* do autovalor $\lambda$. A dimensão deste autosubespaço é igual a ordem de degenerescência.
+
+::: {.callout-tip title="Confira"}
+Se $\ket{\psi}$ é autovetor de $\hat O$ com autovalor $\lambda$, então $3\ket{\psi}$ é autovetor de $\hat O$ com autovalor {{< qselect "\lambda;; 3\lambda;; \lambda/3;; \lambda^3" latex=true >}}.
+:::
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Um autovalor $\lambda$ de $\hat O$ possui dois autovetores linearmente independentes, $\ket{\psi_1}$ e $\ket{\psi_2}$. Qual das afirmações é correta?
+
+> Lembre-se: autovetores associados ao mesmo autovalor formam um autosubespaço.
+
+- $\lambda$ é degenerado, de ordem (pelo menos) 2, e qualquer combinação linear $\alpha\ket{\psi_1}+\beta\ket{\psi_2}$ não nula também é autovetor com autovalor $\lambda$.
+
+  > Correto: $\hat O(\alpha\ket{\psi_1}+\beta\ket{\psi_2}) = \lambda(\alpha\ket{\psi_1}+\beta\ket{\psi_2})$, por linearidade.
+
+- $\lambda$ é não degenerado, pois os dois autovetores têm o mesmo autovalor.
+
+  > Não: é justamente a existência de dois autovetores linearmente independentes com o mesmo autovalor que caracteriza a degenerescência.
+
+- Somente $\ket{\psi_1}$ e $\ket{\psi_2}$ são autovetores com autovalor $\lambda$; combinações lineares deles não são.
+
+  > Não: o conjunto dos autovetores com autovalor $\lambda$ é um autosubespaço, fechado por combinações lineares.
+:::
+:::
+
+Tomando o hermitiano conjugado de ambos os lados da Eq. (2.72), obtemos:
+
+$$
+\bra{\psi}\hat O^\dagger = \lambda^*\bra{\psi}
+\tag{2.74}
+$$
+
+Então, se $\ket{\psi}$ é autovetor do operador $\hat O$ com autovalor $\lambda$, pode-se dizer que $\bra{\psi}$ é *autobra* de $\hat O^\dagger$ com autovalor $\lambda^*$.
+
+::: {.callout-tip title="Confira"}
+O bra $\bra{\psi}$ é autobra de $\hat O^\dagger$ com autovalor {{< qselect "\lambda^*;; \lambda;; -\lambda;; 1/\lambda" latex=true >}}.
+:::
+
+#### Determinação dos autovalores e autovetores de um operador {.unnumbered}
+
+Escolhida uma dada base de representação $\{\ket{u_1},\ket{u_2},...,\ket{u_N}\}$, podemos escrever a Eq. (2.72) na forma matricial. Inicialmente projetamos a equação nos vetores da base $\ket{u_i}$:
+
+$$
+\mel{u_i}{\hat O}{\psi} = \lambda\braket{u_i}{\psi}
+\tag{2.75}
+$$
+
+A seguir inserimos a relação de completeza entre $\hat O$ e $\ket{\psi}$:
+
+$$
+\sum_j \mel{u_i}{\hat O}{u_j}\braket{u_j}{\psi} = \lambda\braket{u_i}{\psi}
+\tag{2.76}
+$$
+
+Com a notação usual:
+
+$$
+\begin{aligned}
+\braket{u_i}{\psi} &= c_i\\
+\mel{u_i}{\hat O}{u_j} &= \hat O_{ij}
+\end{aligned}
+\tag{2.77}
+$$
+
+Obtemos,
+
+$$
+\sum_j \hat O_{ij}c_j = \lambda c_i
+\tag{2.78}
+$$
+
+Explicitamente,
+
+$$
+\begin{pmatrix}
+\hat O_{11} & \hat O_{12} & \cdots & \hat O_{1N}\\
+\hat O_{21} & \hat O_{22} & \cdots & \hat O_{2N}\\
+\vdots & \vdots & & \vdots\\
+\hat O_{N1} & \hat O_{N2} & \cdots & \hat O_{NN}
+\end{pmatrix}
+\begin{pmatrix} c_1\\ c_2\\ \vdots\\ c_N \end{pmatrix}
+= \lambda
+\begin{pmatrix} c_1\\ c_2\\ \vdots\\ c_N \end{pmatrix}
+\tag{2.79}
+$$
+
+que pode ser expressa como:
+
+$$
+\begin{pmatrix}
+\hat O_{11}-\lambda & \hat O_{12} & \cdots & \hat O_{1N}\\
+\hat O_{21} & \hat O_{22}-\lambda & \cdots & \hat O_{2N}\\
+\vdots & \vdots & & \vdots\\
+\hat O_{N1} & \hat O_{N2} & \cdots & \hat O_{NN}-\lambda
+\end{pmatrix}
+\begin{pmatrix} c_1\\ c_2\\ \vdots\\ c_N \end{pmatrix}
+=
+\begin{pmatrix} 0\\ 0\\ \vdots\\ 0 \end{pmatrix}
+\tag{2.80}
+$$
+
+A Eq. (2.80) corresponde a um sistema de N equações lineares homogêneo que só tem solução não trivial (todos os $c_i$ iguais a zero) se
+
+$$
+\operatorname{Det}[\mathcal{O}-\lambda\mathbb{I}] = 0
+\tag{2.81}
+$$
+
+onde $\mathcal{O}$ é a matriz que representa o operador $\hat O$ e $\mathbb{I}$ é a identidade[^s03-1].
+
+[^s03-1]: Ou seja, as N equações devem ser linearmente dependentes.
+
+A Eq. (2.81), denominada de equação *secular* ou *característica*, é de grau N em $\lambda$ e portanto tem N raízes (reais ou complexas).
+
+Pode-se mostrar que a equação característica é independente da base de representação. Os autovalores de um operador serão as raízes de sua equação característica.
+
+::: {.callout-tip title="Confira"}
+Em um espaço de estados de dimensão $N=5$, a equação característica de um operador tem {{< qinput 5 tol=0.01 size=3 >}} raízes (contadas com a multiplicidade, reais ou complexas).
+:::
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que a condição $\operatorname{Det}[\mathcal{O}-\lambda\mathbb{I}]=0$ aparece?
+
+> Pense no sistema homogêneo (2.80): quando ele admite solução diferente de $c_i=0$ para todo $i$?
+
+- Porque um sistema linear homogêneo só tem solução não nula quando a matriz dos coeficientes é singular (determinante nulo).
+
+  > Correto: queremos um autovetor, que por definição é diferente do vetor nulo.
+
+- Porque o determinante de qualquer matriz que representa um operador é sempre zero.
+
+  > Não: o determinante de $\mathcal{O}$ em geral não é nulo; é o de $\mathcal{O}-\lambda\mathbb{I}$ que precisa se anular, para certos valores de $\lambda$.
+
+- Porque os autovalores têm de ser reais.
+
+  > Não: a equação característica pode ter raízes complexas; a condição vem de existir uma solução não trivial.
+:::
+:::
+
+Vamos ilustrar a obtenção dos autovetores através de um exemplo.
+
+::::: {.pagebypage}
+###### Enunciado
+
+Considere o operador $\hat O$ cuja matriz na base ortonormal $\{\ket{u_1},\ket{u_2},\ket{u_3}\}$ é dada por:
+
+$$
+\begin{pmatrix}
+1 & 0 & 0\\
+0 & 0 & 1\\
+0 & 1 & 0
+\end{pmatrix}
+$$
+
+Determine os autovalores e autovetores normalizados do operador $\hat O$.
+
+###### Passo 1: a equação característica
+
+Pela Eq. (2.81), os autovalores são as raízes de $\operatorname{Det}[\mathcal{O}-\lambda\mathbb{I}]=0$. Subtraindo $\lambda$ da diagonal e desenvolvendo o determinante pela primeira linha:
+
+$$
+\begin{aligned}
+\operatorname{Det}[\mathcal{O}-\lambda\mathbb{I}] &=
+\begin{vmatrix}
+1-\lambda & 0 & 0\\
+0 & -\lambda & 1\\
+0 & 1 & -\lambda
+\end{vmatrix}\\
+&= (1-\lambda)\big[(-\lambda)(-\lambda) - 1\cdot 1\big]\\
+&= (1-\lambda)(\lambda^2-1) = -(\lambda-1)^2(\lambda+1)
+\end{aligned}
+$$
+
+O determinante vale {{< qselect "-(\lambda-1)^2(\lambda+1);; -(\lambda-1)(\lambda+1)^2;; (\lambda-1)(\lambda^2+1);; \lambda^3-1" latex=true >}} (escolha a forma fatorada).
+
+###### Passo 2: os autovalores
+
+Igualando a zero, $(\lambda-1)^2(\lambda+1)=0$. As raízes são $\lambda = 1$ (raiz dupla) e $\lambda=-1$ (raiz simples).
+
+Os autovalores de $\hat O$ são, portanto, {{< qselect "1 (duplo) e -1|1 e -1, ambos simples|1 (simples) e -1 (duplo)|0 e 1" >}}.
+
+###### Passo 3: o autovetor de $\lambda=-1$
+
+Escrevemos $(\mathcal{O}-\lambda\mathbb{I})\,c=0$ com $\lambda=-1$, onde $c=(c_1,c_2,c_3)^T$:
+
+$$
+\begin{pmatrix}
+2 & 0 & 0\\
+0 & 1 & 1\\
+0 & 1 & 1
+\end{pmatrix}
+\begin{pmatrix} c_1\\ c_2\\ c_3 \end{pmatrix}
+=
+\begin{pmatrix} 0\\ 0\\ 0 \end{pmatrix}
+\quad\Longrightarrow\quad
+c_1 = 0,\quad c_3=-c_2
+$$
+
+Normalizando, $|c_2|^2+|c_3|^2=2|c_2|^2=1$, e escolhendo $c_2$ real e positivo:
+
+$$
+\ket{-1} = \frac{1}{\sqrt 2}\big(\ket{u_2}-\ket{u_3}\big)
+$$
+
+A componente $c_3$ deste autovetor vale {{< qselect "-\frac{1}{\sqrt2};; \frac{1}{\sqrt2};; 0;; -1" latex=true >}}.
+
+###### Passo 4: os autovetores de $\lambda=1$ (autovalor degenerado)
+
+Com $\lambda=1$:
+
+$$
+\begin{pmatrix}
+0 & 0 & 0\\
+0 & -1 & 1\\
+0 & 1 & -1
+\end{pmatrix}
+\begin{pmatrix} c_1\\ c_2\\ c_3 \end{pmatrix}
+=
+\begin{pmatrix} 0\\ 0\\ 0 \end{pmatrix}
+\quad\Longrightarrow\quad
+c_3 = c_2,\quad c_1 \text{ arbitrário}
+$$
+
+A primeira equação é $0=0$: só há **uma** condição independente ($c_3=c_2$) para três incógnitas, de modo que o autosubespaço de $\lambda=1$ tem dimensão 2 (o autovalor é duplamente degenerado). O autovetor geral é $c_1\ket{u_1}+c_2\big(\ket{u_2}+\ket{u_3}\big)$. Uma base ortonormal desse autosubespaço é:
+
+$$
+\ket{1,a} = \ket{u_1},
+\qquad
+\ket{1,b} = \frac{1}{\sqrt 2}\big(\ket{u_2}+\ket{u_3}\big)
+$$
+
+A dimensão do autosubespaço de $\lambda = 1$ é {{< qinput 2 tol=0.01 size=3 >}}.
+
+###### Conclusão
+
+Os autovalores e autovetores normalizados de $\hat O$ são:
+
+$$
+\lambda=1:\ \ \ket{u_1},\ \frac{1}{\sqrt2}\big(\ket{u_2}+\ket{u_3}\big)
+\qquad\qquad
+\lambda=-1:\ \ \frac{1}{\sqrt2}\big(\ket{u_2}-\ket{u_3}\big)
+$$
+
+(cada um definido a menos de uma fase $e^{i\theta}$; no autosubespaço degenerado qualquer outra base ortonormal serviria). Os três autovetores são ortonormais e formam uma base do espaço: a matriz de $\hat O$ é diagonalizável.
+:::::
+
+:::: {.exercicio}
+[Lista 3 · Exercício 7]{.lista} Mostre que, se $\ket{\phi_a}$ é autovetor do operador hermitiano $\hat A$ correspondendo ao autovalor $a$,
+
+$$
+F(\hat A)\ket{\phi_a} = F(a)\ket{\phi_a}
+$$
+
+onde $F(z)$ é uma função analítica em todo o seu domínio e por definição $F(\hat A)$ pode ser expandido em série de potências em $\hat A$.
+
+Antes de resolver: $\hat A^{2}\ket{\phi_a} =$ {{< qselect "a^2\ket{\phi_a};; 2a\ket{\phi_a};; a\ket{\phi_a};; \ket{\phi_a}" latex=true >}}.
+
+::: {.qsolution}
+1. **Escreva a série.** Como $F$ é analítica, $F(z)=\sum_{n=0}^{\infty} f_n z^n$, e por definição
+   $$
+   F(\hat A) = \sum_{n=0}^{\infty} f_n \hat A^n, \qquad \hat A^0=\mathbb{I}.
+   $$
+2. **Ação de uma potência.** Mostramos por indução que $\hat A^n\ket{\phi_a}=a^n\ket{\phi_a}$. Para $n=0$: $\mathbb{I}\ket{\phi_a}=\ket{\phi_a}=a^0\ket{\phi_a}$. Se vale para $n$, então
+   $$
+   \begin{aligned}
+   \hat A^{n+1}\ket{\phi_a} &= \hat A\big(\hat A^{n}\ket{\phi_a}\big) = \hat A\big(a^n\ket{\phi_a}\big)\\
+   &= a^n\,\hat A\ket{\phi_a} = a^n\,a\,\ket{\phi_a} = a^{n+1}\ket{\phi_a}
+   \end{aligned}
+   $$
+3. **Some a série.** Atuando $F(\hat A)$ em $\ket{\phi_a}$ e usando o passo 2 termo a termo (os $f_n$ são números e passam para fora do ket):
+   $$
+   \begin{aligned}
+   F(\hat A)\ket{\phi_a} &= \sum_{n=0}^{\infty} f_n\,\hat A^n\ket{\phi_a}\\
+   &= \sum_{n=0}^{\infty} f_n\,a^n\ket{\phi_a}\\
+   &= \Big(\sum_{n=0}^{\infty} f_n\,a^n\Big)\ket{\phi_a} = F(a)\ket{\phi_a}
+   \end{aligned}
+   $$
+   A série em $a$ converge para $F(a)$ porque $F$ é analítica em todo o seu domínio. Logo $\ket{\phi_a}$ também é autovetor de $F(\hat A)$, com autovalor $F(a)$. $\blacksquare$
+:::
+::::
+
+### Observáveis
+
+#### Propriedades dos autovalores e autovetores de um operador hermitiano {.unnumbered}
+
+Em um espaço de dimensão finita N, um operador hermitiano tem sempre N autovetores linearmente independentes (que podem ser escolhidos ortonormais[^s03-2]). Resulta que este operador pode ser diagonalizado. Veremos agora algumas propriedades dos autovalores e autovetores de um operador hermitiano.
+
+[^s03-2]: Ver o processo de ortonormalização de Gram-Schmidt.
+
+(i) *Os autovalores de um operador hermitiano são reais.*
+
+Demonstração:
+
+Tomando o produto escalar da Eq. (2.72) por $\ket{\psi}$, vem:
+
+$$
+\mel{\psi}{\hat O}{\psi} = \lambda\braket{\psi}{\psi}
+\tag{2.82}
+$$
+
+$$
+\mel{\psi}{\hat O}{\psi}^* = \mel{\psi}{\hat O^\dagger}{\psi} = \mel{\psi}{\hat O}{\psi}
+\tag{2.83}
+$$
+
+Como $\mel{\psi}{\hat O}{\psi}$ e $\braket{\psi}{\psi}$ são reais, segue da Eq. (2.82) que $\lambda$ é real.
+
+Se $\hat O$ é hermitiano, podemos substituir na Eq. (2.74), $\hat O^\dagger$ por $\hat O$ e $\lambda^*$ por $\lambda$, pois mostramos que $\lambda$ é real. Assim:
+
+$$
+\bra{\psi}\hat O = \lambda\bra{\psi}
+\tag{2.84}
+$$
+
+Resulta que $\bra{\psi}$ é autobra de $\hat O$ com o autovalor real $\lambda$.
+
+Para qualquer $\ket{\phi}$:
+
+$$
+\mel{\psi}{\hat O}{\phi} = \lambda\braket{\psi}{\phi}
+\tag{2.85}
+$$
+
+O operador hermitiano $\hat O$ atuando à esquerda na Eq. (2.85).
+
+::: {.callout-tip title="Confira"}
+Os autovalores de um operador hermitiano são sempre {{< qselect "reais|imaginários puros|positivos|complexos com parte imaginária não nula" >}}. Na demonstração, isso decorre de $\mel{\psi}{\hat O}{\psi}$ ser igual ao seu {{< qselect "complexo conjugado|inverso|oposto|módulo ao quadrado" >}} (Eq. 2.83).
+:::
+
+(ii) *Os autovetores de um operador hermitiano correspondentes a dois autovalores diferentes são ortogonais.*
+
+Demonstração:
+
+Considere dois autovetores $\ket{\psi}$ e $\ket{\phi}$ do operador hermitiano $\hat O$:
+
+$$
+\hat O\ket{\psi} = \lambda\ket{\psi}
+\tag{2.86}
+$$
+
+$$
+\hat O\ket{\phi} = \mu\ket{\phi}
+\tag{2.87}
+$$
+
+Como $\hat O$ é hermitiano, a Eq. (2.87) pode ser escrita como:
+
+$$
+\bra{\phi}\hat O = \mu\bra{\phi}
+\tag{2.88}
+$$
+
+Multiplicando a Eq. (2.86) por $\bra{\phi}$ pela esquerda e a Eq. (2.88) por $\ket{\psi}$ pela direita, obtemos:
+
+$$
+\mel{\phi}{\hat O}{\psi} = \lambda\braket{\phi}{\psi}
+\tag{2.89}
+$$
+
+$$
+\mel{\phi}{\hat O}{\psi} = \mu\braket{\phi}{\psi}
+\tag{2.90}
+$$
+
+Subtraindo a Eq.(2.89) da Eq.(2.90), encontramos:
+
+$$
+(\lambda-\mu)\braket{\phi}{\psi} = 0
+\tag{2.91}
+$$
+
+Consequentemente, se $(\lambda-\mu)\neq 0$, $\ket{\phi}$ e $\ket{\psi}$ são ortogonais.
+
+::: {.callout-tip title="Confira"}
+Dois autovetores $\ket{\psi}$ e $\ket{\phi}$ de um operador hermitiano têm autovalores $\lambda=2$ e $\mu=5$. Então, pela Eq. (2.91), $\braket{\phi}{\psi}=$ {{< qinput 0 tol=0.01 size=3 >}}.
+:::
+
+:::: {.exercicio}
+[Lista 2 · Exercício 2]{.lista} Seja $\{\ket{u_i}\}$, a base de autovetores normalizados do operador hermitiano $\hat A$, tal que:
+
+$$
+\hat A\ket{u_i} = \lambda_i\ket{u_i}
+$$
+
+Mostre que a matriz que representa $\hat A$ na base dos autovetores é diagonal e que os elementos da diagonal são os próprios autovalores.
+
+Confira: o elemento $A_{23}=\mel{u_2}{\hat A}{u_3}$ dessa matriz vale {{< qselect "0;; \lambda_2;; \lambda_3;; \lambda_2\lambda_3" latex=true >}}.
+
+::: {.qsolution}
+1. **O elemento de matriz.** Pela definição (2.77), o elemento $(i,j)$ da matriz de $\hat A$ na base $\{\ket{u_i}\}$ é
+   $$
+   A_{ij} = \mel{u_i}{\hat A}{u_j}
+   $$
+2. **Use a equação de autovalores.** Como $\hat A\ket{u_j}=\lambda_j\ket{u_j}$ e $\lambda_j$ é só um número, ele sai do produto escalar:
+   $$
+   A_{ij} = \bra{u_i}\big(\hat A\ket{u_j}\big) = \bra{u_i}\big(\lambda_j\ket{u_j}\big) = \lambda_j\braket{u_i}{u_j}
+   $$
+3. **Use a ortonormalidade.** Os autovetores de autovalores diferentes são ortogonais (Eq. 2.91) e, dentro de um autosubespaço degenerado, a base é escolhida ortonormal. Assim $\braket{u_i}{u_j}=\delta_{ij}$ e
+   $$
+   A_{ij} = \lambda_j\,\delta_{ij}
+   $$
+   Se $i\neq j$ o elemento é nulo; se $i=j$, $A_{ii}=\lambda_i$. Ou seja,
+   $$
+   \mathcal A = \begin{pmatrix}
+   \lambda_1 & 0 & 0 & \cdots\\
+   0 & \lambda_2 & 0 & \cdots\\
+   0 & 0 & \lambda_3 & \cdots\\
+   \vdots & \vdots & \vdots & \ddots
+   \end{pmatrix}
+   $$
+   A matriz é diagonal e os elementos da diagonal são os autovalores. $\blacksquare$
+:::
+::::
+
+#### Definição de um observável {.unnumbered}
+
+Quando $\mathcal{E}$ tem dimensão finita, é sempre possível formar uma base com os autovetores de um operador hermitiano. Quando $\mathcal{E}$ tem dimensão infinita isto pode não se verificar. Esta é a razão pela qual é útil introduzir o conceito de *observável*.
+
+Considere um operador hermitiano $\hat A$. Seja o espectro deste operador dado por $\{a_n;\, n=1,2,...\}$. O grau de degenerescência do autovalor $a_n$ será denotado de $g_n$ ($g_n=1$, se $a_n$ for não degenerado).
+
+Vamos denotar por $\ket{\psi_n^i}$ ($i=1,2,...,g_n$) $g_n$ vetores linearmente independentes escolhidos no autosubespaço $\mathcal{E}_n$ de $a_n$:
+
+$$
+\hat A\ket{\psi_n^i} = a_n\ket{\psi_n^i}\quad i=1,2,...g_n
+\tag{2.92}
+$$
+
+Mostramos que autovetores correspondendo a autovalores diferentes são ortogonais, logo, para $a_n\neq a_{n'}$, teremos:
+
+$$
+\braket{\psi_n^i}{\psi_{n'}^j} = 0 \ \text{ para } n\neq n',\ i \text{ e } j \text{ arbitrários}
+\tag{2.93}
+$$
+
+Dentro de cada espaço $\mathcal{E}_n$, os kets $\ket{\psi_n^i}$ pode ser sempre escolhidos ortonormais, de modo que:
+
+$$
+\braket{\psi_n^i}{\psi_n^j} = \delta_{ij}
+\tag{2.94}
+$$
+
+Se tal escolha é feita, obtemos um sistema de autovetores ortonormais de $\hat A$ que satisfazem à relação:
+
+$$
+\braket{\psi_n^i}{\psi_{n'}^j} = \delta_{nn'}\delta_{ij}
+\tag{2.95}
+$$
+
+Por definição, um operador hermitiano $\hat A$ é um *observável* se este sistema ortonormal de vetores formam uma base no espaço de estados:
+
+$$
+\sum_n^{\infty}\sum_i^{g_n}\ket{\psi_n^i}\bra{\psi_n^i} = \mathbb{I}
+\tag{2.96}
+$$
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Qual é o critério que transforma um operador hermitiano $\hat A$ em um *observável*?
+
+> Releia a definição que antecede a Eq. (2.96).
+
+- Os seus autovetores ortonormais formam uma base do espaço de estados (relação de completeza).
+
+  > Correto: é exatamente a Eq. (2.96).
+
+- Todos os seus autovalores são não degenerados.
+
+  > Não: observáveis podem ter autovalores degenerados; neste caso usa-se o índice $i$ para distinguir os autovetores de mesmo $a_n$.
+
+- Todos os seus autovalores são positivos.
+
+  > Não: o sinal dos autovalores não entra na definição (basta serem reais, o que já vale para qualquer operador hermitiano).
+:::
+:::
+
+:::: {.exercicio}
+[Lista 3 · Exercício 8]{.lista} Considere $\ket{\phi_n}$ autoestados de um operador hermitiano $\hat H$:
+
+$$
+\hat H\ket{\phi_n} = h_n\ket{\phi_n}
+$$
+
+Assuma que os estados $\ket{\phi_n}$ formam uma base ortonormal discreta. O operador $\hat U(m,n)$ é definido como:
+
+$$
+\hat U(m,n) = \ket{\phi_m}\bra{\phi_n}
+$$
+
+::::: {.pagebypage}
+###### a. O adjunto
+
+**a.** Calcule o adjunto $\hat U^\dagger(m,n)$ de $\hat U(m,n)$.
+
+$\hat U^\dagger(m,n)=$ {{< qselect "\ket{\phi_n}\bra{\phi_m};; \ket{\phi_m}\bra{\phi_n};; \ket{\phi_n}\bra{\phi_n};; \ket{\phi_m}\bra{\phi_m}" latex=true >}}
+
+::: {.qsolution}
+1. **A regra do adjunto.** Para quaisquer kets, $\big(\ket{a}\bra{b}\big)^\dagger=\ket{b}\bra{a}$: o adjunto troca ket e bra (e conjuga os números). Verifique atuando num ket $\ket{\chi}$ e tomando o produto escalar com $\ket{\xi}$:
+   $$
+   \mel{\xi}{\big(\ket{a}\bra{b}\big)^\dagger}{\chi} = \Big(\mel{\chi}{\ket{a}\bra{b}}{\xi}\Big)^* = \big(\braket{\chi}{a}\braket{b}{\xi}\big)^* = \braket{\xi}{b}\braket{a}{\chi} = \mel{\xi}{\ket{b}\bra{a}}{\chi}
+   $$
+2. **Aplique a $\hat U$.** Com $\ket{a}=\ket{\phi_m}$ e $\bra{b}=\bra{\phi_n}$:
+   $$
+   \hat U^\dagger(m,n) = \big(\ket{\phi_m}\bra{\phi_n}\big)^\dagger = \ket{\phi_n}\bra{\phi_m} = \hat U(n,m)
+   $$
+:::
+
+###### b. O comutador com $\hat H$
+
+**b.** Calcule o comutador $[\hat H,\hat U(m,n)]$.
+
+$[\hat H,\hat U(m,n)]=$ {{< qselect "(h_m-h_n)\ket{\phi_m}\bra{\phi_n};; (h_n-h_m)\ket{\phi_m}\bra{\phi_n};; (h_m+h_n)\ket{\phi_m}\bra{\phi_n};; 0" latex=true >}}
+
+::: {.qsolution}
+1. **Escreva o comutador.** Pela definição,
+   $$
+   [\hat H,\hat U(m,n)] = \hat H\,\ket{\phi_m}\bra{\phi_n} - \ket{\phi_m}\bra{\phi_n}\,\hat H
+   $$
+2. **Use a equação de autovalores à direita e à esquerda.** Temos $\hat H\ket{\phi_m}=h_m\ket{\phi_m}$. Como $\hat H$ é hermitiano, seus autovalores são reais e $\bra{\phi_n}\hat H=h_n\bra{\phi_n}$ (Eq. 2.84). Então
+   $$
+   \begin{aligned}
+   [\hat H,\hat U(m,n)] &= h_m\ket{\phi_m}\bra{\phi_n} - h_n\ket{\phi_m}\bra{\phi_n}\\
+   &= (h_m-h_n)\,\ket{\phi_m}\bra{\phi_n} = (h_m-h_n)\,\hat U(m,n)
+   \end{aligned}
+   $$
+   Observação: com $[\hat H,\hat U]=\hat H\hat U-\hat U\hat H$ o fator é $(h_m-h_n)$; a resposta impressa na lista, $(h_n-h_m)$, corresponde à ordem inversa, $[\hat U,\hat H]$. Em particular, $\hat U(m,n)$ comuta com $\hat H$ quando $h_m=h_n$ (por exemplo, para $m=n$).
+:::
+
+###### c. Expansão de um operador
+
+**c.** Seja $\hat A$ um operador, com elementos de matriz $\hat A_{mn}=\mel{\phi_m}{\hat A}{\phi_n}$. Prove a relação:
+
+$$
+\hat A = \sum_{m,n}\hat A_{mn}\,\hat U(m,n)
+$$
+
+Dica: $\sum_m\ket{\phi_m}\bra{\phi_m}=$ {{< qselect "\mathbb{I};; 0;; \hat H;; \hat A" latex=true >}}
+
+::: {.qsolution}
+1. **Insira a identidade dos dois lados.** Como $\{\ket{\phi_n}\}$ é uma base ortonormal, vale a relação de completeza $\sum_m\ket{\phi_m}\bra{\phi_m}=\mathbb{I}$. Então
+   $$
+   \hat A = \mathbb{I}\,\hat A\,\mathbb{I} = \Big(\sum_m\ket{\phi_m}\bra{\phi_m}\Big)\,\hat A\,\Big(\sum_n\ket{\phi_n}\bra{\phi_n}\Big)
+   $$
+2. **Reagrupe.** Os números $\mel{\phi_m}{\hat A}{\phi_n}$ saem como fatores:
+   $$
+   \begin{aligned}
+   \hat A &= \sum_{m,n}\ket{\phi_m}\,\mel{\phi_m}{\hat A}{\phi_n}\,\bra{\phi_n}\\
+   &= \sum_{m,n}\hat A_{mn}\,\ket{\phi_m}\bra{\phi_n}\\
+   &= \sum_{m,n}\hat A_{mn}\,\hat U(m,n) \qquad\blacksquare
+   \end{aligned}
+   $$
+:::
+:::::
+::::
+
+:::: {.exercicio}
+[Lista 2 · Exercício 1]{.lista} O eixo ótico de uma placa de meia onda forma um ângulo $\theta$ com a direção horizontal. A matriz que representa o operador da placa $\hat P_\theta$ na base $\{\ket{H},\ket{V}\}$ é dada por:
+
+$$
+\hat P_\theta := \begin{pmatrix}\cos 2\theta & \sin 2\theta\\ \sin 2\theta & -\cos 2\theta\end{pmatrix}
+$$
+
+::::: {.pagebypage}
+###### a. Autovalores e autovetores
+
+**a.** Encontre os autovalores $p_1$ e $p_2$ ($p_1>p_2$) e os autovetores normalizados correspondentes $\ket{p_1}$ e $\ket{p_2}$ de $\hat P_\theta$. Reflita sobre o significado físico deste resultado.
+
+Os autovalores são {{< qselect "p_1=1,\ p_2=-1;; p_1=\cos2\theta,\ p_2=-\cos2\theta;; p_1=\sin2\theta,\ p_2=-\sin2\theta;; p_1=2,\ p_2=-2" latex=true >}}.
+
+::: {.qsolution}
+1. **Equação característica.** Pela Eq. (2.81), $\operatorname{Det}[\mathcal P_\theta-p\,\mathbb{I}]=0$:
+   $$
+   \begin{aligned}
+   0 &= \begin{vmatrix}\cos2\theta-p & \sin2\theta\\ \sin2\theta & -\cos2\theta-p\end{vmatrix}\\
+   &= (\cos2\theta-p)(-\cos2\theta-p)-\sin^22\theta\\
+   &= p^2-\cos^22\theta-\sin^22\theta = p^2-1
+   \end{aligned}
+   $$
+2. **Autovalores.** $p^2=1$, logo $p_1=1$ e $p_2=-1$ (ambos não degenerados).
+3. **Autovetor de $p_1=1$.** Escrevendo $\ket{p_1}=(x,y)^T$, a primeira linha de $(\mathcal P_\theta-\mathbb{I})\,(x,y)^T=0$ é $(\cos2\theta-1)x+\sin2\theta\,y=0$. Com $\cos2\theta-1=-2\sin^2\theta$ e $\sin2\theta=2\sin\theta\cos\theta$:
+   $$
+   2\sin\theta\,\big(-\sin\theta\,x+\cos\theta\,y\big)=0
+   \quad\Longrightarrow\quad
+   (x,y)\propto(\cos\theta,\ \sin\theta)
+   $$
+   (a segunda linha dá a mesma condição). Como $\cos^2\theta+\sin^2\theta=1$, o vetor já está normalizado:
+   $$
+   \ket{p_1}=\begin{pmatrix}\cos\theta\\ \sin\theta\end{pmatrix}
+   $$
+4. **Autovetor de $p_2=-1$.** Agora $(\cos2\theta+1)x+\sin2\theta\,y=0$, com $\cos2\theta+1=2\cos^2\theta$:
+   $$
+   2\cos\theta\,\big(\cos\theta\,x+\sin\theta\,y\big)=0
+   \quad\Longrightarrow\quad
+   \ket{p_2}=\begin{pmatrix}\sin\theta\\ -\cos\theta\end{pmatrix}
+   $$
+   que também tem norma 1 e é ortogonal a $\ket{p_1}$: $\braket{p_1}{p_2}=\cos\theta\sin\theta-\sin\theta\cos\theta=0$.
+5. **Significado físico.** $\ket{p_1}$ é a polarização linear ao longo do eixo ótico (ângulo $\theta$): passa pela placa sem alteração (autovalor $+1$). $\ket{p_2}$ é a polarização linear perpendicular ao eixo: sai com o sinal trocado (autovalor $-1$, uma fase $\pi$). A placa de meia onda reflete a polarização em torno do eixo ótico. Confere com a resposta da lista: $p_1=1$, $p_2=-1$.
+:::
+
+###### b. Relação de completeza
+
+**b.** Mostre explicitamente que $\ket{p_1}\bra{p_1}+\ket{p_2}\bra{p_2}=\mathbb{I}$ (Relação de completeza).
+
+O elemento $(1,2)$ de $\ket{p_1}\bra{p_1}$ vale {{< qselect "\sin\theta\cos\theta;; \cos^2\theta;; \sin^2\theta;; 0" latex=true >}}.
+
+::: {.qsolution}
+1. **Monte os projetores.** $\ket{p_i}\bra{p_i}$ é o produto do vetor coluna pelo vetor linha (os componentes são reais):
+   $$
+   \ket{p_1}\bra{p_1}=\begin{pmatrix}\cos^2\theta & \sin\theta\cos\theta\\ \sin\theta\cos\theta & \sin^2\theta\end{pmatrix},
+   \qquad
+   \ket{p_2}\bra{p_2}=\begin{pmatrix}\sin^2\theta & -\sin\theta\cos\theta\\ -\sin\theta\cos\theta & \cos^2\theta\end{pmatrix}
+   $$
+2. **Some.** Os termos cruzados se cancelam e $\sin^2\theta+\cos^2\theta=1$:
+   $$
+   \ket{p_1}\bra{p_1}+\ket{p_2}\bra{p_2}=\begin{pmatrix}\cos^2\theta+\sin^2\theta & 0\\ 0 & \sin^2\theta+\cos^2\theta\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=\mathbb{I}\qquad\blacksquare
+   $$
+:::
+
+###### c. É um observável?
+
+**c.** O operador $\hat P_\theta$ é um observável? Justifique.
+
+$\hat P_\theta$ é um observável? {{< qselect "sim|não" >}}
+
+::: {.qsolution}
+1. **Hermiticidade.** A matriz é real e simétrica, logo $\mathcal P_\theta^\dagger=\mathcal P_\theta$: o operador é hermitiano. Também seus autovalores $\pm1$ são reais, como esperado.
+2. **Base de autovetores.** Pelo item b, $\ket{p_1}\bra{p_1}+\ket{p_2}\bra{p_2}=\mathbb{I}$: os autovetores ortonormais formam uma base do espaço de estados (relação de completeza, Eq. 2.96).
+3. **Conclusão.** Um operador hermitiano cujos autovetores formam uma base é, por definição, um observável. Sim, $\hat P_\theta$ é um observável.
+:::
+
+###### d. Matriz de mudança de base
+
+**d.** Encontre a matriz de mudança de base $\mathcal S$, sendo a base antiga $\{\ket{H},\ket{V}\}$ e a base nova constituída dos autovetores de $\hat P_\theta$. Escolha o primeiro vetor da nova base correspondendo ao maior autovalor.
+
+O elemento $S_{12}=\braket{H}{p_2}$ vale {{< qselect "\sin\theta;; \cos\theta;; -\cos\theta;; \sin2\theta" latex=true >}}.
+
+::: {.qsolution}
+1. **Ordem da nova base.** O primeiro vetor corresponde ao maior autovalor: $\ket{t_1}=\ket{p_1}$ e $\ket{t_2}=\ket{p_2}$.
+2. **Definição.** Pela Eq. (2.65), $S_{ik}=\braket{u_i}{t_k}$, com $\ket{u_1}=\ket{H}$, $\ket{u_2}=\ket{V}$. A coluna $k$ de $\mathcal S$ são as componentes de $\ket{t_k}$ na base antiga:
+   $$
+   \mathcal S=\begin{pmatrix}\braket{H}{p_1} & \braket{H}{p_2}\\ \braket{V}{p_1} & \braket{V}{p_2}\end{pmatrix}
+   =\begin{pmatrix}\cos\theta & \sin\theta\\ \sin\theta & -\cos\theta\end{pmatrix}
+   $$
+3. **Verificação.** $\mathcal S$ é real e simétrica, $\mathcal S^\dagger=\mathcal S$, e $\mathcal S^\dagger\mathcal S=\begin{pmatrix}\cos^2\theta+\sin^2\theta & 0\\ 0 & \sin^2\theta+\cos^2\theta\end{pmatrix}=\mathbb{I}$, como deve ser para uma mudança entre bases ortonormais.
+:::
+
+###### e. Os autovetores na nova base
+
+**e.** Usando a matriz $\mathcal S$, determine a representação de $\ket{p_1}$ e $\ket{p_2}$ na nova base.
+
+Na nova base, $\ket{p_1}$ é representado por {{< qselect "\binom{1}{0};; \binom{0}{1};; \binom{\cos\theta}{\sin\theta};; \binom{1}{1}" latex=true >}}.
+
+::: {.qsolution}
+1. **Fórmula.** Pela Eq. (2.67), as componentes na base nova são $\braket{t_k}{\psi}=\sum_i S^\dagger_{ki}\braket{u_i}{\psi}$, ou seja, $c^{(t)}=\mathcal S^\dagger c^{(u)}$.
+2. **Para $\ket{p_1}$.** Na base antiga, $c^{(u)}=(\cos\theta,\ \sin\theta)^T$:
+   $$
+   \mathcal S^\dagger\begin{pmatrix}\cos\theta\\ \sin\theta\end{pmatrix}
+   =\begin{pmatrix}\cos\theta & \sin\theta\\ \sin\theta & -\cos\theta\end{pmatrix}\begin{pmatrix}\cos\theta\\ \sin\theta\end{pmatrix}
+   =\begin{pmatrix}\cos^2\theta+\sin^2\theta\\ \sin\theta\cos\theta-\cos\theta\sin\theta\end{pmatrix}
+   =\begin{pmatrix}1\\0\end{pmatrix}
+   $$
+3. **Para $\ket{p_2}$.** Com $c^{(u)}=(\sin\theta,\ -\cos\theta)^T$:
+   $$
+   \mathcal S^\dagger\begin{pmatrix}\sin\theta\\ -\cos\theta\end{pmatrix}
+   =\begin{pmatrix}\cos\theta\sin\theta-\sin\theta\cos\theta\\ \sin^2\theta+\cos^2\theta\end{pmatrix}
+   =\begin{pmatrix}0\\1\end{pmatrix}
+   $$
+   Faz sentido: em sua própria base, cada autovetor é um vetor da base, $\ket{p_1}\to(1,0)^T$ e $\ket{p_2}\to(0,1)^T$.
+:::
+
+###### f. O operador na nova base
+
+**f.** Usando a matriz $\mathcal S$, determine a representação de $\hat P_\theta$ na nova base.
+
+Na nova base, $\hat P_\theta$ é {{< qselect "diag(1,-1)|diag(-1,1)|diag(1,1)|diag(cos2θ, -cos2θ)" >}}.
+
+::: {.qsolution}
+1. **Fórmula.** Pela Eq. (2.70), $\mathcal P^{(t)}=\mathcal S^\dagger\,\mathcal P^{(u)}\,\mathcal S$, com $\mathcal P^{(u)}=\mathcal P_\theta$.
+2. **Calcule $\mathcal P_\theta\mathcal S$.** As colunas de $\mathcal S$ são $\ket{p_1}$ e $\ket{p_2}$; usando $\cos(2\theta-\theta)=\cos2\theta\cos\theta+\sin2\theta\sin\theta$ e $\sin(2\theta-\theta)=\sin2\theta\cos\theta-\cos2\theta\sin\theta$:
+   $$
+   \mathcal P_\theta\begin{pmatrix}\cos\theta\\ \sin\theta\end{pmatrix}=\begin{pmatrix}\cos\theta\\ \sin\theta\end{pmatrix},
+   \qquad
+   \mathcal P_\theta\begin{pmatrix}\sin\theta\\ -\cos\theta\end{pmatrix}=\begin{pmatrix}-\sin\theta\\ \cos\theta\end{pmatrix}=-\begin{pmatrix}\sin\theta\\ -\cos\theta\end{pmatrix}
+   $$
+   (é a própria equação de autovalores). Logo
+   $$
+   \mathcal P_\theta\mathcal S=\mathcal S\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+   $$
+3. **Multiplique por $\mathcal S^\dagger$.** Como $\mathcal S^\dagger\mathcal S=\mathbb{I}$:
+   $$
+   \mathcal P^{(t)}=\mathcal S^\dagger\mathcal P_\theta\mathcal S=\mathcal S^\dagger\mathcal S\begin{pmatrix}1&0\\0&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+   $$
+   Na base dos próprios autovetores o operador é diagonal, com os autovalores $p_1=1$ e $p_2=-1$ na diagonal (o mesmo fato do exercício anterior da lista). Confere com a resposta da lista.
+:::
+:::::
+::::
+
+### Conjunto de observáveis que comutam
+
+#### Teoremas importantes {.unnumbered}
+
+Teorema I
+
+*Se dois operadores $\hat A$ e $\hat B$ comutam e se $\ket{\psi}$ é um autovetor de $\hat A$, $\hat B\ket{\psi}$ é também um autovetor de $\hat A$ com o mesmo autovalor.*
+
+Demonstração:
+
+Se $\ket{\psi}$ é autovetor de $\hat A$, temos:
+
+$$
+\hat A\ket{\psi} = a\ket{\psi}
+\tag{2.97}
+$$
+
+Atuando $\hat B$ em ambos os lados desta equação, obtemos:
+
+$$
+\hat B\hat A\ket{\psi} = a\hat B\ket{\psi}
+\tag{2.98}
+$$
+
+Como $\hat A$ e $\hat B$ comutam, podemos substituir $\hat B\hat A$ por $\hat A\hat B$, logo:
+
+$$
+\hat A\big(\hat B\ket{\psi}\big) = a\big(\hat B\ket{\psi}\big)
+\tag{2.99}
+$$
+
+Duas situações podem ocorrer:
+
+(i) Se $a$ for um autovalor não degenerado, todos os autovetores associados a ele são por definição colineares, então $\hat B\ket{\psi}$ é necessariamente proporcional a $\ket{\psi}$. Portanto $\ket{\psi}$ é também autovetor de $\hat B$.
+
+(ii) Se $a$ for um autovalor degenerado, então $\hat B\ket{\psi}$ pertence ao autosubespaço $\mathcal{E}_a$, correspondendo ao autovalor $a$. Portanto, para qualquer $\ket{\psi}\in\mathcal{E}_a$, temos:
+
+$$
+\hat B\ket{\psi}\in\mathcal{E}_a
+\tag{2.100}
+$$
+
+$\mathcal{E}_a$ é globalmente invariante sob a atuação de $\hat B$. Podemos enunciar o teorema I de outra forma:
+
+Teorema I':
+
+*Se dois operadores $\hat A$ e $\hat B$ comutam, todo autosubespaço de $\hat A$ é globalmente invariante sob a ação do operador $\hat B$.*
+
+::: {.callout-tip title="Confira"}
+Se $[\hat A,\hat B]=0$ e $\hat A\ket{\psi}=a\ket{\psi}$, então $\hat A\big(\hat B\ket{\psi}\big)=$ {{< qselect "a\,\hat B\ket{\psi};; a\ket{\psi};; \hat B\ket{\psi};; 0" latex=true >}}.
+:::
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Se $a$ é um autovalor **não degenerado** de $\hat A$ e $[\hat A,\hat B]=0$, o que o Teorema I garante sobre $\hat B\ket{\psi}$, sendo $\ket{\psi}$ o autovetor de $a$?
+
+> Não degenerado: o autosubespaço de $a$ tem dimensão 1.
+
+- $\hat B\ket{\psi}$ é proporcional a $\ket{\psi}$, isto é, $\ket{\psi}$ também é autovetor de $\hat B$.
+
+  > Correto: $\hat B\ket{\psi}$ está no autosubespaço de $a$, que é unidimensional.
+
+- $\hat B\ket{\psi}$ é ortogonal a $\ket{\psi}$.
+
+  > Não: ele pertence ao mesmo autosubespaço (de dimensão 1), portanto é paralelo a $\ket{\psi}$ (ou nulo).
+
+- $\hat B\ket{\psi}$ é um autovetor de $\hat A$ com autovalor diferente de $a$.
+
+  > Não: o teorema diz que o autovalor continua sendo $a$.
+:::
+:::
+
+Teorema II
+
+*Se dois observáveis $\hat A$ e $\hat B$ comutam e se $\ket{\psi_1}$ e $\ket{\psi_2}$ são dois autovetores de $\hat A$ com diferentes autovalores, o elemento de matriz $\mel{\psi_1}{\hat B}{\psi_2}$ é zero.*
+
+:::: {.exercicio}
+[Lista 2 · Exercício 3]{.lista} Prove o seguinte teorema:
+
+“Se dois observáveis $\hat A$ e $\hat B$ comutam, e se $\ket{\psi_1}$ e $\ket{\psi_2}$ são dois autovetores de $\hat A$ com diferentes autovalores, o elemento de matriz $\mel{\psi_1}{\hat B}{\psi_2}$ é zero.”
+
+Pergunta-chave: se $\hat A\ket{\psi_2}=a_2\ket{\psi_2}$ e $[\hat A,\hat B]=0$, o ket $\hat B\ket{\psi_2}$ é autovetor de $\hat A$ com autovalor {{< qselect "a_2;; a_1;; a_1+a_2;; 0" latex=true gate=g-l2q3 >}}. (Acertando, a demonstração da apostila é liberada logo abaixo.)
+
+::: {.qsolution}
+1. **Equações de autovalores.** Sejam $a_1\neq a_2$ os autovalores:
+   $$
+   \hat A\ket{\psi_1}=a_1\ket{\psi_1},\qquad \hat A\ket{\psi_2}=a_2\ket{\psi_2}
+   $$
+2. **Use o Teorema I.** Como $\hat A\hat B=\hat B\hat A$, o ket $\hat B\ket{\psi_2}$ é autovetor de $\hat A$ com o mesmo autovalor $a_2$:
+   $$
+   \hat A\big(\hat B\ket{\psi_2}\big)=\hat B\hat A\ket{\psi_2}=a_2\,\hat B\ket{\psi_2}
+   $$
+3. **Calcule o elemento de matriz de duas maneiras.** Como $\hat A$ é hermitiano, $a_1$ é real e $\bra{\psi_1}\hat A=a_1\bra{\psi_1}$ (Eq. 2.84). Assim
+   $$
+   \mel{\psi_1}{\hat A\hat B}{\psi_2}=a_1\mel{\psi_1}{\hat B}{\psi_2}
+   $$
+   e, usando $\hat A\hat B=\hat B\hat A$ e a ação de $\hat A$ sobre $\ket{\psi_2}$,
+   $$
+   \mel{\psi_1}{\hat A\hat B}{\psi_2}=\mel{\psi_1}{\hat B\hat A}{\psi_2}=a_2\mel{\psi_1}{\hat B}{\psi_2}
+   $$
+4. **Subtraia.** Igualando as duas expressões:
+   $$
+   (a_1-a_2)\,\mel{\psi_1}{\hat B}{\psi_2}=0
+   $$
+   Como $a_1\neq a_2$, resulta $\mel{\psi_1}{\hat B}{\psi_2}=0$. $\blacksquare$ (Equivale a dizer que $\hat B\ket{\psi_2}$, autovetor de $\hat A$ com autovalor $a_2$, é ortogonal a $\ket{\psi_1}$, de autovalor $a_1\neq a_2$.)
+:::
+::::
+
+::::: {.qgate name=g-l2q3}
+Demonstração:
+
+Se $\ket{\psi_1}$ e $\ket{\psi_2}$ são autovetores de $\hat A$, podemos escrever:
+
+$$
+\begin{aligned}
+\hat A\ket{\psi_1} &= a_1\ket{\psi_1}\\
+\hat A\ket{\psi_2} &= a_2\ket{\psi_2}
+\end{aligned}
+\tag{2.101}
+$$
+
+De acordo com o teorema I, o fato de que $\hat A$ e $\hat B$ comutam significa que $\hat B\ket{\psi_2}$ é um autovetor de $\hat A$, com autovalor $a_2$. $\hat B\ket{\psi_2}$ é portanto ortogonal a $\ket{\psi_1}$ (autovalor $a_1\neq a_2$) e resulta:
+
+$$
+\mel{\psi_1}{\hat B}{\psi_2} = 0
+\tag{2.102}
+$$
+:::::
+
+Teorema III
+
+*Se dois observáveis $\hat A$ e $\hat B$ comutam, é sempre possível construir uma base ortonormal do espaço de estados com autovetores comuns a $\hat A$ e $\hat B$.*
+
+Demonstração:
+
+Considere dois observáveis que comutam, $\hat A$ e $\hat B$.
+
+Se $\hat A$ é um observável, existe pelo menos um sistema de autovetores ortonormais $\ket{u_n^i}$ de $\hat A$ que formam uma base no espaço de estados, tal que:
+
+$$
+\begin{aligned}
+\hat A\ket{u_n^i} &= a_n\ket{u_n^i};\quad & n &= 1,2,...\\
+& & i &= 1,2,...,g_n
+\end{aligned}
+\tag{2.103}
+$$
+
+$g_n$ é o grau de degenerescência, ou seja, a dimensão do autosubespaço correspondente $\mathcal{E}_n$. Temos:
+
+$$
+\braket{u_n^i}{u_{n'}^{i'}} = \delta_{nn'}\delta_{ii'}
+\tag{2.104}
+$$
+
+Vamos discutir agora a matriz que representa $\hat B$ na base $\{\ket{u_n^i}\}$. Sabemos pelo teorema II que os elementos de matriz $\mel{u_n^i}{\hat B}{u_{n'}^{i'}}$ são zero quando $n\neq n'$. Não podemos afirmar nada para $n=n'$ e $i\neq i'$. Vamos organizar os elementos da base $\{\ket{u_n^i}\}$ na ordem:
+
+$\ket{u_1^1},\ket{u_1^2},...\ket{u_1^{g_1}};\quad \ket{u_2^1},...\ket{u_2^{g_2}};\quad \ket{u_3^1},...$
+
+Obtemos assim uma matriz para $\hat B$ diagonal por blocos da forma apresentada na Fig. 2.3.
+
+Apenas as partes hachuradas contêm elementos de matriz não-nulos.
+
+Duas situações podem ocorrer:
+
+(i) $a_n$ é não degenerado ($g_n=1$). O bloco $\mathcal{E}_n$ se reduz a uma matriz 1 x 1, ou seja, um número. Na coluna e na linha associadas a $\ket{u_n}$ todos os outros elementos de matriz são nulos. Conclui-se que $\ket{u_n}$ é um autovetor comum a $\hat A$ e $\hat B$.
+
+![Figura 2.3: Matriz diagonal por blocos (somente as partes hachuradas contêm elementos de matriz não nulos).](figuras/f2-3.png){width=45%}
+
+::: {.callout-tip title="Confira"}
+Na Fig. 2.3, o bloco hachurado associado ao autovalor $a_n$ tem dimensão {{< qselect "g_n \times g_n;; 1\times 1;; n\times n;; N\times N" latex=true >}}, onde $g_n$ é o grau de degenerescência de $a_n$.
+:::
+
+(ii) $a_n$ é degenerado ($g_n>1$). O bloco que representa $\hat B$ em $\mathcal{E}_n$, em geral, *não* é diagonal: os kets $\ket{u_n^i}$, em geral, não são autovetores de $\hat B$. A escolha de uma base como $\{\ket{u_n^i};\ i=1,2,...g_n\}$ é arbitrária, pois qualquer ket de $\mathcal{E}_n$ é autovetor de $\hat A$ com autovalor $a_n$. Usaremos esta propriedade para obter uma base de $\mathcal{E}_n$ cujos vetores sejam também autovetores de $\hat B$.
+
+A matriz representando $\hat B$ em $\mathcal{E}_n$, quando a base escolhida é $\{\ket{u_n^i};\ i=1,2,...g_n\}$ tem os seguintes elementos de matriz:
+
+$$
+\beta_{ij}^{(n)} = \mel{u_n^i}{\hat B}{u_n^j}
+\tag{2.105}
+$$
+
+Esta matriz é hermitiana ($\beta_{ij}^{(n)*}=\beta_{ji}^{(n)}$), pois $\hat B$ é hermitiano, portanto é diagonalizável. Resulta que se pode encontrar em $\mathcal{E}_n$ uma nova base $\{\ket{v_n^i};\ i=1,2,...g_n\}$ na qual $\hat B$ seja representado por uma matriz diagonal:
+
+$$
+\mel{v_n^i}{\hat B}{v_n^j} = \beta_i^{(n)}\delta_{ij}
+\tag{2.106}
+$$
+
+Os vetores da nova base em $\mathcal{E}_n$ são autovetores de $\hat B$:
+
+$$
+\hat B\ket{v_n^i} = \beta_i^{(n)}\ket{v_n^i}
+\tag{2.107}
+$$
+
+Como vimos, estes vetores são automaticamente autovetores de $\hat A$ com autovalores $a_n$ pois pertencem a $\mathcal{E}_n$. Mostramos então que *é sempre possível escolher, em todo autosubespaço de $\hat A$, uma base de autovetores comum a $\hat A$ e $\hat B$.*
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que, dentro de $\mathcal{E}_n$, qualquer base serve como autovetores de $\hat A$, e isso permite escolher uma que também diagonalize $\hat B$?
+
+> Pense em quem define $\mathcal{E}_n$ e em quem é a matriz $\beta^{(n)}$.
+
+- Porque todo ket de $\mathcal{E}_n$ é autovetor de $\hat A$ com autovalor $a_n$, e a matriz $\beta^{(n)}$ de $\hat B$ em $\mathcal{E}_n$ é hermitiana, logo diagonalizável por uma nova base de $\mathcal{E}_n$.
+
+  > Correto: trocar de base dentro de $\mathcal{E}_n$ não altera o fato de que os vetores continuam autovetores de $\hat A$ com autovalor $a_n$.
+
+- Porque $\hat B$ é sempre diagonal em qualquer base de $\mathcal{E}_n$.
+
+  > Não: em geral o bloco de $\hat B$ em $\mathcal{E}_n$ não é diagonal na base $\{\ket{u_n^i}\}$.
+
+- Porque $\hat A$ e $\hat B$ têm sempre os mesmos autovalores.
+
+  > Não: os autovalores $a_n$ de $\hat A$ e $\beta_i^{(n)}$ de $\hat B$ são, em geral, diferentes; só os autovetores podem ser comuns.
+:::
+:::
+
+Realizando esta operação em todos os subespaços $\mathcal{E}_n$, podemos obter uma base em $\mathcal{E}$, formada de autovetores comuns a $\hat A$ e $\hat B$.
+
+A partir de agora, denotaremos por $\ket{u_{n,p}^i}$ os autovetores comuns a $\hat A$ e $\hat B$:
+
+$$
+\begin{aligned}
+\hat A\ket{u_{n,p}^i} &= a_n\ket{u_{n,p}^i}\\
+\hat B\ket{u_{n,p}^i} &= b_p\ket{u_{n,p}^i}
+\end{aligned}
+\tag{2.108}
+$$
+
+Os índices $n$ e $p$ especificam os autovalores $a_n$ e $b_p$ de $\hat A$ e $\hat B$. O índice adicional $i$ permite distinguir eventualmente vetores de base diferentes que correspondem aos mesmos autovalores $a_n$ e $b_p$.
+
+::: {.callout-tip title="Confira"}
+Num autovetor comum $\ket{u_{n,p}^i}$ de $\hat A$ e $\hat B$, os autovalores de $\hat A$ e de $\hat B$ são, respectivamente, {{< qselect "a_n e b_p|b_p e a_n|a_n e a_n|b_p e b_p" >}}.
+:::
+
+:::: {.exercicio}
+[Lista 3 · Exercício 1]{.lista} Demonstre as seguintes propriedades de comutadores:
+
+::::: {.pagebypage}
+###### a. Linearidade
+
+**a.** $[\hat A,\hat B+\hat C]=[\hat A,\hat B]+[\hat A,\hat C]$
+
+O comutador $[\hat A,\hat B]$ é definido como {{< qselect "\hat A\hat B-\hat B\hat A;; \hat A\hat B+\hat B\hat A;; \hat B\hat A-\hat A\hat B;; \hat A\hat B\hat A^{-1}\hat B^{-1}" latex=true >}}.
+
+::: {.qsolution}
+1. **Definição.** $[\hat X,\hat Y]=\hat X\hat Y-\hat Y\hat X$. Aplique ao lado esquerdo, com $\hat X=\hat A$ e $\hat Y=\hat B+\hat C$:
+   $$
+   [\hat A,\hat B+\hat C]=\hat A(\hat B+\hat C)-(\hat B+\hat C)\hat A
+   $$
+2. **Distribua** (o produto de operadores é distributivo) **e reagrupe:**
+   $$
+   \begin{aligned}
+   [\hat A,\hat B+\hat C] &= \hat A\hat B+\hat A\hat C-\hat B\hat A-\hat C\hat A\\
+   &= \big(\hat A\hat B-\hat B\hat A\big)+\big(\hat A\hat C-\hat C\hat A\big)\\
+   &= [\hat A,\hat B]+[\hat A,\hat C]\qquad\blacksquare
+   \end{aligned}
+   $$
+:::
+
+###### b. Regra do produto
+
+**b.** $[\hat A,\hat B\hat C]=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]$
+
+Para chegar à forma pedida, some e subtraia o termo {{< qselect "\hat B\hat A\hat C;; \hat A\hat B\hat C;; \hat C\hat B\hat A;; \hat A\hat C\hat B" latex=true >}} no lado direito.
+
+::: {.qsolution}
+1. **Definição.**
+   $$
+   [\hat A,\hat B\hat C]=\hat A\hat B\hat C-\hat B\hat C\hat A
+   $$
+2. **Some e subtraia $\hat B\hat A\hat C$** (não muda nada) e agrupe os pares que formam comutadores:
+   $$
+   \begin{aligned}
+   [\hat A,\hat B\hat C] &= \hat A\hat B\hat C-\hat B\hat A\hat C+\hat B\hat A\hat C-\hat B\hat C\hat A\\
+   &= \big(\hat A\hat B-\hat B\hat A\big)\hat C+\hat B\big(\hat A\hat C-\hat C\hat A\big)\\
+   &= [\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]\qquad\blacksquare
+   \end{aligned}
+   $$
+:::
+
+###### c. Adjunto do comutador
+
+**c.** $[\hat A,\hat B]^\dagger=[\hat B^\dagger,\hat A^\dagger]$
+
+Lembre: $(\hat X\hat Y)^\dagger=$ {{< qselect "\hat Y^\dagger\hat X^\dagger;; \hat X^\dagger\hat Y^\dagger;; \hat Y\hat X;; \hat X\hat Y" latex=true >}}.
+
+::: {.qsolution}
+1. **Adjunto de uma soma e de um produto.** $(\hat X+\hat Y)^\dagger=\hat X^\dagger+\hat Y^\dagger$ e $(\hat X\hat Y)^\dagger=\hat Y^\dagger\hat X^\dagger$ (a ordem se inverte).
+2. **Aplique ao comutador:**
+   $$
+   \begin{aligned}
+   [\hat A,\hat B]^\dagger &= \big(\hat A\hat B-\hat B\hat A\big)^\dagger\\
+   &= \hat B^\dagger\hat A^\dagger-\hat A^\dagger\hat B^\dagger\\
+   &= [\hat B^\dagger,\hat A^\dagger]\qquad\blacksquare
+   \end{aligned}
+   $$
+   Em particular, se $\hat A$ e $\hat B$ são hermitianos, $[\hat A,\hat B]^\dagger=[\hat B,\hat A]=-[\hat A,\hat B]$: o comutador de dois hermitianos é anti-hermitiano.
+:::
+:::::
+::::
+
+#### Conjunto completo de observáveis que comutam (C.C.O.C.) {.unnumbered}
+
+Considere um observável $\hat A$ e uma base de $\mathcal{E}$ composta dos autovetores $\ket{u_n^i}$ de $\hat A$. Se nenhum dos autovalores de $\hat A$ é degenerado, os vetores da base de $\mathcal{E}$ podem ser rotulados pelos autovalores $a_n$ (o índice $i$ de $\ket{u_n^i}$ não é necessário). Todos os autosubespaços $\mathcal{E}_n$ são unidimensionais.
+Desta forma, a especificação do autovalor determina de forma única seu autovetor correspondente. Em outras palavras, existe uma única base de $\mathcal{E}$ formada pelos autovetores de $\hat A$. Neste caso, o observável $\hat A$, por si só, constitui um C.C.O.C.
+
+Se, por outro lado, um ou mais autovalores de $\hat A$ são degenerados, especificar $a_n$ não é mais suficiente para caracterizar um vetor da base, pois existem inúmeros autovetores independentes para um autovalor degenerado. Neste caso, a base de autovetores de $\hat A$ não é única. Pode-se escolher qualquer base dentro de cada um dos autosubespaços $\mathcal{E}_n$ de dimensão maior que 1.
+
+Consideremos agora um outro observável $\hat B$ que comute com $\hat A$ e uma base ortonormal de autovetores comuns a $\hat A$ e $\hat B$. Por definição, $\hat A$ e $\hat B$ formam um C.C.O.C. se esta base é única, ou seja, para cada par de autovalores $\{a_n,b_p\}$ corresponde um único vetor da base.
+
+Generalizando:
+
+*Um conjunto de observáveis $\hat A$, $\hat B$, $\hat C$,... é denominado um conjunto completo de observáveis que comutam se:*\
+*(i) todos os observáveis comutam aos pares,*\
+*(ii) a especificação dos autovalores de todos os operadores determina um único autovetor comum.*
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Um observável $\hat A$, sozinho, constitui um C.C.O.C. quando:
+
+> Pense em quando a especificação de $a_n$ determina um único vetor da base.
+
+- nenhum dos seus autovalores é degenerado.
+
+  > Correto: todos os autosubespaços são unidimensionais, então cada $a_n$ determina um único autovetor.
+
+- ele possui pelo menos um autovalor degenerado.
+
+  > Não: com degenerescência, $a_n$ não basta para identificar o vetor (a base de $\mathcal{E}_n$ não é única); precisa-se de outro observável que comute com $\hat A$.
+
+- seus autovalores são todos iguais.
+
+  > Não: isso seria a degenerescência máxima, com um só autosubespaço de dimensão igual à do espaço.
+:::
+:::
+
+:::: {.exercicio}
+[Lista 2 · Exercício 4]{.lista} Seja uma base ortonormal $\{\ket{u_1},\ket{u_2},\ket{u_3}\}$. Nesta base, dois operadores $\hat A$ e $\hat B$ são representados por:
+
+$$
+\hat A := \begin{pmatrix}2&0&0\\0&-2&0\\0&0&-2\end{pmatrix}
+\qquad
+\hat B := \begin{pmatrix}1&0&0\\0&0&-i\\0&i&0\end{pmatrix}
+$$
+
+::::: {.pagebypage}
+###### a. Autovetores de $\hat A$
+
+**a.** Obviamente $\hat A$ possui um espectro degenerado. Escreva explicitamente o autovetor normalizado $\ket{a_2}$ correspondente ao autovalor 2 de $\hat A$. Escreva a forma geral do autovetor $\ket{a_{-2}}$ no autosubespaço degenerado correspondente ao autovalor degenerado $-2$.
+
+O autovetor de $\hat A$ com autovalor 2 é {{< qselect "\ket{u_1};; \ket{u_2};; \ket{u_3};; \ket{u_2}+\ket{u_3}" latex=true >}} (a menos de uma fase).
+
+::: {.qsolution}
+1. **Autovalores.** $\hat A$ já é diagonal na base dada: $\hat A\ket{u_1}=2\ket{u_1}$ e $\hat A\ket{u_2}=-2\ket{u_2}$, $\hat A\ket{u_3}=-2\ket{u_3}$. Os autovalores são $2$ (simples) e $-2$ (duplo).
+2. **Autovalor 2.** Em $(\hat A-2\,\mathbb{I})\,c=0$:
+   $$
+   \begin{pmatrix}0&0&0\\0&-4&0\\0&0&-4\end{pmatrix}\begin{pmatrix}c_1\\c_2\\c_3\end{pmatrix}=0
+   \ \Longrightarrow\ c_2=c_3=0,\ c_1\ \text{livre}
+   $$
+   Normalizando, $|c_1|=1$:
+   $$
+   \ket{a_2}=\begin{pmatrix}1\\0\\0\end{pmatrix}=\ket{u_1}
+   $$
+3. **Autovalor $-2$.** Em $(\hat A+2\,\mathbb{I})\,c=0$:
+   $$
+   \begin{pmatrix}4&0&0\\0&0&0\\0&0&0\end{pmatrix}\begin{pmatrix}c_1\\c_2\\c_3\end{pmatrix}=0
+   \ \Longrightarrow\ c_1=0,\ c_2,\,c_3\ \text{livres}
+   $$
+   Logo, a forma geral (autosubespaço de dimensão 2, gerado por $\ket{u_2}$ e $\ket{u_3}$) é
+   $$
+   \ket{a_{-2}}=\begin{pmatrix}0\\ \alpha_2\\ \alpha_3\end{pmatrix},\qquad |\alpha_2|^2+|\alpha_3|^2=1 \ \ \text{(normalização)}
+   $$
+:::
+
+###### b. Autovetores de $\hat B$
+
+**b.** Determine os autovalores e autovetores do operador $\hat B$. Utilize uma notação equivalente ao do item anterior trocando $a$ por $b$.
+
+Os autovalores de $\hat B$ são {{< qselect "1 (duplo) e -1|1 e -1, ambos simples|i e -i|2 e -2" >}}.
+
+::: {.qsolution}
+1. **Equação característica.** O bloco $\ket{u_1}$ já está desacoplado:
+   $$
+   \operatorname{Det}[\mathcal B-b\,\mathbb{I}]=
+   \begin{vmatrix}1-b&0&0\\0&-b&-i\\0&i&-b\end{vmatrix}
+   =(1-b)\big[b^2-(-i)(i)\big]=(1-b)(b^2-1)=-(b-1)^2(b+1)
+   $$
+   pois $(-i)(i)=1$. Os autovalores são $b=1$ (duplo) e $b=-1$ (simples).
+2. **Autovalor $-1$.** Em $(\mathcal B+\mathbb{I})\,c=0$:
+   $$
+   \begin{pmatrix}2&0&0\\0&1&-i\\0&i&1\end{pmatrix}\begin{pmatrix}c_1\\c_2\\c_3\end{pmatrix}=0
+   \ \Longrightarrow\ c_1=0,\quad c_2=i\,c_3
+   $$
+   (a terceira linha, $i\,c_2+c_3=i\cdot i\,c_3+c_3=0$, é satisfeita automaticamente). Normalizando, com $c_3=1/\sqrt2$:
+   $$
+   \ket{b_{-1}}=\begin{pmatrix}0\\ i/\sqrt2\\ 1/\sqrt2\end{pmatrix}
+   $$
+3. **Autovalor $1$.** Em $(\mathcal B-\mathbb{I})\,c=0$:
+   $$
+   \begin{pmatrix}0&0&0\\0&-1&-i\\0&i&-1\end{pmatrix}\begin{pmatrix}c_1\\c_2\\c_3\end{pmatrix}=0
+   \ \Longrightarrow\ c_1\ \text{livre},\quad c_3=i\,c_2
+   $$
+   (a terceira linha, $i\,c_2-c_3=0$, dá a mesma condição). Assim, o autosubespaço de $b=1$ tem dimensão 2 e o autovetor geral é
+   $$
+   \ket{b_1}=\begin{pmatrix}\beta_1\\ \beta_2\\ i\beta_2\end{pmatrix},\qquad |\beta_1|^2+2|\beta_2|^2=1
+   $$
+:::
+
+###### c. Comutação
+
+**c.** Mostre que $\hat A$ e $\hat B$ comutam.
+
+O elemento $(\hat A\hat B)_{23}$ vale {{< qselect "2i;; -2i;; 2;; 0" latex=true >}}.
+
+::: {.qsolution}
+1. **Calcule $\hat A\hat B$.** Multiplicar por $\hat A$ pela esquerda multiplica cada linha de $\hat B$ pelo elemento correspondente da diagonal de $\hat A$ $(2,-2,-2)$:
+   $$
+   \hat A\hat B=\begin{pmatrix}2&0&0\\0&0&2i\\0&-2i&0\end{pmatrix}
+   $$
+2. **Calcule $\hat B\hat A$.** Multiplicar por $\hat A$ pela direita multiplica cada coluna de $\hat B$ por esses mesmos elementos:
+   $$
+   \hat B\hat A=\begin{pmatrix}2&0&0\\0&0&2i\\0&-2i&0\end{pmatrix}
+   $$
+3. **Conclusão.** $\hat A\hat B=\hat B\hat A$, isto é, $[\hat A,\hat B]=0$. $\blacksquare$ (O motivo: $\hat B$ mistura apenas $\ket{u_2}$ e $\ket{u_3}$, que têm o mesmo autovalor $-2$ de $\hat A$.)
+:::
+
+###### d. Base de autovetores simultâneos
+
+**d.** Encontre uma nova base ortonormal formada por autovetores simultâneos dos operadores $\hat A$ e $\hat B$. Especifique os autovalores de $\hat A$ e $\hat B$ para cada autovetor.
+
+O autovetor $\ket{a_{-2}b_1}$ tem segunda componente {{< qselect "-\frac{i}{\sqrt2};; \frac{i}{\sqrt2};; \frac{1}{\sqrt2};; 0" latex=true >}}.
+
+::: {.qsolution}
+1. **Autovetor com $a=2$.** Em $\ket{a_2}=(1,0,0)^T$, tomando $\beta_1=1$, $\beta_2=0$ na forma geral de $\ket{b_1}$, vemos que ele também é autovetor de $\hat B$ com $b=1$:
+   $$
+   \hat B\begin{pmatrix}1\\0\\0\end{pmatrix}=\begin{pmatrix}1\\0\\0\end{pmatrix}
+   \quad\Longrightarrow\quad
+   \ket{a_2b_1}=\begin{pmatrix}1\\0\\0\end{pmatrix}
+   $$
+2. **Dentro do autosubespaço $a=-2$** (vetores $(0,\alpha_2,\alpha_3)^T$): $\ket{b_{-1}}=(0,i/\sqrt2,1/\sqrt2)^T$ já tem a primeira componente nula, logo pertence a esse autosubespaço, e
+   $$
+   \ket{a_{-2}b_{-1}}=\begin{pmatrix}0\\ i/\sqrt2\\ 1/\sqrt2\end{pmatrix}
+   $$
+3. **Autovalor $b=1$ nesse mesmo autosubespaço.** Em $\ket{b_1}=(\beta_1,\beta_2,i\beta_2)^T$ impomos $\beta_1=0$ (para ter $a=-2$) e normalizamos, $2|\beta_2|^2=1$; escolhendo $\beta_2=-i/\sqrt2$ (de modo que $i\beta_2=1/\sqrt2$, como na outra fórmula):
+   $$
+   \ket{a_{-2}b_1}=\begin{pmatrix}0\\ -i/\sqrt2\\ 1/\sqrt2\end{pmatrix}
+   $$
+4. **Ortonormalidade.** O primeiro é ortogonal aos outros dois (primeira componente 1 contra 0). Entre os dois últimos:
+   $$
+   \braket{a_{-2}b_{-1}}{a_{-2}b_1}=\Big(-\frac{i}{\sqrt2}\Big)\Big(-\frac{i}{\sqrt2}\Big)+\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}=-\frac12+\frac12=0
+   $$
+   Resumo (autovalores de $\hat A$, $\hat B$): $\ket{a_2b_1}$: $(2,\,1)$; $\ket{a_{-2}b_{-1}}$: $(-2,\,-1)$; $\ket{a_{-2}b_1}$: $(-2,\,1)$.
+:::
+
+###### e. É um C.C.O.C.?
+
+**e.** A especificação dos autovalores identifica completamente cada autovetor? Conclua, com base na sua resposta, se $\hat A$ e $\hat B$ constituem um C.C.O.C.
+
+$\hat A$ e $\hat B$ constituem um C.C.O.C.? {{< qselect "sim|não" >}}
+
+::: {.qsolution}
+1. **Os pares de autovalores.** Os três autovetores têm pares $(a,b)$ todos diferentes: $(2,1)$, $(-2,-1)$, $(-2,1)$. Cada par identifica um único vetor da base (cada autosubespaço simultâneo, por exemplo $\{(0,\beta_2,i\beta_2)^T\}$ para $(-2,1)$, tem dimensão 1). Logo, sim: a especificação dos autovalores identifica completamente cada autovetor.
+2. **Nenhum sozinho basta.** $\hat A$ tem o autovalor $-2$ degenerado ($\ket{a_{-2}b_{-1}}$ e $\ket{a_{-2}b_1}$ têm o mesmo $a$) e $\hat B$ tem $b=1$ degenerado ($\ket{a_2b_1}$ e $\ket{a_{-2}b_1}$ têm o mesmo $b$).
+3. **Conclusão.** $\hat A$ e $\hat B$ comutam (item c) e a especificação de $(a,b)$ determina um único autovetor comum: $\hat A$ e $\hat B$ constituem um C.C.O.C. Confere com a resposta da lista.
+:::
+:::::
+::::
+
+Concluímos aqui o formalismo matemático para sistemas de variáveis discretas. Nas próximas seções passaremos ao estudo de sistemas de variáveis contínuas. Embora alguns conceitos novos precisem ser introduzidos, grande parte das definições apresentadas para variáveis discretas serão estendidas diretamente para variáveis contínuas.
+
+## Espaço da função de onda de uma partícula
+
+De acordo com a interpretação probabilística da função de onda, sabemos que $|\psi(\mathbf{r},t)|^2\,\dd^3 r$ representa a probabilidade de encontrar, no tempo $t$, a partícula no volume $\dd^3 r = \dd x\,\dd y\,\dd z$ em torno do ponto $\mathbf{r}$.
+
+A probabilidade total de encontrar a partícula em algum lugar do espaço é igual a 1, logo devemos ter:
+
+$$
+\int |\psi(\mathbf{r},t)|^2\,\dd^3 r = 1
+\tag{2.109}
+$$
+
+onde a integração se estende por todo o espaço.
+
+Então vamos tratar do conjunto de funções de *quadrado integrável*. São funções para as quais a integral da Eq. (2.109) converge. O conjunto de funções de quadrado integrável é denotado por $L^2$ e tem a estrutura de um *espaço de Hilbert*.
+
+![Figura 2.4: David Hilbert, Alemanha, 1862 -1943.](figuras/f2-4.png){width=22%}
+
+Do ponto de vista físico, o espaço $L^2$ tem uma abrangência maior que a necessária: nos restringiremos a um subconjunto $\mathcal{F}\subset L^2$ composto por funções de onda que sejam suficientemente regulares.
+
+::: {.callout-tip title="Confira"}
+Uma função de onda $\psi(\mathbf r)$ pertence a $L^2$ quando a integral {{< qselect "\int |\psi|^2\,\dd^3 r;; \int \psi\,\dd^3 r;; \int |\psi|\,\dd^3 r;; \int \psi'\,\dd^3 r" latex=true >}} converge.
+:::
+
+### A estrutura do espaço $\mathcal{F}$ da função de onda
+
+Pode-se mostrar que $\mathcal{F}$ satisfaz a todos os critérios de um espaço vetorial. Em particular, se $\psi_1(\mathbf{r})$ e $\psi_2(\mathbf{r})\ \in\mathcal{F}$ então:
+
+$$
+\psi(\mathbf{r}) = \lambda_1\psi_1(\mathbf{r})+\lambda_2\psi_2(\mathbf{r})\ \in\mathcal{F}
+\tag{2.110}
+$$
+
+onde $\lambda_1$ e $\lambda_2$ são números complexos arbitrários.
+
+#### Produto escalar {.unnumbered}
+
+Com um par de elementos de $\mathcal{F}$, $\phi(\mathbf{r})$ e $\psi(\mathbf{r})$, nesta ordem, podemos associar um número complexo, denotado por $(\phi,\psi)$, que por definição, é dado por:
+
+$$
+(\phi,\psi) = \int \phi^*(\mathbf{r})\,\psi(\mathbf{r})\,\dd^3 r
+\tag{2.111}
+$$
+
+Todas as propriedades e a definição de norma para o produto escalar de vetores discretos se estendem para o produto escalar de duas funções pertencentes a $\mathcal{F}$.
+
+::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Na definição $(\phi,\psi)=\int \phi^*\psi\,\dd^3 r$, qual função aparece complexo-conjugada?
+
+> Compare com $\braket{\phi}{\psi}$, em que o bra $\bra{\phi}$ é o conjugado do ket.
+
+- A primeira, $\phi$ (a da esquerda do par).
+
+  > Correto: como no produto escalar discreto, a função da esquerda é conjugada.
+
+- A segunda, $\psi$.
+
+  > Não: o asterisco está em $\phi^*$.
+
+- Nenhuma: o produto escalar é uma integral de $\phi\,\psi$.
+
+  > Não: sem o conjugado, $(\psi,\psi)$ não seria real e não negativo, e não definiria uma norma.
+:::
+:::
+
+#### Operadores lineares {.unnumbered}
+
+Um operador linear $\hat O$ é, por definição, uma entidade matemática que associa com cada função $\psi(\mathbf{r})\in\mathcal{F}$ outra função $\psi'(\mathbf{r})$, sendo a correspondência linear:
+
+$$
+\psi'(\mathbf{r}) = \hat O\psi(\mathbf{r})
+\tag{2.112}
+$$
+
+$$
+\hat O\big[\lambda_1\psi_1(\mathbf{r})+\lambda_2\psi_2(\mathbf{r})\big] = \lambda_1\hat O\psi_1(\mathbf{r})+\lambda_2\hat O\psi_2(\mathbf{r})
+\tag{2.113}
+$$
+
+Todas as propriedades de operadores lineares em espaços discretos se estendem para operadores lineares no espaço de funções pertencentes a $\mathcal{F}$.
+
+Exemplos de operadores:
+
+Paridade $\hat\Pi$:
+
+$$
+\hat\Pi\,\psi(x,y,z) = \psi(-x,-y,-z)
+\tag{2.114}
+$$
+
+$\hat X$:
+
+$$
+\hat X\,\psi(x,y,z) = x\,\psi(x,y,z)
+\tag{2.115}
+$$
+
+$\hat D_x$:
+
+$$
+\hat D_x\,\psi(x,y,z) = \frac{\partial\psi(x,y,z)}{\partial x}
+\tag{2.116}
+$$
+
+::: {.callout-tip title="Confira"}
+Aplicando a paridade a $\psi(x)=x\,e^{-x^2}$, obtemos $\hat\Pi\,\psi(x)=$ {{< qselect "-x\,e^{-x^2};; x\,e^{-x^2};; x\,e^{x^2};; -x\,e^{x^2}" latex=true >}}.
+:::
+
+Observação importante: Os operadores $\hat X$ e $\hat D_x$ atuando em uma função $\psi(\mathbf{r})\in\mathcal{F}$, podem transformá-la em uma função que não é necessariamente de quadrado integrável.
+
+Exercício:
+
+::::: {.pagebypage}
+###### Enunciado
+
+Determine o comutador $\left[\hat X,\hat D_x\right]$.
+
+###### Passo 1: atuar numa função arbitrária
+
+Vamos atuar o comutador em uma função arbitrária $\psi(\mathbf{r})$:
+
+$$
+\begin{aligned}
+\left[\hat X,\hat D_x\right]\psi(\mathbf{r}) &= \left(x\frac{\partial}{\partial x}-\frac{\partial}{\partial x}x\right)\psi(\mathbf{r})\\
+&= x\frac{\partial}{\partial x}\psi(\mathbf{r})-\frac{\partial}{\partial x}\big[x\psi(\mathbf{r})\big]\\
+&= x\frac{\partial}{\partial x}\psi(\mathbf{r})-\psi(\mathbf{r})-x\frac{\partial}{\partial x}\psi(\mathbf{r}) = -\psi(\mathbf{r})
+\end{aligned}
+\tag{2.117}
+$$
+
+::: {.callout-tip title="Confira"}
+Para derivar $x\,\psi(\mathbf r)$ em relação a $x$ (segunda para a terceira linha) usa-se a {{< qselect "regra do produto|regra da cadeia|regra de L'Hôpital|integração por partes" >}}.
+:::
+
+###### Passo 2: o resultado
+
+Como este resultado é válido para todo $\psi(\mathbf{r})$, podemos deduzir que:
+
+$$
+\left[\hat X,\hat D_x\right] = -1
+\tag{2.118}
+$$
+:::::
+
+### Base ortonormal discreta em $\mathcal{F}$: $\{u_i(\mathbf{r})\}$
+
+#### Definição {.unnumbered}
+
+Considere um conjunto contável de funções de $\mathcal{F}$, rotuladas pelo índice discreto $i$ ($i=1,2,...,$): $\{u_1(\mathbf{r}),u_2(\mathbf{r}),...\}$
+
+O conjunto $\{u_i(\mathbf{r})\}$ é ortonormal se:
+
+$$
+(u_i,u_j) = \int u_i^*(\mathbf{r})\,u_j(\mathbf{r})\,\dd^3 r = \delta_{ij}
+\tag{2.119}
+$$
+
+Este conjunto forma uma base se toda função $\psi(\mathbf{r})\in\mathcal{F}$ pode ser expandida de forma única em termos dos $u_i(\mathbf{r})$:
+
+$$
+\psi(\mathbf{r}) = \sum_i c_i\,u_i(\mathbf{r})
+\tag{2.120}
+$$
+
+#### Componentes de uma função de onda na base $\{u_i(\mathbf{r})\}$ {.unnumbered}
+
+$$
+(u_j,\psi) = \Big(u_j,\sum_i c_iu_i\Big) = \sum_i c_i\,(u_j,u_i) = \sum_i c_i\delta_{ji} = c_j
+\tag{2.121}
+$$
+
+$$
+c_i = (u_i,\psi) = \int u_i^*(\mathbf{r})\,\psi(\mathbf{r})\,\dd^3 r
+\tag{2.122}
+$$
+
+::: {.callout-tip title="Confira"}
+Se $\psi(\mathbf r)=\sum_i c_i\,u_i(\mathbf r)$ com $\{u_i\}$ ortonormal, então $(u_3,\psi)=$ {{< qselect "c_3;; c_3^*;; \sum_i c_i;; \delta_{3i}" latex=true >}}.
+:::
+
+#### Expressão do produto escalar em termos das componentes {.unnumbered}
+
+Sejam $\phi(\mathbf{r})$ e $\psi(\mathbf{r})$ duas funções de onda que podem ser expandidas como:
+
+$$
+\begin{aligned}
+\phi(\mathbf{r}) &= \sum_i b_i\,u_i(\mathbf{r})\\
+\psi(\mathbf{r}) &= \sum_j c_j\,u_j(\mathbf{r})
+\end{aligned}
+\tag{2.123}
+$$
+
+$$
+(\phi,\psi) = \Big(\sum_i b_i\,u_i,\sum_j c_j\,u_j\Big) = \sum_{i,j}b_i^*c_j\,(u_i,u_j) = \sum_{i,j}b_i^*c_j\,\delta_{ij}
+$$
+
+$$
+(\phi,\psi) = \sum_i b_i^*c_i
+\tag{2.124}
+$$
+
+Em particular:
+
+$$
+(\psi,\psi) = \sum_i |c_i|^2
+\tag{2.125}
+$$
+
+::: {.callout-tip title="Confira"}
+Se $\psi$ está normalizada, $(\psi,\psi)=1$, então $\sum_i |c_i|^2=$ {{< qinput 1 tol=0.01 size=3 >}}.
+:::
+
+#### Relação de completeza {.unnumbered}
+
+$$
+\psi(\mathbf{r}) = \sum_i c_i\,u_i(\mathbf{r}) = \sum_i (u_i,\psi)\,u_i(\mathbf{r}) = \sum_i\left[\int u_i^*(\mathbf{r}')\,\psi(\mathbf{r}')\,\dd^3 r'\right]u_i(\mathbf{r})
+\tag{2.126}
+$$
+
+Intercambiando $\sum_i$ e $\int \cdots\,\dd^3 r'$, temos:
+
+$$
+\psi(\mathbf{r}) = \int \psi(\mathbf{r}')\left[\sum_i u_i(\mathbf{r})\,u_i^*(\mathbf{r}')\right]\dd^3 r'
+\tag{2.127}
+$$
+
+Deduz-se, da Eq. (2.127), que:
+
+$$
+\sum_i u_i(\mathbf{r})\,u_i^*(\mathbf{r}') = \delta(\mathbf{r}-\mathbf{r}')\quad\text{(Relação de completeza)}
+\tag{2.128}
+$$
+
+::: {.callout-tip title="Confira"}
+A relação de completeza (2.128) diz que $\sum_i u_i(\mathbf r)\,u_i^*(\mathbf r')=$ {{< qselect "\delta(\mathbf r-\mathbf r');; 1;; \delta_{ij};; 0" latex=true >}}.
+:::
+
+Reciprocamente, se um conjunto ortonormal $\{u_i(\mathbf{r})\}$, satisfaz à Eq. (2.128) ele constitui uma base. De fato, qualquer função pode ser escrita na forma:
+
+$$
+\psi(\mathbf{r}) = \int \psi(\mathbf{r}')\,\delta(\mathbf{r}-\mathbf{r}')\,\dd^3 r'
+\tag{2.129}
+$$
+
+Exercício:
+
+Substituindo $\delta(\mathbf{r}-\mathbf{r}')$ por $\sum_i u_i(\mathbf{r})\,u_i^*(\mathbf{r}')$ na Eq. (2.129) obtenha a Eq. (2.120).
+
+:::: {.exercicio}
+[Exercício do texto]{.lista} Resolução em dicas do exercício acima.
+
+::: {.qsolution}
+1. **Substitua.** Em (2.129), troque $\delta(\mathbf{r}-\mathbf{r}')$ pela soma da relação de completeza (2.128):
+   $$
+   \psi(\mathbf{r}) = \int \psi(\mathbf{r}')\Big[\sum_i u_i(\mathbf{r})\,u_i^*(\mathbf{r}')\Big]\dd^3 r'
+   $$
+2. **Troque a soma com a integral** e tire $u_i(\mathbf r)$ da integral, pois não depende de $\mathbf r'$:
+   $$
+   \psi(\mathbf{r}) = \sum_i\left[\int u_i^*(\mathbf{r}')\,\psi(\mathbf{r}')\,\dd^3 r'\right]u_i(\mathbf{r})
+   $$
+3. **Reconheça a componente.** O colchete é $(u_i,\psi)=c_i$, pela Eq. (2.122). Logo
+   $$
+   \psi(\mathbf{r}) = \sum_i c_i\,u_i(\mathbf{r})
+   $$
+   que é a Eq. (2.120). $\blacksquare$
+:::
+::::

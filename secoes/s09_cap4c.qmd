@@ -1,0 +1,1157 @@
+As expressões para $\hat X\ket{\phi_n}$ e $\hat P\ket{\phi_n}$ resultam:
+
+$$
+\begin{aligned}
+\hat X\ket{\phi_n} &= \sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger + \hat a)\,\ket{\phi_n}\\
+&= \sqrt{\frac{\hbar}{2m\omega}}\left[\sqrt{n+1}\,\ket{\phi_{n+1}} + \sqrt{n}\,\ket{\phi_{n-1}}\right]
+\end{aligned}
+\tag{4.147}
+$$
+
+$$
+\begin{aligned}
+\hat P\ket{\phi_n} &= i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a)\,\ket{\phi_n}\\
+&= i\sqrt{\frac{m\hbar\omega}{2}}\left[\sqrt{n+1}\,\ket{\phi_{n+1}} - \sqrt{n}\,\ket{\phi_{n-1}}\right]
+\end{aligned}
+\tag{4.148}
+$$
+
+Os elementos de matriz dos operadores $\hat a$, $\hat a^\dagger$, $\hat X$ e $\hat P$ na representação $\{\ket{\phi_n}\}$ são portanto:
+
+$$
+\mel{\phi_{n'}}{\hat a}{\phi_n} = \sqrt{n}\,\delta_{n',n-1} \tag{4.149}
+$$
+
+$$
+\mel{\phi_{n'}}{\hat a^\dagger}{\phi_n} = \sqrt{n+1}\,\delta_{n',n+1} \tag{4.150}
+$$
+
+$$
+\mel{\phi_{n'}}{\hat X}{\phi_n} = \sqrt{\frac{\hbar}{2m\omega}}\left[\sqrt{n+1}\,\delta_{n',n+1} + \sqrt{n}\,\delta_{n',n-1}\right] \tag{4.151}
+$$
+
+$$
+\mel{\phi_{n'}}{\hat P}{\phi_n} = i\sqrt{\frac{m\hbar\omega}{2}}\left[\sqrt{n+1}\,\delta_{n',n+1} - \sqrt{n}\,\delta_{n',n-1}\right] \tag{4.152}
+$$
+
+::: {.callout-tip title="Confira"}
+O elemento $\mel{\phi_3}{\hat X}{\phi_3}$ vale {{< qinput 0 >}}, pois, por (4.151), $\hat X$ só liga estados cujos índices diferem de {{< qinput 1 >}}.
+Já $\mel{\phi_2}{\hat X}{\phi_1} = \sqrt{\frac{\hbar}{2m\omega}}\,\times$ {{< qselect "\sqrt2;; 1;; \sqrt3;; 2" latex=true >}}.
+:::
+
+As matrizes representando $\hat a$ e $\hat a^\dagger$ são conjugadas hermitianas uma da outra:
+
+$$
+\hat a := \begin{pmatrix}
+0 & \sqrt1 & 0 & 0 & \cdots & \cdots\\
+0 & 0 & \sqrt2 & 0 & \cdots & \cdots\\
+0 & 0 & 0 & \sqrt3 & \cdots & \cdots\\
+\vdots & \vdots & \vdots & \vdots & \ddots &
+\end{pmatrix}
+\tag{4.153}
+$$
+
+$$
+\hat a^\dagger := \begin{pmatrix}
+0 & 0 & 0 & \cdots\\
+\sqrt1 & 0 & 0 & \cdots\\
+0 & \sqrt2 & 0 & \cdots\\
+0 & 0 & \sqrt3 & \cdots\\
+\vdots & \vdots & \vdots & \ddots
+\end{pmatrix}
+\tag{4.154}
+$$
+
+As matrizes representando $\hat X$ e $\hat P$ são ambas hermitianas e podem ser obtidas diretamente através das Eqs. (4.153) e (4.154).
+
+::::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Em (4.153), em que posição da matriz de $\hat a$ ficam os elementos não nulos? (Linhas e colunas numeradas por $n' = 0, 1, 2,\dots$ e $n = 0, 1, 2,\dots$.)
+
+> Use (4.149): $\mel{\phi_{n'}}{\hat a}{\phi_n}$ só é diferente de zero quando $n' = n - 1$, isto é, $n = n' + 1$.
+
+- Na diagonal logo acima da principal.
+
+  > Isso. Linha $n'$, coluna $n = n'+1$: $\hat a$ abaixa o índice e a matriz fica "acima" da diagonal. A de $\hat a^\dagger$ é a transposta, logo abaixo da principal.
+
+- Na diagonal principal.
+
+  > Na diagonal teríamos $n' = n$, e $\hat a\ket{\phi_n}\propto\ket{\phi_{n-1}}$ não tem componente em $\ket{\phi_n}$.
+
+- Na diagonal logo abaixo da principal.
+
+  > Essa é a posição dos elementos de $\hat a^\dagger$, que levam $\ket{\phi_n}$ em $\ket{\phi_{n+1}}$.
+
+- Em todas as posições.
+
+  > A matriz é quase toda nula: só os vizinhos de $n$ estão ligados por $\hat a$ e $\hat a^\dagger$.
+:::
+:::::
+
+#### Funções de onda associadas aos estados estacionários {.unnumbered}
+
+Já determinamos a função $\phi_0(x)$ que representa o estado fundamental $\ket{\phi_0}$:
+
+$$
+\phi_0(x) = \braket{x}{\phi_0} = c\,e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2} \tag{4.155}
+$$
+
+:::: {.exercicio}
+[Lista 5 · Exercício 10]{.lista} Determine a constante de normalização $C$ do estado fundamental do oscilador harmônico:
+$$
+\phi_0(x) = C\,e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2}
+$$
+
+O trecho da apostila logo abaixo resolve este exercício, por isso está trancado. Para abri-lo, responda: $\displaystyle\int_{-\infty}^{\infty}e^{-\frac{m\omega}{\hbar}x^2}\,\dd x =$ {{< qselect "\sqrt{\frac{\pi\hbar}{m\omega}};; \sqrt{\frac{m\omega}{\pi\hbar}};; \frac{\pi\hbar}{m\omega};; \sqrt{\frac{2\pi\hbar}{m\omega}}" latex=true gate=g-l5q10 >}}
+
+::: {.qsolution}
+1. **Escreva a condição de normalização.** Ao elevar $\phi_0$ ao quadrado, o fator $\tfrac12$ do expoente desaparece:
+   $$
+   \begin{aligned}
+   \int_{-\infty}^{\infty}|\phi_0|^2\,\dd x &= |C|^2\int_{-\infty}^{\infty}\left(e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2}\right)^2\dd x \\
+   &= |C|^2\int_{-\infty}^{\infty}e^{-\frac{m\omega}{\hbar}x^2}\,\dd x = 1
+   \end{aligned}
+   $$
+2. **Integre a gaussiana.** Use a fórmula $\int_{-\infty}^{\infty}e^{-ax^2}\,\dd x = \sqrt{\pi/a}$ com $a = m\omega/\hbar$:
+   $$
+   \begin{aligned}
+   |C|^2\int_{-\infty}^{\infty}e^{-\frac{m\omega}{\hbar}x^2}\,\dd x &= |C|^2\sqrt{\frac{\pi}{m\omega/\hbar}} \\
+   &= |C|^2\sqrt{\frac{\pi\hbar}{m\omega}} = 1
+   \end{aligned}
+   $$
+3. **Resolva para $C$.** Escolhendo $C$ real e positivo (a fase global é arbitrária):
+   $$
+   \begin{aligned}
+   |C|^2 &= \sqrt{\frac{m\omega}{\pi\hbar}} \\
+   C &= \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+   \end{aligned}
+   $$
+   Confere com a resposta da lista. $\blacksquare$
+:::
+::::
+
+::::: {.qgate name=g-l5q10}
+A constante $c$ é determinada pela normalização:
+
+$$
+\int |c|^2\,e^{-\frac{m\omega}{\hbar}x^2}\,\dd x = 1
+$$
+
+Lembrando que:
+
+$$
+\int_{-\infty}^{\infty}e^{-ax^2}\,\dd x = \sqrt{\frac{\pi}{a}} \tag{4.156}
+$$
+
+é imediato determinar que:
+
+$$
+\phi_0(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{\frac14}e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2} \tag{4.157}
+$$
+:::::
+
+::: {.callout-tip title="Confira"}
+A gaussiana (4.157) é do tipo $e^{-x^2/2\sigma^2}$ com $\sigma =$ {{< qselect "\sqrt{\frac{\hbar}{m\omega}};; \frac{\hbar}{m\omega};; \sqrt{\frac{m\omega}{\hbar}};; \sqrt{\frac{2\hbar}{m\omega}}" latex=true >}}. Essa é a escala natural de comprimento do oscilador, e $\phi_0$ é uma função {{< qselect "par|ímpar|sem paridade definida" >}}.
+:::
+
+Para obter as funções $\phi_n(x)$ associadas a outros estados estacionários do oscilador harmônico, devemos usar a Eq. (4.142) para o ket $\ket{\phi_n}$ e o fato de que, na representação $\{\ket{x}\}$, $\hat a^\dagger$ definido na Eq. (4.99), é expresso como:
+
+$$
+\begin{aligned}
+\hat a^\dagger &= \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X - i\frac{\hat P}{m\omega}\right) := \sqrt{\frac{m\omega}{2\hbar}}\left(x - \frac{\hbar}{m\omega}\frac{\dd}{\dd x}\right)\\
+&= \frac{1}{\sqrt2}\left(\sqrt{\frac{m\omega}{\hbar}}\,x - \sqrt{\frac{\hbar}{m\omega}}\,\frac{\dd}{\dd x}\right)
+\end{aligned}
+\tag{4.158}
+$$
+
+onde usamos que, na representação $\{\ket{x}\}$, $\hat P := \frac{\hbar}{i}\frac{\dd}{\dd x}$ e $\hat X := x$.
+
+Assim, obtemos:
+
+$$
+\begin{aligned}
+\phi_n(x) &= \braket{x}{\phi_n} = \frac{1}{\sqrt{n!}}\,\mel{x}{(\hat a^\dagger)^n}{\phi_0}\\
+&= \frac{1}{\sqrt{n!}}\frac{1}{\sqrt{2^n}}\left(\sqrt{\frac{m\omega}{\hbar}}\,x - \sqrt{\frac{\hbar}{m\omega}}\,\frac{\dd}{\dd x}\right)^n\phi_0(x)
+\end{aligned}
+\tag{4.159}
+$$
+
+que resulta:
+
+$$
+\phi_n(x) = \left[\frac{1}{2^n n!}\left(\frac{\hbar}{m\omega}\right)^n\right]^{1/2}\left(\frac{m\omega}{\pi\hbar}\right)^{\frac14}\left(\frac{m\omega}{\hbar}\,x - \frac{\dd}{\dd x}\right)^n e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2} \tag{4.160}
+$$
+
+A expressão para $\phi_n(x)$ é o produto de $e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2}$ com um polinômio de grau $n$ e paridade $(-1)^n$ denominado *polinômio de Hermite*.
+
+::: {.callout-tip title="Confira"}
+Pela paridade $(-1)^n$, $\phi_3(x)$ é uma função {{< qselect "ímpar|par|sem paridade definida" >}} e o polinômio que multiplica a gaussiana tem grau {{< qinput 3 >}}. Como $\phi_3$ é ímpar, o valor $\phi_3(0)$ é {{< qinput 0 >}}.
+:::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 9]{.lista} Obtenha $\phi_2(x)$ a partir de $\phi_0(x)$.
+
+O resultado, para $\phi_1$ e $\phi_2$, aparece logo abaixo na apostila, trancado. Para abri-lo, calcule com $\xi = \sqrt{m\omega/\hbar}\,x$, em que (4.158) fica $\hat a^\dagger := \frac{1}{\sqrt2}\left(\xi - \frac{\dd}{\dd\xi}\right)$:
+$$
+\left(\xi - \frac{\dd}{\dd\xi}\right)\left(\xi\,e^{-\xi^2/2}\right) =
+$$
+{{< qselect "(2\xi^2 - 1)\,e^{-\xi^2/2};; 2\xi^2\,e^{-\xi^2/2};; (1 - 2\xi^2)\,e^{-\xi^2/2};; (\xi^2 - 1)\,e^{-\xi^2/2}" latex=true gate=g-l5q9 >}}
+
+::: {.qsolution}
+1. **Passe para a variável sem dimensão.** Com $\xi = \sqrt{m\omega/\hbar}\,x$ temos $\sqrt{\hbar/m\omega}\,\frac{\dd}{\dd x} = \frac{\dd}{\dd\xi}$ e $\sqrt{m\omega/\hbar}\,x = \xi$. Então (4.158) e $\phi_0$ ficam:
+   $$
+   \hat a^\dagger := \frac{1}{\sqrt2}\left(\xi - \frac{\dd}{\dd\xi}\right), \qquad \phi_0 = C\,e^{-\xi^2/2}, \quad C = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+   $$
+2. **Dois degraus.** Por (4.142), $\ket{\phi_2} = \frac{1}{\sqrt{2!}}(\hat a^\dagger)^2\ket{\phi_0}$, ou seja, projetando em $\bra{x}$ como em (4.159), $\phi_2 = \frac{1}{\sqrt2}\,\hat a^\dagger\hat a^\dagger\phi_0$.
+3. **Primeiro degrau.** A derivada da gaussiana é $\frac{\dd}{\dd\xi}e^{-\xi^2/2} = -\xi\,e^{-\xi^2/2}$. Então:
+   $$
+   \begin{aligned}
+   \hat a^\dagger\phi_0 &= \frac{C}{\sqrt2}\left(\xi\,e^{-\xi^2/2} + \xi\,e^{-\xi^2/2}\right) \\
+   &= \sqrt2\,C\,\xi\,e^{-\xi^2/2}
+   \end{aligned}
+   $$
+   Esta é $\phi_1$ (pois $\ket{\phi_1} = \hat a^\dagger\ket{\phi_0}$).
+4. **Segundo degrau.** Derive o produto $\xi\,e^{-\xi^2/2}$ pela regra do produto e monte o parêntese:
+   $$
+   \begin{aligned}
+   \frac{\dd}{\dd\xi}\left(\xi\,e^{-\xi^2/2}\right) &= e^{-\xi^2/2} - \xi^2\,e^{-\xi^2/2} \\
+   &= (1 - \xi^2)\,e^{-\xi^2/2} \\
+   \left(\xi - \frac{\dd}{\dd\xi}\right)\left(\xi\,e^{-\xi^2/2}\right) &= \xi^2\,e^{-\xi^2/2} - (1 - \xi^2)\,e^{-\xi^2/2} \\
+   &= (2\xi^2 - 1)\,e^{-\xi^2/2}
+   \end{aligned}
+   $$
+5. **Monte $\phi_2$.** Com os dois fatores $\frac{1}{\sqrt2}$ de $\hat a^\dagger$ e o $\frac{1}{\sqrt2}$ de $\frac{1}{\sqrt{2!}}$:
+   $$
+   \begin{aligned}
+   \phi_2 &= \frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}\left(\xi - \frac{\dd}{\dd\xi}\right)\left(\sqrt2\,C\,\xi\,e^{-\xi^2/2}\right) \\
+   &= \frac{\sqrt2\,C}{2}\,(2\xi^2 - 1)\,e^{-\xi^2/2} \\
+   &= \frac{C}{\sqrt2}\,(2\xi^2 - 1)\,e^{-\xi^2/2}
+   \end{aligned}
+   $$
+6. **Volte para $x$.** Use $\sqrt2 = 4^{1/4}$ e $\xi^2 = \frac{m\omega}{\hbar}x^2$:
+   $$
+   \begin{aligned}
+   \frac{C}{\sqrt2} &= \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{4^{1/4}} = \left(\frac{m\omega}{4\pi\hbar}\right)^{1/4} \\
+   \phi_2(x) &= \left(\frac{m\omega}{4\pi\hbar}\right)^{1/4}\left(2\,\frac{m\omega}{\hbar}\,x^2 - 1\right)e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2}
+   \end{aligned}
+   $$
+   Confere com a resposta da lista. $\blacksquare$
+:::
+::::
+
+::::: {.qgate name=g-l5q9}
+As expressões para $\phi_1(x)$ e $\phi_2(x)$ são:
+
+$$
+\begin{aligned}
+\phi_1(x) &= \left[\frac{4}{\pi}\left(\frac{m\omega}{\hbar}\right)^3\right]^{1/4} x\;e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2}\\
+\phi_2(x) &= \left(\frac{m\omega}{4\pi\hbar}\right)^{\frac14}\left(2\,\frac{m\omega}{\hbar}\,x^2 - 1\right)e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2}
+\end{aligned}
+\tag{4.161}
+$$
+:::::
+
+A Fig. 4.7 apresenta as funções de onda e a Fig. 4.8 as densidades de probabilidade associadas aos três primeiros níveis de energia do oscilador harmônico.
+
+![Figura 4.7: Funções de onda associadas aos três primeiros níveis do oscilador harmônico.](figuras/f4-7.png){width=85%}
+
+![Figura 4.8: Densidades de probabilidade associadas aos três primeiros níveis do oscilador harmônico.](figuras/f4-8.png){width=85%}
+
+::: {.callout-tip title="Confira"}
+Na Fig. 4.7, o número de pontos em que $\phi_n$ se anula (sem contar $x\to\pm\infty$) é {{< qselect "n|n + 1|2n|1" >}}. Na Fig. 4.8, a densidade $\phi_1^2$ em $x = 0$ é {{< qselect "zero|máxima|igual a 1/2|igual à de $\phi_0^2$" >}}, enquanto $\phi_2^2$ em $x = 0$ é {{< qselect "diferente de zero|zero" >}}.
+:::
+
+::::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Um oscilador harmônico clássico em repouso no fundo do poço ($x = 0$, $p = 0$) tem energia $0$. E o oscilador quântico, no estado fundamental $\phi_0$ ($E_0 = \tfrac12\hbar\omega$)?
+
+> A Fig. 4.8 mostra que $\phi_0^2$ é uma gaussiana de largura finita: a posição não é exatamente zero. E o momento?
+
+- Não pode ter energia nula: $x$ e $p$ não podem ser ambos bem definidos, e a energia mínima é $\tfrac12\hbar\omega > 0$.
+
+  > Isso. É a energia de ponto zero, consequência de $[\hat X,\hat P] = i\hbar$.
+
+- Pode ter energia nula, como no caso clássico, se a gaussiana for estreita o bastante.
+
+  > O espectro é $E_n = (n+\tfrac12)\hbar\omega$, e o menor valor é $\tfrac12\hbar\omega$, não zero.
+
+- A energia é contínua, como no caso clássico, e qualquer valor positivo é possível.
+
+  > Os níveis são discretos, espaçados de $\hbar\omega$.
+:::
+:::::
+
+:::::: {.exercicio}
+[Lista 5 · Exercício 11]{.lista} Uma partícula no potencial do oscilador harmônico está no estado inicial:
+$$
+\psi(x,0) = A\left[3\,\phi_0(x) + 4\,\phi_1(x)\right]
+$$
+
+::::: {.pagebypage}
+###### a. Normalização
+
+Determine $A$ (real e positivo).
+
+$A =$ {{< qinput 1/5|0.2|0,2 size=5 hints="Os φn são ortonormais: some os quadrados dos coeficientes." >}}
+
+::: {.qsolution}
+1. **Imponha a normalização e expanda.** Os termos cruzados contêm $\braket{\phi_0}{\phi_1}$, que se anula pela ortonormalidade (4.143):
+   $$
+   \begin{aligned}
+   \braket{\psi}{\psi} &= |A|^2\left(9\braket{\phi_0}{\phi_0} + 12\braket{\phi_0}{\phi_1} + 12\braket{\phi_1}{\phi_0} + 16\braket{\phi_1}{\phi_1}\right) \\
+   &= |A|^2\,(9 + 0 + 0 + 16) \\
+   &= 25\,|A|^2 = 1
+   \end{aligned}
+   $$
+2. **Resolva.** Com $A$ real e positivo:
+   $$
+   \begin{aligned}
+   |A|^2 &= \frac{1}{25} \\
+   A &= \frac15
+   \end{aligned}
+   $$
+   Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### b. Evolução temporal
+
+Obtenha $\psi(x,t)$ e $|\psi(x,t)|^2$.
+
+Na expressão $|\psi(x,t)|^2 = \frac{1}{25}\left[9\phi_0^2 + 16\phi_1^2 + \gamma\,\phi_0\phi_1\cos(\Omega t)\right]$, o coeficiente do termo cruzado é $\gamma =$ {{< qinput 24 >}} e a frequência é $\Omega =$ {{< qselect "\omega;; 2\omega;; \omega/2;; 3\omega/2" latex=true >}}
+
+::: {.qsolution}
+1. **Cada estado estacionário ganha a sua fase.** $\phi_n$ tem energia $E_n = (n + \tfrac12)\hbar\omega$ e evolui com $e^{-iE_nt/\hbar}$: o fator é $e^{-i\omega t/2}$ para $n = 0$ e $e^{-3i\omega t/2}$ para $n = 1$.
+2. **Escreva $\psi(x,t)$.**
+   $$
+   \psi(x,t) = \frac15\left[3\,\phi_0(x)\,e^{-i\omega t/2} + 4\,\phi_1(x)\,e^{-3i\omega t/2}\right]
+   $$
+3. **Calcule $|\psi|^2 = \psi^*\psi$.** As funções $\phi_0$ e $\phi_1$ são reais. Junte os termos cruzados com $e^{i\theta} + e^{-i\theta} = 2\cos\theta$:
+   $$
+   \begin{aligned}
+   |\psi(x,t)|^2 &= \frac{1}{25}\left[3\phi_0\,e^{i\omega t/2} + 4\phi_1\,e^{3i\omega t/2}\right]\left[3\phi_0\,e^{-i\omega t/2} + 4\phi_1\,e^{-3i\omega t/2}\right] \\
+   &= \frac{1}{25}\left[9\phi_0^2 + 16\phi_1^2 + 12\,\phi_0\phi_1\left(e^{-i\omega t} + e^{i\omega t}\right)\right] \\
+   &= \frac{1}{25}\left[9\,\phi_0^2 + 16\,\phi_1^2 + 24\,\phi_0\phi_1\cos(\omega t)\right]
+   \end{aligned}
+   $$
+4. **Leia o resultado.** A densidade oscila com a frequência $(E_1 - E_0)/\hbar = \omega$. Como $\phi_0\phi_1$ é ímpar, o pacote balança de um lado para o outro. Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### c. Valores médios de $\hat X$ e $\hat P$
+
+Calcule $\ev{\hat X}$ e $\ev{\hat P}$.
+
+O valor médio é $\ev{\hat X} = \kappa\sqrt{\dfrac{\hbar}{2m\omega}}\cos(\omega t)$ com $\kappa =$ {{< qinput 24/25|0.96|0,96 size=6 >}}, e $\ev{\hat P} =$ {{< qselect "-\frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\sin(\omega t);; \frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\sin(\omega t);; -\frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\cos(\omega t);; 0" latex=true >}}
+
+::: {.qsolution}
+1. **Só os termos cruzados contam.** Por (4.151), $\mel{\phi_n}{\hat X}{\phi_n} = 0$, e os únicos elementos entre $\phi_0$ e $\phi_1$ são $\mel{\phi_0}{\hat X}{\phi_1} = \mel{\phi_1}{\hat X}{\phi_0} = \sqrt{\frac{\hbar}{2m\omega}}$.
+2. **$\ev{\hat X}$.** Os coeficientes são $c_0 = \frac35e^{-i\omega t/2}$ e $c_1 = \frac45e^{-3i\omega t/2}$. Sobram os dois termos cruzados:
+   $$
+   \begin{aligned}
+   \ev{\hat X} &= c_0^*c_1\,\mel{\phi_0}{\hat X}{\phi_1} + c_1^*c_0\,\mel{\phi_1}{\hat X}{\phi_0} \\
+   &= \frac{12}{25}\sqrt{\frac{\hbar}{2m\omega}}\left(e^{i\omega t/2}e^{-3i\omega t/2} + e^{3i\omega t/2}e^{-i\omega t/2}\right) \\
+   &= \frac{12}{25}\sqrt{\frac{\hbar}{2m\omega}}\left(e^{-i\omega t} + e^{i\omega t}\right) \\
+   &= \frac{24}{25}\sqrt{\frac{\hbar}{2m\omega}}\cos(\omega t)
+   \end{aligned}
+   $$
+3. **Os elementos de $\hat P$.** Por (4.152), $\mel{\phi_0}{\hat P}{\phi_1} = -i\sqrt{\frac{m\hbar\omega}{2}}$ (termo $-\sqrt n\,\delta_{n',n-1}$ com $n = 1$) e $\mel{\phi_1}{\hat P}{\phi_0} = +i\sqrt{\frac{m\hbar\omega}{2}}$ (termo $\sqrt{n+1}\,\delta_{n',n+1}$ com $n = 0$). Os elementos diagonais são nulos.
+4. **$\ev{\hat P}$.** Mesma estrutura, agora com $e^{i\theta} - e^{-i\theta} = 2i\sin\theta$:
+   $$
+   \begin{aligned}
+   \ev{\hat P} &= \frac{12}{25}\sqrt{\frac{m\hbar\omega}{2}}\left(-i\,e^{-i\omega t} + i\,e^{i\omega t}\right) \\
+   &= \frac{12}{25}\sqrt{\frac{m\hbar\omega}{2}}\;i\,(2i)\sin(\omega t) \\
+   &= -\frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\sin(\omega t)
+   \end{aligned}
+   $$
+5. **Confira com $\ev{\hat P} = m\,\dd\ev{\hat X}/\dd t$.** Derive $\ev{\hat X}$ e use $m\omega\sqrt{\hbar/2m\omega} = \sqrt{m\hbar\omega/2}$:
+   $$
+   \begin{aligned}
+   m\frac{\dd}{\dd t}\ev{\hat X} &= -\frac{24}{25}\,m\omega\sqrt{\frac{\hbar}{2m\omega}}\sin(\omega t) \\
+   &= -\frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\sin(\omega t) \\
+   &= \ev{\hat P}
+   \end{aligned}
+   $$
+   Os valores médios oscilam como os de um oscilador clássico. Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### d. Medida da energia
+
+Ao medir a energia da partícula, que valores podem ser obtidos e com que probabilidades?
+
+$\mathcal P\left(\tfrac12\hbar\omega\right) =$ {{< qinput 9/25|0.36|0,36 size=6 >}} e $\mathcal P\left(\tfrac32\hbar\omega\right) =$ {{< qinput 16/25|0.64|0,64 size=6 >}}. O valor médio da energia é $\ev{\hat H}/\hbar\omega =$ {{< qinput 57/50|1.14|1,14 size=6 >}}
+
+::: {.qsolution}
+1. **Os valores possíveis** são os autovalores de $\hat H$ que aparecem na expansão de $\psi$: $E_0 = \frac12\hbar\omega$ e $E_1 = \frac32\hbar\omega$.
+2. **As probabilidades** são os módulos ao quadrado dos coeficientes. As fases têm módulo 1, e por isso as probabilidades não dependem do tempo:
+   $$
+   \begin{aligned}
+   \mathcal P(E_0) &= \left|\tfrac35\,e^{-i\omega t/2}\right|^2 = \frac{9}{25} \\
+   \mathcal P(E_1) &= \left|\tfrac45\,e^{-3i\omega t/2}\right|^2 = \frac{16}{25}
+   \end{aligned}
+   $$
+   Confere com a resposta da lista (e $\frac{9}{25} + \frac{16}{25} = 1$).
+3. **O valor médio.** Some cada energia vezes a sua probabilidade:
+   $$
+   \begin{aligned}
+   \ev{\hat H} &= \frac{9}{25}\cdot\frac12\hbar\omega + \frac{16}{25}\cdot\frac32\hbar\omega \\
+   &= \frac{9 + 48}{50}\,\hbar\omega \\
+   &= \frac{57}{50}\,\hbar\omega
+   \end{aligned}
+   $$
+   Compare com o oscilador clássico, cuja energia pode ser qualquer número real $\geq 0$: aqui a energia média ($1{,}14\,\hbar\omega$) não coincide com nenhum dos dois valores que uma medida pode dar. $\blacksquare$
+:::
+:::::
+::::::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 12]{.lista} Uma partícula está no estado fundamental do oscilador harmônico com frequência clássica $\omega$, quando repentinamente a constante da mola quadruplica, fazendo com que $\omega' = 2\omega$, sem inicialmente mudar a função de onda. Qual a probabilidade de uma medida de energia resultar no valor $\hbar\omega/2$? Qual a probabilidade de se obter $\hbar\omega$?
+
+Os valores de energia possíveis depois da mudança são {{< qselect "\hbar\omega,\ 3\hbar\omega,\ 5\hbar\omega,\dots;; \tfrac12\hbar\omega,\ \tfrac32\hbar\omega,\ \tfrac52\hbar\omega,\dots;; \hbar\omega,\ 2\hbar\omega,\ 3\hbar\omega,\dots;; 2\hbar\omega,\ 4\hbar\omega,\ 6\hbar\omega,\dots" latex=true >}}
+
+Então $\mathcal P(\hbar\omega/2) =$ {{< qinput 0 >}} e $\mathcal P(\hbar\omega) =$ {{< qinput "\frac{2\sqrt2}{3}" latex=true tol=0.003 hints="É o quadrado da integral do produto das duas gaussianas fundamentais. Pode escrever em LaTeX ou como decimal." >}}
+
+::: {.qsolution}
+1. **O novo espectro.** Depois da mudança, o hamiltoniano é o de um oscilador de frequência $\omega'$, com $E'_n = \hbar\omega'\left(n + \tfrac12\right)$:
+   $$
+   E'_n = \hbar\,(2\omega)\left(n + \tfrac12\right) = (2n + 1)\,\hbar\omega
+   $$
+   Os valores são $\hbar\omega$, $3\hbar\omega$, $5\hbar\omega$, ...
+2. **$\hbar\omega/2$ não é autovalor.** Uma medida só pode dar um autovalor do hamiltoniano **novo**. Logo $\mathcal P(\hbar\omega/2) = 0$, embora essa fosse a energia do estado antes da mudança.
+3. **$\hbar\omega$ é o novo estado fundamental.** A probabilidade é $|\braket{\phi'_0}{\phi_0}|^2$, em que o estado (que não mudou) é a gaussiana (4.157) com $\alpha = m\omega/\hbar$, e o novo estado fundamental é a mesma gaussiana com $\alpha' = m\omega'/\hbar = 2\alpha$:
+   $$
+   \phi_0(x) = \left(\frac{\alpha}{\pi}\right)^{1/4}e^{-\alpha x^2/2}, \qquad \phi'_0(x) = \left(\frac{\alpha'}{\pi}\right)^{1/4}e^{-\alpha' x^2/2}
+   $$
+4. **A integral.** Multiplique as gaussianas (os expoentes se somam) e use $\int_{-\infty}^{\infty}e^{-ax^2}\,\dd x = \sqrt{\pi/a}$ com $a = (\alpha + \alpha')/2$:
+   $$
+   \begin{aligned}
+   \braket{\phi'_0}{\phi_0} &= \frac{(\alpha\alpha')^{1/4}}{\sqrt\pi}\int_{-\infty}^{\infty}e^{-\frac{\alpha + \alpha'}{2}x^2}\,\dd x \\
+   &= \frac{(\alpha\alpha')^{1/4}}{\sqrt\pi}\sqrt{\frac{2\pi}{\alpha + \alpha'}} \\
+   &= (\alpha\alpha')^{1/4}\sqrt{\frac{2}{\alpha + \alpha'}}
+   \end{aligned}
+   $$
+5. **Substitua $\alpha' = 2\alpha$.**
+   $$
+   \begin{aligned}
+   \braket{\phi'_0}{\phi_0} &= (2\alpha^2)^{1/4}\sqrt{\frac{2}{3\alpha}} \\
+   &= \frac{2^{1/4}\,\sqrt2}{\sqrt3} \\
+   &= \frac{2^{3/4}}{\sqrt3}
+   \end{aligned}
+   $$
+6. **Eleve ao quadrado.**
+   $$
+   \begin{aligned}
+   \mathcal P(\hbar\omega) &= \left(\frac{2^{3/4}}{\sqrt3}\right)^2 \\
+   &= \frac{2^{3/2}}{3} = \frac{2\sqrt2}{3} \approx 0{,}943
+   \end{aligned}
+   $$
+   Confere com a resposta da lista. O resto (cerca de 6%) vai para $5\hbar\omega$, $9\hbar\omega$, ...: os estados $3\hbar\omega$, $7\hbar\omega$, ... (ímpares no novo oscilador) não aparecem, porque $\phi_0$ é par. $\blacksquare$
+:::
+::::
+
+:::::: {.exercicio}
+[Lista 6 · Exercício 6]{.lista} Certas combinações lineares de autoestados do oscilador harmônico, conhecidos como *estados coerentes*, também minimizam o produto de incerteza. Estes estados são autovetores do operador de aniquilação:[^s09-1]
+$$
+\hat a\ket{\alpha} = \alpha\ket{\alpha}
+$$
+onde o autovalor $\alpha$ pode ser um número complexo (já que $\hat a$ não é hermitiano).
+
+[^s09-1]: Não existem autovetores normalizáveis para o operador de criação $\hat a^\dagger$.
+
+::::: {.pagebypage}
+###### a. Valores médios
+
+Determine $\ev{\hat X}$, $\ev{\hat P}$, $\ev{\hat X^2}$, $\ev{\hat P^2}$. *Sugestão: utilize a representação de $\hat X$ e $\hat P$ em função dos operadores $\hat a$ e $\hat a^\dagger$.*
+
+Para o estado $\ket\alpha$ normalizado, $\ev{\hat a} =$ {{< qselect "\alpha;; \alpha^*;; 0;; |\alpha|^2" latex=true >}} e $\ev{\hat a^\dagger} =$ {{< qselect "\alpha^*;; \alpha;; 0;; |\alpha|^2" latex=true >}}
+
+::: {.qsolution}
+1. **Escreva os operadores.** Por (4.147) e (4.148),
+   $$
+   \hat X = \sqrt{\frac{\hbar}{2m\omega}}\,(\hat a + \hat a^\dagger), \qquad \hat P = i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a)
+   $$
+2. **Valores médios de $\hat a$ e $\hat a^\dagger$.** De $\hat a\ket\alpha = \alpha\ket\alpha$ segue $\ev{\hat a} = \mel{\alpha}{\hat a}{\alpha} = \alpha\braket{\alpha}{\alpha} = \alpha$. Tomando o adjunto da equação de autovalor, $\bra\alpha\hat a^\dagger = \alpha^*\bra\alpha$, e portanto $\ev{\hat a^\dagger} = \alpha^*$.
+3. **Os valores médios lineares.** Troque cada operador pelo seu valor médio:
+   $$
+   \begin{aligned}
+   \ev{\hat X} &= \sqrt{\frac{\hbar}{2m\omega}}\left(\ev{\hat a} + \ev{\hat a^\dagger}\right) = \sqrt{\frac{\hbar}{2m\omega}}\,(\alpha + \alpha^*) \\
+   \ev{\hat P} &= i\sqrt{\frac{m\hbar\omega}{2}}\left(\ev{\hat a^\dagger} - \ev{\hat a}\right) = -i\sqrt{\frac{m\hbar\omega}{2}}\,(\alpha - \alpha^*)
+   \end{aligned}
+   $$
+4. **$\ev{\hat X^2}$: ponha na ordem normal.** Expanda $(\hat a + \hat a^\dagger)^2$ e use $\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1$ (da relação $[\hat a,\hat a^\dagger] = 1$). Com os $\hat a^\dagger$ à esquerda e os $\hat a$ à direita, cada $\hat a^\dagger$ age no bra, dando $\alpha^*$, e cada $\hat a$ age no ket, dando $\alpha$:
+   $$
+   \begin{aligned}
+   (\hat a + \hat a^\dagger)^2 &= \hat a^2 + \hat a\hat a^\dagger + \hat a^\dagger\hat a + (\hat a^\dagger)^2 \\
+   &= \hat a^2 + 2\hat a^\dagger\hat a + 1 + (\hat a^\dagger)^2 \\
+   \ev{\hat X^2} &= \frac{\hbar}{2m\omega}\left(\alpha^2 + 2\alpha^*\alpha + 1 + \alpha^{*2}\right) \\
+   &= \frac{\hbar}{2m\omega}\left[1 + (\alpha + \alpha^*)^2\right]
+   \end{aligned}
+   $$
+5. **$\ev{\hat P^2}$.** O mesmo procedimento, agora com $i^2 = -1$ na frente:
+   $$
+   \begin{aligned}
+   (\hat a^\dagger - \hat a)^2 &= (\hat a^\dagger)^2 - \hat a^\dagger\hat a - \hat a\hat a^\dagger + \hat a^2 \\
+   &= (\hat a^\dagger)^2 - 2\hat a^\dagger\hat a - 1 + \hat a^2 \\
+   \ev{\hat P^2} &= -\frac{m\hbar\omega}{2}\left(\alpha^{*2} - 2\alpha^*\alpha - 1 + \alpha^2\right) \\
+   &= \frac{m\hbar\omega}{2}\left[1 - (\alpha - \alpha^*)^2\right]
+   \end{aligned}
+   $$
+   Confere com as respostas da lista. $\blacksquare$
+:::
+
+###### b. Incertezas
+
+Determine $\Delta\hat X$ e $\Delta\hat P$. Mostre que $\Delta\hat X\,\Delta\hat P = \hbar/2$.
+
+O produto $\Delta\hat X\,\Delta\hat P/\hbar$ vale {{< qinput 0.5|1/2|0,5 size=4 >}} e $\Delta\hat X$ {{< qselect "\text{não depende de }\alpha;; \text{cresce com }|\alpha|;; \text{diminui com }|\alpha|" latex=true >}}.
+
+::: {.qsolution}
+1. **Use $\Delta\hat X^2 = \ev{\hat X^2} - \ev{\hat X}^2$.** O termo $(\alpha + \alpha^*)^2$ aparece nos dois e se cancela:
+   $$
+   \begin{aligned}
+   \Delta\hat X^2 &= \frac{\hbar}{2m\omega}\left[1 + (\alpha + \alpha^*)^2\right] - \frac{\hbar}{2m\omega}\,(\alpha + \alpha^*)^2 \\
+   &= \frac{\hbar}{2m\omega}
+   \end{aligned}
+   $$
+2. **O mesmo para $\hat P$.** Como $(-i)^2 = -1$, vale $\ev{\hat P}^2 = -\frac{m\hbar\omega}{2}(\alpha - \alpha^*)^2$:
+   $$
+   \begin{aligned}
+   \Delta\hat P^2 &= \frac{m\hbar\omega}{2}\left[1 - (\alpha - \alpha^*)^2\right] + \frac{m\hbar\omega}{2}\,(\alpha - \alpha^*)^2 \\
+   &= \frac{m\hbar\omega}{2}
+   \end{aligned}
+   $$
+3. **Multiplique.** Para qualquer $\alpha$:
+   $$
+   \begin{aligned}
+   \Delta\hat X\,\Delta\hat P &= \sqrt{\frac{\hbar}{2m\omega}\cdot\frac{m\hbar\omega}{2}} \\
+   &= \sqrt{\frac{\hbar^2}{4}} = \frac\hbar2
+   \end{aligned}
+   $$
+   Os estados coerentes têm incerteza mínima. Confere com as respostas da lista. $\blacksquare$
+:::
+
+###### c. Coeficientes na base de energia
+
+O estado coerente pode ser expandido em termos dos autoestados de energia do oscilador harmônico: $\ket\alpha = \sum_{n=0}^{\infty}c_n\ket{\phi_n}$. Mostre que os coeficientes da expansão são:
+$$
+c_n = \frac{\alpha^n}{\sqrt{n!}}\,c_0
+$$
+
+Da equação de autovalor, a relação entre coeficientes vizinhos é $\sqrt{n+1}\,c_{n+1} = $ {{< qselect "\alpha\,c_n;; \alpha^*c_n;; \alpha\,c_{n+1};; \sqrt{n}\,\alpha\,c_n" latex=true >}}
+
+::: {.qsolution}
+1. **Aplique $\hat a$ à expansão.** Use $\hat a\ket{\phi_n} = \sqrt n\,\ket{\phi_{n-1}}$ (4.146) (o termo $n = 0$ some) e renomeie o índice $n\to n+1$:
+   $$
+   \begin{aligned}
+   \hat a\ket\alpha &= \sum_{n=0}^{\infty}c_n\,\hat a\ket{\phi_n} \\
+   &= \sum_{n=1}^{\infty}c_n\sqrt n\,\ket{\phi_{n-1}} \\
+   &= \sum_{n=0}^{\infty}c_{n+1}\sqrt{n+1}\,\ket{\phi_n}
+   \end{aligned}
+   $$
+2. **Compare com $\alpha\ket\alpha$.** Em $\hat a\ket\alpha = \alpha\ket\alpha = \sum_n\alpha\,c_n\ket{\phi_n}$, os coeficientes de cada $\ket{\phi_n}$ (linearmente independentes) devem coincidir:
+   $$
+   \sqrt{n+1}\;c_{n+1} = \alpha\,c_n
+   $$
+3. **Itere a recorrência.** Cada passo acrescenta um fator $\alpha$ e um $1/\sqrt k$:
+   $$
+   \begin{aligned}
+   c_n &= \frac{\alpha}{\sqrt n}\,c_{n-1} \\
+   &= \frac{\alpha}{\sqrt n}\,\frac{\alpha}{\sqrt{n-1}}\,c_{n-2} \\
+   &\;\;\vdots \\
+   &= \frac{\alpha^n}{\sqrt{n(n-1)\cdots 1}}\,c_0 = \frac{\alpha^n}{\sqrt{n!}}\,c_0 \qquad\blacksquare
+   \end{aligned}
+   $$
+:::
+
+###### d. A constante $c_0$
+
+Determine $c_0$ normalizando $\ket\alpha$ (escolha $c_0$ real e positivo).
+
+$c_0 =$ {{< qselect "e^{-|\alpha|^2/2};; e^{-|\alpha|^2};; \frac{1}{\sqrt2};; e^{-\alpha/2}" latex=true >}}
+
+::: {.qsolution}
+1. **Normalize e reconheça a série.** Use $|\alpha^n|^2 = (|\alpha|^2)^n$ e a série da exponencial $\sum_{n=0}^\infty\frac{x^n}{n!} = e^x$:
+   $$
+   \begin{aligned}
+   \braket{\alpha}{\alpha} &= \sum_{n=0}^{\infty}|c_n|^2 \\
+   &= |c_0|^2\sum_{n=0}^{\infty}\frac{(|\alpha|^2)^n}{n!} \\
+   &= |c_0|^2\,e^{|\alpha|^2} = 1
+   \end{aligned}
+   $$
+2. **Resolva.** $|c_0|^2 = e^{-|\alpha|^2}$ e, com $c_0$ real e positivo, $c_0 = e^{-|\alpha|^2/2}$. Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### e. Evolução temporal
+
+Determine $\ket{\alpha(t)}$. Mostre que $\ket{\alpha(t)}$ permanece autovetor de $\hat a$, mas seus autovalores evoluem no tempo como:
+$$
+\alpha(t) = e^{-i\omega t}\,\alpha
+$$
+Assim um estado coerente permanece coerente e continua minimizando o produto de incerteza.
+
+Em $\ket{\alpha(t)}$, o coeficiente do estado $\ket{\phi_n}$ ganha a fase $e^{-iE_nt/\hbar} =$ {{< qselect "e^{-i(n+1/2)\omega t};; e^{-in\omega t};; e^{i(n+1/2)\omega t};; e^{-i\omega t/2}" latex=true >}}
+
+::: {.qsolution}
+1. **Evolua cada termo.** Como $\ket{\phi_n}$ tem energia $E_n = (n+\tfrac12)\hbar\omega$, ele ganha a fase $e^{-iE_nt/\hbar} = e^{-i(n+1/2)\omega t}$. Com $c_n = \frac{\alpha^n}{\sqrt{n!}}\,e^{-|\alpha|^2/2}$, o fator $e^{-i\omega t/2}$ sai da soma:
+   $$
+   \begin{aligned}
+   \ket{\alpha(t)} &= e^{-|\alpha|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\,e^{-i(n+\frac12)\omega t}\ket{\phi_n} \\
+   &= e^{-i\omega t/2}\,e^{-|\alpha|^2/2}\sum_{n=0}^{\infty}\frac{\left(\alpha\,e^{-i\omega t}\right)^n}{\sqrt{n!}}\,\ket{\phi_n}
+   \end{aligned}
+   $$
+2. **Aplique $\hat a$.** Use (4.146) e renomeie $n - 1\to m$:
+   $$
+   \begin{aligned}
+   \hat a\ket{\alpha(t)} &= e^{-i\omega t/2}\,e^{-|\alpha|^2/2}\sum_{n=1}^{\infty}\frac{\left(\alpha\,e^{-i\omega t}\right)^n}{\sqrt{n!}}\sqrt n\,\ket{\phi_{n-1}} \\
+   &= e^{-i\omega t/2}\,e^{-|\alpha|^2/2}\,\alpha\,e^{-i\omega t}\sum_{m=0}^{\infty}\frac{\left(\alpha\,e^{-i\omega t}\right)^m}{\sqrt{m!}}\,\ket{\phi_m} \\
+   &= \alpha\,e^{-i\omega t}\,\ket{\alpha(t)}
+   \end{aligned}
+   $$
+   Portanto $\ket{\alpha(t)}$ continua autovetor de $\hat a$, com autovalor $\alpha(t) = e^{-i\omega t}\alpha$ (que tem o mesmo módulo de $\alpha$).
+3. **Conclua.** Pelo item b, o produto $\Delta\hat X\,\Delta\hat P = \hbar/2$ vale para qualquer autovalor; logo vale para todo $t$. Pela expressão de $\ev{\hat X}$ do item a, escrevendo $\alpha = |\alpha|\,e^{i\varphi}$, de modo que $\alpha(t) = |\alpha|\,e^{-i(\omega t - \varphi)}$ e $\alpha(t) + \alpha(t)^* = 2|\alpha|\cos(\omega t - \varphi)$:
+   $$
+   \ev{\hat X}_t = \sqrt{\frac{\hbar}{2m\omega}}\,2\,|\alpha|\cos(\omega t - \varphi)
+   $$
+   O centro do pacote oscila como um oscilador clássico, sem se deformar. Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### f. O estado fundamental
+
+O estado fundamental $\ket{\phi_0}$ do oscilador harmônico é um estado coerente? Se a resposta for afirmativa, qual o autovalor correspondente?
+
+{{< qselect "Sim, com $\alpha = 0$;; \text{Não};; Sim, com $\alpha = 1$;; Sim, com $\alpha = \hbar\omega/2$" latex=true >}}
+
+::: {.qsolution}
+1. **Aplique $\hat a$ a $\ket{\phi_0}$.** Por (4.146) com $n = 0$, não há degrau abaixo do fundamental:
+   $$
+   \hat a\ket{\phi_0} = \sqrt0\,\ket{\phi_{-1}} = 0
+   $$
+2. **Leia como equação de autovalor.**
+   $$
+   \hat a\ket{\phi_0} = 0 = 0\cdot\ket{\phi_0}
+   $$
+   Então $\ket{\phi_0}$ é autovetor de $\hat a$ com autovalor $\alpha = 0$: é um estado coerente. Confere com os itens c e d: com $\alpha = 0$ só sobra $c_0 = 1$, e com a resposta da lista. $\blacksquare$
+:::
+:::::
+::::::
+
+### Partícula livre
+
+Considere uma partícula cuja energia potencial é zero (ou um valor constante) em todos os pontos do espaço. A partícula não está sujeita a nenhuma força, por isto é denominada partícula livre. Quando $V(\mathbf{r},t) = 0$, a equação de Schrödinger na representação de posição $\{\ket{\mathbf{r}}\}$ fica:
+
+$$
+i\hbar\frac{\partial}{\partial t}\psi(\mathbf{r},t) = -\frac{\hbar^2}{2m}\nabla^2\psi(\mathbf{r},t) \tag{4.162}
+$$
+
+#### Autovalores e autovetores {.unnumbered}
+
+Por simplicidade, inicialmente vamos tratar o caso unidimensional. A equação de Schrödinger independente do tempo é dada por:
+
+$$
+-\frac{\hbar^2}{2m}\frac{\dd^2\phi(x)}{\dd x^2} = E\,\phi(x) \tag{4.163}
+$$
+
+A Eq. (4.163) pode ser escrita como:
+
+$$
+\frac{\dd^2\phi(x)}{\dd x^2} = -k^2\phi(x) \tag{4.164}
+$$
+
+onde
+
+$$
+k \equiv \frac{\sqrt{2mE}}{\hbar} \qquad (E > 0) \tag{4.165}
+$$
+
+::: {.callout-tip title="Confira"}
+Por (4.165), $k$ é proporcional a $\sqrt E$. Se a energia da partícula quadruplicar, o módulo de $k$ fica multiplicado por {{< qinput 2 >}}.
+:::
+
+A solução geral desta equação pode ser escrita como:
+
+$$
+\phi_k(x) = A\,e^{ikx} + B\,e^{-ikx} \tag{4.166}
+$$
+
+onde $A$ e $B$ são constantes. Diferentemente do poço quadrado infinito, não há condições de contorno e a partícula livre pode ter qualquer valor não negativo para o vetor de onda $k$ e para a energia $E$. Sendo assim, as autofunções estacionárias terão a forma geral[^s09-2]:
+
+$$
+\begin{aligned}
+\phi_k(x,t) &= \left[A\,e^{ikx} + B\,e^{-ikx}\right]e^{-iEt/\hbar}\\
+&= A\,e^{ik\left(x - \frac{\hbar k}{2m}t\right)} + B\,e^{-ik\left(x + \frac{\hbar k}{2m}t\right)}
+\end{aligned}
+\tag{4.167}
+$$
+
+[^s09-2]: Supondo $t_0 = 0$.
+
+O primeiro (segundo) termo da Eq. (4.167) representa uma onda plana propagando-se na direção positiva (negativa) de $x$ com velocidade:
+
+$$
+v = \frac{\hbar k}{2m} \tag{4.168}
+$$
+
+::: {.callout-tip title="Confira"}
+Em $e^{ik(x - vt)}$ a fase é constante quando $x = vt + \text{const.}$, ou seja, o ponto de fase constante anda no sentido {{< qselect "positivo de $x$|negativo de $x$|nenhum, fica parado" >}}. Já $e^{-ik(x + vt)}$, o segundo termo de (4.167), anda no sentido {{< qselect "negativo de $x$|positivo de $x$|nenhum, fica parado" >}}.
+:::
+
+Como os dois termos da Eq. (4.167) diferem apenas pelo sinal de $k$, podemos escrever:
+
+$$
+\phi_k(x,t) = A\,e^{i\left(kx - \frac{\hbar k^2}{2m}t\right)} = A\,e^{i(kx - \omega(k)t)} \tag{4.169}
+$$
+
+onde $\omega(k) = \frac{\hbar k^2}{2m}$ e $k$ assume valores positivos e negativos:
+
+$$
+\begin{aligned}
+k &\equiv \pm\frac{\sqrt{2mE}}{\hbar} \quad \text{com}\\
+k &> 0 \to \text{partícula se movendo para a direita}\\
+k &< 0 \to \text{partícula se movendo para a esquerda}
+\end{aligned}
+\tag{4.170}
+$$
+
+Sendo assim, podemos redefinir os autoestados de $\hat H$ como:
+
+$$
+\phi_k(x) = N\,e^{ikx} \tag{4.171}
+$$
+
+onde $N$ será uma constante real.
+
+Para que os autoestados da Eq. (4.171) formem uma base completa ortonormal, no sentido generalizado, devem satisfazer:
+
+$$
+\int_{-\infty}^{+\infty}\phi_{k'}^*(x)\,\phi_k(x)\,\dd x = \delta(k - k') \tag{4.172}
+$$
+
+Sendo assim,
+
+$$
+\int_{-\infty}^{+\infty}N\,e^{-ik'x}\,N\,e^{ikx}\,\dd x = \frac{1}{2\pi}\int_{-\infty}^{+\infty}e^{i(kx - k'x)}\,\dd x \to N = \frac{1}{\sqrt{2\pi}} \tag{4.173}
+$$
+
+Resulta que:
+
+$$
+\phi_k(x) = \frac{1}{\sqrt{2\pi}}\,e^{ikx} \tag{4.174}
+$$
+
+Evidentemente, os estados estacionários da partícula livre não são normalizáveis:
+
+$$
+\int_{-\infty}^{+\infty}\phi_k^*(x,t)\,\phi_k(x,t)\,\dd x = \frac{1}{2\pi}\int_{-\infty}^{+\infty}1\,\dd x \to \infty \tag{4.175}
+$$
+
+e portanto não correspondem a estados físicos. Conclui-se que na descrição da mecânica quântica uma partícula livre não pode ter energia bem definida.
+
+::::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que a divergência em (4.175) impede que $\phi_k$ seja um estado físico?
+
+> Pense no que significa $|\psi|^2$ e no que acontece ao integrar uma constante numa reta infinita.
+
+- Porque $|\phi_k|^2$ é constante, e a probabilidade total, que deveria ser 1, diverge.
+
+  > Isso. Nenhuma constante $N$ faz $\int|N|^2\,\dd x = 1$ numa reta infinita. A partícula estaria "igualmente espalhada" por todo o espaço.
+
+- Porque $\phi_k$ não satisfaz a equação de Schrödinger.
+
+  > Satisfaz: é a solução de (4.164). O problema não é a equação, é a normalização.
+
+- Porque $\phi_k$ tem energia negativa.
+
+  > Pelo contrário: $E = \hbar^2k^2/2m \geq 0$. O problema é outro.
+:::
+:::::
+
+A função de onda geral dependente do tempo é uma combinação linear dos estados estacionários $\phi_k(x,t)$ descritos na Eq. (4.169):
+
+$$
+\psi(x,t) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar\psi(k)\,e^{i\left(kx - \frac{\hbar k^2}{2m}t\right)}\,\dd k \tag{4.176}
+$$
+
+Para $\bar\psi(k)$ apropriado, a função de onda da Eq. (4.176) pode ser normalizada. Entretanto, a função envolve necessariamente um intervalo contínuo de valores de $k$, e portanto, um intervalo contínuo de velocidades e energias. Por este motivo, a Eq. (4.176) recebe a denominação de *pacote de onda*. A função $\bar\psi(k)$ é determinada como:
+
+$$
+\bar\psi(k) = \braket{\phi_k}{\psi(0)} = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}e^{-ikx}\,\psi(x,0)\,\dd x \tag{4.177}
+$$
+
+::: {.callout-tip title="Confira"}
+Em (4.176), a integral em $k$ faz o papel da soma $\sum_n c_n\,\phi_n$ do poço infinito e do oscilador; a função $\bar\psi(k)$ corresponde aos coeficientes {{< qselect "c_n;; E_n;; \phi_n;; \delta_{nn'}" latex=true >}}.
+:::
+
+#### Velocidade de fase e velocidade de grupo {.unnumbered}
+
+Os estados estacionários da partícula livre correspondem a ondas planas que se propagam com comprimento de onda $\lambda = 2\pi/|k|$ e, de acordo com a Eq. (1.13) de de Broglie possuem momento:
+
+$$
+p = \hbar k \tag{4.178}
+$$
+
+A velocidade de propagação das ondas planas, dada pela Eq. (4.168), é denominada *velocidade de fase*:
+
+$$
+v_{fase} = \frac{\omega}{k} = \frac{\hbar k}{2m} \tag{4.179}
+$$
+
+Verifica-se, usando a Eq. (4.178) na Eq. (4.179) que a velocidade de fase pode ser escrita como:
+
+$$
+v_{fase} = \frac{p}{2m} \tag{4.180}
+$$
+
+e equivale à metade do valor esperado para uma partícula clássica. Esta aparente discrepância será esclarecida a seguir. Um pacote de onda é uma superposição de ondas planas, cuja amplitude é modulada por $\bar\psi(k)$. O pacote consiste de ondulações contidas dentro de uma função "envelope", como mostra a Fig. 4.9. O que corresponde à velocidade da partícula não é a velocidade das oscilações individuais, mas a velocidade da função envelope, denominada *velocidade de grupo*.
+
+![Figura 4.9: Velocidade de fase e velocidade de grupo.](figuras/f4-9.png){width=60%}
+
+::: {.callout-tip title="Confira"}
+Para uma partícula livre, a razão $v_{fase}/v_{clássica}$ vale {{< qinput 1/2|0.5|0,5 size=4 >}}, onde $v_{clássica} = p/m$.
+:::
+
+::::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Na Fig. 4.9, qual das velocidades corresponde à velocidade da partícula?
+
+> Releia o parágrafo anterior: o que a figura chama de $v_g$ e de $v_f$.
+
+- A velocidade de grupo $v_g$, a do envelope.
+
+  > Isso. É o envelope que localiza a partícula e carrega a probabilidade.
+
+- A velocidade de fase $v_f$, a das ondulações.
+
+  > As ondulações são só a fase das ondas planas componentes; não carregam a partícula. Para a partícula livre, $v_f$ vale metade da velocidade clássica.
+
+- A média aritmética das duas.
+
+  > Não há nenhuma razão para uma média: a partícula acompanha o envelope.
+:::
+:::::
+
+Vamos mostrar que, para a função de onda da partícula livre na mecânica quântica, a velocidade de grupo é duas vezes a velocidade de fase, coincidindo portanto com a velocidade da partícula clássica.
+
+O problema é então determinar a velocidade de grupo de um pacote de onda da forma:
+
+$$
+\psi(x,t) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar\psi(k)\,e^{i[kx - \omega(k)t]}\,\dd k \tag{4.181}
+$$
+
+Neste caso, $\omega(k) = (\hbar k^2/2m)$, mas o argumento é válido para qualquer *relação de dispersão* - expressão que relaciona $\omega$ como função de $k$.
+
+Vamos supor que $\bar\psi(k)$ é uma função estreita centralizada[^s09-3] em torno de um valor $k_0$. Como o integrando é desprezível, exceto na vizinhança de $k_0$, podemos expandir $\omega(k)$ em torno de $k_0$, e tomar apenas os termos até primeira ordem:
+
+$$
+\omega(k) \cong \omega_0 + \omega_0'\,(k - k_0) \tag{4.182}
+$$
+
+[^s09-3]: Sendo $\bar\psi(k)$ uma função larga em $k$, o pacote de onda muda muito rapidamente de forma, uma vez que as diferentes componentes se propagam com velocidades diferentes, e o sentido de "grupo" com uma velocidade bem definida perde o sentido.
+
+onde $\omega_0'$ é a derivada de $\omega(k)$ com respeito a $k$, avaliada no ponto $k_0$. Resulta:
+
+$$
+\begin{aligned}
+\psi(x,t) &\cong \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar\psi(k)\,e^{i\{kx - [\omega_0 + \omega_0'(k - k_0)]t\}}\,\dd k\\
+&= \frac{1}{\sqrt{2\pi}}\,e^{-i\omega_0 t}\int_{-\infty}^{+\infty}\bar\psi(k)\,e^{i[kx - \omega_0'(k - k_0)t]}\,\dd k
+\end{aligned}
+\tag{4.183}
+$$
+
+Fazendo uma mudança de variável de $k$ para $s \equiv k - k_0$ (para centralizar a integral em $k_0$), temos:
+
+$$
+\psi(x,t) \cong \frac{1}{\sqrt{2\pi}}\,e^{-i\omega_0 t}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i[(k_0 + s)x - \omega_0' s t]}\,\dd s \tag{4.184}
+$$
+
+Em $t = 0$:
+
+$$
+\psi(x,0) \cong \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i(k_0 + s)x}\,\dd s \tag{4.185}
+$$
+
+Na Eq. 4.184, multiplicando por $e^{ik_0\omega_0' t}$ o fator fora da integral e por $e^{-ik_0\omega_0' t}$ o integrando, vem:
+
+$$
+\begin{aligned}
+\psi(x,t) &\cong \frac{1}{\sqrt{2\pi}}\,e^{-i(\omega_0 - k_0\omega_0')t}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i[(k_0 + s)x - \omega_0' s t - k_0\omega_0' t]}\,\dd s\\
+&= \frac{1}{\sqrt{2\pi}}\,e^{-i(\omega_0 - k_0\omega_0')t}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i[(k_0 + s)x - (k_0 + s)\omega_0' t]}\,\dd s\\
+&= \frac{1}{\sqrt{2\pi}}\,e^{-i(\omega_0 - k_0\omega_0')t}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i(k_0 + s)(x - \omega_0' t)}\,\dd s
+\end{aligned}
+\tag{4.186}
+$$
+
+Exceto pela mudança de $x$ para $x - \omega_0' t$ e por um fator de fase global que não afeta $|\psi(x,t)|^2$, a integral de $\psi(x,t)$ é a mesma que a de $\psi(x,0)$. Então:
+
+$$
+\psi(x,t) \cong e^{-i(\omega_0 - k_0\omega_0')t}\,\psi(x - \omega_0' t,\, 0) \tag{4.187}
+$$
+
+Assim, o pacote de onda se move com velocidade $\omega_0'$:
+
+$$
+v_{grupo} = \frac{\dd\omega}{\dd k} \tag{4.188}
+$$
+
+avaliada em $k = k_0$. Inserindo a relação de dispersão:
+
+$$
+\omega(k) = \frac{\hbar k^2}{2m} \tag{4.189}
+$$
+
+na Eq. (4.188), vem:
+
+$$
+v_{grupo} = \frac{\hbar k}{m} = \frac{p}{m} = v_{classica} = 2\,v_{fase}. \tag{4.190}
+$$
+
+::: {.callout-tip title="Confira"}
+Para $\omega(k) = \hbar k^2/2m$, a derivada $\omega_0' = \dd\omega/\dd k$ em $k_0$ vale {{< qselect "\frac{\hbar k_0}{m};; \frac{\hbar k_0}{2m};; \frac{\hbar k_0^2}{2m};; \frac{2\hbar k_0}{m}" latex=true >}}. Logo $v_{grupo}/v_{fase} =$ {{< qinput 2 >}}.
+Por (4.187), $|\psi(x,t)|^2 = |\psi(x - \omega_0' t,0)|^2$: na aproximação linear, o pacote {{< qselect "se desloca sem mudar de forma|se alarga sem se deslocar|se estreita enquanto se desloca|fica parado" >}}.
+:::
+
+::::: {.callout-tip title="Confira"}
+::: {.qmulti}
+O que a aproximação (4.182), que guarda só até a primeira ordem em $k - k_0$, deixa de fora e que, na prática, faz o pacote livre se espalhar?
+
+> O termo seguinte da série de Taylor de $\omega(k)$ em torno de $k_0$ é proporcional a $\omega''(k_0)\,(k-k_0)^2$.
+
+- O termo de segunda ordem: componentes com $k$ diferentes têm velocidades diferentes, e o pacote se deforma.
+
+  > Isso. Para a partícula livre $\omega'' = \hbar/m \neq 0$. A aproximação vale para $\bar\psi(k)$ estreita e tempos não muito longos (veja o exercício logo abaixo).
+
+- O fator de fase global $e^{-i(\omega_0 - k_0\omega_0')t}$.
+
+  > Esse fator é mantido em (4.187) e não afeta $|\psi|^2$.
+
+- A mudança de variável $s = k - k_0$.
+
+  > Mudar de variável é exato e não despreza nada.
+:::
+:::::
+
+:::::: {.exercicio}
+[Lista 6 · Exercício 5]{.lista} Uma partícula livre tem o seguinte estado inicial:
+$$
+\psi(x,0) = N\,e^{-ax^2}
+$$
+denominado *pacote de onda gaussiano*, onde $N$ e $a$ são constantes reais e positivas.
+
+(Nos itens abaixo, $\omega$ é apenas o símbolo dado na lista para a combinação definida no item c, e não a frequência de um oscilador.)
+
+::::: {.pagebypage}
+###### a. Normalização
+
+Normalize $\psi(x,0)$.
+
+$N =$ {{< qselect "\left(\frac{2a}{\pi}\right)^{1/4};; \left(\frac{a}{\pi}\right)^{1/2};; \left(\frac{2a}{\pi}\right)^{1/2};; \left(\frac{a}{\pi}\right)^{1/4}" latex=true >}}
+
+::: {.qsolution}
+1. **Escreva a condição.** Como $N$ e $a$ são reais, $|\psi(x,0)|^2 = N^2e^{-2ax^2}$ e:
+   $$
+   \int_{-\infty}^{\infty}|\psi(x,0)|^2\,\dd x = N^2\int_{-\infty}^{\infty}e^{-2ax^2}\,\dd x = 1
+   $$
+2. **A integral gaussiana.** Use $\int_{-\infty}^{\infty}e^{-\lambda x^2}\,\dd x = \sqrt{\pi/\lambda}$ (4.156), aqui com $\lambda = 2a$:
+   $$
+   N^2\int_{-\infty}^{\infty}e^{-2ax^2}\,\dd x = N^2\sqrt{\frac{\pi}{2a}} = 1
+   $$
+3. **Resolva para $N$.** Isole $N^2$ e extraia a raiz positiva:
+   $$
+   \begin{aligned}
+   N^2 &= \sqrt{\frac{2a}{\pi}} \\
+   N &= \left(\frac{2a}{\pi}\right)^{1/4}
+   \end{aligned}
+   $$
+   Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### b. Evolução temporal
+
+Determine $\psi(x,t)$.
+
+O pacote evolui como $\psi(x,t) = \dfrac{N}{\sqrt{1 + i\beta}}\,e^{-ax^2/(1 + i\beta)}$ com $\beta =$ {{< qselect "\frac{2\hbar a t}{m};; \frac{\hbar a t}{m};; \frac{2\hbar t}{ma};; \frac{\hbar t}{2ma}" latex=true >}}
+
+::: {.qsolution}
+1. **Plano.** As ondas planas $e^{ikx}$ são autoestados de $\hat H = \hat P^2/2m$, e cada uma só ganha a fase $e^{-i\hbar k^2t/2m}$. Achamos $\bar\psi(k)$ por (4.177), multiplicamos pela fase e voltamos por (4.176). Para as duas integrais usaremos a gaussiana com expoente complexo
+   $$
+   \int_{-\infty}^{\infty}e^{-bu^2 + icu}\,\dd u = \sqrt{\frac{\pi}{b}}\,e^{-c^2/4b} \qquad (\operatorname{Re}b > 0)
+   $$
+   que sai completando o quadrado: $-bu^2 + icu = -b\left(u - \frac{ic}{2b}\right)^2 - \frac{c^2}{4b}$; a integral do que sobra é $\sqrt{\pi/b}$, como numa gaussiana centrada na origem (deslocar o contorno no plano complexo não altera o valor).
+2. **Calcule $\bar\psi(k)$.** Em (4.177), com $b = a$, $c = -k$ e $u = x$:
+   $$
+   \begin{aligned}
+   \bar\psi(k) &= \frac{N}{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{-ax^2 - ikx}\,\dd x \\
+   &= \frac{N}{\sqrt{2\pi}}\sqrt{\frac{\pi}{a}}\,e^{-k^2/4a} \\
+   &= \frac{N}{\sqrt{2a}}\,e^{-k^2/4a}
+   \end{aligned}
+   $$
+3. **Evolua e monte a integral de volta.** Em (4.176), os dois termos em $k^2$ do expoente se juntam num só coeficiente $\gamma$:
+   $$
+   \begin{aligned}
+   \psi(x,t) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\frac{N}{\sqrt{2a}}\,e^{-k^2/4a}\,e^{ikx - i\hbar k^2t/2m}\,\dd k \\
+   &= \frac{N}{2\sqrt{\pi a}}\int_{-\infty}^{\infty}e^{-\gamma k^2 + ikx}\,\dd k
+   \end{aligned}
+   $$
+   com
+   $$
+   \gamma = \frac{1}{4a} + \frac{i\hbar t}{2m} = \frac{1}{4a}\left(1 + \frac{2i\hbar at}{m}\right) = \frac{1 + i\beta}{4a}, \qquad \beta = \frac{2\hbar at}{m}
+   $$
+4. **Faça a integral em $k$.** Pela fórmula do passo 1, com $b = \gamma$, $c = x$ e $u = k$ ($\operatorname{Re}\gamma = 1/4a > 0$):
+   $$
+   \begin{aligned}
+   \psi(x,t) &= \frac{N}{2\sqrt{\pi a}}\sqrt{\frac{\pi}{\gamma}}\,e^{-x^2/4\gamma} \\
+   &= \frac{N}{\sqrt{4a\gamma}}\,e^{-x^2/4\gamma}
+   \end{aligned}
+   $$
+5. **Substitua $4a\gamma = 1 + i\beta$.** Então $\dfrac{x^2}{4\gamma} = \dfrac{a\,x^2}{4a\gamma}$ e
+   $$
+   \psi(x,t) = \frac{N}{\sqrt{1 + 2i\hbar at/m}}\,\exp\left[-\frac{a\,x^2}{1 + 2i\hbar at/m}\right]
+   $$
+   Em $t = 0$ volta ao estado inicial, e com $N = (2a/\pi)^{1/4}$ confere com a resposta da lista. $\blacksquare$
+:::
+
+###### c. A densidade de probabilidade
+
+Determine $|\psi(x,t)|^2$ em termos da quantidade:
+$$
+\omega \equiv \sqrt{\frac{a}{1 + (2\hbar at/m)^2}}
+$$
+
+O resultado tem a forma $|\psi(x,t)|^2 = \sqrt{\dfrac2\pi}\;\omega\;e^{-c\,\omega^2x^2}$ com $c =$ {{< qinput 2 >}}
+
+::: {.qsolution}
+1. **O módulo do prefator.** Com $\beta = 2\hbar at/m$ e $|\sqrt z|^2 = |z|$:
+   $$
+   \begin{aligned}
+   \left|\frac{N}{\sqrt{1 + i\beta}}\right|^2 &= \frac{N^2}{|1 + i\beta|} \\
+   &= \frac{N^2}{\sqrt{1 + \beta^2}}
+   \end{aligned}
+   $$
+2. **A parte real do expoente.** Como $|e^{z}|^2 = e^{2\operatorname{Re}z}$, multiplique em cima e embaixo pelo conjugado $1 - i\beta$ para achar $\operatorname{Re}z$:
+   $$
+   \begin{aligned}
+   \operatorname{Re}\left[-\frac{a\,x^2}{1 + i\beta}\right] &= -a\,x^2\operatorname{Re}\left[\frac{1 - i\beta}{(1 + i\beta)(1 - i\beta)}\right] \\
+   &= -a\,x^2\operatorname{Re}\left[\frac{1 - i\beta}{1 + \beta^2}\right] \\
+   &= -\frac{a}{1 + \beta^2}\,x^2 = -\omega^2x^2
+   \end{aligned}
+   $$
+   Então o expoente de $|\psi|^2$ é o dobro: $-2\omega^2x^2$.
+3. **Arrume a constante.** Use $N^2 = \sqrt{2a/\pi}$ (item a) e a definição de $\omega$:
+   $$
+   \begin{aligned}
+   \frac{N^2}{\sqrt{1 + \beta^2}} &= \sqrt{\frac{2a}{\pi}}\,\frac{1}{\sqrt{1 + \beta^2}} \\
+   &= \sqrt{\frac{2}{\pi}}\,\sqrt{\frac{a}{1 + \beta^2}} \\
+   &= \sqrt{\frac{2}{\pi}}\;\omega
+   \end{aligned}
+   $$
+   Juntando: $|\psi(x,t)|^2 = \sqrt{2/\pi}\;\omega\;e^{-2\omega^2x^2}$. Confere com a resposta da lista. $\blacksquare$
+:::
+
+###### d. Esboço
+
+Esboce $|\psi(x,t)|^2$ como função de $x$ para $t = 0$ e para $t \gg 1$. Qualitativamente, o que ocorre à medida que o tempo passa?
+
+Com o passar do tempo, o pacote {{< qselect "se alarga e fica mais baixo|se estreita e fica mais alto|não muda de forma|se desloca para a direita" >}}
+
+::: {.qsolution}
+1. **Leia a forma do item c.** É sempre uma gaussiana centrada em $x = 0$, com altura $\sqrt{2/\pi}\,\omega$ e largura proporcional a $1/\omega$.
+2. **Como $\omega$ varia.** Em $t = 0$, $\omega = \sqrt a$. Depois, $\omega$ diminui. Para $t$ grande, $\beta = 2\hbar at/m \gg 1$ e o $1$ some perto de $\beta^2$:
+   $$
+   \begin{aligned}
+   \omega &= \frac{\sqrt a}{\sqrt{1 + \beta^2}} \approx \frac{\sqrt a}{\beta} \\
+   &= \frac{\sqrt a\,m}{2\hbar a t} = \frac{m}{2\hbar\sqrt a\,t}
+   \end{aligned}
+   $$
+3. **O esboço.** Em $t = 0$, uma gaussiana alta e estreita, de altura $\sqrt{2a/\pi}$. Para $t \gg 1$, uma gaussiana centrada na mesma posição, baixa e larga, com altura proporcional a $1/t$ e largura proporcional a $t$. As duas têm a mesma área, igual a 1.
+4. **A conclusão qualitativa.** À medida que o tempo passa, a curva se alarga e se achata, sem se deslocar. $\blacksquare$
+:::
+
+###### e. Valores médios e incertezas
+
+Calcule $\ev{\hat X}$, $\ev{\hat P}$, $\ev{\hat X^2}$, $\ev{\hat P^2}$, $\Delta\hat X$ e $\Delta\hat P$.
+
+A incerteza em posição é $\Delta\hat X = \dfrac{1}{\kappa\,\omega}$ com $\kappa =$ {{< qinput 2 >}} e a incerteza em momento é $\Delta\hat P = \hbar\sqrt a$ (não depende do tempo).
+
+::: {.qsolution}
+1. **$\ev{\hat X}$.** Por definição $\ev{\hat X} = \int x\,|\psi|^2\,\dd x$. A densidade do item c é par em $x$ e $x$ é ímpar; o integrando é ímpar e a integral sobre toda a reta se anula:
+   $$
+   \ev{\hat X} = \sqrt{\frac{2}{\pi}}\,\omega\int_{-\infty}^{\infty}x\,e^{-2\omega^2x^2}\,\dd x = 0
+   $$
+2. **A integral que falta.** Derive $\int_{-\infty}^{\infty}e^{-\lambda x^2}\,\dd x = \sqrt{\pi}\,\lambda^{-1/2}$ em relação a $\lambda$ (o que traz um fator $-x^2$ para dentro da integral):
+   $$
+   \begin{aligned}
+   -\frac{\dd}{\dd\lambda}\int_{-\infty}^{\infty}e^{-\lambda x^2}\,\dd x &= \int_{-\infty}^{\infty}x^2e^{-\lambda x^2}\,\dd x \\
+   &= -\frac{\dd}{\dd\lambda}\left(\sqrt\pi\,\lambda^{-1/2}\right) = \frac{\sqrt\pi}{2\,\lambda^{3/2}}
+   \end{aligned}
+   $$
+3. **$\ev{\hat X^2}$ e $\Delta\hat X$.** Use o passo 2 com $\lambda = 2\omega^2$, de modo que $\lambda^{3/2} = 2\sqrt2\,\omega^3$:
+   $$
+   \begin{aligned}
+   \ev{\hat X^2} &= \sqrt{\frac{2}{\pi}}\,\omega\int_{-\infty}^{\infty}x^2e^{-2\omega^2x^2}\,\dd x \\
+   &= \sqrt{\frac{2}{\pi}}\,\omega\,\frac{\sqrt\pi}{2\cdot 2\sqrt2\,\omega^3} \\
+   &= \frac{1}{4\omega^2} \\
+   \Delta\hat X &= \sqrt{\ev{\hat X^2} - \ev{\hat X}^2} = \frac{1}{2\omega}
+   \end{aligned}
+   $$
+4. **O momento não depende do tempo.** Como $\hat H = \hat P^2/2m$ comuta com $\hat P$, as grandezas $\ev{\hat P}$ e $\ev{\hat P^2}$ são constantes. Calcule em $t = 0$, com $\hat P = \frac{\hbar}{i}\frac{\dd}{\dd x}$ e $\psi' = \dd\psi/\dd x = -2ax\,\psi$ (aqui $\psi$ é real):
+   $$
+   \begin{aligned}
+   \ev{\hat P} &= \frac{\hbar}{i}\int_{-\infty}^{\infty}\psi\,\psi'\,\dd x \\
+   &= \frac{\hbar}{i}\left[\frac{\psi^2}{2}\right]_{-\infty}^{\infty} = 0
+   \end{aligned}
+   $$
+5. **$\ev{\hat P^2}$ e $\Delta\hat P$.** Integrando por partes (o termo de fronteira se anula) e usando $\ev{\hat X^2}_{t=0} = \frac{1}{4a}$, que é o resultado do passo 3 com $\omega = \sqrt a$:
+   $$
+   \begin{aligned}
+   \ev{\hat P^2} &= -\hbar^2\int_{-\infty}^{\infty}\psi\,\psi''\,\dd x = \hbar^2\int_{-\infty}^{\infty}(\psi')^2\,\dd x \\
+   &= \hbar^2\,4a^2\int_{-\infty}^{\infty}x^2\,\psi^2\,\dd x \\
+   &= 4a^2\hbar^2\,\ev{\hat X^2}_{t=0} = 4a^2\hbar^2\cdot\frac{1}{4a} = \hbar^2a \\
+   \Delta\hat P &= \sqrt{\ev{\hat P^2} - \ev{\hat P}^2} = \hbar\sqrt a
+   \end{aligned}
+   $$
+   Confere com as respostas da lista. $\blacksquare$
+:::
+
+###### f. Princípio da incerteza
+
+Verifique se o princípio da incerteza é satisfeito. Em que instante de tempo o sistema mais se aproxima do limite de incerteza?
+
+Em $t = 0$, o produto $\Delta\hat X\,\Delta\hat P/\hbar =$ {{< qinput 0.5|1/2|0,5 size=4 >}}. O limite $\hbar/2$ é atingido em {{< qselect "t = 0;; t \to \infty;; t = \frac{m}{2\hbar a};; \text{nunca}" latex=true >}}
+
+::: {.qsolution}
+1. **Multiplique os resultados do item e.** Pela definição de $\omega$, $\sqrt a/\omega = \sqrt{1 + (2\hbar at/m)^2}$:
+   $$
+   \begin{aligned}
+   \Delta\hat X\,\Delta\hat P &= \frac{1}{2\omega}\,\hbar\sqrt a \\
+   &= \frac\hbar2\,\frac{\sqrt a}{\omega} \\
+   &= \frac\hbar2\sqrt{1 + \left(\frac{2\hbar at}{m}\right)^2}\;\geq\;\frac\hbar2
+   \end{aligned}
+   $$
+2. **Conclua.** O princípio da incerteza, $\Delta\hat X\,\Delta\hat P \geq \hbar/2$, é satisfeito para todo $t$, com igualdade só em $t = 0$: a gaussiana inicial é um pacote de incerteza mínima e a dispersão o afasta do limite. Confere com a resposta da lista. $\blacksquare$
+:::
+:::::
+::::::
+
+#### Generalização para três dimensões {.unnumbered}
+
+As funções de onda estacionárias em três dimensões são descritas por:
+
+$$
+\psi(\mathbf{r},t) = \left(\frac{1}{2\pi}\right)^{3/2}e^{i[\mathbf{k}\cdot\mathbf{r} - \omega(\mathbf{k})t]} \tag{4.191}
+$$
+
+onde
+
+$$
+\omega(\mathbf{k}) = \frac{\hbar\mathbf{k}^2}{2m} \tag{4.192}
+$$
+
+A Eq. (4.192), de acordo com as relações de de Broglie dadas na Eq. (1.13), expressa o fato de que a energia $E$ e o momento $\mathbf{p}$ de uma partícula livre satisfaz a equação:
+
+$$
+E = \frac{\mathbf{p}^2}{2m} \tag{4.193}
+$$
+
+conhecida da mecânica clássica.
+
+::: {.callout-tip title="Confira"}
+Com as relações de de Broglie, $E = \hbar\omega$ e $\mathbf p = \hbar\mathbf k$, a Eq. (4.192) dá $E = \hbar\omega = \hbar^2\mathbf{k}^2/2m = $ {{< qselect "\frac{\mathbf p^2}{2m};; \frac{\mathbf p^2}{m};; \frac{m\mathbf p^2}{2};; \frac{\mathbf p}{2m}" latex=true >}}. Em três dimensões, a onda plana (4.191) tem $|\psi|^2$ {{< qselect "constante em todo o espaço|que decai com a distância à origem|nula|oscilante em $\mathbf r$" >}}, então também não é normalizável.
+:::

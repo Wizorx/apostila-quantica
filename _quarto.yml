@@ -1,0 +1,48 @@
+project:
+  type: book
+  output-dir: _book
+
+lang: pt
+
+book:
+  title: "Mecânica Quântica Animada"
+  subtitle: "Mecânica Quântica I · notas de aula com exercícios interativos"
+  author: "Luan Marinho Moraes"
+  date: "20/09/2026"
+  site-url: https://wizorx.github.io/apostila-quantica/
+  repo-url: https://github.com/Wizorx/apostila-quantica
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - cap1.qmd
+    - cap2.qmd
+    - cap3.qmd
+    - cap4.qmd
+    - cap5.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+number-sections: true
+number-depth: 4
+
+format:
+  html:
+    theme:
+      - cosmo
+      - theme.scss
+    html-math-method: katex
+    toc: true
+    toc-depth: 3
+    toc-expand: 2
+    toc-title: "Nesta página"
+    smooth-scroll: true
+    include-in-header: _header.html
+    include-after-body: [_katex-fast.html, _overflow.html]
+
+filters:
+  - shortiquiz
+  - stepbystep
+stepbystep:
+  headers-level: 6

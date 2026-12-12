@@ -1,0 +1,11 @@
+---
+nocite: |
+  @cohen1977quantum, @feynman1965lectures3
+---
+
+# Referências {.unnumbered}
+
+Livro-texto e leitura complementar indicados na apostila.
+
+::: {#refs}
+:::

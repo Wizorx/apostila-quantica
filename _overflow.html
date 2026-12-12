@@ -1,0 +1,49 @@
+<script>
+// Keeps wide content inside the text column (mostly an issue on phones), so the
+// page itself never scrolls sideways. Display equations are handled by CSS in
+// theme.scss (.katex-display scrolls); this file covers the other two cases.
+(function () {
+  // 1. Tables: each one goes in a box that scrolls sideways when it is too wide.
+  document.querySelectorAll("main table").forEach(function (t) {
+    if (t.parentElement.classList.contains("table-scroll")) return;
+    var box = document.createElement("div");
+    box.className = "table-scroll";
+    t.parentElement.insertBefore(box, t);
+    box.appendChild(t);
+  });
+
+  // 2. Inline formulas: KaTeX can break a formula only at top-level relations
+  //    and operators, so a long \left[ ... \right] can be wider than its line.
+  //    Only those formulas get .katex-inline-wide (they scroll inside their
+  //    own space); doing it to every formula would move them off the baseline.
+  //    The check runs again when widths change or a hidden formula appears.
+  if (!window.ResizeObserver) return;
+  function blockOf(k) { return k.closest("p, li, td, th, dd, figcaption, div"); }
+  function fit(k) {
+    var block = blockOf(k);
+    var html = k.querySelector(".katex-html");
+    if (!block || !html || !block.clientWidth) return;
+    // The formula can wrap between its pieces, so only a single piece wider
+    // than the line is a problem. (Pieces keep their natural size even when
+    // the formula is narrowed; scrollWidth is 0 for inline elements.)
+    var w = 0;
+    for (var i = 0; i < html.children.length; i++) w = Math.max(w, html.children[i].getBoundingClientRect().width);
+    k.classList.toggle("katex-inline-wide", w > block.clientWidth);
+  }
+  var ro = new ResizeObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.target.classList.contains("katex")) fit(e.target);
+      else e.target.__qFormulas.forEach(fit);
+    });
+  });
+  document.querySelectorAll("main .katex").forEach(function (k) {
+    if (k.closest(".katex-display")) return;
+    ro.observe(k);
+    var block = blockOf(k);
+    if (block) {
+      if (!block.__qFormulas) { block.__qFormulas = []; ro.observe(block); }
+      block.__qFormulas.push(k);
+    }
+  });
+})();
+</script>

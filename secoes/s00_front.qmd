@@ -1,0 +1,81 @@
+::: {style="text-align:center"}
+![](figuras/capa.png){width=18%}
+
+**Universidade Federal do Rio de Janeiro**
+
+**Instituto de Física**
+
+**Notas de aula baseadas no livro "Quantum Mechanics" de Claude Cohen-Tannoudji, Bernard Diu e Frank Laloë**
+
+**Mecânica Quântica I**
+
+**Prof: Malena Hor-Meyll**
+
+**2º semestre 2026**
+:::
+
+## Ementa {.unnumbered}
+
+1. Introdução aos conceitos quânticos
+2. Observáveis
+3. Equações de evolução
+4. Partículas quânticas em uma dimensão
+5. Partículas quânticas em três dimensões
+6. O oscilador harmônico em uma dimensão
+7. A notação de Dirac
+8. O momento angular
+9. Potenciais centrais
+10. O átomo de hidrogênio
+
+## Apostila {.unnumbered}
+
+1. Conceitos fundamentais
+2. Formalismo matemático
+3. Postulados da Mecânica Quântica
+4. Equação de Schrödinger
+5. Sistemas quânticos em três dimensões
+
+## Livro-texto {.unnumbered}
+
+*Quantum Mechanics*, C. Cohen-Tannoudji, B. Diu e F. Laloe, John Wiley & Sons.
+
+## Leituras Complementares {.unnumbered}
+
+*The Feynman Lectures on Physics*, Vol. 3., Richard Feynman, Robert Leighton, Mathews Sands.
+
+## Datas das Provas {.unnumbered}
+
+P1: 13/10/2026
+
+P2: 10/12/2026
+
+PF: 15/12/2026
+
+Segunda Chamada: 17/12/2026
+
+## Critérios de Aprovação {.unnumbered}
+
+$$
+M = \frac{P1 + P2}{2} \geq 7{,}0 \rightarrow \text{aprovado}
+$$
+
+$$
+MF = \frac{M + PF}{2} \geq 5{,}0 \rightarrow \text{aprovado}
+$$
+
+$$
+MF = \frac{P1 + P2}{2} < 3{,}0 \rightarrow \text{reprovado}
+$$
+
+## Lista de Exercícios {.unnumbered}
+
+Em média a cada duas semanas. Não valem nota.
+
+## Atendimento aos alunos {.unnumbered}
+
+email: malena@if.ufrj.br\
+sala: CT- bloco A - 319-14 ou Predio Sede 331
+
+## Reposição de aulas {.unnumbered}
+
+Horário: A combinar

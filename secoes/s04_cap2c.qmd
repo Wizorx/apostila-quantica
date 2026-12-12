@@ -1,0 +1,1144 @@
+### Introdução de bases não pertencentes a $\mathcal{F}$
+
+As bases $\{u_i(\mathbf{r})\}$ são compostas por funções de quadrado integrável. É conveniente introduzir bases de funções que não pertencem a $\mathcal{F}$ nem a $L^2$, mas em termos das quais qualquer função $\psi(\mathbf{r})$ pode ser expandida.
+
+#### Ondas Planas {.unnumbered}
+
+Por simplicidade, vamos tratar apenas do caso unidimensional, portanto analisaremos apenas funções de quadrado integrável $\psi(x)$, que dependem apenas da variável $x$. As ondas planas aparecem na transformada de Fourier:
+
+$$
+\psi(x) = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \overline{\psi}(p)\, e^{ipx/\hbar} \,\dd p \tag{2.130}
+$$
+
+$$
+\overline{\psi}(p) = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \psi(x)\, e^{-ipx/\hbar} \,\dd x \tag{2.131}
+$$
+
+A Fig. 2.5 apresenta uma ideia qualitativa da transformada de Fourier.
+
+![Figura 2.5: Transformada de Fourier.](figuras/f2-5.png){width=55%}
+
+:::: {.callout-tip title="Confira"}
+No integrando da transformada inversa (2.130), o fator que multiplica $\overline{\psi}(p)$ é {{< qselect "e^{ipx/\hbar};; e^{-ipx/\hbar};; e^{ipx};; \cos(px/\hbar)" latex=true >}}.
+::::
+
+Esboço da transformada de Fourier de algumas funções
+
+- função harmônica:
+
+  ![](figuras/f2-esb1.png){width=70%}
+
+- pulso quadrado:
+
+  ![](figuras/f2-esb2.png){width=70%}
+
+- gaussiana:
+
+  ![](figuras/f2-esb3.png){width=70%}
+
+- delta de Dirac
+
+  ![](figuras/f2-esb4.png){width=70%}
+
+:::: {.callout-tip title="Confira"}
+A transformada de Fourier de um pulso quadrado tem a forma de um(a) {{< qselect "seno cardinal, com oscilações de amplitude decrescente|gaussiana|par de deltas de Dirac|constante" >}}, enquanto a de uma delta de Dirac é uma {{< qselect "constante|delta de Dirac|gaussiana|função harmônica" >}}.
+::::
+
+Considere a função $v_p(x)$, definida como:
+
+$$
+v_p(x) = \frac{1}{\sqrt{2\pi\hbar}}\, e^{ipx/\hbar} \tag{2.132}
+$$
+
+$v_p(x)$ é uma onda plana, com vetor de onda $p/\hbar$. O lugar geométrico dos pontos de fase constante são planos perpendiculares à direção de propagação, como mostra a Fig. 2.6.
+
+![Figura 2.6: Planos de fase constante.](figuras/f2-6.png){width=60%}
+
+A integral de $|v_p(x)|^2$ sobre o eixo x diverge:
+
+$$
+\int_{-\infty}^{\infty} |v_p(x)|^2 \,\dd x = \int_{-\infty}^{\infty} \frac{1}{2\pi\hbar} \,\dd x \to \infty \tag{2.133}
+$$
+
+Portanto, $v_p \notin \mathcal{F}_x$.
+
+:::: {.callout-tip title="Confira"}
+O módulo ao quadrado da onda plana vale $|v_p(x)|^2 =$ {{< qselect "\frac{1}{2\pi\hbar};; \frac{1}{\sqrt{2\pi\hbar}};; 1;; e^{ipx/\hbar}" latex=true >}}, uma constante.
+
+::: {.qmulti}
+Por que a onda plana $v_p(x)$ não pertence a $\mathcal{F}_x$?
+
+- Porque $|v_p(x)|^2$ é constante e sua integral sobre todo o eixo $x$ diverge: a função não é de quadrado integrável.
+
+  > Exatamente: a condição de pertencer a $\mathcal{F}_x$ é a integral de $|\psi|^2$ ser finita.
+
+- Porque $v_p(x)$ é uma função complexa.
+
+  > Funções de onda podem ser complexas, e isso não impede a normalização.
+
+- Porque $v_p(x)$ não é contínua.
+
+  > $v_p(x)$ é uma exponencial complexa, contínua e infinitamente diferenciável.
+
+- Porque o índice $p$ varia continuamente.
+
+  > O caráter contínuo do índice não é a razão: o problema está na integral de $|v_p|^2$.
+:::
+::::
+
+Vamos designar de $\{v_p(x)\}$ o conjunto de todas as ondas planas correspondendo aos vários valores de $p$. O número $p$, que varia continuamente entre $-\infty$ e $+\infty$, será considerado um *índice contínuo* que permite identificar cada função do conjunto $\{v_p(x)\}$.
+
+Note que o índice $i$ no conjunto $\{u_i(x)\}$ é *discreto*.
+
+As Eqs (2.130) e (2.131) podem ser reescritas usando a Eq. (2.132):
+
+$$
+\psi(x) = \int_{-\infty}^{\infty} \overline{\psi}(p)\, v_p(x) \,\dd p \tag{2.134}
+$$
+
+$$
+\overline{\psi}(p) = (v_p, \psi) = \int_{-\infty}^{\infty} v_p^*(x)\, \psi(x) \,\dd x \tag{2.135}
+$$
+
+As Eqs (2.134) e (2.135) têm a mesma interpretação que as Eqs (2.120) e (2.122), respectivamente.
+
+Assim, $\overline{\psi}(p)$ é o análogo de $c_i$. Estes dois números complexos, que dependem de $p$ ou $i$, representam as *componentes da mesma função de onda $\psi(x)$ em duas bases diferentes: $\{v_p(x)\}$ e $\{u_i(x)\}$.*
+
+De acordo com a fórmula de Parseval:
+
+$$
+\int_{-\infty}^{\infty} |\psi(x)|^2 \,\dd x = \int_{-\infty}^{\infty} |\overline{\psi}(p)|^2 \,\dd p \tag{2.136}
+$$
+
+podemos escrever:
+
+$$
+(\psi, \psi) = \int_{-\infty}^{\infty} |\overline{\psi}(p)|^2 \,\dd p \tag{2.137}
+$$
+
+análoga à Eq. (2.125).
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Na expansão (2.134), $\psi(x) = \int \overline{\psi}(p)\, v_p(x)\,\dd p$, qual é o papel de $\overline{\psi}(p)$, comparado à expansão discreta em $\{u_i(x)\}$?
+
+- É o análogo dos coeficientes $c_i$: a componente de $\psi$ na base $\{v_p\}$, com o índice contínuo $p$ no lugar do discreto $i$.
+
+  > Correto: $\overline{\psi}(p)$ e $c_i$ são as componentes da mesma função em duas bases diferentes.
+
+- É o análogo dos vetores de base $u_i(x)$.
+
+  > Os vetores de base são as ondas planas $v_p(x)$; $\overline{\psi}(p)$ são os coeficientes da expansão.
+
+- É a própria função de onda $\psi(x)$, só que escrita em outra variável.
+
+  > $\overline{\psi}(p)$ é a transformada de Fourier de $\psi(x)$, uma função diferente (as mesmas informações, em outra base).
+
+- É um número real, pois $\psi(x)$ é normalizada.
+
+  > $\overline{\psi}(p)$ é em geral complexo, assim como os $c_i$.
+:::
+
+A fórmula de Parseval (2.136) diz que a norma de $\psi$ é {{< qselect "a mesma nas representações em x e em p|maior na representação em x|maior na representação em p|nula na representação em p" >}}.
+::::
+
+Vamos mostrar que as funções $v_p(x)$ satisfazem a uma relação de completeza.
+
+Pode-se mostrar que uma das representações da função $\delta(x)$ é dada por:
+
+$$
+\delta(x) = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{ikx} \,\dd k \tag{2.138}
+$$
+
+Assim,
+
+$$
+\int_{-\infty}^{\infty} v_p^*(x')\, v_p(x) \,\dd p = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{i\frac{p}{\hbar}(x-x')} \,\frac{\dd p}{\hbar} = \delta(x-x') \tag{2.139}
+$$
+
+análoga a Eq. (2.128).
+
+:::: {.callout-tip title="Confira"}
+Em (2.139), fazendo $k = p/\hbar$, a integral $\frac{1}{2\pi}\int e^{ik(x-x')}\,\dd k$ vale {{< qselect "\delta(x-x');; \delta(x+x');; 1;; 2\pi" latex=true >}}, o que mostra que as ondas planas satisfazem uma relação de {{< qselect "completeza|ortogonalidade|simetria|hermiticidade" >}}.
+::::
+
+Finalmente, vamos calcular o produto escalar $(v_{p'}, v_p)$ de modo a determinar uma relação de ortonormalização equivalente a Eq. (2.119).
+
+$$
+(v_{p'}, v_p) = \int_{-\infty}^{\infty} v_{p'}^*(x)\, v_p(x) \,\dd x = \frac{1}{2\pi} \int_{-\infty}^{\infty} e^{i\frac{x}{\hbar}(p-p')} \,\frac{\dd x}{\hbar} = \delta(p-p') \tag{2.140}
+$$
+
+Ao invés de ter dois índices discretos $i$ e $j$ e uma delta de Kronecker $\delta_{ij}$, temos agora dois índices contínuos $p$ e $p'$ e uma delta de Dirac $\delta(p-p')$, que é função dos dois índices.
+
+Note que, se $p = p'$, o produto escalar $(v_p, v_{p'})$ diverge. De fato, $v_p \notin \mathcal{F}_x$. Apesar de não se tratar de uma nomenclatura muito adequada, designaremos a Eq. (2.140) por relação de ortonormalização.
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+O que acontece com o produto escalar $(v_{p'}, v_p)$ de duas ondas planas quando $p' \neq p$ e quando $p' = p$?
+
+- Para $p' \neq p$ ele é nulo; para $p' = p$ ele diverge. É a delta de Dirac $\delta(p-p')$, no lugar da delta de Kronecker.
+
+  > Correto: $\delta(p-p')=0$ se $p\neq p'$ e diverge em $p=p'$, de modo que $v_p \notin \mathcal{F}_x$.
+
+- Para $p' \neq p$ ele é nulo; para $p' = p$ ele vale $1$, como na ortonormalização discreta.
+
+  > Se fosse $1$, as ondas planas teriam norma finita, e já vimos que $(v_p, v_p)$ diverge.
+
+- Ele é sempre igual a $1$, pois as ondas planas são normalizadas.
+
+  > A integral de $|v_p|^2$ diverge, então $v_p$ não é normalizável no sentido usual.
+
+- Ele é sempre nulo, pois as ondas planas oscilam.
+
+  > Para $p'=p$ o integrando é constante e a integral diverge: o resultado não é nulo.
+:::
+::::
+
+A generalização dos conceitos apresentados para três dimensões é direta.
+
+Consideramos as ondas planas:
+
+$$
+v_{\mathbf{p}}(\mathbf{r}) = \left(\frac{1}{2\pi\hbar}\right)^{3/2} e^{i\mathbf{p}\cdot\mathbf{r}/\hbar} \tag{2.141}
+$$
+
+As funções da base $\{v_{\mathbf{p}}(\mathbf{r})\}$ dependem de três índices contínuos $p_x$, $p_y$ e $p_x$, condensados na notação $\mathbf{p}$.
+
+As generalizações das expressões anteriores são dadas por:
+
+$$
+\psi(\mathbf{r}) = \int \overline{\psi}(\mathbf{p})\, v_{\mathbf{p}}(\mathbf{r}) \,\dd^3 p \tag{2.142}
+$$
+
+$$
+\overline{\psi}(\mathbf{p}) = (v_{\mathbf{p}}, \psi) = \int v_{\mathbf{p}}^*(\mathbf{r})\, \psi(\mathbf{r}) \,\dd^3 r \tag{2.143}
+$$
+
+$$
+(\phi, \psi) = \int \overline{\phi}^{\,*}(\mathbf{p})\, \overline{\psi}(\mathbf{p}) \,\dd^3 p \tag{2.144}
+$$
+
+$$
+\int v_{\mathbf{p}}^*(\mathbf{r}')\, v_{\mathbf{p}}(\mathbf{r}) \,\dd^3 p = \delta(\mathbf{r}-\mathbf{r}') = \delta(x-x')\,\delta(y-y')\,\delta(z-z') \tag{2.145}
+$$
+
+$$
+(v_{\mathbf{p}'}, v_{\mathbf{p}}) = \delta(\mathbf{p}-\mathbf{p}') = \delta(p_x-p_{x'})\,\delta(p_y-p_{y'})\,\delta(p_z-p_{z'}) \tag{2.146}
+$$
+
+:::: {.callout-tip title="Confira"}
+O fator de normalização da onda plana em três dimensões, em (2.141), é {{< qselect "\left(\frac{1}{2\pi\hbar}\right)^{3/2};; \frac{1}{(2\pi\hbar)^{3}};; \frac{1}{2\pi\hbar};; (2\pi\hbar)^{3/2}" latex=true >}}: o fator unidimensional $1/\sqrt{2\pi\hbar}$ elevado ao número de dimensões.
+::::
+
+#### Funções delta {.unnumbered}
+
+Vamos introduzir um conjunto de funções de $\mathbf{r}$, $\{\xi_{\mathbf{r}_0}(\mathbf{r})\}$, rotuladas pelo índice contínuo $\mathbf{r}_0$ (notação condensada para $x_0$, $y_0$ e $z_0$) e definidas por:
+
+$$
+\xi_{\mathbf{r}_0}(\mathbf{r}) = \delta(\mathbf{r}-\mathbf{r}_0) \tag{2.147}
+$$
+
+$\{\xi_{\mathbf{r}_0}(\mathbf{r})\}$ representa o conjunto de funções delta centradas em vários pontos $\mathbf{r}_0$ do espaço; $\xi_{\mathbf{r}_0}(\mathbf{r})$ claramente não é de quadrado integrável: $\xi_{\mathbf{r}_0}(\mathbf{r}) \notin \mathcal{F}$.
+
+Considere as relações que são válidas para qualquer função $\psi(\mathbf{r}) \in \mathcal{F}$:
+
+$$
+\psi(\mathbf{r}) = \int \psi(\mathbf{r}_0)\, \delta(\mathbf{r}-\mathbf{r}_0) \,\dd^3 r_0 \tag{2.148}
+$$
+
+$$
+\psi(\mathbf{r}_0) = \int \delta(\mathbf{r}_0-\mathbf{r})\, \psi(\mathbf{r}) \,\dd^3 r \tag{2.149}
+$$
+
+que podem ser reescritas usando a Eq. (2.147) como:
+
+$$
+\psi(\mathbf{r}) = \int \psi(\mathbf{r}_0)\, \xi_{\mathbf{r}_0}(\mathbf{r}) \,\dd^3 r_0 \tag{2.150}
+$$
+
+$$
+\psi(\mathbf{r}_0) = (\xi_{\mathbf{r}_0}, \psi) = \int \xi_{\mathbf{r}_0}^*(\mathbf{r})\, \psi(\mathbf{r}) \,\dd^3 r \tag{2.151}
+$$
+
+A Eq. (2.150) expressa o fato de que toda função $\psi(\mathbf{r}) \in \mathcal{F}$ pode ser expandida de forma única em termos em termos de $\xi_{\mathbf{r}_0}(\mathbf{r})$.
+
+A Eq. (2.151) mostra que a componente de $\psi(\mathbf{r})$ correspondente à função $\xi_{\mathbf{r}_0}(\mathbf{r})$ é precisamente o valor $\psi(\mathbf{r}_0)$ de $\psi(\mathbf{r})$ no ponto $\mathbf{r}_0$.
+
+As Eqs (2.150) e (2.151) são análogas às Eqs (2.120) e (2.122), respectivamente: o índice discreto $i$ é substituído pelo índice contínuo $\mathbf{r}_0$.
+
+Assim, $\psi(\mathbf{r}_0)$ é equivalente a $c_i$: estes dois números complexos representam as componentes da mesma função $\psi(\mathbf{r})$ em duas bases diferentes: $\{\xi_{\mathbf{r}_0}(\mathbf{r})\}$ e $\{u_i(\mathbf{r})\}$, respectivamente.
+
+A Eq. (2.124) fica:
+
+$$
+(\phi, \psi) = \int \phi^*(\mathbf{r}_0)\, \psi(\mathbf{r}_0) \,\dd^3 r_0 \tag{2.152}
+$$
+
+Finalmente, nota-se que $\xi_{\mathbf{r}_0}(\mathbf{r})$ satisfaz às relações de completeza e de ortonormalização equivalentes àquelas definidas para $v_{\mathbf{p}}(\mathbf{r})$:
+
+$$
+\begin{aligned}
+\int \xi_{\mathbf{r}_0}(\mathbf{r})\, \xi_{\mathbf{r}_0}^*(\mathbf{r}') \,\dd^3 r_0 &= \int \delta(\mathbf{r}-\mathbf{r}_0)\, \delta(\mathbf{r}'-\mathbf{r}_0) \,\dd^3 r_0 \\
+&= \delta(\mathbf{r}-\mathbf{r}') \quad \text{(Relação de completeza)}
+\end{aligned}
+\tag{2.153}
+$$
+
+$$
+\begin{aligned}
+(\xi_{\mathbf{r}_0}, \xi_{\mathbf{r}_0'}) &= \int \delta(\mathbf{r}-\mathbf{r}_0)\, \delta(\mathbf{r}-\mathbf{r}_0') \,\dd^3 r \\
+&= \delta(\mathbf{r}_0-\mathbf{r}_0') \quad \text{(Relação de ortonormalização)}
+\end{aligned}
+\tag{2.154}
+$$
+
+:::: {.callout-tip title="Confira"}
+Usando a propriedade de filtragem da delta de Dirac, $\int_{-\infty}^{\infty} x^2\,\delta(x-3)\,\dd x =$ {{< qinput 9 hints="A delta seleciona o valor do restante do integrando no ponto x = 3." size=3 >}}.
+
+::: {.qmulti}
+Em (2.151), $\psi(\mathbf{r}_0) = (\xi_{\mathbf{r}_0}, \psi)$. O que significa o valor $\psi(\mathbf{r}_0)$?
+
+- A componente de $\psi(\mathbf{r})$ correspondente à função delta $\xi_{\mathbf{r}_0}(\mathbf{r})$, no mesmo papel de $c_i$ na base discreta.
+
+  > Correto: o índice discreto $i$ é substituído pelo índice contínuo $\mathbf{r}_0$.
+
+- A transformada de Fourier de $\psi(\mathbf{r})$.
+
+  > A transformada de Fourier é $\overline{\psi}(\mathbf{p})$, as componentes na base de ondas planas.
+
+- A norma de $\psi$.
+
+  > A norma é $(\psi,\psi)$, um único número, e não uma função do ponto $\mathbf{r}_0$.
+
+- A probabilidade de encontrar a partícula em $\mathbf{r}_0$.
+
+  > A probabilidade envolve $|\psi(\mathbf{r}_0)|^2$, e é uma densidade de probabilidade; $\psi(\mathbf{r}_0)$ é a componente (a amplitude).
+:::
+::::
+
+Resumindo, todas as fórmulas estabelecidas para a base discreta $\{u_i(\mathbf{r})\}$ podem ser generalizadas para bases contínuas como $\{v_{\mathbf{p}}(\mathbf{r})\}$ e $\{\xi_{\mathbf{r}_0}(\mathbf{r})\}$.
+
+**Observação importante:**
+
+*Todo estado físico corresponde a uma função de onda de quadrado integrável.* Em nenhuma hipótese funções do tipo $v_{\mathbf{p}}(\mathbf{r})$ ou $\xi_{\mathbf{r}_0}(\mathbf{r})$ podem representar o estado de uma partícula. Estas funções são usadas em cálculos intermediários envolvendo a função de onda $\psi(\mathbf{r})$ que representa o estado físico.
+
+:::: {.callout-tip title="Confira"}
+A função $v_{\mathbf{p}}(\mathbf{r})$ (onda plana) pode representar o estado físico de uma partícula? {{< qselect "Não, pois não é de quadrado integrável|Sim, pois é uma exponencial bem comportada|Sim, desde que p seja real|Não, pois é uma função complexa" >}}.
+::::
+
+Exercício Proposto:
+
+Construa uma tabela com as relações correspondentes para $\{|u_i\rangle\}$, $\{u_i(\mathbf{r})\}$, $\{v_{\mathbf{p}}(\mathbf{r})\}$ e $\{\xi_{\mathbf{r}_0}(\mathbf{r})\}$.
+
+### Correspondência entre os espaços $\mathcal{F}$ e $\mathcal{E}_{\mathbf{r}}$
+
+Vamos definir um espaço $\mathcal{E}_{\mathbf{r}}$ de estados de uma partícula (sem spin) associando a cada função $\psi(\mathbf{r})$ de $\mathcal{F}$ um vetor $|\psi\rangle$ de $\mathcal{E}_{\mathbf{r}}$:
+
+$$
+\psi(\mathbf{r}) \in \mathcal{F} \Leftrightarrow |\psi\rangle \in \mathcal{E}_{\mathbf{r}} \tag{2.155}
+$$
+
+Embora $\mathcal{F}$ e $\mathcal{E}_{\mathbf{r}}$ sejam isomórficos, é importante enfatizar que a dependência em $\mathbf{r}$ não aparece em $|\psi\rangle$. A letra $\psi$ aparece para lembrar com qual função o ket está associado.
+
+De fato, *$\psi(\mathbf{r})$ é interpretado como o conjunto de componentes do ket $|\psi\rangle$ em uma base particular, $\mathbf{r}$ desempenhando o papel de um índice.*
+
+Em outras palavras, o valor $\psi(\mathbf{r}_0)$ que a função de onda assume no ponto $\mathbf{r}_0$ do espaço pode ser considerado como a sua componente com respeito a função $\xi_{\mathbf{r}_0}(\mathbf{r})$ de uma base particular (a base das funções delta). $\psi(\mathbf{r}_0)$ desempenha em relação a $\xi_{\mathbf{r}_0}(\mathbf{r})$, o mesmo papel que a componente $c_i$ com respeito à função $u_i(\mathbf{r})$ e $\overline{\psi}(\mathbf{p}_0)$ em relação à função $v_{\mathbf{p}_0}(\mathbf{r})$.
+
+A associação de cada função $\psi(\mathbf{r}) \in \mathcal{F}$ com um ket $|\psi\rangle \in \mathcal{E}_{\mathbf{r}}$ é linear.
+
+Além disto, o produto escalar de dois kets pertencentes a $\mathcal{E}_{\mathbf{r}}$ coincide com o das duas funções pertencentes a $\mathcal{F}$ associadas a eles:
+
+$$
+\langle\phi|\psi\rangle = \int \phi^*(\mathbf{r})\, \psi(\mathbf{r}) \,\dd^3 r \tag{2.156}
+$$
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Qual é a interpretação de $\psi(\mathbf{r})$ em relação ao ket $|\psi\rangle \in \mathcal{E}_{\mathbf{r}}$?
+
+- $\psi(\mathbf{r})$ é o conjunto das componentes de $|\psi\rangle$ numa base particular, com $\mathbf{r}$ fazendo o papel de um índice.
+
+  > Correto: a dependência em $\mathbf{r}$ não está no ket, mas nas suas componentes.
+
+- $|\psi\rangle$ é uma função de $\mathbf{r}$, exatamente como $\psi(\mathbf{r})$.
+
+  > O ket não depende de $\mathbf{r}$; a letra $\psi$ só lembra qual função está associada a ele.
+
+- $\psi(\mathbf{r})$ é um autovalor do ket $|\psi\rangle$.
+
+  > Kets não têm autovalores; operadores têm.
+
+- $\psi(\mathbf{r})$ e $|\psi\rangle$ pertencem ao mesmo espaço vetorial e são o mesmo objeto.
+
+  > $\psi(\mathbf{r})\in\mathcal{F}$ e $|\psi\rangle\in\mathcal{E}_{\mathbf{r}}$ são espaços isomórficos, mas distintos.
+:::
+::::
+
+## As representações $\{|\mathbf{r}\rangle\}$ e $\{|\mathbf{p}\rangle\}$ e os observáveis $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$
+
+### As representações $\{|\mathbf{r}\rangle\}$ e $\{|\mathbf{p}\rangle\}$
+
+Na Seção 2.5.3 introduzimos duas bases particulares de $\mathcal{F}$, $\{\xi_{\mathbf{r}_0}(\mathbf{r})\}$ e $\{v_{\mathbf{p}_0}(\mathbf{r})\}$, composta de funções que não pertencem a $\mathcal{F}$:
+
+$$
+\xi_{\mathbf{r}_0}(\mathbf{r}) = \delta(\mathbf{r}-\mathbf{r}_0) \tag{2.157}
+$$
+
+$$
+v_{\mathbf{p}_0}(\mathbf{r}) = \left(\frac{1}{2\pi\hbar}\right)^{3/2} e^{\frac{i}{\hbar}\mathbf{p}_0\cdot\mathbf{r}} \tag{2.158}
+$$
+
+Qualquer função suficientemente regular pode ser expandida em uma das duas bases. Sendo assim, associaremos um ket com cada uma das funções destas bases.
+
+O ket associado a $\xi_{\mathbf{r}_0}(\mathbf{r})$ será denotado por $|\mathbf{r}_0\rangle$ e o associado a $v_{\mathbf{p}_0}(\mathbf{r})$ por $|\mathbf{p}_0\rangle$:
+
+$$
+\xi_{\mathbf{r}_0}(\mathbf{r}) \Leftrightarrow |\mathbf{r}_0\rangle \tag{2.159}
+$$
+
+$$
+v_{\mathbf{p}_0}(\mathbf{r}) \Leftrightarrow |\mathbf{p}_0\rangle \tag{2.160}
+$$
+
+Usando as bases $\{\xi_{\mathbf{r}_0}(\mathbf{r})\}$ e $\{v_{\mathbf{p}_0}(\mathbf{r})\}$ para representar estados de $\mathcal{F}$, definimos em $\mathcal{E}_{\mathbf{r}}$ duas representações: $|\mathbf{r}_0\rangle$ e $|\mathbf{p}_0\rangle$.
+
+Um vetor de base na primeira representação é caracterizado por três índices contínuos $x_0$, $y_0$ e $z_0$, que são as coordenadas de um ponto no espaço tridimensional. Na segunda representação, os índices são também componentes de um vetor comum.
+
+#### Relações de ortonormalização e completeza {.unnumbered}
+
+Usando a definição do produto escalar em $\mathcal{E}_{\mathbf{r}}$:
+
+$$
+\langle\mathbf{r}_0|\mathbf{r}_0'\rangle = \int \xi_{\mathbf{r}_0}^*(\mathbf{r})\, \xi_{\mathbf{r}_0'}(\mathbf{r}) \,\dd^3 r = \delta(\mathbf{r}_0-\mathbf{r}_0') \tag{2.161}
+$$
+
+$$
+\langle\mathbf{p}_0|\mathbf{p}_0'\rangle = \int v_{\mathbf{p}_0}^*(\mathbf{r})\, v_{\mathbf{p}_0'}(\mathbf{r}) \,\dd^3 r = \delta(\mathbf{p}_0-\mathbf{p}_0') \tag{2.162}
+$$
+
+de acordo com as Eqs. (2.154) e (2.146), respectivamente.
+
+As relações de completeza são dadas por:
+
+$$
+\int |\mathbf{r}_0\rangle\langle\mathbf{r}_0| \,\dd^3 r_0 = \mathbb{I} \tag{2.163}
+$$
+
+$$
+\int |\mathbf{p}_0\rangle\langle\mathbf{p}_0| \,\dd^3 p_0 = \mathbb{I} \tag{2.164}
+$$
+
+:::: {.callout-tip title="Confira"}
+O produto escalar de dois kets da base de momentos é $\langle\mathbf{p}_0|\mathbf{p}_0'\rangle =$ {{< qselect "\delta(\mathbf{p}_0-\mathbf{p}_0');; \delta_{\mathbf{p}_0\mathbf{p}_0'};; 1;; 0" latex=true >}}, e a relação de completeza correspondente é $\int |\mathbf{p}_0\rangle\langle\mathbf{p}_0|\,\dd^3 p_0 =$ {{< qselect "\mathbb{I};; 0;; \hbar;; \delta(\mathbf{p}_0)" latex=true >}}.
+::::
+
+#### Componentes de um ket {.unnumbered}
+
+Considere um ket arbitrário $|\psi\rangle$, correspondendo à função de onda $\psi(\mathbf{r})$. As relações de completeza nos permitem expressá-lo de duas formas:
+
+$$
+|\psi\rangle = \int |\mathbf{r}_0\rangle\langle\mathbf{r}_0|\psi\rangle \,\dd^3 r_0 \tag{2.165}
+$$
+
+$$
+|\psi\rangle = \int |\mathbf{p}_0\rangle\langle\mathbf{p}_0|\psi\rangle \,\dd^3 p_0 \tag{2.166}
+$$
+
+Os coeficientes $\langle\mathbf{r}_0|\psi\rangle$ e $\langle\mathbf{p}_0|\psi\rangle$ são dados por:
+
+$$
+\langle\mathbf{r}_0|\psi\rangle = \int \xi_{\mathbf{r}_0}^*(\mathbf{r})\, \psi(\mathbf{r}) \,\dd^3 r \tag{2.167}
+$$
+
+$$
+\langle\mathbf{p}_0|\psi\rangle = \int v_{\mathbf{p}_0}^*(\mathbf{r})\, \psi(\mathbf{r}) \,\dd^3 r \tag{2.168}
+$$
+
+Resulta que:
+
+$$
+\langle\mathbf{r}_0|\psi\rangle = \psi(\mathbf{r}_0) \tag{2.169}
+$$
+
+$$
+\langle\mathbf{p}_0|\psi\rangle = \overline{\psi}(\mathbf{p}_0) \tag{2.170}
+$$
+
+onde $\overline{\psi}(\mathbf{p})$ é a transformada de Fourier de $\psi(\mathbf{r})$.
+
+O valor $\psi(\mathbf{r}_0)$ da função de onda no ponto $\mathbf{r}_0$ é a componente do ket $|\psi\rangle$ com respeito ao vetor da base $|\mathbf{r}_0\rangle$ da representação $\{|\mathbf{r}\rangle\}$.
+
+A *função de onda no espaço de momentos* $\overline{\psi}(\mathbf{p}_0)$ é interpretada de forma análoga.
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Qual é o significado de $\langle\mathbf{p}_0|\psi\rangle$?
+
+- É a função de onda no espaço de momentos, $\overline{\psi}(\mathbf{p}_0)$: a transformada de Fourier de $\psi(\mathbf{r})$ calculada em $\mathbf{p}_0$.
+
+  > Correto, de acordo com (2.168) e (2.170).
+
+- É o valor da função de onda $\psi(\mathbf{r})$ no ponto $\mathbf{r}=\mathbf{p}_0$.
+
+  > Esse seria $\langle\mathbf{r}_0|\psi\rangle=\psi(\mathbf{r}_0)$, com a base de posições.
+
+- É o autovalor do operador momento associado a $|\psi\rangle$.
+
+  > $|\psi\rangle$ é um ket arbitrário, não necessariamente um autovetor do momento; $\langle\mathbf{p}_0|\psi\rangle$ é uma componente.
+
+- É sempre igual a $1$ se o ket estiver normalizado.
+
+  > A normalização vincula a integral de $|\overline{\psi}(\mathbf{p})|^2$, não o valor da componente em cada ponto.
+:::
+::::
+
+Exercícios propostos:
+
+1 - Supondo $|\psi\rangle = |\mathbf{p}_0\rangle$, determine $\langle\mathbf{r}_0|\mathbf{p}_0\rangle$.
+
+2 - Supondo $|\psi\rangle = |\mathbf{r}_0'\rangle$, determine $\langle\mathbf{r}_0|\mathbf{r}_0'\rangle$.
+
+A partir de agora denotaremos os vetores de base nas duas representações por $|\mathbf{r}\rangle$ e $|\mathbf{p}\rangle$ em lugar de $|\mathbf{r}_0\rangle$ e $|\mathbf{p}_0\rangle$. Assim as relações de ortonormalização e completeza ficam:
+
+$$
+\langle\mathbf{r}|\mathbf{r}'\rangle = \delta(\mathbf{r}-\mathbf{r}') \tag{2.171}
+$$
+
+$$
+\int |\mathbf{r}\rangle\langle\mathbf{r}| \,\dd^3 r = \mathbb{I} \tag{2.172}
+$$
+
+$$
+\langle\mathbf{p}|\mathbf{p}'\rangle = \delta(\mathbf{p}-\mathbf{p}') \tag{2.173}
+$$
+
+$$
+\int |\mathbf{p}\rangle\langle\mathbf{p}| \,\dd^3 p = \mathbb{I} \tag{2.174}
+$$
+
+Comentário:
+
+Seja $\{u_i(\mathbf{r})\}$ uma base ortonormal de $\mathcal{F}$. Com cada $u_i(\mathbf{r})$ associamos um ket $|u_i\rangle$ de $\mathcal{E}_{\mathbf{r}}$. O conjunto $\{|u_i\rangle\}$ forma uma base ortonormal em $\mathcal{E}_{\mathbf{r}}$; sendo assim, satisfaz à relação de completeza:
+
+$$
+\sum_i |u_i\rangle\langle u_i| = \mathbb{I} \tag{2.175}
+$$
+
+Avaliando o elemento de matriz em ambos os lados da Eq. (2.175) entre $|\mathbf{r}\rangle$ e $|\mathbf{r}'\rangle$, temos:
+
+$$
+\sum_i \langle\mathbf{r}|u_i\rangle\langle u_i|\mathbf{r}'\rangle = \langle\mathbf{r}|\,\mathbb{I}\,|\mathbf{r}'\rangle \tag{2.176}
+$$
+
+De acordo com as Eqs. (2.169) e (2.171), a relação fica:
+
+$$
+\sum_i u_i(\mathbf{r})\, u_i^*(\mathbf{r}') = \delta(\mathbf{r}-\mathbf{r}') \tag{2.177}
+$$
+
+A relação de completeza para $\{u_i(\mathbf{r})\}$, dada na Eq. (2.128) é simplesmente a relação de completeza vetorial da Eq. (2.175) na representação $\{|\mathbf{r}\rangle\}$.
+
+:::: {.callout-tip title="Confira"}
+Para extrair (2.177) de (2.176) usamos $\langle\mathbf{r}|u_i\rangle =$ {{< qselect "u_i(\mathbf{r});; u_i^*(\mathbf{r});; \delta(\mathbf{r}-\mathbf{r}_i);; 1" latex=true >}} e $\langle\mathbf{r}|\,\mathbb{I}\,|\mathbf{r}'\rangle =$ {{< qselect "\delta(\mathbf{r}-\mathbf{r}');; 1;; \mathbf{r}\cdot\mathbf{r}';; 0" latex=true >}}.
+::::
+
+#### O produto escalar de dois vetores {.unnumbered}
+
+De acordo com a Eq. (2.156), definimos o produto escalar de dois kets $|\phi\rangle$ e $|\psi\rangle$ pertencentes a $\mathcal{E}_{\mathbf{r}}$ como sendo igual ao produto escalar das funções associadas pertencentes a $\mathcal{F}$.
+
+De fato, este resultado emerge naturalmente inserindo a relação de completeza da Eq. (2.172), correspondendo à representação $\{|\mathbf{r}\rangle\}$, entre $\langle\phi|$ e $|\psi\rangle$:
+
+$$
+\langle\phi|\psi\rangle = \langle\phi|\mathbb{I}|\psi\rangle = \int \langle\phi|\mathbf{r}\rangle\langle\mathbf{r}|\psi\rangle \,\dd^3 r = \int \phi^*(\mathbf{r})\, \psi(\mathbf{r}) \,\dd^3 r \tag{2.178}
+$$
+
+Se inserirmos entre $\langle\phi|$ e $|\psi\rangle$ a relação de completeza da Eq. (2.174), correspondendo à representação $\{|\mathbf{p}\rangle\}$, obtemos:
+
+<!-- verificar: na apostila o diferencial do último termo de (2.179) está impresso como d^3 r (deveria ser d^3 p); mantido como no original -->
+
+$$
+\langle\phi|\psi\rangle = \int \langle\phi|\mathbf{p}\rangle\langle\mathbf{p}|\psi\rangle \,\dd^3 p = \int \overline{\phi}^{\,*}(\mathbf{p})\, \overline{\psi}(\mathbf{p}) \,\dd^3 r \tag{2.179}
+$$
+
+#### Mudança da base de representação $\{|\mathbf{r}\rangle\}$ para $\{|\mathbf{p}\rangle\}$ {.unnumbered}
+
+O método é o mesmo usado na Seção 2.3.4, ou seja, especificando as componentes de cada ket da nova base em função dos kets da base antiga:
+
+$$
+\langle\mathbf{r}|\mathbf{p}\rangle = \langle\mathbf{p}|\mathbf{r}\rangle^* = \left(\frac{1}{2\pi\hbar}\right)^{3/2} e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}} \tag{2.180}
+$$
+
+$$
+\langle\mathbf{p}|\psi\rangle = \overline{\psi}(\mathbf{p}) = \langle\mathbf{p}|\,\mathbb{I}\,|\psi\rangle = \int \langle\mathbf{p}|\mathbf{r}\rangle\langle\mathbf{r}|\psi\rangle \,\dd^3 r = \left(\frac{1}{2\pi\hbar}\right)^{3/2} \int e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}\, \psi(\mathbf{r}) \,\dd^3 r \tag{2.181}
+$$
+
+que é a própria transformada de Fourier direta da Eq. (2.131), generalizada para três dimensões. Inversamente, temos:
+
+$$
+\langle\mathbf{r}|\psi\rangle = \psi(\mathbf{r}) = \langle\mathbf{r}|\,\mathbb{I}\,|\psi\rangle = \int \langle\mathbf{r}|\mathbf{p}\rangle\langle\mathbf{p}|\psi\rangle \,\dd^3 p = \left(\frac{1}{2\pi\hbar}\right)^{3/2} \int e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}\, \overline{\psi}(\mathbf{p}) \,\dd^3 p \tag{2.182}
+$$
+
+que á transformada de Fourier inversa da Eq. (2.130), generalizada para três dimensões.
+
+:::: {.callout-tip title="Confira"}
+A componente do ket $|\mathbf{p}\rangle$ na base de posições é $\langle\mathbf{r}|\mathbf{p}\rangle =$ {{< qselect "\left(\frac{1}{2\pi\hbar}\right)^{3/2} e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}};; \left(\frac{1}{2\pi\hbar}\right)^{3/2} e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}};; \left(\frac{1}{2\pi\hbar}\right)^{3} e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}};; e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}" latex=true >}}.
+
+::: {.qmulti}
+Por que o expoente na transformada direta (2.181) é negativo, $e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}$?
+
+- Porque o integrando contém $\langle\mathbf{p}|\mathbf{r}\rangle = \langle\mathbf{r}|\mathbf{p}\rangle^*$, o complexo conjugado da onda plana.
+
+  > Correto: $\langle\mathbf{p}|\mathbf{r}\rangle$ é o conjugado de (2.180), o que inverte o sinal do expoente.
+
+- Porque a transformada direta usa a onda plana que se propaga no sentido negativo de $x$.
+
+  > O sinal vem do complexo conjugado de $\langle\mathbf{r}|\mathbf{p}\rangle$, não de uma escolha de sentido de propagação.
+
+- Porque $\mathbf{p}\cdot\mathbf{r}$ é negativo.
+
+  > $\mathbf{p}\cdot\mathbf{r}$ pode ter qualquer sinal; o sinal do expoente vem do conjugado.
+
+- Porque $\psi(\mathbf{r})$ é real.
+
+  > A função de onda em geral é complexa, e a fórmula vale para qualquer $\psi$.
+:::
+::::
+
+Para determinar os elementos de matriz de um operador $\hat{O}$ na base $\{|\mathbf{p}\rangle\}$ a partir dos elementos na base $\{|\mathbf{r}\rangle\}$, analogamente ao que foi feito na Seção 2.3.4, usamos novamente a relação de completeza:
+
+$$
+\begin{aligned}
+\langle\mathbf{p}'|\hat{O}|\mathbf{p}\rangle = \hat{O}(\mathbf{p}',\mathbf{p}) &= \langle\mathbf{p}'|\,\mathbb{I}\,\hat{O}\,\mathbb{I}\,|\mathbf{p}\rangle = \int \langle\mathbf{p}'|\mathbf{r}'\rangle\langle\mathbf{r}'|\hat{O}\left(\int |\mathbf{r}\rangle\langle\mathbf{r}|\mathbf{p}\rangle \,\dd^3 r\right) \dd^3 r' \\
+&= \left(\frac{1}{2\pi\hbar}\right)^{3} \int\!\!\int e^{\frac{i}{\hbar}(\mathbf{p}\cdot\mathbf{r}-\mathbf{p}'\cdot\mathbf{r}')}\, \hat{O}(\mathbf{r}',\mathbf{r}) \,\dd^3 r\,\dd^3 r'
+\end{aligned}
+\tag{2.183}
+$$
+
+Expressão análoga permite obter $\hat{O}(\mathbf{r}',\mathbf{r})$ a partir de $\hat{O}(\mathbf{p}',\mathbf{p})$.
+
+:::: {.exercicio}
+[Lista 3 · Exercício 2]{.lista} Obtenha o elemento de matriz $\hat{O}(\mathbf{r}',\mathbf{r})$ de um operador $\hat{O}$ na base de representação $\{|\mathbf{r}\rangle\}$ a partir dos elementos de matriz $\hat{O}(\mathbf{p}',\mathbf{p})$ na base de representação $\{|\mathbf{p}\rangle\}$.
+
+O elemento de matriz tem a forma $\hat{O}(\mathbf{r}',\mathbf{r}) = \left(\frac{1}{2\pi\hbar}\right)^{3}\int\!\!\int e^{\frac{i}{\hbar}(\,\cdots\,)}\,\hat{O}(\mathbf{p}',\mathbf{p})\,\dd^3 p\,\dd^3 p'$. O argumento da exponencial é {{< qselect "\mathbf{p}'\cdot\mathbf{r}'-\mathbf{p}\cdot\mathbf{r};; \mathbf{p}'\cdot\mathbf{r}'+\mathbf{p}\cdot\mathbf{r};; \mathbf{p}\cdot\mathbf{r}'-\mathbf{p}'\cdot\mathbf{r};; \mathbf{p}\cdot\mathbf{r}-\mathbf{p}'\cdot\mathbf{r}'" latex=true >}} (dentro de $\frac{i}{\hbar}(\cdots)$).
+
+::: {.qsolution}
+1. **Passo 1.** Escrevemos o elemento de matriz $\hat{O}(\mathbf{r}',\mathbf{r}) = \langle\mathbf{r}'|\hat{O}|\mathbf{r}\rangle$ e inserimos a relação de completeza (2.174) da base $\{|\mathbf{p}\rangle\}$ duas vezes, uma de cada lado de $\hat{O}$:
+   $$
+   \begin{aligned}
+   \hat{O}(\mathbf{r}',\mathbf{r}) &= \langle\mathbf{r}'|\,\mathbb{I}\,\hat{O}\,\mathbb{I}\,|\mathbf{r}\rangle \\
+   &= \int\!\!\int \langle\mathbf{r}'|\mathbf{p}'\rangle\,\langle\mathbf{p}'|\hat{O}|\mathbf{p}\rangle\,\langle\mathbf{p}|\mathbf{r}\rangle \,\dd^3 p\,\dd^3 p'
+   \end{aligned}
+   $$
+2. **Passo 2.** Identificamos $\langle\mathbf{p}'|\hat{O}|\mathbf{p}\rangle = \hat{O}(\mathbf{p}',\mathbf{p})$ e usamos (2.180) para as duas projeções entre as bases. Como $\langle\mathbf{p}|\mathbf{r}\rangle = \langle\mathbf{r}|\mathbf{p}\rangle^*$, o expoente muda de sinal no segundo fator:
+   $$
+   \begin{aligned}
+   \langle\mathbf{r}'|\mathbf{p}'\rangle &= \left(\frac{1}{2\pi\hbar}\right)^{3/2} e^{\frac{i}{\hbar}\mathbf{p}'\cdot\mathbf{r}'} \\
+   \langle\mathbf{p}|\mathbf{r}\rangle &= \left(\frac{1}{2\pi\hbar}\right)^{3/2} e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}
+   \end{aligned}
+   $$
+3. **Passo 3.** Substituímos no resultado do Passo 1. Os dois fatores $\left(\frac{1}{2\pi\hbar}\right)^{3/2}$ se multiplicam e as exponenciais se combinam:
+   $$
+   \begin{aligned}
+   \hat{O}(\mathbf{r}',\mathbf{r}) &= \left(\frac{1}{2\pi\hbar}\right)^{3/2}\left(\frac{1}{2\pi\hbar}\right)^{3/2} \int\!\!\int e^{\frac{i}{\hbar}\mathbf{p}'\cdot\mathbf{r}'}\, e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}\,\hat{O}(\mathbf{p}',\mathbf{p}) \,\dd^3 p\,\dd^3 p' \\
+   &= \left(\frac{1}{2\pi\hbar}\right)^{3} \int\!\!\int e^{\frac{i}{\hbar}(\mathbf{p}'\cdot\mathbf{r}'-\mathbf{p}\cdot\mathbf{r})}\,\hat{O}(\mathbf{p}',\mathbf{p}) \,\dd^3 p\,\dd^3 p'
+   \end{aligned}
+   $$
+   Este é o resultado pedido, e coincide com a resposta da lista. Compare com (2.183), que dá o caminho inverso, de $\hat{O}(\mathbf{r}',\mathbf{r})$ para $\hat{O}(\mathbf{p}',\mathbf{p})$. $\blacksquare$
+:::
+::::
+
+### Os operadores $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$
+
+Seja $|\psi\rangle$ um ket arbitrário de $\mathcal{E}_{\mathbf{r}}$, e seja $\langle\mathbf{r}|\psi\rangle = \psi(\mathbf{r}) = \psi(x,y,z)$ a função de onda correspondente. Usando a definição do operador $\hat{X}$, o ket:
+
+$$
+|\psi'\rangle = \hat{X}|\psi\rangle \tag{2.184}
+$$
+
+é representado, na base $\{|\mathbf{r}\rangle\}$, pela função $\langle\mathbf{r}|\psi'\rangle = \psi'(\mathbf{r}) = \psi'(x,y,z)$ tal que:
+
+$$
+\psi'(x,y,z) = x\,\psi(x,y,z) \tag{2.185}
+$$
+
+Na representação $\{|\mathbf{r}\rangle\}$, o operador $\hat{X}$ coincide com o operador que multiplica por $x$. Embora esta caracterização seja pelo modo como transforma a função de onda, o operador $\hat{X}$ atua no espaço de estados $\mathcal{E}_{\mathbf{r}}$.
+
+Analogamente introduzimos outros dois operadores, $\hat{Y}$ e $\hat{Z}$. Definimos $\hat{X}$, $\hat{Y}$, $\hat{Z}$ pelas expressões:
+
+$$
+\langle\mathbf{r}|\hat{X}|\psi\rangle = x\,\langle\mathbf{r}|\psi\rangle \tag{2.186}
+$$
+
+$$
+\langle\mathbf{r}|\hat{Y}|\psi\rangle = y\,\langle\mathbf{r}|\psi\rangle \tag{2.187}
+$$
+
+$$
+\langle\mathbf{r}|\hat{Z}|\psi\rangle = z\,\langle\mathbf{r}|\psi\rangle \tag{2.188}
+$$
+
+onde os números $x$, $y$ e $z$, são os índices que identificam o ket $|\mathbf{r}\rangle$. $\hat{X}$, $\hat{Y}$, $\hat{Z}$ serão consideradas as componentes do "vetor operador" $\hat{\mathbf{R}}$.
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Na representação $\{|\mathbf{r}\rangle\}$, como o operador $\hat{X}$ atua sobre a função de onda $\psi(x,y,z)$?
+
+- Multiplica a função por $x$: $\psi'(x,y,z) = x\,\psi(x,y,z)$.
+
+  > Correto, é a definição (2.186).
+
+- Deriva a função em relação a $x$.
+
+  > A derivada em relação a $x$ está associada ao momento $\hat{P}_x$, não à posição.
+
+- Multiplica a função por $\hbar x$.
+
+  > Não há $\hbar$ na definição de $\hat{X}$: os autovalores de $\hat{X}$ são as próprias coordenadas $x$.
+
+- Não altera a função, apenas a sua fase.
+
+  > $\hat{X}$ muda a função, multiplicando-a por $x$.
+:::
+::::
+
+Para calcular o elemento de matriz $\langle\phi|\hat{X}|\psi\rangle$, inserimos a relação de completeza da Eq. (2.172) entre $\langle\phi|$ e $\hat{X}$ e usamos a definição da Eq. (2.186):
+
+$$
+\langle\phi|\hat{X}|\psi\rangle = \int \langle\phi|\mathbf{r}\rangle\langle\mathbf{r}|\hat{X}|\psi\rangle \,\dd^3 r = \int \phi^*(\mathbf{r})\, x\, \psi(\mathbf{r}) \,\dd^3 r \tag{2.189}
+$$
+
+Similarmente, definimos o operador vetor $\hat{\mathbf{P}}$ por suas componentes $\hat{P}_x$, $\hat{P}_y$ e $\hat{P}_z$, cujas atuações na representação $\{|\mathbf{p}\rangle\}$, são dadas por:
+
+$$
+\langle\mathbf{p}|\hat{P}_x|\psi\rangle = p_x\,\langle\mathbf{p}|\psi\rangle \tag{2.190}
+$$
+
+$$
+\langle\mathbf{p}|\hat{P}_y|\psi\rangle = p_y\,\langle\mathbf{p}|\psi\rangle \tag{2.191}
+$$
+
+$$
+\langle\mathbf{p}|\hat{P}_z|\psi\rangle = p_z\,\langle\mathbf{p}|\psi\rangle \tag{2.192}
+$$
+
+onde $p_x$, $p_y$ e $p_z$ são os três índices que aparecem no ket $|\mathbf{p}\rangle$.
+
+Vamos mostrar agora como o operador $\hat{\mathbf{P}}$ atua na representação $\{|\mathbf{r}\rangle\}$. Por simplicidade vamos ilustrar usando a componente $\hat{P}_x$ e depois generalizar para três dimensões.
+
+Seja $|\psi\rangle$ um ket arbitrário de $\mathcal{E}_{\mathbf{r}}$ e seja $\langle\mathbf{r}|\psi\rangle = \psi(\mathbf{r}) = \psi(x,y,z)$ a função de onda correspondente. A atuação do operador $\hat{P}_x$ no ket $|\psi\rangle$ resulta:
+
+$$
+|\psi'\rangle = \hat{P}_x|\psi\rangle \tag{2.193}
+$$
+
+cuja representação na base $\{|\mathbf{r}\rangle\}$ é dada pela função $\langle\mathbf{r}|\psi'\rangle = \psi'(\mathbf{r}) = \psi'(x,y,z)$ tal que:
+
+$$
+\begin{aligned}
+\psi'(\mathbf{r}) = \langle\mathbf{r}|\hat{P}_x|\psi\rangle &= \int \langle\mathbf{r}|\mathbf{p}\rangle\langle\mathbf{p}|\hat{P}_x|\psi\rangle \,\dd^3 p \\
+&= \left(\frac{1}{2\pi\hbar}\right)^{3/2} \int e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}\, p_x\, \overline{\psi}(\mathbf{p}) \,\dd^3 p
+\end{aligned}
+\tag{2.194}
+$$
+
+onde inserimos a relação de completeza da Eq. (2.174) e usamos as Eqs. (2.180) e (2.190). Para determinar a atuação do operador $\hat{P}_x$, considere a transformada de Fourier inversa (generalização da Eq. (2.130) para três dimensões):
+
+$$
+\psi(\mathbf{r}) = \left(\frac{1}{2\pi\hbar}\right)^{3/2} \int \overline{\psi}(\mathbf{p})\, e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}} \,\dd^3 p \tag{2.195}
+$$
+
+Derivando a Eq. (2.195) em relação a $x$, sendo $\mathbf{p}\cdot\mathbf{r} = p_x x + p_y y + p_z z$, vem:
+
+$$
+\frac{\partial}{\partial x}\psi(\mathbf{r}) = \left(\frac{1}{2\pi\hbar}\right)^{3/2} \int \frac{i p_x}{\hbar}\, \overline{\psi}(\mathbf{p})\, e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}} \,\dd^3 p \tag{2.196}
+$$
+
+Multiplicando ambos os lados da Eq. (2.196) por $\frac{\hbar}{i}$, temos:
+
+$$
+\frac{\hbar}{i}\frac{\partial}{\partial x}\psi(\mathbf{r}) = \left(\frac{1}{2\pi\hbar}\right)^{3/2} \int p_x\, \overline{\psi}(\mathbf{p})\, e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}} \,\dd^3 p \tag{2.197}
+$$
+
+Comparando as Eqs. (2.194) e (2.197), obtemos finalmente:
+
+$$
+\psi'(\mathbf{r}) = \frac{\hbar}{i}\frac{\partial}{\partial x}\psi(\mathbf{r}) \tag{2.198}
+$$
+
+Generalizando para três dimensões:
+
+$$
+\psi'(\mathbf{r}) = \langle\mathbf{r}|\hat{\mathbf{P}}|\psi\rangle = \frac{\hbar}{i}\nabla\langle\mathbf{r}|\psi\rangle = \frac{\hbar}{i}\nabla\psi(\mathbf{r}) \tag{2.199}
+$$
+
+onde $\nabla \equiv \frac{\partial}{\partial x}\mathbf{e}_x + \frac{\partial}{\partial y}\mathbf{e}_y + \frac{\partial}{\partial z}\mathbf{e}_z$.
+
+Conclui-se que na representação $\{|\mathbf{r}\rangle\}$ o operador $\hat{\mathbf{P}}$ coincide com o operador diferencial $\frac{\hbar}{i}\nabla$ aplicado na função de onda.
+
+:::: {.callout-tip title="Confira"}
+Na representação $\{|\mathbf{r}\rangle\}$, a componente $\hat{P}_x$ do momento atua como o operador diferencial {{< qselect "\frac{\hbar}{i}\frac{\partial}{\partial x};; i\hbar\frac{\partial}{\partial x};; \hbar\frac{\partial}{\partial x};; \frac{i}{\hbar}\frac{\partial}{\partial x}" latex=true >}}.
+
+::: {.qmulti}
+No cálculo de (2.196), por que a derivada em relação a $x$ faz aparecer o fator $p_x$ dentro da integral em $\mathbf{p}$?
+
+- Porque $\frac{\partial}{\partial x}$ só atua na exponencial $e^{\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}$, que depende de $x$ por $p_x x$ e dá $\frac{i p_x}{\hbar}$.
+
+  > Correto: $\overline{\psi}(\mathbf{p})$ não depende de $x$, então só a onda plana é derivada.
+
+- Porque $\overline{\psi}(\mathbf{p})$ depende de $x$ e sua derivada dá $p_x$.
+
+  > $\overline{\psi}(\mathbf{p})$ é função de $\mathbf{p}$ apenas, a variável de integração.
+
+- Porque $\mathbf{p}\cdot\mathbf{r}$ só contém a componente $x$.
+
+  > $\mathbf{p}\cdot\mathbf{r} = p_x x + p_y y + p_z z$ tem as três componentes, mas só o termo $p_x x$ depende de $x$.
+
+- Porque a integral em $\mathbf{p}$ é feita antes de derivar e o resultado não depende de $x$.
+
+  > O resultado da integral depende de $\mathbf{r}$; é derivando a exponencial dentro da integral que aparece $p_x$.
+:::
+::::
+
+Um elemento de matriz do tipo $\langle\phi|\hat{P}_x|\psi\rangle$ pode ser calculado como:
+
+$$
+\begin{aligned}
+\langle\phi|\hat{P}_x|\psi\rangle &= \int \langle\phi|\mathbf{r}\rangle\langle\mathbf{r}|\hat{P}_x|\psi\rangle \,\dd^3 r \\
+&= \int \phi(\mathbf{r})^* \left[\frac{\hbar}{i}\frac{\partial}{\partial x}\right]\psi(\mathbf{r}) \,\dd^3 r
+\end{aligned}
+\tag{2.200}
+$$
+
+Podemos calcular os comutadores entre $\hat{X}$, $\hat{Y}$, $\hat{Z}$, $\hat{P}_x$, $\hat{P}_y$ e $\hat{P}_z$ na representação $\{|\mathbf{r}\rangle\}$. Por exemplo:
+
+$$
+\begin{aligned}
+\langle\mathbf{r}|[\hat{X},\hat{P}_x]|\psi\rangle &= \langle\mathbf{r}|(\hat{X}\hat{P}_x - \hat{P}_x\hat{X})|\psi\rangle \\
+&= x\langle\mathbf{r}|\hat{P}_x|\psi\rangle - \frac{\hbar}{i}\frac{\partial}{\partial x}\langle\mathbf{r}|\hat{X}|\psi\rangle \\
+&= \frac{\hbar}{i}\,x\frac{\partial}{\partial x}\langle\mathbf{r}|\psi\rangle - \frac{\hbar}{i}\frac{\partial}{\partial x}\left(x\langle\mathbf{r}|\psi\rangle\right) \\
+&= \frac{\hbar}{i}\,x\frac{\partial}{\partial x}\langle\mathbf{r}|\psi\rangle - \frac{\hbar}{i}\langle\mathbf{r}|\psi\rangle - \frac{\hbar}{i}\,x\frac{\partial}{\partial x}\langle\mathbf{r}|\psi\rangle \\
+&= i\hbar\langle\mathbf{r}|\psi\rangle
+\end{aligned}
+\tag{2.201}
+$$
+
+Este cálculo é válido para qualquer $|\psi\rangle$ e para qualquer vetor $|\mathbf{r}\rangle$ da base. Portanto[^s04-1]
+
+$$
+\left[\hat{X},\hat{P}_x\right] = i\hbar \tag{2.202}
+$$
+
+De forma análoga podemos encontrar todos os outros comutadores entre as componentes de $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$. O resultado pode ser expresso da forma ($i,j = x,y,z$):
+
+$$
+\begin{aligned}
+\left[\hat{R}_i,\hat{R}_j\right] &= 0 \\
+\left[\hat{P}_i,\hat{P}_j\right] &= 0 \\
+\left[\hat{R}_i,\hat{P}_j\right] &= i\hbar\delta_{ij}
+\end{aligned}
+\tag{2.203}
+$$
+
+As Eqs (2.203) são denominadas *relações de comutação canônicas*.
+
+[^s04-1]: O comutador é um operador, portanto, a forma rigorosa de expressar o resultado seria $\left[\hat{X},\hat{P}_x\right] = i\hbar\mathbb{I}$. Omitiremos $\mathbb{I}$ a menos que seja importante fazer a distinção.
+
+:::: {.callout-tip title="Confira"}
+O comutador de posição e momento na mesma direção vale $[\hat{X},\hat{P}_x] =$ {{< qselect "i\hbar;; -i\hbar;; \hbar;; 0" latex=true >}}, enquanto o comutador de posição e momento em direções diferentes vale $[\hat{X},\hat{P}_y] =$ {{< qinput 0 hints="Use [R_i, P_j] = i hbar delta_ij com i diferente de j." size=3 >}}.
+::::
+
+:::: {.exercicio}
+[Lista 3 · Exercício 3]{.lista} Determine o operador diferencial que corresponde a $\hat{X}$ na representação $\{|\mathbf{p}\rangle\}$. Generalize para três dimensões.
+
+Na representação $\{|\mathbf{p}\rangle\}$, o operador $\hat{X}$ atua como {{< qselect "-\frac{\hbar}{i}\frac{\partial}{\partial p_x};; \frac{\hbar}{i}\frac{\partial}{\partial p_x};; \hbar\frac{\partial}{\partial p_x};; -\frac{i}{\hbar}\frac{\partial}{\partial p_x}" latex=true >}}.
+
+::: {.qsolution}
+1. **Passo 1.** Queremos a representação de $\hat{X}|\psi\rangle$ na base $\{|\mathbf{p}\rangle\}$, isto é, $\langle\mathbf{p}|\hat{X}|\psi\rangle$. Inserimos a relação de completeza (2.172) da base $\{|\mathbf{r}\rangle\}$ e usamos (2.186) e (2.180), com $\langle\mathbf{p}|\mathbf{r}\rangle = \langle\mathbf{r}|\mathbf{p}\rangle^*$:
+   $$
+   \begin{aligned}
+   \langle\mathbf{p}|\hat{X}|\psi\rangle &= \int \langle\mathbf{p}|\mathbf{r}\rangle\langle\mathbf{r}|\hat{X}|\psi\rangle \,\dd^3 r \\
+   &= \left(\frac{1}{2\pi\hbar}\right)^{3/2} \int e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}\, x\, \psi(\mathbf{r}) \,\dd^3 r
+   \end{aligned}
+   $$
+2. **Passo 2.** Escrevemos o fator $x$ como uma derivada da exponencial em relação a $p_x$. Como $\mathbf{p}\cdot\mathbf{r} = p_x x + p_y y + p_z z$, só o termo $p_x x$ depende de $p_x$:
+   $$
+   \frac{\partial}{\partial p_x}\, e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}} = -\frac{i x}{\hbar}\, e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}
+   \quad\Longrightarrow\quad
+   x\, e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}} = i\hbar\,\frac{\partial}{\partial p_x}\, e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}
+   $$
+   (multiplicamos por $i\hbar$ e usamos $i\hbar\cdot(-i/\hbar) = 1$).
+3. **Passo 3.** Substituímos no Passo 1 e tiramos a derivada em $p_x$ para fora da integral, que é feita em $\mathbf{r}$. O que sobra dentro dos colchetes é a transformada de Fourier (2.181):
+   $$
+   \begin{aligned}
+   \langle\mathbf{p}|\hat{X}|\psi\rangle &= i\hbar\,\frac{\partial}{\partial p_x}\left[\left(\frac{1}{2\pi\hbar}\right)^{3/2} \int e^{-\frac{i}{\hbar}\mathbf{p}\cdot\mathbf{r}}\, \psi(\mathbf{r}) \,\dd^3 r\right] \\
+   &= i\hbar\,\frac{\partial}{\partial p_x}\,\overline{\psi}(\mathbf{p})
+   \end{aligned}
+   $$
+4. **Passo 4.** Como $i\hbar = -\dfrac{\hbar}{i}$, na representação $\{|\mathbf{p}\rangle\}$ o operador $\hat{X}$ corresponde ao operador diferencial
+   $$
+   \hat{X} \;\to\; i\hbar\frac{\partial}{\partial p_x} = -\frac{\hbar}{i}\frac{\partial}{\partial p_x}
+   $$
+   que coincide com a resposta da lista.
+5. **Passo 5.** Generalização para três dimensões. O mesmo cálculo com $y$ e $z$ dá $\hat{Y} \to -\frac{\hbar}{i}\frac{\partial}{\partial p_y}$ e $\hat{Z} \to -\frac{\hbar}{i}\frac{\partial}{\partial p_z}$. Reunindo as três componentes, com $\nabla_{\mathbf{p}} = \frac{\partial}{\partial p_x}\mathbf{e}_x + \frac{\partial}{\partial p_y}\mathbf{e}_y + \frac{\partial}{\partial p_z}\mathbf{e}_z$:
+   $$
+   \hat{\mathbf{R}} \;\to\; -\frac{\hbar}{i}\,\nabla_{\mathbf{p}}
+   $$
+   Note o sinal oposto ao de $\hat{\mathbf{P}} \to \frac{\hbar}{i}\nabla$ na representação $\{|\mathbf{r}\rangle\}$, (2.199). $\blacksquare$
+:::
+::::
+
+:::: {.exercicio}
+[Lista 3 · Exercício 4]{.lista} Demonstre as relações de comutação canônicas:
+
+$$
+\begin{aligned}
+\left[\hat{R}_i,\hat{R}_j\right] &= 0 \\
+\left[\hat{P}_i,\hat{P}_j\right] &= 0 \\
+\left[\hat{R}_i,\hat{P}_j\right] &= i\hbar\delta_{ij}
+\end{aligned}
+$$
+
+Na representação $\{|\mathbf{r}\rangle\}$, o resultado de $\langle\mathbf{r}|\hat{P}_j\hat{R}_i|\psi\rangle$ contém, além de $x_i\frac{\hbar}{i}\frac{\partial\psi}{\partial x_j}$, o termo extra {{< qselect "\frac{\hbar}{i}\delta_{ij}\,\psi(\mathbf{r});; \frac{\hbar}{i}\,x_i\,\psi(\mathbf{r});; i\hbar\,x_j\,\psi(\mathbf{r});; 0" latex=true >}}.
+
+::: {.qsolution}
+1. **Passo 1.** Notação: chamamos $(x_1,x_2,x_3) = (x,y,z)$ as coordenadas e $\hat{R}_i$ o operador correspondente. Por (2.186) a (2.188), $\langle\mathbf{r}|\hat{R}_i|\varphi\rangle = x_i\langle\mathbf{r}|\varphi\rangle$ para qualquer ket $|\varphi\rangle$. Aplicando duas vezes (primeiro a $|\varphi\rangle = \hat{R}_j|\psi\rangle$):
+   $$
+   \langle\mathbf{r}|\hat{R}_i\hat{R}_j|\psi\rangle = x_i\langle\mathbf{r}|\hat{R}_j|\psi\rangle = x_i x_j\,\psi(\mathbf{r})
+   $$
+2. **Passo 2.** $[\hat{R}_i,\hat{R}_j] = 0$. Subtraindo o resultado com $i$ e $j$ trocados, os números $x_i$ e $x_j$ comutam:
+   $$
+   \langle\mathbf{r}|[\hat{R}_i,\hat{R}_j]|\psi\rangle = (x_i x_j - x_j x_i)\,\psi(\mathbf{r}) = 0
+   $$
+   Como vale para qualquer $|\psi\rangle$ e qualquer $|\mathbf{r}\rangle$, concluímos que $[\hat{R}_i,\hat{R}_j] = 0$.
+3. **Passo 3.** $[\hat{P}_i,\hat{P}_j] = 0$. Na representação $\{|\mathbf{p}\rangle\}$, por (2.190) a (2.192), $\langle\mathbf{p}|\hat{P}_i|\varphi\rangle = p_i\langle\mathbf{p}|\varphi\rangle$. Logo, como no Passo 1:
+   $$
+   \langle\mathbf{p}|[\hat{P}_i,\hat{P}_j]|\psi\rangle = (p_i p_j - p_j p_i)\,\overline{\psi}(\mathbf{p}) = 0
+   $$
+   para qualquer $|\psi\rangle$ e $|\mathbf{p}\rangle$, portanto $[\hat{P}_i,\hat{P}_j] = 0$.
+4. **Passo 4.** $[\hat{R}_i,\hat{P}_j]$. Na representação $\{|\mathbf{r}\rangle\}$, por (2.199), $\langle\mathbf{r}|\hat{P}_j|\varphi\rangle = \frac{\hbar}{i}\frac{\partial}{\partial x_j}\langle\mathbf{r}|\varphi\rangle$. Calculamos os dois produtos, usando a regra do produto em $\frac{\partial}{\partial x_j}(x_i\psi)$ e $\frac{\partial x_i}{\partial x_j} = \delta_{ij}$:
+   $$
+   \begin{aligned}
+   \langle\mathbf{r}|\hat{R}_i\hat{P}_j|\psi\rangle &= x_i\,\frac{\hbar}{i}\frac{\partial\psi}{\partial x_j} \\
+   \langle\mathbf{r}|\hat{P}_j\hat{R}_i|\psi\rangle &= \frac{\hbar}{i}\frac{\partial}{\partial x_j}\left(x_i\,\psi\right) = \frac{\hbar}{i}\,\delta_{ij}\,\psi + x_i\,\frac{\hbar}{i}\frac{\partial\psi}{\partial x_j}
+   \end{aligned}
+   $$
+5. **Passo 5.** Subtraindo, os termos com derivada se cancelam e, como $-\frac{1}{i} = i$:
+   $$
+   \begin{aligned}
+   \langle\mathbf{r}|[\hat{R}_i,\hat{P}_j]|\psi\rangle &= x_i\,\frac{\hbar}{i}\frac{\partial\psi}{\partial x_j} - \frac{\hbar}{i}\,\delta_{ij}\,\psi - x_i\,\frac{\hbar}{i}\frac{\partial\psi}{\partial x_j} \\
+   &= -\frac{\hbar}{i}\,\delta_{ij}\,\psi(\mathbf{r}) \\
+   &= i\hbar\,\delta_{ij}\,\langle\mathbf{r}|\psi\rangle
+   \end{aligned}
+   $$
+   Vale para qualquer $|\psi\rangle$ e $|\mathbf{r}\rangle$, logo $[\hat{R}_i,\hat{P}_j] = i\hbar\delta_{ij}$. Para $i=j=x$ recuperamos (2.202). $\blacksquare$
+:::
+::::
+
+#### $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$ são hermitianos {.unnumbered}
+
+Para mostrar que $\hat{X}$, por exemplo, é hermitiano usamos a Eq. (2.189):
+
+$$
+\begin{aligned}
+\langle\phi|\hat{X}|\psi\rangle &= \int \phi^*(\mathbf{r})\, x\, \psi(\mathbf{r}) \,\dd^3 r = \left[\int \psi^*(\mathbf{r})\, x\, \phi(\mathbf{r}) \,\dd^3 r\right]^* = \\
+&= \langle\psi|\hat{X}|\phi\rangle^* = \langle\phi|\hat{X}^\dagger|\psi\rangle
+\end{aligned}
+\tag{2.204}
+$$
+
+Logo $\hat{X} = \hat{X}^\dagger$. Demonstrações similares podem ser feitas para $\hat{Y}$ e $\hat{Z}$. Para $\hat{P}_x$, $\hat{P}_y$ e $\hat{P}_z$, a representação $\{|\mathbf{p}\rangle\}$ pode ser usada e os cálculos ficam análogos aos anteriores.
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Qual é o passo-chave para mostrar, em (2.204), que $\hat{X}$ é hermitiano?
+
+- A coordenada $x$ é real, então $x$ passa para dentro do complexo conjugado sem mudar: $\int\phi^*\,x\,\psi\,\dd^3 r = \left[\int\psi^*\,x\,\phi\,\dd^3 r\right]^*$.
+
+  > Correto: é a realidade de $x$ que dá $\hat{X}=\hat{X}^\dagger$.
+
+- A função de onda $\psi$ é real.
+
+  > $\psi$ em geral é complexa; a hermiticidade vale para quaisquer $\phi$ e $\psi$.
+
+- O comutador $[\hat{X},\hat{P}_x]$ é imaginário.
+
+  > Isso é verdade, mas não é usado: a demonstração só usa a definição (2.189).
+
+- A integral de $|\psi|^2$ é igual a $1$.
+
+  > A normalização não é necessária para a hermiticidade.
+:::
+::::
+
+:::: {.exercicio}
+[Lista 3 · Exercício 5]{.lista} Determine o adjunto do operador $\hat{D}_x$ cuja atuação em um estado $|\psi\rangle$ na base $\{|\mathbf{r}\rangle\}$ é dada por $\frac{\partial\psi(\mathbf{r})}{\partial x}$.
+
+Sugestão: Use integração por partes para calcular o elemento de matriz $\langle\phi|\hat{D}_x|\psi\rangle$ e considere que $\lim_{x\to\pm\infty}\phi^*(\mathbf{r})\psi(\mathbf{r}) = 0$
+
+O adjunto de $\hat{D}_x$ atua na função de onda como {{< qselect "-\frac{\partial}{\partial x};; \frac{\partial}{\partial x};; -i\frac{\partial}{\partial x};; i\frac{\partial}{\partial x}" latex=true >}}.
+
+::: {.qsolution}
+1. **Passo 1.** Pela definição de adjunto, $\hat{D}_x^\dagger$ é o operador tal que $\langle\phi|\hat{D}_x|\psi\rangle = \langle\hat{D}_x^\dagger\phi|\psi\rangle$ para quaisquer $|\phi\rangle$ e $|\psi\rangle$. Calculamos o lado esquerdo na base $\{|\mathbf{r}\rangle\}$, inserindo a completeza (2.172) como em (2.200):
+   $$
+   \langle\phi|\hat{D}_x|\psi\rangle = \int \phi^*(\mathbf{r})\,\frac{\partial\psi(\mathbf{r})}{\partial x} \,\dd^3 r
+   $$
+2. **Passo 2.** Separamos a integração em $x$ (a mais interna) e integramos por partes nessa variável, com $u = \phi^*$ e $\dd v = \frac{\partial\psi}{\partial x}\,\dd x$:
+   $$
+   \int_{-\infty}^{\infty} \phi^*\,\frac{\partial\psi}{\partial x} \,\dd x = \Big[\phi^*\,\psi\Big]_{x=-\infty}^{x=+\infty} - \int_{-\infty}^{\infty} \frac{\partial\phi^*}{\partial x}\,\psi \,\dd x
+   $$
+3. **Passo 3.** Pela sugestão, $\phi^*\psi \to 0$ quando $x\to\pm\infty$, então o termo de fronteira é nulo. Restando só a segunda integral, e voltando às integrais sobre $y$ e $z$ (que não são afetadas):
+   $$
+   \begin{aligned}
+   \langle\phi|\hat{D}_x|\psi\rangle &= \int\!\!\int\!\!\int \phi^*\,\frac{\partial\psi}{\partial x} \,\dd x\,\dd y\,\dd z \\
+   &= -\int\!\!\int\!\!\int \frac{\partial\phi^*}{\partial x}\,\psi \,\dd x\,\dd y\,\dd z \\
+   &= \int \left[-\frac{\partial\phi(\mathbf{r})}{\partial x}\right]^* \psi(\mathbf{r}) \,\dd^3 r
+   \end{aligned}
+   $$
+   (na última linha usamos que o sinal $-$ é real e $\frac{\partial\phi^*}{\partial x} = \left(\frac{\partial\phi}{\partial x}\right)^*$).
+4. **Passo 4.** A última integral é o produto escalar (2.156) entre a função $-\frac{\partial\phi}{\partial x}$ e $\psi$. Comparando com a definição do Passo 1, $\langle\hat{D}_x^\dagger\phi|\psi\rangle$, lê-se
+   $$
+   \hat{D}_x^\dagger\,\phi(\mathbf{r}) = -\frac{\partial\phi(\mathbf{r})}{\partial x}
+   \quad\Longrightarrow\quad
+   \hat{D}_x^\dagger = -\frac{\partial}{\partial x} = -\hat{D}_x
+   $$
+   que coincide com a resposta da lista: $\hat{D}_x$ é anti-hermitiano.
+5. **Passo 5.** Consequência: o operador momento, $\hat{P}_x = \frac{\hbar}{i}\hat{D}_x$ por (2.198), é hermitiano. De fato, $\left(\frac{\hbar}{i}\right)^* = -\frac{\hbar}{i}$, e então
+   $$
+   \hat{P}_x^\dagger = \left(\frac{\hbar}{i}\right)^*\hat{D}_x^\dagger = \left(-\frac{\hbar}{i}\right)\left(-\hat{D}_x\right) = \frac{\hbar}{i}\hat{D}_x = \hat{P}_x \qquad \blacksquare
+   $$
+:::
+::::
+
+#### Autovetores de $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$ {.unnumbered}
+
+Considere a ação do operador $\hat{X}$ no ket $|\mathbf{r}_0\rangle$. De acordo com a Eq. (2.186), temos:
+
+$$
+\langle\mathbf{r}|\hat{X}|\mathbf{r}_0\rangle = x\langle\mathbf{r}|\mathbf{r}_0\rangle = x\,\delta(\mathbf{r}-\mathbf{r}_0) = x_0\,\delta(\mathbf{r}-\mathbf{r}_0) = x_0\langle\mathbf{r}|\mathbf{r}_0\rangle \tag{2.205}
+$$
+
+Esta equação expressa o fato de que as componentes, na representação $\{|\mathbf{r}\rangle\}$ do ket $\hat{X}|\mathbf{r}_0\rangle$ são iguais às do ket $|\mathbf{r}_0\rangle$ multiplicado por $x_0$. Portanto:
+
+$$
+\hat{X}|\mathbf{r}_0\rangle = x_0|\mathbf{r}_0\rangle \tag{2.206}
+$$
+
+Concluímos que $|\mathbf{r}_0\rangle$ é autovetor de $\hat{X}$ associado ao autovalor $x_0$. Argumentos análogos mostram que os kets $|\mathbf{r}_0\rangle$ são também autovetores dos operadores $\hat{Y}$ e $\hat{Z}$, associados aos autovalores $y_0$ e $z_0$, respectivamente. Omitindo o índice zero, podemos escrever:
+
+$$
+\begin{aligned}
+\hat{X}|\mathbf{r}\rangle &= x|\mathbf{r}\rangle \\
+\hat{Y}|\mathbf{r}\rangle &= y|\mathbf{r}\rangle \\
+\hat{Z}|\mathbf{r}\rangle &= z|\mathbf{r}\rangle
+\end{aligned}
+\tag{2.207}
+$$
+
+Os kets $|\mathbf{r}\rangle$ são autovetores comuns a $\hat{X}$, $\hat{Y}$ e $\hat{Z}$.
+
+Argumentos similares podem ser elaborados para o operador $\hat{\mathbf{P}}$, mas agora utilizando a representação $\{|\mathbf{p}\rangle\}$:
+
+$$
+\begin{aligned}
+\hat{P}_x|\mathbf{p}\rangle &= p_x|\mathbf{p}\rangle \\
+\hat{P}_y|\mathbf{p}\rangle &= p_y|\mathbf{p}\rangle \\
+\hat{P}_z|\mathbf{p}\rangle &= p_z|\mathbf{p}\rangle
+\end{aligned}
+\tag{2.208}
+$$
+
+:::: {.callout-tip title="Confira"}
+O ket $|\mathbf{r}_0\rangle$ é autovetor de $\hat{X}$ com autovalor {{< qselect "x_0;; 0;; 1;; \delta(\mathbf{r}-\mathbf{r}_0)" latex=true >}}, e o ket $|\mathbf{p}\rangle$ é autovetor de $\hat{P}_x$ com autovalor {{< qselect "p_x;; \hbar p_x;; 1;; \frac{\hbar}{i}" latex=true >}}.
+
+::: {.qmulti}
+Qual é a justificativa de que $|\mathbf{r}_0\rangle$ é autovetor de $\hat{X}$, em (2.205)?
+
+- As componentes de $\hat{X}|\mathbf{r}_0\rangle$ na base $\{|\mathbf{r}\rangle\}$ valem $x\,\delta(\mathbf{r}-\mathbf{r}_0) = x_0\,\delta(\mathbf{r}-\mathbf{r}_0)$, isto é, $x_0$ vezes as componentes de $|\mathbf{r}_0\rangle$.
+
+  > Correto: a delta só é diferente de zero em $\mathbf{r}=\mathbf{r}_0$, onde $x=x_0$.
+
+- A delta $\delta(\mathbf{r}-\mathbf{r}_0)$ é igual a $1$ em $\mathbf{r}=\mathbf{r}_0$.
+
+  > A delta de Dirac não vale $1$ no ponto, ela é singular ali; o que importa é que ela anula tudo em $\mathbf{r}\neq\mathbf{r}_0$.
+
+- $\hat{X}$ é hermitiano, e todo ket é autovetor de um operador hermitiano.
+
+  > Nem todo ket é autovetor de um operador hermitiano.
+
+- $|\mathbf{r}_0\rangle$ pertence a $\mathcal{F}$.
+
+  > $\xi_{\mathbf{r}_0}(\mathbf{r})=\delta(\mathbf{r}-\mathbf{r}_0)\notin\mathcal{F}$; isso nada tem a ver com ser autovetor.
+:::
+::::
+
+#### $\hat{\mathbf{R}}$ e $\hat{\mathbf{R}}$ são observáveis {.unnumbered}
+
+As Eqs (2.172) e (2.174) expressam o fato de que o conjunto de autovetores de $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$, $\{|\mathbf{r}\rangle\}$ e $\{|\mathbf{p}\rangle\}$, respectivamente, constituem uma base em $\mathcal{E}_{\mathbf{r}}$, portanto estes operadores são observáveis.
+
+Além disto, a especificação dos três autovalores $x_0$, $y_0$ e $z_0$ de $\hat{X}$, $\hat{Y}$ e $\hat{Z}$ determina de forma única o autovetor correpondente $|\mathbf{r}_0\rangle$: na representação $\{|\mathbf{r}\rangle\}$ suas coordenadas são dadas por $\delta(x-x_0)\delta(y-y_0)\delta(z-z_0)$. O conjunto dos três operadores $\hat{X}$, $\hat{Y}$ e $\hat{Z}$ constitui um C.C.O.C em $\mathcal{E}_{\mathbf{r}}$.
+
+Os mesmos argumentos podem ser usados para se concluir que os operadores $\hat{P}_x$, $\hat{P}_y$ e $\hat{P}_z$ também constituem um C.C.O.C em $\mathcal{E}_{\mathbf{r}}$.
+
+:::: {.callout-tip title="Confira"}
+::: {.qmulti}
+Por que os operadores $\hat{X}$, $\hat{Y}$ e $\hat{Z}$ formam um C.C.O.C. em $\mathcal{E}_{\mathbf{r}}$?
+
+- Porque os três autovalores $x_0$, $y_0$, $z_0$ determinam de forma única o autovetor $|\mathbf{r}_0\rangle$ (a menos de uma constante), e os operadores comutam entre si.
+
+  > Correto: especificar os três autovalores fixa o ket, que não é degenerado.
+
+- Porque cada um deles, sozinho, já determina o autovetor.
+
+  > Fixar só $x_0$ deixa $y_0$ e $z_0$ livres: há infinitos kets $|\mathbf{r}_0\rangle$ com o mesmo $x_0$.
+
+- Porque os seus autovalores são discretos.
+
+  > Os autovalores $x_0$, $y_0$, $z_0$ variam continuamente.
+
+- Porque $\hat{X}$, $\hat{Y}$ e $\hat{Z}$ não comutam com $\hat{P}_x$, $\hat{P}_y$ e $\hat{P}_z$.
+
+  > O que importa para o C.C.O.C. é que os operadores do conjunto comutem entre si.
+:::
+::::
+
+:::: {.exercicio}
+[Lista 3 · Exercício 6]{.lista} Para uma função $\psi(x)$, que pode ser expandida em série de Taylor, demonstre que:
+
+$$
+e^{i\hat{P}x_0/\hbar}\,\psi(x) = \psi(x+x_0)
+$$
+
+Por esta razão, $\hat{P}/\hbar$ é denominado *gerador de translações no espaço*.
+
+Obs: A exponencial de um operador é definida pela expansão em série de potências: $e^{\hat{O}} = 1 + \hat{O} + \frac{1}{2}\hat{O}^2 + \frac{1}{3!}\hat{O}^3 + \ldots + \hat{O}^n/(n!) + \ldots$
+
+Na representação $\{|\mathbf{r}\rangle\}$ (uma dimensão), o operador $i\hat{P}x_0/\hbar$ equivale ao operador diferencial {{< qselect "x_0\frac{\partial}{\partial x};; -x_0\frac{\partial}{\partial x};; \frac{x_0}{\hbar}\frac{\partial}{\partial x};; i x_0\frac{\partial}{\partial x}" latex=true >}}.
+
+::: {.qsolution}
+1. **Passo 1.** Na representação $\{|\mathbf{r}\rangle\}$, por (2.198), $\hat{P}$ atua como $\frac{\hbar}{i}\frac{\partial}{\partial x}$. Então o operador no expoente, que multiplica $\hat{P}$ pelo número $\frac{i x_0}{\hbar}$, vira
+   $$
+   \frac{i x_0}{\hbar}\,\hat{P} \;\to\; \frac{i x_0}{\hbar}\cdot\frac{\hbar}{i}\frac{\partial}{\partial x} = x_0\frac{\partial}{\partial x}
+   $$
+2. **Passo 2.** Potências do operador. Como $x_0$ é uma constante, ele sai das derivadas, e aplicando $n$ vezes:
+   $$
+   \left(\frac{i\hat{P}x_0}{\hbar}\right)^n\psi(x) = x_0^n\,\frac{\dd^n\psi(x)}{\dd x^n}
+   $$
+3. **Passo 3.** Usamos a definição da exponencial de um operador, dada na observação do enunciado, e o Passo 2 em cada termo:
+   $$
+   \begin{aligned}
+   e^{i\hat{P}x_0/\hbar}\,\psi(x) &= \sum_{n=0}^{\infty} \frac{1}{n!}\left(\frac{i\hat{P}x_0}{\hbar}\right)^n\psi(x) \\
+   &= \sum_{n=0}^{\infty} \frac{x_0^n}{n!}\,\frac{\dd^n\psi(x)}{\dd x^n} \\
+   &= \psi(x) + x_0\,\psi'(x) + \frac{x_0^2}{2!}\,\psi''(x) + \cdots
+   \end{aligned}
+   $$
+4. **Passo 4.** Esta é exatamente a série de Taylor de $\psi$ em torno do ponto $x$, calculada no ponto $x + x_0$ (o deslocamento é $x_0$):
+   $$
+   \psi(x+x_0) = \sum_{n=0}^{\infty} \frac{x_0^n}{n!}\,\frac{\dd^n\psi(x)}{\dd x^n}
+   $$
+   Comparando os dois resultados:
+   $$
+   e^{i\hat{P}x_0/\hbar}\,\psi(x) = \psi(x+x_0) \qquad \blacksquare
+   $$
+   O operador $e^{i\hat{P}x_0/\hbar}$ translada a função de $x_0$; por isso $\hat{P}/\hbar$ é o gerador de translações no espaço.
+:::
+::::

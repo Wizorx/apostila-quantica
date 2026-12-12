@@ -1,0 +1,58 @@
+<script>
+// Renders all the math with KaTeX as the page finishes loading.
+// Pandoc's own KaTeX loader walks document.getElementsByClassName("math"), a
+// *live* list that the browser rebuilds by rescanning the whole page after
+// every formula it renders. On this page (about 3200 formulas) that took
+// about 8 s. Here the list is static (querySelectorAll), and the rendered
+// spans lose the "math" class, so Pandoc's loader finds nothing left to do.
+(function () {
+  if (!window.katex) return;
+  var els = document.querySelectorAll("span.math");
+  var macros = {};
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    try {
+      katex.render(el.textContent, el, {
+        displayMode: el.classList.contains("display"),
+        throwOnError: false,
+        macros: macros,
+        globalGroup: true
+      });
+    } catch (e) { /* leave the TeX source visible */ }
+    el.classList.remove("math");
+    el.classList.add("math-rendered");
+  }
+})();
+
+// Equation numbers. KaTeX pins \tag at the right edge of the equation's box,
+// so when the formula and its number don't both fit (a long formula, a narrow
+// phone screen) the number lands on top of the formula. Those equations get
+// the class "katex-wide", and theme.scss puts their number right after the
+// formula; the box then scrolls sideways if needed. A ResizeObserver redoes
+// the check when the screen width changes and when a hidden equation appears
+// (gates, step-by-step pages).
+(function () {
+  if (!window.ResizeObserver) return;
+  var GAP = 16;
+  function fit(d) {
+    var html = d.querySelector(":scope > .katex > .katex-html");
+    if (!html) return;
+    var tag = html.querySelector(":scope > .katex-tag, :scope > .tag");
+    var W = d.clientWidth;
+    if (!tag || !W) return;
+    var w = 0;
+    for (var i = 0; i < html.children.length; i++) {
+      if (html.children[i] !== tag) w += html.children[i].getBoundingClientRect().width;
+    }
+    var t = tag.getBoundingClientRect().width;
+    // centered formula of width w; number of width t at the right edge
+    d.classList.toggle("katex-wide", w + 2 * (t + GAP) > W);
+  }
+  var ro = new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { fit(e.target); });
+  });
+  document.querySelectorAll(".katex-display").forEach(function (d) {
+    if (d.querySelector(".katex-tag, .tag")) ro.observe(d);
+  });
+})();
+</script>

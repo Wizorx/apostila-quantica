@@ -1,0 +1,25 @@
+<script>
+// Só para tools/check_chunk.py: depois que o KaTeX terminou, escreve um relatório em <pre id="__chk">.
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    var r = { katexErrors: [], overflowPage: false, scrollBoxes: 0, rawMath: 0, wideEq: [] };
+    document.querySelectorAll(".katex-error").forEach(function (e) {
+      r.katexErrors.push((e.getAttribute("title") || "") + " || " + e.textContent.slice(0, 120));
+    });
+    r.rawMath = document.querySelectorAll("span.math:not(.math-rendered)").length;
+    r.overflowPage = document.documentElement.scrollWidth > window.innerWidth + 1;
+    var main = document.querySelector("main") || document.body;
+    var mr = main.getBoundingClientRect();
+    document.querySelectorAll(".katex-display").forEach(function (d) {
+      if (d.scrollWidth > d.clientWidth + 1) r.scrollBoxes++;
+      if (d.closest(".step")) return;
+      var b = d.getBoundingClientRect();
+      if (b.width && b.right > mr.right + 1) r.wideEq.push(d.textContent.slice(0, 60));
+    });
+    var pre = document.createElement("pre");
+    pre.id = "__chk";
+    pre.textContent = JSON.stringify(r);
+    document.body.appendChild(pre);
+  }, 2500);
+});
+</script>
