@@ -300,7 +300,7 @@ window.Quarto = {
 <p>Como <span class="math inline">\mathcal{E}</span> é um espaço vetorial, o primeiro postulado implica em um princípio de superposição: uma combinação de vetores de estado é     <span x-data="qselect('um vetor de estado', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>um operador unitário</option><option>um autovalor</option><option>um vetor de estado</option><option>um observável</option>      </select>
+        <option disabled="">???</option><option>um vetor de estado</option><option>um autovalor</option><option>um operador unitário</option><option>um observável</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -313,7 +313,7 @@ window.Quarto = {
 <p>A mecânica quântica descreve de forma diferente da clássica o estado de um sistema e das grandezas físicas associadas: o estado é representado por     <span x-data="qselect('um vetor', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>uma função de variáveis numéricas</option><option>um vetor</option><option>um número</option><option>um operador</option>      </select>
+        <option disabled="">???</option><option>um vetor</option><option>um número</option><option>uma função de variáveis numéricas</option><option>um operador</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -321,7 +321,7 @@ window.Quarto = {
       <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-transition.delay.200ms="">um vetor</span></span>, a grandeza física por     <span x-data="qselect('um operador', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>um número</option><option>um vetor</option><option>um operador</option><option>um autovalor</option>      </select>
+        <option disabled="">???</option><option>um operador</option><option>um autovalor</option><option>um número</option><option>um vetor</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -337,7 +337,7 @@ window.Quarto = {
 <p>(i) A medida de <span class="math inline">\mathcal{A}</span> sempre resulta em um valor real, uma vez que por definição um observável é um operador     <span x-data="qselect('hermitiano', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>hermitiano</option><option>anti-hermitiano</option><option>unitário</option><option>projetor</option>      </select>
+        <option disabled="">???</option><option>hermitiano</option><option>unitário</option><option>anti-hermitiano</option><option>projetor</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -346,7 +346,7 @@ window.Quarto = {
 <p>(ii) Se o espectro de <span class="math inline">\hat{A}</span> é discreto, os resultados que podem ser obtidos da medida de <span class="math inline">\mathcal{A}</span> são     <span x-data="qselect('quantizados', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>arbitrários</option><option>quantizados</option><option>contínuos</option><option>complexos</option>      </select>
+        <option disabled="">???</option><option>complexos</option><option>arbitrários</option><option>contínuos</option><option>quantizados</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -377,12 +377,12 @@ window.Quarto = {
 <p>Por exemplo, se o sistema está no estado normalizado <span class="math inline">\ket{\psi} = \frac{1}{\sqrt{5}}\ket{u_1} + \frac{2}{\sqrt{5}}\ket{u_2}</span>, onde <span class="math inline">\ket{u_1}</span> e <span class="math inline">\ket{u_2}</span> são autovetores normalizados de <span class="math inline">\hat{A}</span>, com autovalores não degenerados <span class="math inline">a_1</span> e <span class="math inline">a_2</span>, a probabilidade de se obter <span class="math inline">a_2</span> em uma medida de <span class="math inline">\mathcal{A}</span> é     <span x-data="qinput('4/5|0.8', 0.01 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="pegojrqq" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="nrctafxq" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#pegojrqq', {
+          tippy('#nrctafxq', {
               content: "Use P(a_n) = |c_n|^2, com c_2 = 2/raiz de 5.",
               theme: "qhint",
               maxWidth: 250,
@@ -407,12 +407,12 @@ window.Quarto = {
 <p>Vejamos um caso concreto: o autovalor <span class="math inline">a_n</span> tem degenerescência <span class="math inline">g_n = 2</span>, com autovetores ortonormais <span class="math inline">\ket{u_n^1}</span> e <span class="math inline">\ket{u_n^2}</span>, e <span class="math inline">a_m</span> é um outro autovalor, não degenerado, de autovetor <span class="math inline">\ket{u_m}</span>. Se o sistema está no estado normalizado <span class="math inline">\ket{\psi} = \frac{1}{2}\ket{u_n^1} + \frac{1}{2}\ket{u_n^2} + \frac{1}{\sqrt{2}}\ket{u_m}</span>, a probabilidade de se obter <span class="math inline">a_n</span> em uma medida é     <span x-data="qinput('1/2|0.5', 0.01 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="llcabpom" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ufvirmcm" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#llcabpom', {
+          tippy('#ufvirmcm', {
               content: "Some os quadrados dos módulos dos coeficientes dos dois vetores de E_n.",
               theme: "qhint",
               maxWidth: 250,
@@ -443,7 +443,7 @@ c_n^i = \braket{u_n^i}{\psi} \tag{3.9}
 <p>Portanto, <span class="math inline">\mathcal{P}(a_n)</span> é     <span x-data="qselect('a norma ao quadrado', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>a norma ao quadrado</option><option>o produto escalar</option><option>a norma</option><option>a fase</option>      </select>
+        <option disabled="">???</option><option>a norma ao quadrado</option><option>o produto escalar</option><option>a fase</option><option>a norma</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -451,7 +451,7 @@ c_n^i = \braket{u_n^i}{\psi} \tag{3.9}
       <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-transition.delay.200ms="">a norma ao quadrado</span></span> de <span class="math inline">\ket{\psi_n} = \hat{P}_n\ket{\psi}</span>, a projeção de <span class="math inline">\ket{\psi}</span> em <span class="math inline">\mathcal{E}_n</span>. Desta expressão, verifica-se que uma mudança de base em <span class="math inline">\mathcal{E}_n</span>     <span x-data="qselect('não afeta', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>não afeta</option><option>altera</option><option>inverte o sinal de</option>      </select>
+        <option disabled="">???</option><option>não afeta</option><option>inverte o sinal de</option><option>altera</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -469,13 +469,13 @@ c_n^i = \braket{u_n^i}{\psi} \tag{3.9}
 <p><span id="eqn-3-15"><span class="math display">
 \ket{\psi} = \int c(\alpha)\ket{v_\alpha}\,\dd\alpha \tag{3.15}
 </span></span></p>
-<p>Como os possíveis resultados da medida de <span class="math inline">\mathcal{A}</span> forma um conjunto contínuo, devemos definir a probabilidade <span class="math inline">\dd\mathcal{P}(\alpha)</span> de se obter um valor     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
+<p>Como os possíveis resultados da medida de <span class="math inline">\mathcal{A}</span> forma um conjunto contínuo, devemos definir a probabilidade <span class="math inline">\dd\mathcal{P}(\alpha)</span> de se obter um valor     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)">exatamente igual a <span class="math inline">\alpha</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)">maior que <span class="math inline">\alpha + \dd\alpha</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)">entre <span class="math inline">\alpha</span> e <span class="math inline">\alpha + \dd\alpha</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)">menor que <span class="math inline">\alpha</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)">entre <span class="math inline">\alpha</span> e <span class="math inline">\alpha + \dd\alpha</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)">maior que <span class="math inline">\alpha + \dd\alpha</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)">exatamente igual a <span class="math inline">\alpha</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)">menor que <span class="math inline">\alpha</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -512,7 +512,7 @@ c_n^i = \braket{u_n^i}{\psi} \tag{3.9}
 <p><em>não descreve o mesmo estado que <span class="math inline">\ket{\psi}</span></em>. Em outras palavras: uma fase global     <span x-data="qselect('não afeta', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>não afeta</option><option>afeta</option>      </select>
+        <option disabled="">???</option><option>afeta</option><option>não afeta</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -520,7 +520,7 @@ c_n^i = \braket{u_n^i}{\psi} \tag{3.9}
       <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-transition.delay.200ms="">não afeta</span></span> as predições físicas, mas fases relativas dos coeficientes da expansão são     <span x-data="qselect('significativos', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>significativos</option><option>irrelevantes</option>      </select>
+        <option disabled="">???</option><option>irrelevantes</option><option>significativos</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -561,42 +561,42 @@ c_n^i = \braket{u_n^i}{\psi} \tag{3.9}
 <div>
 <div>
 <div class="qmulti__stem" :class="isAnswerCorrect &amp;&amp; 'qmulti__correct'">
-        <label for="xkclhjmwga">
+        <label for="ebwmropwdf">
 <div>
 <p>Não, pois diferem por uma fase relativa (<span class="math inline">e^{i\pi} = -1</span> só no segundo termo), e não por uma fase global.</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="xkclhjmwga" value="0" x-model="answer" :disabled="isAnswerCorrect" name="dqsaxngyyk" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    <input type="radio" class="form-check-input" id="ebwmropwdf" value="0" x-model="answer" :disabled="isAnswerCorrect" name="iijxcterzh" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
     </div>
 </div>
 <div>
 <div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="voqnsbqrlk">
+        <label for="xvtdltnsqb">
 <div>
 <p>Sim, pois <span class="math inline">-1</span> é uma fase e fases não importam.</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="voqnsbqrlk" value="1" x-model="answer" :disabled="isAnswerCorrect" name="dqsaxngyyk" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
-<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="fydnyouzjx">
-<div>
-<p>Sim, pois as probabilidades na base <span class="math inline">\{\ket{u_1}, \ket{u_2}\}</span> são iguais.</p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="fydnyouzjx" value="2" x-model="answer" :disabled="isAnswerCorrect" name="dqsaxngyyk" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    <input type="radio" class="form-check-input" id="xvtdltnsqb" value="1" x-model="answer" :disabled="isAnswerCorrect" name="iijxcterzh" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 <div>
 <div class="qmulti__stem" :class="answer === '3' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="kibomwytdb">
+        <label for="svhzbiybtm">
 <div>
 <p>Depende da normalização dos kets.</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="kibomwytdb" value="3" x-model="answer" :disabled="isAnswerCorrect" name="dqsaxngyyk" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    <input type="radio" class="form-check-input" id="svhzbiybtm" value="3" x-model="answer" :disabled="isAnswerCorrect" name="iijxcterzh" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="roldfyhxkx">
+<div>
+<p>Sim, pois as probabilidades na base <span class="math inline">\{\ket{u_1}, \ket{u_2}\}</span> são iguais.</p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="roldfyhxkx" value="2" x-model="answer" :disabled="isAnswerCorrect" name="iijxcterzh" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 </div>
@@ -630,13 +630,13 @@ c_n^i = \braket{u_n^i}{\psi} \tag{3.9}
 <p>Considere que queremos medir, em um instante de tempo, uma grandeza física <span class="math inline">\mathcal{A}</span>. Por simplicidade vamos nos restringir ao caso de espectro discreto. Se o ket <span class="math inline">\ket{\psi}</span>, que representa o estado do sistema imediatamente antes da medida é conhecido, o quarto postulado permite determinar as probabilidades de se obter os vários resultados possíveis.</p>
 <p>Quando a medida ocorre de fato, apenas um dos resultados possíveis é obtido. Sendo assim, imediatamente após a medida, adquirimos informação e o estado so sistema se torna diferente de <span class="math inline">\ket{\psi}</span>.</p>
 <p>Vamos considerar inicialmente o caso em que a medida de <span class="math inline">\mathcal{A}</span> resulta em um autovalor não degenerado <span class="math inline">a_n</span> do observável <span class="math inline">\hat{A}</span>.</p>
-<p>Postulamos que o estado do sistema imediatamente após a medida é     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
+<p>Postulamos que o estado do sistema imediatamente após a medida é     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)">o próprio estado <span class="math inline">\ket{\psi}</span>, inalterado</button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)">o vetor <span class="math inline">c_n\ket{u_n}</span>, não normalizado</button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)">o autovetor <span class="math inline">\ket{u_m}</span> de outro autovalor <span class="math inline">a_m</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)">o autovetor <span class="math inline">\ket{u_n}</span> associado com o autovalor <span class="math inline">a_n</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)">o próprio estado <span class="math inline">\ket{\psi}</span>, inalterado</button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)">o autovetor <span class="math inline">\ket{u_m}</span> de outro autovalor <span class="math inline">a_m</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)">o autovetor <span class="math inline">\ket{u_n}</span> associado com o autovalor <span class="math inline">a_n</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)">o vetor <span class="math inline">c_n\ket{u_n}</span>, não normalizado</button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -662,12 +662,12 @@ c_n^i = \braket{u_n^i}{\psi} \tag{3.9}
 <p>Voltando ao estado <span class="math inline">\ket{\psi} = \frac{1}{2}\ket{u_n^1} + \frac{1}{2}\ket{u_n^2} + \frac{1}{\sqrt{2}}\ket{u_m}</span> do exemplo anterior (com <span class="math inline">g_n = 2</span>): se a medida resulta em <span class="math inline">a_n</span>, o estado após a medida é <span class="math inline">\frac{\hat{P}_n\ket{\psi}}{\sqrt{\mel{\psi}{\hat{P}_n}{\psi}}}</span>, e o coeficiente de <span class="math inline">\ket{u_n^1}</span> neste novo estado vale     <span x-data="qinput('0.707|0.7071', 0.01 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="5" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ejlinzui" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="uxzcvvsc" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#ejlinzui', {
+          tippy('#uxzcvvsc', {
               content: "P_n projeta em E_n: sobram 1/2 e 1/2. Divida pela raiz de 1/2.",
               theme: "qhint",
               maxWidth: 250,
@@ -686,7 +686,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \hat{H}(t)\ket{\psi(t)} \tag{3.26}
 <p><span class="math inline">\hat{H}(t)</span> é o <em>operador hamiltoniano</em> do sistema, obtido do     <span x-data="qselect('hamiltoniano clássico', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>lagrangeano clássico</option><option>hamiltoniano clássico</option><option>momento linear clássico</option><option>potencial vetor</option>      </select>
+        <option disabled="">???</option><option>lagrangeano clássico</option><option>momento linear clássico</option><option>potencial vetor</option><option>hamiltoniano clássico</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -713,7 +713,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \hat{H}(t)\ket{\psi(t)} \tag{3.26}
 <p>Além disto, <span class="math inline">\hat{\mathbf{R}}.\hat{\mathbf{P}}</span> e <span class="math inline">\hat{\mathbf{P}}.\hat{\mathbf{R}}</span>     <span x-data="qselect('não são', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>não são</option><option>são</option>      </select>
+        <option disabled="">???</option><option>são</option><option>não são</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -729,7 +729,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \hat{H}(t)\ket{\psi(t)} \tag{3.26}
 <p>que também é     <span x-data="qselect('hermitiano', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>unitário</option><option>hermitiano</option><option>anti-hermitiano</option>      </select>
+        <option disabled="">???</option><option>anti-hermitiano</option><option>hermitiano</option><option>unitário</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -869,7 +869,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{\hat{\mathbf{P}}^2}{2m} + V(\
 <p>A Eq. <a href="#eqn-3-38" class="quarto-xref">(3.38)</a>, <span class="math inline">\nabla.\mathbf{B} = 0</span>, implica a existência de um     <span x-data="qselect('potencial vetor', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>momento conjugado</option><option>potencial escalar</option><option>campo elétrico</option><option>potencial vetor</option>      </select>
+        <option disabled="">???</option><option>campo elétrico</option><option>potencial escalar</option><option>potencial vetor</option><option>momento conjugado</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1012,13 +1012,13 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p><span id="eqn-3-61"><span class="math display">
 \sum_n \mathcal{N}(a_n) = N \tag{3.61}
 </span></span></p>
-<p>O número médio dos resultados dos N experimentos é a soma dos valores encontrados     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
+<p>O número médio dos resultados dos N experimentos é a soma dos valores encontrados     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)">multiplicado por <span class="math inline">N</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)">dividido por <span class="math inline">\sqrt{N}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)">dividido por <span class="math inline">N^2</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)">dividido por <span class="math inline">N</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)">dividido por <span class="math inline">N</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)">dividido por <span class="math inline">\sqrt{N}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)">dividido por <span class="math inline">N^2</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)">multiplicado por <span class="math inline">N</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -1056,7 +1056,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>onde usamos a relação de     <span x-data="qselect('completeza', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>comutação</option><option>completeza</option><option>normalização</option><option>ortogonalidade</option>      </select>
+        <option disabled="">???</option><option>ortogonalidade</option><option>comutação</option><option>completeza</option><option>normalização</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1065,12 +1065,12 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>Como aplicação, considere um observável <span class="math inline">\hat{A}</span> que só pode fornecer os resultados <span class="math inline">a_1 = 1</span> e <span class="math inline">a_2 = 3</span>, com probabilidades <span class="math inline">\mathcal{P}(a_1) = \frac{1}{4}</span> e <span class="math inline">\mathcal{P}(a_2) = \frac{3}{4}</span>. O valor médio <span class="math inline">\ev{\hat{A}}</span> é     <span x-data="qinput('5/2|2.5', 0.01 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="hwjrzkmj" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="czntrlks" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#hwjrzkmj', {
+          tippy('#czntrlks', {
               content: "Use a soma de a_n vezes P(a_n).",
               theme: "qhint",
               maxWidth: 250,
@@ -1090,7 +1090,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 </section>
 <section id="variância-e-desvio-padrão" class="level3" data-number="3.3.2">
 <h3 data-number="3.3.2" class="anchored" data-anchor-id="variância-e-desvio-padrão"><span class="header-section-number">3.3.2</span> Variância e desvio padrão</h3>
-<p>O valor médio <span class="math inline">\ev{\hat{A}}</span> indica a ordem de magnitude dos valores do observável <span class="math inline">\hat{A}</span> quando o sistema está no estado <span class="math inline">\ket{\psi}</span>. Entretanto, este valor não dá ideia da <em>dispersão</em> dos resultados esperados na medida de <span class="math inline">\hat{A}</span>. Para ilustrar o conceito de dispersão, considere a Fig. 3.1, onde são apresentadas duas distribuições de probabilidades com o mesmo valor médio para o observável posição, mas com dispersões diferentes em cada caso. Neste exemplo, a distribuição de probabilidade é dada pela expressão:</p>
+<p>O valor médio <span class="math inline">\ev{\hat{A}}</span> indica a ordem de magnitude dos valores do observável <span class="math inline">\hat{A}</span> quando o sistema está no estado <span class="math inline">\ket{\psi}</span>. Entretanto, este valor não dá ideia da <em>dispersão</em> dos resultados esperados na medida de <span class="math inline">\hat{A}</span>. Para ilustrar o conceito de dispersão, considere a Fig. <a href="#figura-3-1" class="quarto-xref">3.1</a>, onde são apresentadas duas distribuições de probabilidades com o mesmo valor médio para o observável posição, mas com dispersões diferentes em cada caso. Neste exemplo, a distribuição de probabilidade é dada pela expressão:</p>
 <p><span id="eqn-3-68"><span class="math display">
 |\psi(x)|^2 = \frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}} \tag{3.68}
 </span></span></p>
@@ -1098,7 +1098,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>Uma tentativa de se quantificar a dispersão poderia consistir no seguinte método: para cada medida, determinar a diferença (desvio) entre o valor obtido e valor médio <span class="math inline">\ev{\hat{A}}</span>; a seguir calcular a média de todos os desvios. Entretanto, é fácil de verificar que o resultado obtido seria sempre     <span x-data="qselect('nulo', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>igual ao desvio padrão</option><option>igual ao valor médio</option><option>nulo</option><option>positivo</option>      </select>
+        <option disabled="">???</option><option>igual ao valor médio</option><option>igual ao desvio padrão</option><option>nulo</option><option>positivo</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1126,24 +1126,24 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Quando <span class="math inline">N \to \infty</span>, a razão <span class="math inline">\mathcal{N}(a_n)/N</span> tende a     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
+<p>Quando <span class="math inline">N \to \infty</span>, a razão <span class="math inline">\mathcal{N}(a_n)/N</span> tende a     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{1}{N}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\ev{\hat{A}}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">a_n\,\mathcal{P}(a_n)</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\mathcal{P}(a_n)</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\mathcal{P}(a_n)</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">a_n\,\mathcal{P}(a_n)</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\ev{\hat{A}}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{1}{N}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
     <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-cloak="" x-transition.delay.200ms=""><span class="math inline">\mathcal{P}(a_n)</span></span>
-    </span>, e o valor final de <span class="math inline">\ev{\hat{A} - \ev{\hat{A}}}</span> é     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
+    </span>, e o valor final de <span class="math inline">\ev{\hat{A} - \ev{\hat{A}}}</span> é     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\ev{\hat{A}^2} - \ev{\hat{A}}^2</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">2\ev{\hat{A}}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\ev{\hat{A}}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">0</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\ev{\hat{A}^2} - \ev{\hat{A}}^2</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">2\ev{\hat{A}}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\ev{\hat{A}}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -1235,13 +1235,13 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Como <span class="math inline">\ev{\hat{A}}</span> é um número e, portanto, comuta com <span class="math inline">\hat{A}</span>, o quadrado se desenvolve como <span class="math inline">(\hat{A} - \ev{\hat{A}})^2 =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="1">
+<p>Como <span class="math inline">\ev{\hat{A}}</span> é um número e, portanto, comuta com <span class="math inline">\hat{A}</span>, o quadrado se desenvolve como <span class="math inline">(\hat{A} - \ev{\hat{A}})^2 =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\hat{A}^2 - \ev{\hat{A}}\hat{A} + \ev{\hat{A}}^2</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\hat{A}^2 - 2\ev{\hat{A}}\hat{A} + \ev{\hat{A}}^2</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\hat{A}^2 + \ev{\hat{A}}^2</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\hat{A}^2 - 2\ev{\hat{A}}\hat{A} - \ev{\hat{A}}^2</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\hat{A}^2 - 2\ev{\hat{A}}\hat{A} + \ev{\hat{A}}^2</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\hat{A}^2 - 2\ev{\hat{A}}\hat{A} - \ev{\hat{A}}^2</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\hat{A}^2 - \ev{\hat{A}}\hat{A} + \ev{\hat{A}}^2</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\hat{A}^2 + \ev{\hat{A}}^2</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -1298,7 +1298,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 </div>
 </div>
 </div>
-<div class="quarto-figure quarto-figure-center">
+<div id="figura-3-1" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f3-1.png" class="img-fluid figure-img" style="width:95.0%"></p>
 <figcaption>Figura 3.1: Dispersão de resultados.</figcaption>
@@ -1308,7 +1308,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>Para evitar este problema, é suficiente introduzir a <em>variância</em> <span class="math inline">(\Delta\hat A)^2</span>, dada pelo valor médio dos     <span x-data="qselect('quadrados', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>quadrados</option><option>módulos</option><option>cubos</option>      </select>
+        <option disabled="">???</option><option>quadrados</option><option>cubos</option><option>módulos</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1336,12 +1336,12 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>Por exemplo, num estado em que <span class="math inline">\langle\hat A\rangle = 3</span> e <span class="math inline">\langle\hat A^2\rangle = 13</span>, o desvio padrão vale <span class="math inline">\Delta\hat A =</span>     <span x-data="qinput('2', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="3" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ppbtlpzq" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="yutaneel" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#ppbtlpzq', {
+          tippy('#yutaneel', {
               content: "Use a Eq. (3.74): ΔA = raiz de (13 − 3²).",
               theme: "qhint",
               maxWidth: 250,
@@ -1375,7 +1375,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>A transformação unitária associada ao operador <span class="math inline">\hat U</span>     <span x-data="qselect('conserva', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>conserva</option><option>altera</option><option>anula</option>      </select>
+        <option disabled="">???</option><option>altera</option><option>conserva</option><option>anula</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1385,7 +1385,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <li>Se <span class="math inline">\hat A</span> é um operador hermitiano, o operador <span class="math inline">\hat T = e^{i\hat A}</span> é     <span x-data="qselect('unitário', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>hermitiano</option><option>unitário</option><option>nulo</option>      </select>
+        <option disabled="">???</option><option>unitário</option><option>hermitiano</option><option>nulo</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1422,7 +1422,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>Estas equações mostram que o produto <span class="math inline">\hat U\hat V</span> é     <span x-data="qselect('unitário', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>nulo</option><option>um projetor</option><option>hermitiano</option><option>unitário</option>      </select>
+        <option disabled="">???</option><option>um projetor</option><option>hermitiano</option><option>nulo</option><option>unitário</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1457,42 +1457,42 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <div>
 <div>
 <div class="qmulti__stem" :class="isAnswerCorrect &amp;&amp; 'qmulti__correct'">
-        <label for="qbdrfxddjh">
+        <label for="yytgvpyswb">
 <div>
 <p>Porque <span class="math inline">\hat P^\dagger\hat P = \hat P^2 = \hat P \neq \mathbb{I}</span>: ele anula os vetores ortogonais a <span class="math inline">|\varphi\rangle</span> e não tem inverso.</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="qbdrfxddjh" value="0" x-model="answer" :disabled="isAnswerCorrect" name="rrmydjckyz" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
-    </div>
-</div>
-<div>
-<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="ffdnequvkh">
-<div>
-<p>Porque <span class="math inline">\hat P</span> não é linear.</p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="ffdnequvkh" value="2" x-model="answer" :disabled="isAnswerCorrect" name="rrmydjckyz" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    <input type="radio" class="form-check-input" id="yytgvpyswb" value="0" x-model="answer" :disabled="isAnswerCorrect" name="avzxnulvde" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
     </div>
 </div>
 <div>
 <div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="jnxnrzhcgs">
+        <label for="txqzgqovgk">
 <div>
 <p>Porque <span class="math inline">\hat P</span> não é hermitiano.</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="jnxnrzhcgs" value="1" x-model="answer" :disabled="isAnswerCorrect" name="rrmydjckyz" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    <input type="radio" class="form-check-input" id="txqzgqovgk" value="1" x-model="answer" :disabled="isAnswerCorrect" name="avzxnulvde" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 <div>
 <div class="qmulti__stem" :class="answer === '3' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="ugtxtbjddi">
+        <label for="rlvvxuorvf">
 <div>
 <p>Porque <span class="math inline">\hat P</span> muda a norma de todos os vetores.</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="ugtxtbjddi" value="3" x-model="answer" :disabled="isAnswerCorrect" name="rrmydjckyz" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    <input type="radio" class="form-check-input" id="rlvvxuorvf" value="3" x-model="answer" :disabled="isAnswerCorrect" name="avzxnulvde" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="oftpxssvhb">
+<div>
+<p>Porque <span class="math inline">\hat P</span> não é linear.</p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="oftpxssvhb" value="2" x-model="answer" :disabled="isAnswerCorrect" name="avzxnulvde" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 </div>
@@ -1542,7 +1542,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>Esta equação expressa o fato de que o operador <span class="math inline">\hat G</span> é     <span x-data="qselect('anti-hermitiano', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>nulo</option><option>anti-hermitiano</option><option>hermitiano</option><option>unitário</option>      </select>
+        <option disabled="">???</option><option>nulo</option><option>unitário</option><option>anti-hermitiano</option><option>hermitiano</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1558,7 +1558,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>que estabelece que <span class="math inline">\hat F</span> é     <span x-data="qselect('hermitiano', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>unitário</option><option>nulo</option><option>anti-hermitiano</option><option>hermitiano</option>      </select>
+        <option disabled="">???</option><option>anti-hermitiano</option><option>unitário</option><option>hermitiano</option><option>nulo</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1579,7 +1579,7 @@ i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \left[\frac{1}{2m}\left[\hat{\mathbf{P}} 
 <p>Como o ket <span class="math inline">|\psi(t_0)\rangle</span> é     <span x-data="qselect('arbitrário', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>arbitrário</option><option>nulo</option><option>um autoestado do hamiltoniano</option>      </select>
+        <option disabled="">???</option><option>um autoestado do hamiltoniano</option><option>nulo</option><option>arbitrário</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1639,7 +1639,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>Portanto temos que <span class="math inline">\hat U(t', t)</span> é o     <span x-data="qselect('inverso', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>quadrado</option><option>inverso</option><option>traço</option><option>oposto</option>      </select>
+        <option disabled="">???</option><option>quadrado</option><option>inverso</option><option>oposto</option><option>traço</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1666,7 +1666,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p><span class="math inline">\hat U(t + \dd t, t)</span> é denominado operador de evolução infinitesimal. Como <span class="math inline">\hat H(t)</span> é     <span x-data="qselect('hermitiano', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>unitário</option><option>anti-hermitiano</option><option>hermitiano</option>      </select>
+        <option disabled="">???</option><option>anti-hermitiano</option><option>unitário</option><option>hermitiano</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1679,7 +1679,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>Não é supreendente que a transformação <span class="math inline">\hat U(t, t')</span> seja     <span x-data="qselect('unitária', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>unitária</option><option>nula</option><option>hermitiana</option>      </select>
+        <option disabled="">???</option><option>nula</option><option>unitária</option><option>hermitiana</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1691,7 +1691,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\mathbb{I} - \frac{i}{\hbar}\hat H</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">e^{i\hat H(t-t_0)/\hbar}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">e^{-\hat H(t-t_0)/\hbar}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">e^{-i\hat H(t-t_0)/\hbar}</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">e^{i\hat H(t-t_0)/\hbar}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">e^{-\hat H(t-t_0)/\hbar}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\mathbb{I} - \frac{i}{\hbar}\hat H</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">e^{-i\hat H(t-t_0)/\hbar}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -1718,12 +1718,12 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>Por exemplo, se o estado inicial é um autoestado <span class="math inline">|\phi_n\rangle</span> de <span class="math inline">\hat H</span>, a probabilidade de encontrar a energia <span class="math inline">E_n</span> num instante <span class="math inline">t</span> qualquer vale     <span x-data="qinput('1', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="3" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ffmddhyb" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="uihvbyzy" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#ffmddhyb', {
+          tippy('#uihvbyzy', {
               content: "Pela Eq. (3.110), o estado só ganha a fase e^{-iE_n(t-t0)/ħ}, de módulo 1.",
               theme: "qhint",
               maxWidth: 250,
@@ -1751,7 +1751,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\langle\hat A\rangle|\psi\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">(\hat A - \langle\hat A\rangle)^2|\psi\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">(\hat A - \langle\hat A\rangle)|\psi\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\hat A|\psi\rangle</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\hat A|\psi\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">(\hat A - \langle\hat A\rangle)^2|\psi\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">(\hat A - \langle\hat A\rangle)|\psi\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\langle\hat A\rangle|\psi\rangle</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -1780,7 +1780,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>Para qualquer número complexo <span class="math inline">z</span>, o módulo ao quadrado <span class="math inline">|z|^2</span> é     <span x-data="qselect('maior ou igual a', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>sempre igual a</option><option>menor ou igual a</option><option>maior ou igual a</option>      </select>
+        <option disabled="">???</option><option>menor ou igual a</option><option>maior ou igual a</option><option>sempre igual a</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1822,12 +1822,12 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>Por exemplo, se <span class="math inline">\langle[\hat A, \hat B]\rangle = 4i</span>, o princípio da incerteza generalizado dá <span class="math inline">\Delta\hat A\,\Delta\hat B \geq</span>     <span x-data="qinput('2', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="3" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ocpzfoai" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="wvkvpqxg" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#ocpzfoai', {
+          tippy('#wvkvpqxg', {
               content: "Eq. (3.122): o lado direito é (4i/2i)² = 2² = 4; tire a raiz.",
               theme: "qhint",
               maxWidth: 250,
@@ -1844,7 +1844,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">-i\hbar</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\hbar</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">i\hbar</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{\hbar}{2}</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{\hbar}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\hbar</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">i\hbar</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">-i\hbar</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -1853,7 +1853,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;Nesta notação <span class="math inline">\hat P \equiv \hat P_x</span>.</p></div></div><p><span id="eqn-3-123"><span class="math display">
 (\Delta\hat X)^2(\Delta\hat P)^2 \geq \left(\frac{1}{2i}\langle[\hat X, \hat P]\rangle\right)^2 = \left(\frac{1}{2i}\,i\hbar\right)^2 = \left(\frac{\hbar}{2}\right)^2 \tag{3.123}
 </span></span></p>
-<div class="quarto-figure quarto-figure-center">
+<div id="figura-3-2" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f3-2.png" class="img-fluid figure-img" style="width:18.0%"></p>
 <figcaption>Figura 3.2: Werner Heisenberg, Alemanha, 1901 -1976.</figcaption>
@@ -1867,7 +1867,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>De fato, há um princípio da incerteza para cada par de observáveis cujos operadores     <span x-data="qselect('não comutam', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>comutam</option><option>são iguais</option><option>não comutam</option>      </select>
+        <option disabled="">???</option><option>não comutam</option><option>são iguais</option><option>comutam</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -1876,12 +1876,12 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>Por exemplo, se a posição de uma partícula é conhecida com incerteza <span class="math inline">\Delta x = 1{,}0\times10^{-10}\ \mathrm{m}</span> (cerca de um raio atômico), com <span class="math inline">\hbar = 1{,}0546\times10^{-34}\ \mathrm{J\,s}</span> o menor valor possível de <span class="math inline">\Delta p</span> é <span class="math inline">\kappa\times10^{-25}\ \mathrm{kg\,m/s}</span>, com <span class="math inline">\kappa \approx</span>     <span x-data="qinput('5.27', 0.02 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="5" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="jzxnijik" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="szjuqqsc" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#jzxnijik', {
+          tippy('#szjuqqsc', {
               content: "Δp ≥ ħ/(2Δx) = 1,0546e-34 / (2e-10).",
               theme: "qhint",
               maxWidth: 250,
@@ -1915,43 +1915,43 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <hr class="hr-text" data-content="?">
 <div>
 <div>
-<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="clxbxembuq">
-<div>
-<p><span class="math inline">\hat P_x</span> e <span class="math inline">\hat P_y</span></p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="clxbxembuq" value="2" x-model="answer" :disabled="isAnswerCorrect" name="uqofuotpdu" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
 <div class="qmulti__stem" :class="answer === '3' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="tftsqrwhxi">
+        <label for="niuzpccynf">
 <div>
 <p><span class="math inline">\hat X</span> e <span class="math inline">\hat X^2</span></p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="tftsqrwhxi" value="3" x-model="answer" :disabled="isAnswerCorrect" name="uqofuotpdu" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    <input type="radio" class="form-check-input" id="niuzpccynf" value="3" x-model="answer" :disabled="isAnswerCorrect" name="knnzidkril" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 <div>
-<div class="qmulti__stem" :class="isAnswerCorrect &amp;&amp; 'qmulti__correct'">
-        <label for="cccjhojtra">
+<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="snaabivoxu">
 <div>
-<p><span class="math inline">\hat X</span> e <span class="math inline">\hat P_x</span></p>
+<p><span class="math inline">\hat P_x</span> e <span class="math inline">\hat P_y</span></p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="cccjhojtra" value="0" x-model="answer" :disabled="isAnswerCorrect" name="uqofuotpdu" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    <input type="radio" class="form-check-input" id="snaabivoxu" value="2" x-model="answer" :disabled="isAnswerCorrect" name="knnzidkril" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 <div>
 <div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="gysuerocqk">
+        <label for="iqrtiktvgo">
 <div>
 <p><span class="math inline">\hat X</span> e <span class="math inline">\hat P_y</span></p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="gysuerocqk" value="1" x-model="answer" :disabled="isAnswerCorrect" name="uqofuotpdu" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    <input type="radio" class="form-check-input" id="iqrtiktvgo" value="1" x-model="answer" :disabled="isAnswerCorrect" name="knnzidkril" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="isAnswerCorrect &amp;&amp; 'qmulti__correct'">
+        <label for="flvkkuoqde">
+<div>
+<p><span class="math inline">\hat X</span> e <span class="math inline">\hat P_x</span></p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="flvkkuoqde" value="0" x-model="answer" :disabled="isAnswerCorrect" name="knnzidkril" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
     </div>
 </div>
 </div>
@@ -1989,7 +1989,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>Se o sistema está em um autoestado de <span class="math inline">\hat H</span>, sua energia é perfeitamente definida: <span class="math inline">\Delta E = 0</span>. Como vimos, tal estado é estacionário, ou seja, não evolui. Pode-se dizer, neste caso, de acordo com a Eq. <a href="#eqn-3-125" class="quarto-xref">(3.125)</a>, que o tempo de evolução <span class="math inline">\Delta t</span> é     <span x-data="qselect('infinito', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>zero</option><option>infinito</option><option>igual a h</option>      </select>
+        <option disabled="">???</option><option>infinito</option><option>zero</option><option>igual a h</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -2025,12 +2025,12 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>Por exemplo, para dois níveis de energia separados por <span class="math inline">|E_2 - E_1| = 2{,}0\ \mathrm{eV}</span> e com <span class="math inline">h = 4{,}136\times10^{-15}\ \mathrm{eV\,s}</span>, a frequência de Bohr é <span class="math inline">\nu_{21} = \kappa\times10^{14}\ \mathrm{Hz}</span>, com <span class="math inline">\kappa \approx</span>     <span x-data="qinput('4.84', 0.02 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="5" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="pycyagkx" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="idwdnire" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#pycyagkx', {
+          tippy('#idwdnire', {
               content: "ν = |E2 − E1| / h = 2 / 4,136e-15 Hz.",
               theme: "qhint",
               maxWidth: 250,
@@ -2042,8 +2042,8 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p><span id="eqn-3-132"><span class="math display">
 |\psi(t_0)\rangle = \int c(E)\,|\phi_E\rangle\,\dd E \tag{3.132}
 </span></span></p>
-<p>onde <span class="math inline">|\phi_E\rangle</span> é o autoestado de <span class="math inline">\hat H</span> com autovalor <span class="math inline">E</span>. Vamos considerar que <span class="math inline">|c(E)|^2</span> tem valores não desprezíveis somente em um certo domínio de largura <span class="math inline">\Delta E</span> em torno de <span class="math inline">E_0</span>, como mostra a Fig. 3.3.</p>
-<div class="quarto-figure quarto-figure-center">
+<p>onde <span class="math inline">|\phi_E\rangle</span> é o autoestado de <span class="math inline">\hat H</span> com autovalor <span class="math inline">E</span>. Vamos considerar que <span class="math inline">|c(E)|^2</span> tem valores não desprezíveis somente em um certo domínio de largura <span class="math inline">\Delta E</span> em torno de <span class="math inline">E_0</span>, como mostra a Fig. <a href="#figura-3-3" class="quarto-xref">3.3</a>.</p>
+<div id="figura-3-3" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f3-3.png" class="img-fluid figure-img" style="width:50.0%"></p>
 <figcaption>Figura 3.3: Distribuição de energia com largura <span class="math inline">\Delta E</span>.</figcaption>
@@ -2068,7 +2068,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
       <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-transition.delay.200ms="">rapidamente</span></span> quando <span class="math inline">E</span> varia em torno de <span class="math inline">E_0</span>. Se <span class="math inline">\Delta E</span> é suficientemente     <span x-data="qselect('pequeno', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>grande</option><option>nulo</option><option>pequeno</option>      </select>
+        <option disabled="">???</option><option>nulo</option><option>grande</option><option>pequeno</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -2106,13 +2106,13 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 </span></span></p>
 <div class="exercicio">
 <p><span class="lista">Lista 7 · Exercício 1</span> Considere um sistema no seguinte estado inicial: <span class="math inline">|\psi(t_0)\rangle = c_1|\phi_1\rangle + c_2|\phi_2\rangle</span> onde <span class="math inline">|\phi_1\rangle</span> e <span class="math inline">|\phi_2\rangle</span> são autoestados de energia correspondendo aos autovalores <span class="math inline">E_1</span> e <span class="math inline">E_2</span>, respectivamente. Mostre que a incerteza em energia de <span class="math inline">|\psi(t)\rangle</span> é da ordem de: <span class="math inline">\Delta E \simeq |E_1 - E_2|</span>.</p>
-<p>Quando os dois pesos são iguais, <span class="math inline">|c_1|^2 = |c_2|^2 = \tfrac12</span>, a razão <span class="math inline">\Delta E/|E_1 - E_2|</span> vale     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
+<p>Quando os dois pesos são iguais, <span class="math inline">|c_1|^2 = |c_2|^2 = \tfrac12</span>, a razão <span class="math inline">\Delta E/|E_1 - E_2|</span> vale     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">1/\sqrt{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">1</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">1/4</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">1/2</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">1/4</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">1</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">1/2</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">1/\sqrt{2}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -2120,12 +2120,12 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
     </span>. E com <span class="math inline">|c_1|^2 = 0{,}9</span> e <span class="math inline">|c_2|^2 = 0{,}1</span>, vale     <span x-data="qinput('0.3|3/10', 0.01 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="kliupgha" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="kwundatu" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#kliupgha', {
+          tippy('#kwundatu', {
               content: "ΔE/|E1−E2| = |c1||c2| = raiz de 0,9 vezes raiz de 0,1.",
               theme: "qhint",
               maxWidth: 250,
@@ -2205,12 +2205,12 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
 <p>Com <span class="math inline">\Delta E = 1\ \mathrm{meV}</span> e <span class="math inline">\hbar = 6{,}582\times10^{-16}\ \mathrm{eV\,s}</span>, o menor <span class="math inline">\Delta t</span> permitido é <span class="math inline">\Delta t_{\min} = \kappa\times10^{-13}\ \mathrm{s}</span>, com <span class="math inline">\kappa \approx</span>     <span x-data="qinput('3.29', 0.02 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="5" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="bsddqmbu" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="owjfxwou" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#bsddqmbu', {
+          tippy('#owjfxwou', {
               content: "Δt ≥ ħ/(2ΔE) = 6,582e-16 / (2e-3) s.",
               theme: "qhint",
               maxWidth: 250,
@@ -2224,7 +2224,7 @@ i\hbar[\hat U(t, t_0) - \hat U(t_0, t_0)] &amp;= \int_{t_0}^{t} \hat H(t')\hat U
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{1}{i\hbar}\langle[\hat Q, \hat H]\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{1}{i\hbar}\langle[\hat H, \hat Q]\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">i\hbar\langle[\hat Q, \hat H]\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{1}{\hbar}\langle[\hat Q, \hat H]\rangle</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{1}{i\hbar}\langle[\hat Q, \hat H]\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar\langle[\hat Q, \hat H]\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\frac{1}{\hbar}\langle[\hat Q, \hat H]\rangle</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{1}{i\hbar}\langle[\hat H, \hat Q]\rangle</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>

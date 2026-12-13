@@ -279,7 +279,7 @@ window.Quarto = {
 <p>Embora muitos fenômenos macroscópicos possam ser descritos por teorias clássicas, aqueles que ocorrem em escala muito pequena (atômica ou subatômica) não podem ser descritos fora do arcabouço da mecânica quântica.</p>
 <p>A mecânica quântica contribuiu de forma significativa para a unificação de conceitos fundamentais tratando partículas materiais (mecânica newtoniana) e radiação (eletromagnetismo clássico) nas mesmas bases.</p>
 <p>No início do século XX, duas “nuvens no horizonte”(nas palavras de Lorde Kelvin), correspondendo à impossibilidade do experimento de Michelson-Morley de confirmar a existência do éter e o efeito conhecido como a catástrofe do ultravioleta relacionado ao espectro de radiação de corpo negro, levaram, respectivamente, ao desenvolvimento da teoria da relatividade e da mecânica quântica, dado que as teorias existentes não eram válidas para corpo se movendo a velocidades muito altas bem como na escala atômica.</p>
-<div class="quarto-figure quarto-figure-center">
+<div id="figura-1-1" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f1-1.png" class="img-fluid figure-img" style="width:25.0%"></p>
 <figcaption>Figura 1.1: William Thomson (Lord Kelvin), Irlanda, 1824-1907.</figcaption>
@@ -299,20 +299,20 @@ window.Quarto = {
 <p>Newton considerava a luz como um feixe de partículas (caráter corpuscular). Por outro lado, durante toda a primeira metade do século dezenove efeitos de interferência e difração foram demonstrados (caráter ondulatório), incorporando a luz na teoria do eletromagnetismo.</p>
 <p>A radiação de corpo negro, no entanto, não podia ser explicada pelo eletromagnetismo clássico e levou Planck a sugerir a hipótese da “quantização da energia”(1900):</p>
 <ul>
-<li>Para uma onda eletromagnética de frequência <span class="math inline">\nu</span>, os valores possíveis de energia são     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
+<li>Para uma onda eletromagnética de frequência <span class="math inline">\nu</span>, os valores possíveis de energia são     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="1">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)">múltiplos semi-inteiros de <span class="math inline">h\nu</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">quaisquer valores contínuos</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)">múltiplos inteiros de <span class="math inline">h\nu</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)">múltiplos semi-inteiros de <span class="math inline">h\nu</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)">múltiplos inteiros de <span class="math inline">h\nu</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">quaisquer valores contínuos</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
     <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-cloak="" x-transition.delay.200ms="">múltiplos inteiros de <span class="math inline">h\nu</span></span>
     </span>, onde <span class="math inline">h = 6.62606957 \times 10^{-34}</span> é a constante universal de Planck.</li>
 </ul>
-<div class="quarto-figure quarto-figure-center">
+<div id="figura-1-2" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f1-2.png" class="img-fluid figure-img" style="width:18.0%"></p>
 <figcaption>Figura 1.2: Max Planck, Duchy of Holstein (Alemanha), 1858-1947.</figcaption>
@@ -335,12 +335,12 @@ E = h\nu = \hbar\omega \tag{1.1}
 <p>Por exemplo, um fóton de frequência <span class="math inline">\nu = 5{,}0\times 10^{14}</span> Hz tem energia <span class="math inline">E = h\nu</span>. Usando <span class="math inline">h \approx 6{,}626\times 10^{-34}</span> J<span class="math inline">\cdot</span>s, o valor de <span class="math inline">E</span> é     <span x-data="qinput('3.31', 0.02 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="qkqnsmpn" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="hguyzcrs" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#qkqnsmpn', {
+          tippy('#hguyzcrs', {
               content: "Multiplique h por nu: 6,626 x 5,0 = 33,13, e as potências dão 10^-34 x 10^14 = 10^-20.",
               theme: "qhint",
               maxWidth: 250,
@@ -350,12 +350,12 @@ E = h\nu = \hbar\omega \tag{1.1}
           </span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span> <span class="math inline">\times 10^{-19}</span> J. Já um fóton de comprimento de onda <span class="math inline">\lambda = 500</span> nm tem módulo do momento <span class="math inline">|\mathbf{p}| = \hbar|\mathbf{k}| = h/\lambda</span> igual a     <span x-data="qinput('1.33', 0.01 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="itvnkufk" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="jenqquba" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#itvnkufk', {
+          tippy('#jenqquba', {
               content: "Use |k| = 2 pi / lambda e p = hbar k = h / lambda, com lambda = 5,0 x 10^-7 m.",
               theme: "qhint",
               maxWidth: 250,
@@ -371,8 +371,8 @@ E = h\nu = \hbar\omega \tag{1.1}
 <p>“It seems as though we must use sometimes the one theory and sometimes the other, while at times we may use either. We are faced with a new kind of difficulty. We have two contradictory pictures of reality; separately neither of them fully explains the phenomena of light, but together they do”.</p>
 <section id="experimento-da-fenda-dupla-de-young" class="level3" data-number="1.4.1">
 <h3 data-number="1.4.1" class="anchored" data-anchor-id="experimento-da-fenda-dupla-de-young"><span class="header-section-number">1.4.1</span> Experimento da fenda dupla de Young</h3>
-<p>Luz monocromática incide sobre duas fendas <span class="math inline">F_1</span> e <span class="math inline">F_2</span> em uma tela opaca <span class="math inline">P</span> e a imagem é formada em um anteparo <span class="math inline">A</span> (plano de observação), como mostra a Fig. 1.4.1:</p>
-<div class="quarto-figure quarto-figure-center">
+<p>Luz monocromática incide sobre duas fendas <span class="math inline">F_1</span> e <span class="math inline">F_2</span> em uma tela opaca <span class="math inline">P</span> e a imagem é formada em um anteparo <span class="math inline">A</span> (plano de observação), como mostra a Fig. <a href="#figura-1-3" class="quarto-xref">1.3</a>:</p>
+<div id="figura-1-3" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f1-3.png" class="img-fluid figure-img" style="width:50.0%"></p>
 <figcaption>Figura 1.3: Experimento de fenda dupla de Young.</figcaption>
@@ -408,7 +408,7 @@ I(x) &amp;\propto |E_1(x) + E_2(x)|^2 \\
 <p>As franjas de interferência são explicadas pelo     <span x-data="qselect('último termo', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>último termo</option><option>primeiro termo</option><option>segundo termo</option>      </select>
+        <option disabled="">???</option><option>segundo termo</option><option>primeiro termo</option><option>último termo</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -417,12 +417,12 @@ I(x) &amp;\propto |E_1(x) + E_2(x)|^2 \\
 <p>Por exemplo, suponha <span class="math inline">I_1(x) = I_2(x) = I_0</span> e <span class="math inline">\phi_1(x) - \phi_2(x) = 0</span> em um ponto <span class="math inline">x</span> do anteparo. Pela expressão <a href="#eqn-1-7" class="quarto-xref">(1.7)</a>, a razão <span class="math inline">I(x)/I_0</span> vale     <span x-data="qinput('4', 0.01 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="3" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="dlynxflw" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="cytcnoaz" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#dlynxflw', {
+          tippy('#cytcnoaz', {
               content: "Com cos 0 = 1: I = I0 + I0 + 2 raiz(I0 I0) = 4 I0.",
               theme: "qhint",
               maxWidth: 250,
@@ -439,7 +439,7 @@ I(x) &amp;\propto |E_1(x) + E_2(x)|^2 \\
 <li><p>Se colocarmos uma placa fotográfica no anteparo e a expusermos por um tempo curto de modo que poucos fótons sejam registrados, veremos que cada fóton corresponde a     <span x-data="qselect('um ponto luminoso', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>uma franja completa</option><option>uma mancha uniforme</option><option>um ponto luminoso</option>      </select>
+        <option disabled="">???</option><option>um ponto luminoso</option><option>uma mancha uniforme</option><option>uma franja completa</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -447,8 +447,8 @@ I(x) &amp;\propto |E_1(x) + E_2(x)|^2 \\
       <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-transition.delay.200ms="">um ponto luminoso</span></span> e não em um padrão de interferência fraco. Logo a interpretação puramente ondulatória não se verifica.</p></li>
 <li><p>Se expusermos a placa fotográfica por um longo tempo de modo a capturar muitos fótons observaremos que a franja de interferência não desaparece, logo a interpretação puramente corpuscular também não se verifica.</p></li>
 </ol>
-<p>A Fig. 1.4.2 apresenta o padrão formado na placa fotográfica a medida que se aumenta o tempo de exposição.</p>
-<div class="quarto-figure quarto-figure-center">
+<p>A Fig. <a href="#figura-1-4" class="quarto-xref">1.4</a> apresenta o padrão formado na placa fotográfica a medida que se aumenta o tempo de exposição.</p>
+<div id="figura-1-4" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f1-4.png" class="img-fluid figure-img" style="width:30.0%"></p>
 <figcaption>Figura 1.4: Experimento de fenda dupla de Young fóton a fóton.</figcaption>
@@ -471,7 +471,7 @@ I(x) &amp;\propto |E_1(x) + E_2(x)|^2 \\
 <p>Pode-se dizer apenas qual é a     <span x-data="qselect('probabilidade', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>trajetória</option><option>probabilidade</option><option>posição exata</option>      </select>
+        <option disabled="">???</option><option>trajetória</option><option>posição exata</option><option>probabilidade</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -483,8 +483,8 @@ I(x) &amp;\propto |E_1(x) + E_2(x)|^2 \\
 <section id="princípio-da-decomposição-espectral" class="level2 page-columns page-full" data-number="1.5">
 <h2 data-number="1.5" class="anchored" data-anchor-id="princípio-da-decomposição-espectral"><span class="header-section-number">1.5</span> Princípio da decomposição espectral</h2>
 <p>Vamos discutir um experimento relacionado com a polarização da luz que permite introduzir os conceitos fundamentais relacionados ao processo de medida de quantidades físicas na mecânica quântica.</p>
-<p>O experimento consiste em incidir uma onda plana monocromática linearmente polarizada em um separador de feixes polarizado (<span class="math inline">PBS</span>, da sigla em inglês de Polarizing Beam Splitter), como mostra a Figura 1.5.</p>
-<div class="quarto-figure quarto-figure-center">
+<p>O experimento consiste em incidir uma onda plana monocromática linearmente polarizada em um separador de feixes polarizado (<span class="math inline">PBS</span>, da sigla em inglês de Polarizing Beam Splitter), como mostra a Figura <a href="#figura-1-5" class="quarto-xref">1.5</a>.</p>
+<div id="figura-1-5" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f1-5.png" class="img-fluid figure-img" style="width:55.0%"></p>
 <figcaption>Figura 1.5: Experimento de medida da polarização da luz.</figcaption>
@@ -516,12 +516,12 @@ I_V &amp;= I \sin^2\theta.
 <p>Por exemplo, na descrição clássica, um feixe intenso de intensidade <span class="math inline">I</span> e polarização <span class="math inline">\mathbf{e}_p</span> que forma um ângulo <span class="math inline">\theta = 60^\circ</span> com <span class="math inline">Ox</span> incide no <span class="math inline">PBS</span>. A fração da intensidade transmitida, <span class="math inline">I_H/I = \cos^2\theta</span>, vale     <span x-data="qinput('0.25', 0.005 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="muhmzowh" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="qdhveaik" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#muhmzowh', {
+          tippy('#qdhveaik', {
               content: "cos 60 graus = 1/2, e então eleve ao quadrado.",
               theme: "qhint",
               maxWidth: 250,
@@ -531,12 +531,12 @@ I_V &amp;= I \sin^2\theta.
           </span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span>, e a fração refletida, <span class="math inline">I_V/I</span>, vale     <span x-data="qinput('0.75', 0.005 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="gmbluyow" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="lhkxuaow" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#gmbluyow', {
+          tippy('#lhkxuaow', {
               content: "sen 60 graus = raiz(3)/2, e então eleve ao quadrado; ou use I_H + I_V = I.",
               theme: "qhint",
               maxWidth: 250,
@@ -551,13 +551,13 @@ I_V &amp;= I \sin^2\theta.
 <li>o detector <span class="math inline">D_V</span> registra o fóton.</li>
 </ul>
 <p>No caso geral, não podemos prever quando um fóton será detectado por <span class="math inline">D_H</span> ou <span class="math inline">D_V</span>. Podemos saber apenas as <em>probabilidades</em> correspondentes.</p>
-<p>Se mandarmos um número <span class="math inline">N</span> muito grande de fótons, mas de modo que apenas um incida no <span class="math inline">PBS</span> de cada vez, o resultado corresponderá à lei clássica no sentido de que em torno de <span class="math inline">N\cos^2\theta</span> fótons serão transmitidos e     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
+<p>Se mandarmos um número <span class="math inline">N</span> muito grande de fótons, mas de modo que apenas um incida no <span class="math inline">PBS</span> de cada vez, o resultado corresponderá à lei clássica no sentido de que em torno de <span class="math inline">N\cos^2\theta</span> fótons serão transmitidos e     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">N\sin\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">N\cos^2\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">N/2</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">N\sin^2\theta</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">N\cos^2\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">N\sin\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">N\sin^2\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">N/2</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -577,7 +577,7 @@ I_V &amp;= I \sin^2\theta.
 <p>Se <span class="math inline">\mathbf{e}_p = \mathbf{e}_x</span> saberemos com certeza que o fóton será transmitido pelo <span class="math inline">PBS</span>. Por outro lado, se <span class="math inline">\mathbf{e}_p = \mathbf{e}_y</span>, saberemos com certeza que o fóton será     <span x-data="qselect('refletido', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>transmitido</option><option>transmitido ou refletido com igual probabilidade</option><option>refletido</option>      </select>
+        <option disabled="">???</option><option>refletido</option><option>transmitido ou refletido com igual probabilidade</option><option>transmitido</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -592,7 +592,7 @@ I_V &amp;= I \sin^2\theta.
 <p>A probabilidade de se obter um dado autovalor é proporcional ao     <span x-data="qselect('quadrado do valor absoluto', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>inverso do valor absoluto</option><option>quadrado do valor absoluto</option><option>valor absoluto</option><option>cubo do valor absoluto</option>      </select>
+        <option disabled="">???</option><option>valor absoluto</option><option>cubo do valor absoluto</option><option>quadrado do valor absoluto</option><option>inverso do valor absoluto</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -602,12 +602,12 @@ I_V &amp;= I \sin^2\theta.
 <p>Por exemplo, para <span class="math inline">\theta = 45^\circ</span> na Eq. <a href="#eqn-1-12" class="quarto-xref">(1.12)</a>, a probabilidade de se obter o autovalor <span class="math inline">-1</span> (fóton refletido) vale     <span x-data="qinput('0.5', 0.005 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="tyduedqf" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="qyzgecqb" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#tyduedqf', {
+          tippy('#qyzgecqb', {
               content: "sen 45 graus = raiz(2)/2; eleve ao quadrado. Verifique que a soma das duas probabilidades é 1.",
               theme: "qhint",
               maxWidth: 250,
@@ -622,15 +622,15 @@ I_V &amp;= I \sin^2\theta.
 <h3 data-number="1.6.1" class="anchored" data-anchor-id="relações-de-de-broglie"><span class="header-section-number">1.6.1</span> Relações de de Broglie</h3>
 <p>Em 1923 de Broglie formulou a seguinte hipótese:</p>
 <p><em>Partículas materiais, exatamente como os fótons, podem ter um aspecto ondulatório.</em></p>
-<p>O experimento de difração de elétrons (Davisson e Germer, 1927) confirmou, inequivocamente, a existência do caráter ondulatório da matéria mostrando que padrões de interferência, como o da Fig. 1.7, poderiam ser obtidos.</p>
+<p>O experimento de difração de elétrons (Davisson e Germer, 1927) confirmou, inequivocamente, a existência do caráter ondulatório da matéria mostrando que padrões de interferência, como o da Fig. <a href="#figura-1-7" class="quarto-xref">1.7</a>, poderiam ser obtidos.</p>
 <p>Podemos então associar com uma partícula material de energia <span class="math inline">E</span> e momento <span class="math inline">\mathbf{p}</span>, uma onda cuja frequência angular <span class="math inline">\omega = 2\pi\nu</span> e vetor de onda <span class="math inline">\mathbf{k}</span> são dados pelas mesmas relações dos fótons:</p>
-<div class="quarto-figure quarto-figure-center">
+<div id="figura-1-6" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f1-6.png" class="img-fluid figure-img" style="width:25.0%"></p>
 <figcaption>Figura 1.6: Louis de Broglie, França, 1892-1987.</figcaption>
 </figure>
 </div>
-<div class="quarto-figure quarto-figure-center">
+<div id="figura-1-7" class="quarto-figure quarto-figure-center anchored">
 <figure class="figure">
 <p><img src="figuras/f1-7.png" class="img-fluid figure-img" style="width:50.0%"></p>
 <figcaption>Figura 1.7: Difração de elétrons.</figcaption>
@@ -650,12 +650,12 @@ E &amp;= h\nu = \hbar\omega \\
 <p>Por exemplo, uma partícula material tem módulo do momento <span class="math inline">|\mathbf{p}| = 1{,}0\times 10^{-24}</span> kg<span class="math inline">\cdot</span>m/s. Pela relação de de Broglie <a href="#eqn-1-14" class="quarto-xref">(1.14)</a>, com <span class="math inline">h \approx 6{,}626\times 10^{-34}</span> J<span class="math inline">\cdot</span>s, o comprimento de onda associado é <span class="math inline">\lambda \approx</span>     <span x-data="qinput('0.663', 0.005 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="5" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="mmiqdlmi" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="wktpnvqx" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#mmiqdlmi', {
+          tippy('#wktpnvqx', {
               content: "lambda = h / p = 6,626 x 10^-34 / 10^-24 = 6,626 x 10^-10 m.",
               theme: "qhint",
               maxWidth: 250,
@@ -666,7 +666,7 @@ E &amp;= h\nu = \hbar\omega \\
 <p>Se o módulo do momento da partícula for <strong>dobrado</strong>, o comprimento de onda de de Broglie     <span x-data="qselect('cai à metade', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>dobra</option><option>cai à metade</option><option>quadruplica</option><option>não muda</option>      </select>
+        <option disabled="">???</option><option>não muda</option><option>quadruplica</option><option>dobra</option><option>cai à metade</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -686,7 +686,7 @@ E &amp;= h\nu = \hbar\omega \\
 <p>Com efeito, <span class="math inline">|\psi(\mathbf{r}, t)|^2</span> corresponde a uma <em>    <span x-data="qselect('densidade', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>energia</option><option>amplitude</option><option>densidade</option>      </select>
+        <option disabled="">???</option><option>densidade</option><option>amplitude</option><option>energia</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
