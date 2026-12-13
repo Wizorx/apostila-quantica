@@ -1,8 +1,6 @@
 ![Figura 5.14: Série de Balmer do hidrogênio.](figuras/f5-14.png){width=60%}
 
-::: {.callout-tip title="Confira"}
-Use $E_n = -13{,}6/n^2$ eV e $hc \simeq 1240$ eV$\cdot$nm. A linha H$_\alpha$ da Fig. 5.14 corresponde à transição $n=3 \to n=2$, com comprimento de onda $\lambda \simeq$ {{< qinput 656 tol=3 size=4 hints="Energia do fóton: 13,6 (1/4 − 1/9) eV ≈ 1,89 eV; λ = hc/E." >}} nm. O limite da série de Balmer ($n\to\infty \to n=2$) fica em $\lambda \simeq$ {{< qinput 365 tol=2 size=4 hints="Energia do fóton: 13,6/4 eV = 3,4 eV." >}} nm.
-:::
+Por exemplo, com $E_n = -13{,}6/n^2$ eV e $hc \simeq 1240$ eV$\cdot$nm, a linha H$_\alpha$ da Fig. 5.14 corresponde à transição $n=3 \to n=2$, com comprimento de onda $\lambda \simeq$ {{< qinput 656 tol=3 size=4 hints="Energia do fóton: 13,6 (1/4 − 1/9) eV ≈ 1,89 eV; λ = hc/E." >}} nm. O limite da série de Balmer ($n\to\infty \to n=2$) fica em $\lambda \simeq$ {{< qinput 365 tol=2 size=4 hints="Energia do fóton: 13,6/4 eV = 3,4 eV." >}} nm.
 
 Na representação $\{\ket{\mathbf r}\}$, a equação de autovalores do hamiltoniano $\hat H$ é dada por:
 
@@ -35,28 +33,6 @@ O espectro de $\hat H$ inclui uma parte discreta (autovalores negativos) e uma p
 Para uma energia $E$ positiva, o movimento clássico não é limitado. O espectro do hamiltoniano $\hat H$ é contínuo para $E > 0$ e as autofunções correspondentes não são normalizáveis.
 
 Para valores de energia $E$ negativos, o movimento clássico é limitado ao intervalo $BC$. O espectro de $\hat H$ é portanto discreto para $E < 0$ e as autofunções correspondentes são normalizáveis.
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Na Fig. 5.15, por que o espectro de $\hat H$ é discreto para $E<0$ e contínuo para $E>0$?
-
-- Para $E<0$ o movimento clássico fica confinado ao intervalo $BC$ (estados ligados, normalizáveis); para $E>0$ o elétron pode escapar para $r\to\infty$.
-
-  > Correto: a quantização vem do confinamento, e as autofunções do espectro contínuo não são normalizáveis.
-
-- Porque o potencial efetivo $V_{\text{eff}}(r)$ só existe para $E<0$.
-
-  > O potencial efetivo existe para qualquer energia; o que muda é a região classicamente permitida.
-
-- Porque para $E>0$ o potencial coulombiano deixa de ser central.
-
-  > O potencial $-e^2/r$ é central para qualquer energia.
-
-- Porque as autofunções com $E<0$ não satisfazem $u_{k,l}(0)=0$.
-
-  > A condição $u_{k,l}(0)=0$ vale para todas as autofunções, de qualquer energia.
-:::
-::::
 
 :::: {.exercicio}
 [Lista 10 · Exercício 2]{.lista} A partir da equação radial na variável $r$:
@@ -304,29 +280,7 @@ $$
 Se fixarmos $c_0$, esta relação nos permite calcular $c_1$, e então $c_2$, e por recorrência, todos os coeficientes $c_q$. Como $c_q/c_{q-1}$ tende para zero quando $q \to \infty$, a série correspondente é convergente para todo $\rho$. Então determinamos, para qualquer valor de $\lambda_{k,l}$, a solução da Eq. (5.320) que satisfaz a condição da Eq. (5.321).
 :::::
 
-:::: {.callout-tip title="Confira"}
-Para $l=2$, a série de (5.322) com $s=l+1$ começa em $\rho^{s}$ com $s=$ {{< qinput 3 >}}. Para $l=0$ e $\lambda_{k,l}=1$, a relação (5.328) com $q=1$ dá $c_1 = \kappa\,c_0$ com $\kappa=$ {{< qinput 0 hints="Com q = 1 e l = 0: 1·2·c₁ = 2[(1+0)·1 − 1]c₀." >}}: nesse caso a série termina logo no primeiro termo.
-
-::: {.qmulti}
-Por que a apostila descarta $s=-l$ na Eq. (5.327)?
-
-- Porque $y_{k,l}(\rho) \propto \rho^{-l}$ não satisfaz $y_{k,l}(0)=0$ (diverge para $l>0$ e vale constante para $l=0$).
-
-  > Correto: só $s=l+1$ é compatível com a condição na origem.
-
-- Porque $s=-l$ não satisfaz a equação para o termo de menor ordem $\rho^{s-2}$.
-
-  > Satisfaz sim: ambos os valores anulam $s(s-1)-l(l+1)$.
-
-- Porque $s$ precisa ser negativo.
-
-  > A condição $y_{k,l}(0)=0$ exige $s$ estritamente positivo.
-
-- Porque a série não converge para $s=-l$.
-
-  > A convergência não é o problema: o problema é o comportamento na origem.
-:::
-::::
+Por exemplo, para $l=0$ e $\lambda_{k,l}=1$, a relação (5.328) com $q=1$ dá $c_1 = \kappa\,c_0$ com $\kappa=$ {{< qinput 0 hints="Com q = 1 e l = 0: 1·2·c₁ = 2[(1+0)·1 − 1]c₀." >}}: nesse caso a série termina logo no primeiro termo.
 
 #### Quantização de energia e as funções radiais {.unnumbered}
 
@@ -353,29 +307,7 @@ $$
 \frac{d_q}{d_{q-1}} = \frac{2\lambda_{k,l}}{q} \tag{5.331}
 $$
 
-Se compararmos as Eqs (5.329) e (5.331), concluímos que, para valores elevados de $\rho$, a série considerada se comporta como $e^{2\rho\lambda_{k,l}}$. A função $u_{k,l}$ correspondente dada na Eq. (5.319) é então proporcional a $e^{+\rho\lambda_{k,l}}$, que não é fisicamente aceitável. Consequentemente, devemos rejeitar todos os casos nos quais a expansão da Eq. (5.322) corresponde a uma série infinita.
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Se a série de $y_{k,l}$ fosse infinita, o que aconteceria com $u_{k,l}(\rho)=e^{-\rho\lambda_{k,l}}y_{k,l}(\rho)$ para $\rho$ grande?
-
-- Cresceria como $e^{+\rho\lambda_{k,l}}$, pois $y_{k,l}\sim e^{2\rho\lambda_{k,l}}$.
-
-  > Correto: $e^{-\rho\lambda}e^{2\rho\lambda}=e^{+\rho\lambda}$, que diverge e não é normalizável.
-
-- Decairia como $e^{-\rho\lambda_{k,l}}$, e a solução seria aceitável para qualquer $\lambda_{k,l}$.
-
-  > Isso só ocorre se $y_{k,l}$ for um polinômio; para a série infinita, a razão (5.329) mostra que $y_{k,l}\sim e^{2\rho\lambda_{k,l}}$.
-
-- Seria constante.
-
-  > Nada na razão $c_q/c_{q-1}\sim 2\lambda_{k,l}/q$ leva a um comportamento constante.
-
-- Oscilaria, como uma onda plana.
-
-  > As soluções oscilantes aparecem para $E>0$ (espectro contínuo), não para estados ligados.
-:::
-::::
+Se compararmos as Eqs (5.329) e (5.331), concluímos que, para valores elevados de $\rho$, a série considerada se comporta como {{< qselect "e^{2\rho\lambda_{k,l}};; e^{\rho\lambda_{k,l}};; e^{-2\rho\lambda_{k,l}};; e^{\lambda_{k,l}/\rho}" latex=true >}}. A função $u_{k,l}$ correspondente dada na Eq. (5.319) é então proporcional a {{< qselect "e^{+\rho\lambda_{k,l}};; e^{-\rho\lambda_{k,l}};; e^{+2\rho\lambda_{k,l}};; e^{-2\rho\lambda_{k,l}}" latex=true >}}, que não é fisicamente aceitável. Consequentemente, devemos rejeitar todos os casos nos quais a expansão da Eq. (5.322) corresponde a uma série infinita.
 
 Os únicos valores possíveis para $\lambda_{k,l}$ são aqueles para os quais a Eq. (5.322) tem apenas um número finito de termos, ou seja, aqueles para os quais $y_{k,l}$ se reduz a um polinômio. As funções $u_{k,l}$ correspondentes são fisicamente aceitáveis, pois seu comportamento assintótico é dominado por $e^{-\rho\lambda_{k,l}}$. Desta forma, tudo o que necessitamos é um inteiro $k$ de tal modo que o termo entre colchetes do lado direito da Eq. (5.328) se anule para $q = k$: o coeficiente correspondente $c_k$ será então zero, assim como todos os de ordem mais alta, pois se $c_k$ é zero, $c_{k+1}$ também o é, e assim sucessivamente.
 
@@ -390,10 +322,6 @@ Para um dado $l$, as energias negativas possíveis são portanto, de acordo com 
 $$
 E_{k,l} = \frac{-E_I}{(k+l)^2};\quad k = 1,2,3,\dots \tag{5.333}
 $$
-
-:::: {.callout-tip title="Confira"}
-Para $k=1$ e $l=1$, a energia do estado ligado é $E_{1,1} =$ {{< qselect "-\frac{E_I}{4};; -\frac{E_I}{2};; -E_I;; -\frac{E_I}{9}" latex=true >}}. Para $k=1$ e $l=0$, vale $E_{1,0}=$ {{< qselect "-E_I;; -\frac{E_I}{4};; -2E_I;; 0" latex=true >}}.
-::::
 
 Logo, $y_{k,l}$ é um polinômio, cujo termo de menor ordem é $\rho^{l+1}$ e cujo termo de maior ordem é $\rho^{l+k}$. Seus vários coeficientes podem ser calculados em termos de $c_0$ pela relação de recorrência da Eq. (5.328), que pode ser escrita usando a Eq. (5.332):
 
@@ -554,10 +482,6 @@ Confira: na normalização aparece $\int_0^\infty\dfrac{r^2}{a_0^2}\,r^2e^{-r/a_
 :::::
 ::::
 
-:::: {.callout-tip title="Confira"}
-Como $y_{k,l}=\rho^{l+1}\times(\text{polinômio})$, o polinômio tem grau {{< qselect "k-1;; k;; k+l;; l+1" latex=true >}} em $\rho$. Por exemplo, em $R_{2,0}$ ele vale $1-\rho/2$, que se anula em $r=$ {{< qinput 2 hints="1 − r/(2a₀) = 0." >}} $a_0$ (um nó radial).
-::::
-
 #### Ordem de magnitude dos parâmetros atômicos {.unnumbered}
 
 As Eqs (5.333), (5.336), (5.337) e (5.338) mostram que, para o átomo de hidrogênio, a energia de ionização $E_I$, definida pela Eq. (5.306), e o raio de Bohr, dado pela Eq. (5.307), desempenham um papel importante. estas grandezas dão uma ordem de magnitude para as energias e para as extensões espaciais das funções de onda associadas aos estados ligados do átomo de hidrogênio.
@@ -590,7 +514,7 @@ $$
 \frac{\hbar}{m_e c} \simeq 3.8\times 10^{-3}\,\text{Å} \tag{5.343}
 $$
 
-A Eq. (5.340) portanto indica que $a_0$ é da ordem de cem vezes o comprimento de onda Compton do elétron. A Eq. (5.339) mostra que a ordem de magnitude da energia de ligação do elétron está entre $10^{-4}\mu c^2$ e $10^{-5}\mu c^2$, onde $\mu c^2$ é praticamente igual a energia de repouso do elétron:
+A Eq. (5.340) portanto indica que $a_0$ é da ordem de {{< qselect "cem vezes|dez vezes|mil vezes|dez mil vezes" >}} o comprimento de onda Compton do elétron. A Eq. (5.339) mostra que a ordem de magnitude da energia de ligação do elétron está entre $10^{-4}\mu c^2$ e $10^{-5}\mu c^2$, onde $\mu c^2$ é praticamente igual a energia de repouso do elétron:
 
 $$
 m_e c^2 \simeq 0.51\times 10^6\ \text{eV} \tag{5.344}
@@ -604,21 +528,15 @@ $$
 
 O que justifica a escolha da equação não relativística de Schrödinger para descrever o átomo de hidrogênio. Naturalmente, embora pequenos, existem efeitos relativísticos que serão estudados através da teoria de perturbação.
 
-:::: {.callout-tip title="Confira"}
-Com $\alpha = 1/137$ e $m_ec^2 = 0{,}51\times10^6$ eV, a Eq. (5.339) dá $E_I \simeq$ {{< qinput 13.6 tol=0.3 size=4 hints="E_I = ½ α² m_e c² = 0,5 × (1/137)² × 0,51×10⁶ eV." >}} eV. Pela Eq. (5.340), $a_0 \simeq$ {{< qinput 0.52 tol=0.02 size=4 hints="a₀ = 137 × 3,8×10⁻³ Å." >}} Å.
-::::
+Vejamos os números: com $\alpha = 1/137$ e $m_ec^2 = 0{,}51\times10^6$ eV, a Eq. (5.339) dá $E_I \simeq$ {{< qinput 13.6 tol=0.3 size=4 hints="E_I = ½ α² m_e c² = 0,5 × (1/137)² × 0,51×10⁶ eV." >}} eV. Pela Eq. (5.340), $a_0 \simeq$ {{< qinput 0.52 tol=0.02 size=4 hints="a₀ = 137 × 3,8×10⁻³ Å." >}} Å.
 
 #### Níveis de energia {.unnumbered}
 
-Para um $l$ fixo, há um número infinito de valores possíveis de energia de acordo com Eq. (5.333), correspondendo a $k+1, 2, 3,\dots$. Para cada valor de $l$ temos no mínimo uma degenerescência $2l+1$: esta é a *degenerescência essencial* relacionada ao fato de que a equação radial depende apenas no número quânticos $l$, mas não de $m$. Entretanto, existem as *degenerescências acidentais*: a Eq. (5.333) indica que dois autovalores $E_{k,l}$ e $E_{k',l'}$ correspondendo a duas equações radiais diferentes ($l' \neq l$) são iguais se $k+l = k'+l'$. Como no caso especial do átomo de hidrogênio, $E_{k,l}$ não depende de $k$ e $l$ separadamente, mas da sua soma, vamos denotar:
+Para um $l$ fixo, há um número infinito de valores possíveis de energia de acordo com Eq. (5.333), correspondendo a $k+1, 2, 3,\dots$. Para cada valor de $l$ temos no mínimo uma degenerescência $2l+1$: esta é a *degenerescência essencial* relacionada ao fato de que a equação radial depende apenas no número quânticos $l$, mas não de $m$. Entretanto, existem as *degenerescências acidentais*: a Eq. (5.333) indica que dois autovalores $E_{k,l}$ e $E_{k',l'}$ correspondendo a duas equações radiais diferentes ($l' \neq l$) são iguais se {{< qselect "k+l = k^{\prime}+l^{\prime};; k = k^{\prime};; k-l = k^{\prime}-l^{\prime};; kl = k^{\prime}l^{\prime}" latex=true >}}. Como no caso especial do átomo de hidrogênio, $E_{k,l}$ não depende de $k$ e $l$ separadamente, mas da sua soma, vamos denotar:
 
 $$
 n = k + l \tag{5.346}
 $$
-
-:::: {.callout-tip title="Confira"}
-O estado com $k=1$ e $l=2$ tem a mesma energia que os estados com ($k=3,l=0$) e ($k=2,l=1$), porque a soma $k+l$ é {{< qinput 3 >}} nos três casos. Esta coincidência entre valores diferentes de $l$ é uma degenerescência {{< qselect "acidental|essencial|de spin|de troca" >}}.
-::::
 
 A Fig. 5.2.4, na qual os primeiros autovalores associados com $l = 0, 1, 2$ e $3$ são apresentados em uma escala de energia comum, ilustra várias degenerescências acidentais. Os vários autoestados são rotulados pelo inteiro $n$ (maior ou igual a 1), e a Eq. (5.333) se torna:
 
@@ -634,9 +552,7 @@ $$
 l = 0, 1, 2, \dots, n-1 \tag{5.348}
 $$
 
-:::: {.callout-tip title="Confira"}
-Para $n=3$, a energia vale $E_3 =$ {{< qinput -1.51 tol=0.02 size=5 hints="E₃ = −13,6/9 eV." >}} eV, e o número de valores possíveis de $l$ é {{< qinput 3 >}} (a saber, $l=0,1,2$).
-::::
+Por exemplo, para $n=3$ (com $E_I \simeq 13{,}6$ eV), a energia vale $E_3 =$ {{< qinput -1.51 tol=0.02 size=5 hints="E₃ = −13,6/9 eV." >}} eV, e o número de valores possíveis de $l$ é {{< qinput 3 >}} (a saber, $l=0,1,2$).
 
 ![Figura 5.16: Níveis de energia do átomo de hidrogênio.](figuras/f5-16.png){width=50%}
 
@@ -648,11 +564,7 @@ $$
 g_n = \sum_{l=0}^{n-1}(2l+1) = 2\,\frac{(n-1)n}{2} + n = n^2 \tag{5.349}
 $$
 
-Considerando o spin $1/2$ do elétron e do próton, este número fica multiplicado por 4.
-
-:::: {.callout-tip title="Confira"}
-Sem contar o spin, o nível $n=4$ tem degenerescência $g_4=$ {{< qinput 16 hints="g_n = n²; ou 1 + 3 + 5 + 7." >}}; contando o spin do elétron e do próton, o número fica {{< qinput 64 hints="Multiplique por 4." >}}.
-::::
+Considerando o spin $1/2$ do elétron e do próton, este número fica multiplicado por {{< qselect "4|2|8|16" >}}.
 
 #### Notação espectroscópica {.unnumbered}
 
@@ -673,11 +585,7 @@ $$
 \text{ordem alfabética}
 $$
 
-Portanto, a *notação espectroscópica* rotula as subcamadas pelo número $n$ correspondente seguido da letra que caracteriza o valor de $l$. Desta forma, o nível fundamental [que é não degenerado de acordo com a Eq. (5.349)], algumas vezes denominado “camada K”, inclui somente a subcamada $1s$; o primeiro nível excitado, ou “camada L”, inclui as subcamadas $2s$ e $2p$; o segundo nível excitado, ou “camada M”, inclui as subcamadas $3s$, $3p$ e $3d$, e assim sucessivamente. As letras maiúsculas são associadas com as camadas sucessivas seguindo a ordem alfabética, iniciando pela letra K.
-
-:::: {.callout-tip title="Confira"}
-A subcamada $4f$ tem $n=$ {{< qinput 4 >}} e $l=$ {{< qinput 3 >}}, e portanto contém {{< qinput 7 hints="2l + 1 valores de m." >}} estados distintos. A camada N ($n=4$) inclui as subcamadas {{< qselect "4s, 4p, 4d e 4f|4s, 4p e 4d|4p, 4d, 4f e 4g|4s e 4p" >}}.
-::::
+Portanto, a *notação espectroscópica* rotula as subcamadas pelo número $n$ correspondente seguido da letra que caracteriza o valor de $l$. Desta forma, o nível fundamental [que é não degenerado de acordo com a Eq. (5.349)], algumas vezes denominado “camada K”, inclui somente a subcamada $1s$; o primeiro nível excitado, ou “camada L”, inclui as subcamadas $2s$ e $2p$; o segundo nível excitado, ou “camada M”, inclui as subcamadas {{< qselect "$3s$, $3p$ e $3d$;; $3s$ e $3p$;; $3p$, $3d$ e $3f$;; $3s$, $3p$, $3d$ e $3f$" latex=true >}}, e assim sucessivamente. As letras maiúsculas são associadas com as camadas sucessivas seguindo a ordem alfabética, iniciando pela letra K.
 
 #### Funções de onda {.unnumbered}
 
@@ -689,7 +597,6 @@ A Fig. 5.2.4 representa a interseção da superfície de revolução com um plan
 
 ![Figura 5.17: Dependência angular, $Y_l^m(\theta,\phi)$, de algumas funções estacionárias do átomo de hidrogênio.](figuras/f5-17.png){width=50%}
 
-:::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 Como $|Y_1^0|^2\propto\cos^2\theta$, em quais direções a probabilidade angular de um estado $l=1$, $m=0$ é nula?
 
@@ -709,33 +616,10 @@ Como $|Y_1^0|^2\propto\cos^2\theta$, em quais direções a probabilidade angular
 
   > $|Y_1^0|^2$ não depende de $\phi$.
 :::
-::::
 
-Para ilustrar a dependência em $r$, a Fig. 5.2.4 apresenta as três funções radiais $R_{n,l}(r)$ dadas nas Eqs. (5.336), (5.337) e (5.338). O comportamento de $R_{n,l}(r)$ nas vizinhanças de $r=0$ é de $r^l$, consequentemente, *somente estados pertencentes às camadas $s$ ($l=0$) têm uma probabilidade não nula na origem*. Quanto maior $l$, maior é a região em torno do próton na qual a probabilidade de posição do elétron é desprezível.
+Para ilustrar a dependência em $r$, a Fig. 5.2.4 apresenta as três funções radiais $R_{n,l}(r)$ dadas nas Eqs. (5.336), (5.337) e (5.338). O comportamento de $R_{n,l}(r)$ nas vizinhanças de $r=0$ é de $r^l$, consequentemente, *somente estados pertencentes às camadas $s$ ($l=0$) têm uma probabilidade não nula na origem*. Quanto maior $l$, maior é a região em torno do próton na qual a probabilidade de posição do elétron é {{< qselect "desprezível|apreciável|máxima|constante" >}}.
 
 ![Figura 5.18: Dependência radial, $R_{n,l}(r)$ das autofunções dos três primeiros níveis de energia do átomo de hidrogênio.](figuras/f5-18.png){width=50%}
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Perto de $r=0$, $R_{n,l}(r)\sim r^l$. Qual dos estados abaixo tem probabilidade de densidade não nula na origem?
-
-- $2s$ ($n=2$, $l=0$).
-
-  > Correto: $R_{2,0}(0)\neq 0$, como mostra a curva da Fig. 5.18.
-
-- $2p$ ($n=2$, $l=1$).
-
-  > $R_{2,1}\sim r$ se anula na origem.
-
-- $3d$ ($n=3$, $l=2$).
-
-  > $R_{3,2}\sim r^2$ se anula na origem.
-
-- $4f$ ($n=4$, $l=3$).
-
-  > $R_{4,3}\sim r^3$ se anula na origem.
-:::
-::::
 
 Finalmente, podemos derivar a Eq. (5.304) para os sucessivos raios de Bohr. Para tal, considere os vários estados para os quais $l=n-1$. Calculamos a variação com $r$ da densidade de probabilidade para cada nível precedente em um ângulo sólido infinitesimal $\dd\Omega$ em torno de uma direção fixa de ângulos $\theta$ e $\phi$. Em geral, a probabilidade de posição de um elétron no elemento de volume $\dd^3r = r^2\dd r\,\dd\Omega$ situado no ponto $(r,\theta,\phi)$ é dada por:
 
@@ -763,9 +647,7 @@ $$
 
 que é o raio da órbita de Bohr correspondente à energia $E_n$.
 
-:::: {.callout-tip title="Confira"}
-O máximo da densidade radial do estado $3d$ ($n=3$, $l=2=n-1$) fica em $r=$ {{< qinput 9 >}} $a_0$. Para $n=2$, $r_2 = 4a_0 \simeq$ {{< qinput 2.1 tol=0.1 hints="4 × 0,53 Å." >}} Å. Já o número de zeros radiais de $R_{n,l}$ (nós) é {{< qselect "n-l-1|n-l|n+l|l" >}}: por exemplo, o estado $3p$ tem {{< qinput 1 >}} nó radial.
-::::
+Note nas Eqs. (5.336), (5.337) e (5.338) que $R_{1,0}$ e $R_{1,1}$ não têm nós radiais, enquanto $R_{2,0}$ tem um, em $r=2a_0$. Em geral, o número de zeros radiais de $R_{n,l}$ é {{< qselect "n-l-1;; n-l;; n+l;; l" latex=true >}}; por exemplo, o estado $3p$ tem {{< qinput 1 >}} nó radial.
 
 Finalmente, a tabela da Fig. 5.2.4 apresenta as expressões para as funções de onda dos primeiros níveis de energia.
 

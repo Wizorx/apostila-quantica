@@ -20,10 +20,6 @@ Se $V(x)$ é maior que a energia total $E$ da partícula em ambos os lados, como
 
 ![Figura 4.10: Estado ligado.](figuras/f4-10.png){width=46%}
 
-::: {.callout-tip title="Confira"}
-Classicamente, uma partícula com energia $E$ num potencial com $V(x) > E$ em ambos os lados fica {{< qselect "confinada entre os pontos de retorno|livre para escapar até o infinito|parada no mínimo do potencial" >}}, e dizemos que ela está num estado {{< qselect "ligado|de espalhamento|estacionário livre" >}}.
-:::
-
 Se, no entanto, a energia total $E$ excede $V(x)$ em um lado como mostra a Fig. 4.11, então a partícula se propagando pela esquerda desacelera, atingindo o ponto de retorno com velocidade nula, e retorna monotonicamente para a esquerda. Neste caso, dizemos que a partícula se encontra em um *estado de espalhamento*.
 
 ![Figura 4.11: Estado de espalhamento com $E$ maior que $V(x)$ em um dos lados.](figuras/f4-11.png){width=43%}
@@ -32,31 +28,9 @@ Situação análoga ocorre para a situação da Fig. 4.12, onde a energia $E$ ex
 
 ![Figura 4.12: Estado de espalhamento com $E$ maior que $V(x)$ em todas as regiões do espaço.](figuras/f4-12.png){width=41%}
 
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Na Fig. 4.12 a energia $E$ excede $V(x)$ em todo o espaço. Classicamente, uma partícula que vem da esquerda...
-
-- passa pela colina de potencial, desacelerando e depois acelerando, e segue para a direita sem inverter o movimento.
-
-  > Como $E > V(x)$ em todo ponto, a energia cinética $E - V(x)$ nunca se anula: a partícula nunca tem ponto de retorno.
-
-- é refletida pela colina e volta para a esquerda.
-
-  > Só haveria reflexão se existisse um ponto de retorno ($E = V(x)$), o que não ocorre aqui.
-
-- fica presa no topo da colina.
-
-  > Ficar parada no topo exigiria $E = V_{max}$ e velocidade nula; aqui $E > V_{max}$.
-:::
-:::
-
-O comportamento quântico pode diferir do clássico no potencial da Fig. 4.13. Uma partícula clássica ficaria confinada no poço de potencial, ao passo que uma partícula quântica poderia ultrapassar a barreira de potencial em um processo denominado *tunelamento quântico* e passar para um estado de espalhamento onde se propagaria para a esquerda de forma monotônica. Para que o tunelamento possa ocorrer, a largura da barreira de potencial dever ser finita.
+O comportamento quântico pode diferir do clássico no potencial da Fig. 4.13. Uma partícula clássica ficaria confinada no poço de potencial, ao passo que uma partícula quântica poderia ultrapassar a barreira de potencial em um processo denominado *tunelamento quântico* e passar para um estado de espalhamento onde se propagaria para a esquerda de forma monotônica. Para que o tunelamento possa ocorrer, a largura da barreira de potencial dever ser {{< qselect "finita|infinita|igual ao comprimento de onda da partícula" >}}.
 
 ![Figura 4.13: Tunelamento quântico.](figuras/f4-13.png){width=47%}
-
-::: {.callout-tip title="Confira"}
-Para que o tunelamento quântico possa ocorrer, a largura da barreira de potencial deve ser {{< qselect "finita|infinita|igual ao comprimento de onda da partícula" >}}. Se a barreira se estendesse até o infinito, a partícula ficaria {{< qselect "confinada ao poço|livre para escapar|sem energia" >}}.
-:::
 
 #### Poço função delta {.unnumbered}
 
@@ -98,7 +72,7 @@ $$
 \phi(x) = Ae^{-\kappa x} + Be^{\kappa x} \tag{4.199}
 $$
 
-Para $x \to -\infty$, o primeiro termo tende para $\infty$ portanto devemos ter $A = 0$:
+Para $x \to -\infty$, o primeiro termo {{< qselect "tende para $\infty$;; tende para $0$;; \text{oscila sem divergir}" latex=true >}} portanto devemos ter $A = 0$:
 
 $$
 \phi(x) = Be^{\kappa x} \qquad (x < 0) \tag{4.200}
@@ -109,26 +83,6 @@ Na região $x > 0$, $V(x) = 0$, e por argumento similar ao anterior, a solução
 $$
 \phi(x) = Fe^{-\kappa x} \qquad (x > 0) \tag{4.201}
 $$
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que, na região $x < 0$, a constante $A$ da solução (4.199) deve ser zero?
-
-> Veja o que $e^{-\kappa x}$ faz quando $x \to -\infty$ com $\kappa > 0$.
-
-- Porque $e^{-\kappa x}$ diverge quando $x \to -\infty$, e a função de onda de um estado ligado precisa ser normalizável.
-
-  > Correto: $e^{-\kappa x} \to \infty$ para $x \to -\infty$, e então $\int|\phi|^2\,\dd x$ não convergiria.
-
-- Porque a energia é negativa, e então a solução tem de ser puramente real.
-
-  > A energia negativa só garante que $\kappa$ é real; não elimina nenhuma das duas exponenciais por si só.
-
-- Porque o potencial é nulo para $x < 0$.
-
-  > Com $V = 0$ as duas exponenciais $e^{\pm\kappa x}$ resolvem a equação; o que elimina uma delas é o comportamento no infinito.
-:::
-:::
 
 As condições de contorno estabelecem que:
 
@@ -141,11 +95,7 @@ $$
 \phi(x) = \begin{cases} Be^{\kappa x} & (x \leq 0) \\ Be^{-\kappa x} & (x \geq 0) \end{cases} \tag{4.202}
 $$
 
-A função delta determina a descontinuidade da primeira derivada de $\phi(x)$ em $x = 0$, como veremos a seguir.
-
-::: {.callout-tip title="Confira"}
-Na solução (4.202), a função $\phi(x)$ é {{< qselect "contínua|descontínua" >}} em $x = 0$, e a sua derivada $\dd\phi/\dd x$ é {{< qselect "descontínua, porque o potencial é infinito nesse ponto|contínua, como em qualquer potencial|nula, porque $\phi$ é par" >}}.
-:::
+A função delta determina a {{< qselect "descontinuidade|continuidade|divergência" >}} da primeira derivada de $\phi(x)$ em $x = 0$, como veremos a seguir.
 
 Vamos integrar a equação de Schrödinger de $-\epsilon$ até $+\epsilon$:
 
@@ -207,10 +157,6 @@ $$
 B = \sqrt{\kappa} = \frac{\sqrt{m\alpha}}{\hbar} \tag{4.211}
 $$
 
-::: {.callout-tip title="Confira"}
-Se a constante $\alpha$ do poço delta dobra, o módulo da energia do estado ligado, $|E| = m\alpha^2/2\hbar^2$, fica multiplicado por {{< qinput 4 hints="E é proporcional a alfa ao quadrado." size=3 >}}, e a largura típica $1/\kappa$ da função de onda fica multiplicada por {{< qinput 1/2 tol=0.01 hints="kappa = m alfa / hbar ao quadrado é proporcional a alfa." size=3 >}}.
-:::
-
 Logo, o poço de potencial delta, independentemente da constante $\alpha$, tem somente *um* estado ligado:
 
 $$
@@ -221,9 +167,7 @@ ilustrado na Fig. 4.15.
 
 ![Figura 4.15: Função de onda para o estado ligado no potencial da função delta.](figuras/f4-15.png){width=57%}
 
-::: {.callout-tip title="Confira"}
-Quantos estados ligados tem o poço delta $V(x) = -\alpha\delta(x)$, qualquer que seja $\alpha > 0$? {{< qinput 1 size=3 hints="Veja a Eq. (4.212)." >}}
-:::
+Por exemplo, se a constante $\alpha$ do poço dobra, o módulo da energia do estado ligado, $|E| = m\alpha^2/2\hbar^2$, fica multiplicado por {{< qinput 4 hints="E é proporcional a alfa ao quadrado." size=3 >}}, e a largura típica $1/\kappa$ da função de onda fica multiplicada por {{< qinput 1/2 tol=0.01 hints="kappa = m alfa / hbar ao quadrado é proporcional a alfa." size=3 >}}.
 
 :::: {.exercicio}
 [Lista 7 · Exercício 5]{.lista} Considere o seguinte potencial:
@@ -360,26 +304,6 @@ Usando ambas as condições de contorno, ficamos com as Eqs (4.217) e (4.221) e 
 
 Note que $e^{ikx}$ ($e^{-ikx}$) quando multiplicado pelo termo de dependência temporal $e^{-iEt/\hbar}$ dá origem a uma função de onda se propagando para a direita (esquerda). Decorre que $A$, na Eq. (4.215), corresponde à amplitude da onda propagando-se da esquerda para a direita e $B$ a amplitude da onda retornando para a esquerda na região $x < 0$. Por outro lado, $F$, na Eq. (4.216), é a amplitude da onda propagando-se da esquerda para a direita e $G$ a amplitude da onda retornando para a esquerda na região $x > 0$, como mostra a Fig. 4.16.
 
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Na região $x > 0$, o termo $Ge^{-ikx}$ (multiplicado por $e^{-iEt/\hbar}$) representa uma onda que...
-
-> Veja o sinal do expoente espacial: $e^{-ikx}$ com $k > 0$.
-
-- se propaga para a esquerda, vinda do lado direito do potencial.
-
-  > Correto: uma onda com $e^{-ikx}$ (e $k>0$) anda no sentido de $x$ decrescente, isto é, vem da direita para o delta.
-
-- se propaga para a direita, afastando-se do potencial.
-
-  > Essa é a onda $Fe^{ikx}$, a onda transmitida.
-
-- é estacionária e não transporta corrente.
-
-  > Uma onda plana $e^{\pm ikx}$ isolada transporta corrente de probabilidade $\pm\hbar k|C|^2/m$, diferente de zero.
-:::
-:::
-
 Em um experimento típico de espalhamento, partículas são disparadas em uma direção, digamos da esquerda para a direita; neste caso, portanto a amplitude da onda se propagando da direita para a esquerda será zero:
 
 $$
@@ -422,39 +346,15 @@ $$
 
 Verifica-se que quanto maior a energia maior a probabilidade de transmissão.
 
-::: {.callout-tip title="Confira"}
-Quando a energia da partícula é $E = m\alpha^2/2\hbar^2$ (o módulo da energia do estado ligado), o coeficiente de transmissão vale $T =$ {{< qinput 1/2 tol=0.01 size=4 hints="Nesse caso beta ao quadrado vale 1." >}}. No limite $E \to \infty$, $T \to$ {{< qselect "1|0|1/2" >}}.
-:::
+Por exemplo, se a energia da partícula é $E = m\alpha^2/2\hbar^2$ (o módulo da energia do estado ligado), o coeficiente de transmissão vale $T =$ {{< qinput 1/2 tol=0.01 size=4 hints="Nesse caso beta ao quadrado vale 1." >}}.
 
 Cabe notar que as funções de onda que representam o estado de espalhamento não são normalizáveis. Partículas físicas são representadas por combinações lineares destas funções. Como é impossível criar uma função de onda normalizável sem envolver uma *faixa* de energias, os coeficientes $R$ e $T$ devem ser interpretados como uma aproximação para partícula com energias em torno de $E$.
 
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Qual afirmação sobre os coeficientes $R$ e $T$ do poço delta está correta?
-
-- $R + T = 1$ para qualquer energia $E > 0$, e $T$ cresce quando $E$ aumenta.
-
-  > Correto: de (4.224) e (4.225), $R + T = (\beta^2 + 1)/(1 + \beta^2) = 1$; e $\beta \propto 1/k \propto 1/\sqrt{E}$ diminui quando $E$ aumenta, então $T = 1/(1+\beta^2)$ aumenta.
-
-- $R + T = 1$, mas $T$ diminui quando $E$ aumenta, porque a partícula "bate" com mais força.
-
-  > Ao contrário: partículas mais energéticas são menos afetadas pelo potencial, e $T \to 1$ quando $E \to \infty$.
-
-- $R + T < 1$, porque parte da partícula fica presa no poço.
-
-  > A soma é exatamente $1$ (conservação da corrente de probabilidade); o estado ligado do poço não participa do espalhamento.
-:::
-:::
-
-Vamos analisar o caso de um potencial barreira de função delta, como mostra a Fig. 4.17. Formalmente, basta alterar o sinal de $\alpha$. Resulta que $E$ deve ser maior que zero e não há estados ligados. Por outro lado, os coeficientes de reflexão e transmissão, que dependem de $\alpha^2$ ficam inalterados. A partícula tem a mesma probabilidade de atravessar tanto a barreira como o poço.
+Vamos analisar o caso de um potencial barreira de função delta, como mostra a Fig. 4.17. Formalmente, basta alterar o sinal de $\alpha$. Resulta que $E$ deve ser maior que zero e {{< qselect "não há|há um|há infinitos" >}} estados ligados. Por outro lado, os coeficientes de reflexão e transmissão, que dependem de $\alpha^2$ ficam {{< qselect "inalterados|trocados entre si|nulos" >}}. A partícula tem a mesma probabilidade de atravessar tanto a barreira como o poço.
 
 ![Figura 4.17: Barreira função delta.](figuras/f4-17.png){width=43%}
 
 O fenômeno de uma partícula ter uma probabilidade não nula de atravessar uma barreira mesmo com $E < V_{max}$ é denominado *tunelamento quântico*.
-
-::: {.callout-tip title="Confira"}
-Trocando $\alpha \to -\alpha$ (do poço para a barreira delta), o número de estados ligados passa de 1 para {{< qinput 0 size=3 hints="Sem região onde V seja negativo, nenhuma energia E menor que zero é permitida." >}}, e a probabilidade de transmissão {{< qselect "não muda, porque só depende de $\alpha^2$|passa a ser nula|passa a ser 1" >}}.
-:::
 
 :::: {.exercicio}
 [Lista 7 · Exercício 3]{.lista} Considere o seguinte potencial:
@@ -740,11 +640,10 @@ O tunelamento quântico é a base de muitos microscópios modernos, denominados 
 
 O princípio de funcionamento do STM é descrito a seguir. Uma sonda condutora extremamente fina é mantida próximo à amostra. A ponta da sonda é formada por um único átomo que lentamente varre a superfície a uma distância da ordem do diâmetro do átomo. Elétrons tunelam entre a superfície da amostra e a sonda, produzindo um sinal elétrico.
 
-A sonda é levantada e abaixada de modo a manter o sinal constante e preservar a distância. Este procedimento permite captar os mínimos detalhes da superfície. Registrando o movimento vertical da sonda é possível estudar a estrutura da amostra átomo a átomo construindo um perfil da superfície.
+A sonda é levantada e abaixada de modo a manter o sinal {{< qselect "constante|crescente|nulo" >}} e preservar a distância. Este procedimento permite captar os mínimos detalhes da superfície. Registrando o movimento vertical da sonda é possível estudar a estrutura da amostra átomo a átomo construindo um {{< qselect "perfil|espectro|gradiente" >}} da superfície.
 
 ![Figura 4.18: Heinrich Rohrer and Gerd Binnig, Nobel 1986.](figuras/f4-18.png){width=35%}
 
-::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 Por que o STM consegue detectar variações de altura da ordem do tamanho de um átomo?
 
@@ -762,11 +661,6 @@ Por que o STM consegue detectar variações de altura da ordem do tamanho de um 
 
   > A sensibilidade vem do tunelamento (dependência exponencial), não de difração.
 :::
-:::
-
-::: {.callout-tip title="Confira"}
-No procedimento descrito, a sonda é levantada e abaixada de modo a manter constante {{< qselect "o sinal elétrico (a corrente de tunelamento)|a voltagem da rede elétrica|a velocidade da varredura lateral" >}}, e assim preserva {{< qselect "a distância entre a ponta e a superfície|a temperatura da amostra|o número de átomos da ponta" >}}. O movimento vertical da sonda dá então o {{< qselect "perfil da superfície|espectro de energia do átomo|número atômico da amostra" >}}.
-:::
 
 Além de fornecer imagens com resolução atômica, o STM permite a manipulação de átomos de modo controlado, o que é fundamental para aplicações em nanotecnologia.
 
@@ -774,20 +668,3 @@ Além de fornecer imagens com resolução atômica, o STM permite a manipulaçã
 
 ![Figura 4.19: Formação de um curral quântico utilizando o STM.](figuras/f4-19.png){width=61%}
 
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Na Fig. 4.19 (curral quântico), o STM é usado, além de para obter imagens, para...
-
-- mover os átomos um a um com a ponta, até formá-los num círculo na superfície, o que prende os elétrons de superfície dentro do curral.
-
-  > Correto: é a manipulação controlada de átomos de que fala o texto; os anéis concêntricos dentro do círculo são ondas estacionárias dos elétrons presos.
-
-- aquecer a amostra até que os átomos se arrumem sozinhos num círculo.
-
-  > Os átomos foram posicionados um a um pela ponta, não por aquecimento.
-
-- medir o spin de cada átomo do círculo.
-
-  > Nada na figura envolve medidas de spin; ela mostra a construção do curral átomo por átomo.
-:::
-:::

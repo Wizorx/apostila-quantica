@@ -34,10 +34,7 @@ $$
 \mel{\phi_{n'}}{\hat P}{\phi_n} = i\sqrt{\frac{m\hbar\omega}{2}}\left[\sqrt{n+1}\,\delta_{n',n+1} - \sqrt{n}\,\delta_{n',n-1}\right] \tag{4.152}
 $$
 
-::: {.callout-tip title="Confira"}
-O elemento $\mel{\phi_3}{\hat X}{\phi_3}$ vale {{< qinput 0 >}}, pois, por (4.151), $\hat X$ só liga estados cujos índices diferem de {{< qinput 1 >}}.
-Já $\mel{\phi_2}{\hat X}{\phi_1} = \sqrt{\frac{\hbar}{2m\omega}}\,\times$ {{< qselect "\sqrt2;; 1;; \sqrt3;; 2" latex=true >}}.
-:::
+Por exemplo, por (4.151), o elemento $\mel{\phi_3}{\hat X}{\phi_3}$ vale {{< qinput 0 >}}, pois $\hat X$ só liga estados cujos índices diferem de 1. Já $\mel{\phi_2}{\hat X}{\phi_1} = \sqrt{\frac{\hbar}{2m\omega}}\,\times$ {{< qselect "\sqrt2;; 1;; \sqrt3;; 2" latex=true >}}.
 
 As matrizes representando $\hat a$ e $\hat a^\dagger$ são conjugadas hermitianas uma da outra:
 
@@ -63,30 +60,6 @@ $$
 $$
 
 As matrizes representando $\hat X$ e $\hat P$ são ambas hermitianas e podem ser obtidas diretamente através das Eqs. (4.153) e (4.154).
-
-::::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Em (4.153), em que posição da matriz de $\hat a$ ficam os elementos não nulos? (Linhas e colunas numeradas por $n' = 0, 1, 2,\dots$ e $n = 0, 1, 2,\dots$.)
-
-> Use (4.149): $\mel{\phi_{n'}}{\hat a}{\phi_n}$ só é diferente de zero quando $n' = n - 1$, isto é, $n = n' + 1$.
-
-- Na diagonal logo acima da principal.
-
-  > Isso. Linha $n'$, coluna $n = n'+1$: $\hat a$ abaixa o índice e a matriz fica "acima" da diagonal. A de $\hat a^\dagger$ é a transposta, logo abaixo da principal.
-
-- Na diagonal principal.
-
-  > Na diagonal teríamos $n' = n$, e $\hat a\ket{\phi_n}\propto\ket{\phi_{n-1}}$ não tem componente em $\ket{\phi_n}$.
-
-- Na diagonal logo abaixo da principal.
-
-  > Essa é a posição dos elementos de $\hat a^\dagger$, que levam $\ket{\phi_n}$ em $\ket{\phi_{n+1}}$.
-
-- Em todas as posições.
-
-  > A matriz é quase toda nula: só os vizinhos de $n$ estão ligados por $\hat a$ e $\hat a^\dagger$.
-:::
-:::::
 
 #### Funções de onda associadas aos estados estacionários {.unnumbered}
 
@@ -150,9 +123,7 @@ $$
 $$
 :::::
 
-::: {.callout-tip title="Confira"}
-A gaussiana (4.157) é do tipo $e^{-x^2/2\sigma^2}$ com $\sigma =$ {{< qselect "\sqrt{\frac{\hbar}{m\omega}};; \frac{\hbar}{m\omega};; \sqrt{\frac{m\omega}{\hbar}};; \sqrt{\frac{2\hbar}{m\omega}}" latex=true >}}. Essa é a escala natural de comprimento do oscilador, e $\phi_0$ é uma função {{< qselect "par|ímpar|sem paridade definida" >}}.
-:::
+Por exemplo, a gaussiana (4.155) é do tipo $e^{-x^2/2\sigma^2}$ com $\sigma =$ {{< qselect "\sqrt{\frac{\hbar}{m\omega}};; \frac{\hbar}{m\omega};; \sqrt{\frac{m\omega}{\hbar}};; \sqrt{\frac{2\hbar}{m\omega}}" latex=true >}}, que é a escala natural de comprimento do oscilador.
 
 Para obter as funções $\phi_n(x)$ associadas a outros estados estacionários do oscilador harmônico, devemos usar a Eq. (4.142) para o ket $\ket{\phi_n}$ e o fato de que, na representação $\{\ket{x}\}$, $\hat a^\dagger$ definido na Eq. (4.99), é expresso como:
 
@@ -182,11 +153,9 @@ $$
 \phi_n(x) = \left[\frac{1}{2^n n!}\left(\frac{\hbar}{m\omega}\right)^n\right]^{1/2}\left(\frac{m\omega}{\pi\hbar}\right)^{\frac14}\left(\frac{m\omega}{\hbar}\,x - \frac{\dd}{\dd x}\right)^n e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2} \tag{4.160}
 $$
 
-A expressão para $\phi_n(x)$ é o produto de $e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2}$ com um polinômio de grau $n$ e paridade $(-1)^n$ denominado *polinômio de Hermite*.
+A expressão para $\phi_n(x)$ é o produto de $e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2}$ com um polinômio de grau {{< qselect "n;; n+1;; n-1;; 2n" latex=true >}} e paridade {{< qselect "(-1)^n;; (-1)^{n+1};; +1;; -1" latex=true >}} denominado *polinômio de Hermite*.
 
-::: {.callout-tip title="Confira"}
-Pela paridade $(-1)^n$, $\phi_3(x)$ é uma função {{< qselect "ímpar|par|sem paridade definida" >}} e o polinômio que multiplica a gaussiana tem grau {{< qinput 3 >}}. Como $\phi_3$ é ímpar, o valor $\phi_3(0)$ é {{< qinput 0 >}}.
-:::
+Por exemplo, para $n = 3$ a função $\phi_3$ é ímpar e, portanto, $\phi_3(0) =$ {{< qinput 0 >}}.
 
 :::: {.exercicio}
 [Lista 5 · Exercício 9]{.lista} Obtenha $\phi_2(x)$ a partir de $\phi_0(x)$.
@@ -257,11 +226,8 @@ A Fig. 4.7 apresenta as funções de onda e a Fig. 4.8 as densidades de probabil
 
 ![Figura 4.8: Densidades de probabilidade associadas aos três primeiros níveis do oscilador harmônico.](figuras/f4-8.png){width=85%}
 
-::: {.callout-tip title="Confira"}
-Na Fig. 4.7, o número de pontos em que $\phi_n$ se anula (sem contar $x\to\pm\infty$) é {{< qselect "n|n + 1|2n|1" >}}. Na Fig. 4.8, a densidade $\phi_1^2$ em $x = 0$ é {{< qselect "zero|máxima|igual a 1/2|igual à de $\phi_0^2$" >}}, enquanto $\phi_2^2$ em $x = 0$ é {{< qselect "diferente de zero|zero" >}}.
-:::
+Observando as figuras: na Fig. 4.7, o número de pontos em que $\phi_n$ se anula (sem contar $x\to\pm\infty$) é {{< qselect "n|n + 1|2n|1" >}}; e na Fig. 4.8, a densidade $\phi_1^2$ em $x = 0$ é {{< qselect "\text{zero};; \text{máxima};; \text{igual a 1/2};; igual à de $\phi_0^2$" latex=true >}}.
 
-::::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 Um oscilador harmônico clássico em repouso no fundo do poço ($x = 0$, $p = 0$) tem energia $0$. E o oscilador quântico, no estado fundamental $\phi_0$ ($E_0 = \tfrac12\hbar\omega$)?
 
@@ -279,7 +245,6 @@ Um oscilador harmônico clássico em repouso no fundo do poço ($x = 0$, $p = 0$
 
   > Os níveis são discretos, espaçados de $\hbar\omega$.
 :::
-:::::
 
 :::::: {.exercicio}
 [Lista 5 · Exercício 11]{.lista} Uma partícula no potencial do oscilador harmônico está no estado inicial:
@@ -535,7 +500,7 @@ $$
 c_n = \frac{\alpha^n}{\sqrt{n!}}\,c_0
 $$
 
-Da equação de autovalor, a relação entre coeficientes vizinhos é $\sqrt{n+1}\,c_{n+1} = $ {{< qselect "\alpha\,c_n;; \alpha^*c_n;; \alpha\,c_{n+1};; \sqrt{n}\,\alpha\,c_n" latex=true >}}
+Da equação de autovalor, a relação entre coeficientes vizinhos é $\sqrt{n+1}\,c_{n+1} =$ {{< qselect "\alpha\,c_n;; \alpha^*c_n;; \alpha\,c_{n+1};; \sqrt{n}\,\alpha\,c_n" latex=true >}}
 
 ::: {.qsolution}
 1. **Aplique $\hat a$ à expansão.** Use $\hat a\ket{\phi_n} = \sqrt n\,\ket{\phi_{n-1}}$ (4.146) (o termo $n = 0$ some) e renomeie o índice $n\to n+1$:
@@ -661,9 +626,7 @@ $$
 k \equiv \frac{\sqrt{2mE}}{\hbar} \qquad (E > 0) \tag{4.165}
 $$
 
-::: {.callout-tip title="Confira"}
-Por (4.165), $k$ é proporcional a $\sqrt E$. Se a energia da partícula quadruplicar, o módulo de $k$ fica multiplicado por {{< qinput 2 >}}.
-:::
+Por exemplo, como $k$ é proporcional a $\sqrt E$, se a energia da partícula quadruplicar, o módulo de $k$ fica multiplicado por {{< qinput 2 >}}.
 
 A solução geral desta equação pode ser escrita como:
 
@@ -683,15 +646,11 @@ $$
 
 [^s09-2]: Supondo $t_0 = 0$.
 
-O primeiro (segundo) termo da Eq. (4.167) representa uma onda plana propagando-se na direção positiva (negativa) de $x$ com velocidade:
+O primeiro (segundo) termo da Eq. (4.167) representa uma onda plana propagando-se na direção {{< qselect "positiva|negativa" >}} ({{< qselect "negativa|positiva" >}}) de $x$ com velocidade:
 
 $$
 v = \frac{\hbar k}{2m} \tag{4.168}
 $$
-
-::: {.callout-tip title="Confira"}
-Em $e^{ik(x - vt)}$ a fase é constante quando $x = vt + \text{const.}$, ou seja, o ponto de fase constante anda no sentido {{< qselect "positivo de $x$|negativo de $x$|nenhum, fica parado" >}}. Já $e^{-ik(x + vt)}$, o segundo termo de (4.167), anda no sentido {{< qselect "negativo de $x$|positivo de $x$|nenhum, fica parado" >}}.
-:::
 
 Como os dois termos da Eq. (4.167) diferem apenas pelo sinal de $k$, podemos escrever:
 
@@ -736,33 +695,13 @@ $$
 \phi_k(x) = \frac{1}{\sqrt{2\pi}}\,e^{ikx} \tag{4.174}
 $$
 
-Evidentemente, os estados estacionários da partícula livre não são normalizáveis:
+Evidentemente, os estados estacionários da partícula livre não são {{< qselect "normalizáveis|ortogonais entre si|soluções da equação de Schrödinger" >}}:
 
 $$
 \int_{-\infty}^{+\infty}\phi_k^*(x,t)\,\phi_k(x,t)\,\dd x = \frac{1}{2\pi}\int_{-\infty}^{+\infty}1\,\dd x \to \infty \tag{4.175}
 $$
 
 e portanto não correspondem a estados físicos. Conclui-se que na descrição da mecânica quântica uma partícula livre não pode ter energia bem definida.
-
-::::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que a divergência em (4.175) impede que $\phi_k$ seja um estado físico?
-
-> Pense no que significa $|\psi|^2$ e no que acontece ao integrar uma constante numa reta infinita.
-
-- Porque $|\phi_k|^2$ é constante, e a probabilidade total, que deveria ser 1, diverge.
-
-  > Isso. Nenhuma constante $N$ faz $\int|N|^2\,\dd x = 1$ numa reta infinita. A partícula estaria "igualmente espalhada" por todo o espaço.
-
-- Porque $\phi_k$ não satisfaz a equação de Schrödinger.
-
-  > Satisfaz: é a solução de (4.164). O problema não é a equação, é a normalização.
-
-- Porque $\phi_k$ tem energia negativa.
-
-  > Pelo contrário: $E = \hbar^2k^2/2m \geq 0$. O problema é outro.
-:::
-:::::
 
 A função de onda geral dependente do tempo é uma combinação linear dos estados estacionários $\phi_k(x,t)$ descritos na Eq. (4.169):
 
@@ -776,9 +715,7 @@ $$
 \bar\psi(k) = \braket{\phi_k}{\psi(0)} = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}e^{-ikx}\,\psi(x,0)\,\dd x \tag{4.177}
 $$
 
-::: {.callout-tip title="Confira"}
-Em (4.176), a integral em $k$ faz o papel da soma $\sum_n c_n\,\phi_n$ do poço infinito e do oscilador; a função $\bar\psi(k)$ corresponde aos coeficientes {{< qselect "c_n;; E_n;; \phi_n;; \delta_{nn'}" latex=true >}}.
-:::
+Por analogia com o poço infinito e o oscilador, a integral em $k$ de (4.176) faz o papel da soma $\sum_n c_n\,\phi_n$; a função $\bar\psi(k)$ corresponde aos coeficientes {{< qselect "c_n;; E_n;; \phi_n;; \delta_{nn'}" latex=true >}}.
 
 #### Velocidade de fase e velocidade de grupo {.unnumbered}
 
@@ -800,35 +737,11 @@ $$
 v_{fase} = \frac{p}{2m} \tag{4.180}
 $$
 
-e equivale à metade do valor esperado para uma partícula clássica. Esta aparente discrepância será esclarecida a seguir. Um pacote de onda é uma superposição de ondas planas, cuja amplitude é modulada por $\bar\psi(k)$. O pacote consiste de ondulações contidas dentro de uma função "envelope", como mostra a Fig. 4.9. O que corresponde à velocidade da partícula não é a velocidade das oscilações individuais, mas a velocidade da função envelope, denominada *velocidade de grupo*.
+e equivale {{< qselect "à metade|ao dobro|a um quarto" >}} do valor esperado para uma partícula clássica. Esta aparente discrepância será esclarecida a seguir. Um pacote de onda é uma superposição de ondas planas, cuja amplitude é modulada por $\bar\psi(k)$. O pacote consiste de ondulações contidas dentro de uma função "envelope", como mostra a Fig. 4.9. O que corresponde à velocidade da partícula não é a velocidade das oscilações individuais, mas a velocidade da função envelope, denominada *velocidade de grupo*.
 
 ![Figura 4.9: Velocidade de fase e velocidade de grupo.](figuras/f4-9.png){width=60%}
 
-::: {.callout-tip title="Confira"}
-Para uma partícula livre, a razão $v_{fase}/v_{clássica}$ vale {{< qinput 1/2|0.5|0,5 size=4 >}}, onde $v_{clássica} = p/m$.
-:::
-
-::::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Na Fig. 4.9, qual das velocidades corresponde à velocidade da partícula?
-
-> Releia o parágrafo anterior: o que a figura chama de $v_g$ e de $v_f$.
-
-- A velocidade de grupo $v_g$, a do envelope.
-
-  > Isso. É o envelope que localiza a partícula e carrega a probabilidade.
-
-- A velocidade de fase $v_f$, a das ondulações.
-
-  > As ondulações são só a fase das ondas planas componentes; não carregam a partícula. Para a partícula livre, $v_f$ vale metade da velocidade clássica.
-
-- A média aritmética das duas.
-
-  > Não há nenhuma razão para uma média: a partícula acompanha o envelope.
-:::
-:::::
-
-Vamos mostrar que, para a função de onda da partícula livre na mecânica quântica, a velocidade de grupo é duas vezes a velocidade de fase, coincidindo portanto com a velocidade da partícula clássica.
+Vamos mostrar que, para a função de onda da partícula livre na mecânica quântica, a velocidade de grupo é {{< qselect "duas vezes a velocidade de fase|metade da velocidade de fase|igual à velocidade de fase" >}}, coincidindo portanto com a velocidade da partícula clássica.
 
 O problema é então determinar a velocidade de grupo de um pacote de onda da forma:
 
@@ -885,7 +798,7 @@ $$
 \psi(x,t) \cong e^{-i(\omega_0 - k_0\omega_0')t}\,\psi(x - \omega_0' t,\, 0) \tag{4.187}
 $$
 
-Assim, o pacote de onda se move com velocidade $\omega_0'$:
+Assim, o pacote de onda se move com velocidade {{< qselect "\omega_0';; \omega_0;; \omega_0/k_0;; k_0\omega_0'" latex=true >}}:
 
 $$
 v_{grupo} = \frac{\dd\omega}{\dd k} \tag{4.188}
@@ -903,12 +816,6 @@ $$
 v_{grupo} = \frac{\hbar k}{m} = \frac{p}{m} = v_{classica} = 2\,v_{fase}. \tag{4.190}
 $$
 
-::: {.callout-tip title="Confira"}
-Para $\omega(k) = \hbar k^2/2m$, a derivada $\omega_0' = \dd\omega/\dd k$ em $k_0$ vale {{< qselect "\frac{\hbar k_0}{m};; \frac{\hbar k_0}{2m};; \frac{\hbar k_0^2}{2m};; \frac{2\hbar k_0}{m}" latex=true >}}. Logo $v_{grupo}/v_{fase} =$ {{< qinput 2 >}}.
-Por (4.187), $|\psi(x,t)|^2 = |\psi(x - \omega_0' t,0)|^2$: na aproximação linear, o pacote {{< qselect "se desloca sem mudar de forma|se alarga sem se deslocar|se estreita enquanto se desloca|fica parado" >}}.
-:::
-
-::::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 O que a aproximação (4.182), que guarda só até a primeira ordem em $k - k_0$, deixa de fora e que, na prática, faz o pacote livre se espalhar?
 
@@ -926,7 +833,6 @@ O que a aproximação (4.182), que guarda só até a primeira ordem em $k - k_0$
 
   > Mudar de variável é exato e não despreza nada.
 :::
-:::::
 
 :::::: {.exercicio}
 [Lista 6 · Exercício 5]{.lista} Uma partícula livre tem o seguinte estado inicial:
@@ -1152,6 +1058,4 @@ $$
 
 conhecida da mecânica clássica.
 
-::: {.callout-tip title="Confira"}
-Com as relações de de Broglie, $E = \hbar\omega$ e $\mathbf p = \hbar\mathbf k$, a Eq. (4.192) dá $E = \hbar\omega = \hbar^2\mathbf{k}^2/2m = $ {{< qselect "\frac{\mathbf p^2}{2m};; \frac{\mathbf p^2}{m};; \frac{m\mathbf p^2}{2};; \frac{\mathbf p}{2m}" latex=true >}}. Em três dimensões, a onda plana (4.191) tem $|\psi|^2$ {{< qselect "constante em todo o espaço|que decai com a distância à origem|nula|oscilante em $\mathbf r$" >}}, então também não é normalizável.
-:::
+Vejamos o que isto implica: em três dimensões, a onda plana (4.191) tem $|\psi|^2$ {{< qselect "\text{constante em todo o espaço};; \text{que decai com a distância à origem};; \text{nula};; oscilante em $\mathbf r$" latex=true >}}, então também não é normalizável, como no caso unidimensional.

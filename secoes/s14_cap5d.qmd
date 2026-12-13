@@ -10,15 +10,11 @@ $$
 
 Em lugar de resolver a Eq. (5.228) em três variáveis $r$, $\theta$ e $\phi$, devemos resolver uma única equação diferencial parcial envolvendo apenas a variável $r$, mas dependente do parâmetro $l$. Portanto vamos determinar autovalores e autofunções para o operador $\hat{H}_l$, que é diferente para cada valor de $l$.
 
-Em outras palavras, vamos considerar separadamente, no espaço de estados $\mathcal{E}_{\mathbf{r}}$, os subespaços $\mathcal{E}(l,m)$ correspondendo a valores fixos de $l$ e $m$. A equação a ser resolvida depende de $l$, mas não de $m$; é portanto a mesma para os $(2l+1)$ subespaços $\mathcal{E}(l,m)$ associados com um determinado valor de $l$.
+Em outras palavras, vamos considerar separadamente, no espaço de estados $\mathcal{E}_{\mathbf{r}}$, os subespaços $\mathcal{E}(l,m)$ correspondendo a valores fixos de $l$ e $m$. A equação a ser resolvida depende de {{< qselect "$l$, mas não de $m$;; $m$, mas não de $l$;; $l$ e de $m$;; nem de $l$ nem de $m$" latex=true >}}; é portanto a mesma para os {{< qselect "(2l+1);; (2l-1);; (l+1);; 2l" latex=true >}} subespaços $\mathcal{E}(l,m)$ associados com um determinado valor de $l$.
 
 Denotaremos de $E_{k,l}$ os autovalores de $\hat{H}_l$ dentro de um determinado subespaço $\mathcal{E}(l,m)$. O índice $k$, que pode ser discreto ou contínuo, representa os vários autovalores associados ao mesmo valor de $l$.
 
 As autofunções de $\hat{H}_l$ serão rotuladas com os mesmos índices dos autovalores: $R_{k,l}(r)$. Não é óbvio que esta notação é suficiente: poderiam existir várias autofunções radiais do mesmo operador $\hat{H}_l$ com o mesmo autovalor $E_{k,l}$; veremos posteriormente que isto não ocorre, portanto, os dois índices $k$ e $l$ são suficientes para caracterizar as diferentes funções radiais.
-
-::: {.callout-tip title="Confira"}
-A equação radial (5.234) contém o número quântico {{< qselect "l|m|k e m|nenhum" >}} como parâmetro, e por isso a mesma equação serve para os subespaços $\mathcal{E}(l,m)$ com o mesmo $l$ e $m$ diferentes. Para $l = 2$, ela vale para {{< qinput 5 >}} subespaços $\mathcal{E}(l,m)$.
-:::
 
 Com efeito, vamos reescrever a Eq. (5.234) da forma:
 
@@ -34,17 +30,12 @@ R_{k,l}(r)=\frac{1}{r}\,u_{k,l}(r)
 \tag{5.236}
 $$
 
-Multiplicando ambos os lados da Eq. (5.235) por $r$, obtemos a seguinte equação diferencial para $u_{k,l}(r)$:
+Multiplicando ambos os lados da Eq. (5.235) por $r$, o termo de energia cinética radial passa a ser {{< qselect "-\frac{\hbar^2}{2\mu}\frac{\dd^2 u}{\dd r^2};; -\frac{\hbar^2}{2\mu}\frac{1}{r}\frac{\dd^2 u}{\dd r^2};; -\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd r^2}\left(\frac{u}{r}\right);; -\frac{\hbar^2}{2\mu}\,r\,\frac{\dd^2 u}{\dd r^2}" latex=true >}} e obtemos a seguinte equação diferencial para $u_{k,l}(r)$:
 
 $$
 \left[-\frac{\hbar^2}{2\mu}\,\frac{\dd^2}{\dd r^2}+\frac{l(l+1)\hbar^2}{2\mu r^2}+V(r)\right]u_{k,l}(r)=E_{k,l}\,u_{k,l}(r)
 \tag{5.237}
 $$
-
-::: {.callout-tip title="Confira"}
-Com $R = u/r$, o operador $\dfrac{1}{r}\dfrac{\dd^2}{\dd r^2}\,r$ aplicado a $R$ dá $\dfrac{1}{r}\dfrac{\dd^2 u}{\dd r^2}$. Multiplicando por $r$, o termo de energia cinética radial passa a ser
-{{< qselect "-\frac{\hbar^2}{2\mu}\frac{\dd^2 u}{\dd r^2};; -\frac{\hbar^2}{2\mu}\frac{1}{r}\frac{\dd^2 u}{\dd r^2};; -\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd r^2}\left(\frac{u}{r}\right);; -\frac{\hbar^2}{2\mu}\,r\,\frac{\dd^2 u}{\dd r^2}" latex=true >}}
-:::
 
 Esta equação equivale a de um problema *unidimensional* onde uma partícula de massa $\mu$ se move em um potencial efetivo dado por:
 
@@ -53,51 +44,9 @@ V_{ef}(r)=\frac{l(l+1)\hbar^2}{2\mu r^2}+V(r)\qquad(\text{para } r \text{ real e
 \tag{5.238}
 $$
 
-O termo $l(l+1)\hbar^2/2\mu r^2$ que foi adicionado ao potencial $V(r)$ é sempre positivo ou zero; a força correspondente (igual a menos o gradiente do termo) tende a repelir a partícula do centro de força $O$; por esta razão este termo é denominado *potencial centrífugo* (ou barreira centrífuga).
+O termo $l(l+1)\hbar^2/2\mu r^2$ que foi adicionado ao potencial $V(r)$ é sempre {{< qselect "positivo ou zero|negativo ou zero|positivo, nunca nulo" >}}; a força correspondente (igual a menos o gradiente do termo) tende a {{< qselect "repelir|atrair" >}} a partícula do centro de força $O$; por esta razão este termo é denominado *potencial centrífugo* (ou barreira centrífuga).
 
-Para $l \geq 1$, a presença do termo centrífugo, que predomina para valores pequenos de $r$, torna $V_{ef}$ repulsivo para pequenas distâncias.
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Para qual valor de $l$ o potencial centrífugo $l(l+1)\hbar^2/2\mu r^2$ **não** contribui para o potencial efetivo $V_{ef}(r)$?
-
-- Para $l = 0$.
-
-  > Com $l = 0$, $l(l+1) = 0$ e $V_{ef}(r) = V(r)$.
-
-- Para $l = 1$.
-
-  > Com $l = 1$ o termo vale $\hbar^2/\mu r^2$, que não é nulo.
-
-- Para $l \to \infty$.
-
-  > Quando $l$ cresce, $l(l+1)$ cresce: a barreira fica mais alta, e não desaparece.
-
-- Para nenhum valor de $l$: ele sempre contribui.
-
-  > Para $l = 0$ ele se anula.
-:::
-
-::: {.qmulti}
-O termo centrífugo, somado a $V(r)$, faz com que a partícula, para $l\geq 1$ e $r$ pequeno, seja
-
-- repelida do centro de força.
-
-  > O gradiente de $l(l+1)\hbar^2/2\mu r^2$ aponta para $r$ decrescente, e a força é menos o gradiente: aponta para $r$ crescente.
-
-- atraída para o centro de força.
-
-  > Isto seria o caso se o termo fosse negativo, o que não ocorre.
-
-- freada, mas sem força radial.
-
-  > O termo depende de $r$, logo há uma força radial.
-
-- confinada a $r = 0$.
-
-  > O termo diverge em $r = 0$ e afasta a partícula da origem.
-:::
-::::
+Para $l \geq 1$, a presença do termo centrífugo, que predomina para valores pequenos de $r$, torna $V_{ef}$ {{< qselect "repulsivo|atrativo|nulo|constante" >}} para pequenas distâncias.
 
 \(iii) Comportamento das soluções da equação radial na origem
 
@@ -117,13 +66,9 @@ $$
 \tag{5.240}
 $$
 
-e, consequentemente, teremos: $s = l$ ou $s=-(l+1)$.
+e, consequentemente, teremos: $s =$ {{< qselect "l;; l+1;; -l;; 2l" latex=true >}} ou $s=$ {{< qselect "-(l+1);; -l;; -(l-1);; -(2l+1)" latex=true >}}.
 
-::: {.callout-tip title="Confira"}
-Para $l = 2$, as duas soluções da Eq. (5.240) são {{< qselect "s = 2 \text{ ou } s = -3;; s = 2 \text{ ou } s = -2;; s = 3 \text{ ou } s = -2;; s = -2 \text{ ou } s = -3" latex=true >}}.
-:::
-
-Para um dado $E_{k,l}$, existem portanto duas soluções linearmente independentes para a Eq. (5.235), se comportando na origem como $r^l$ ou $1/r^{l+1}$, respectivamente. Entretanto, a solução que se comporta como $1/r^{l+1}$ deve ser rejeitada, pois pode-se mostrar que $\frac{1}{r^{l+1}}Y_l^m(\theta,\phi)$ não é uma solução[^s14-10] da Eq. (5.224) para $r = 0$.
+Para um dado $E_{k,l}$, existem portanto duas soluções linearmente independentes para a Eq. (5.235), se comportando na origem como $r^l$ ou $1/r^{l+1}$, respectivamente. Entretanto, a solução que se comporta como $1/r^{l+1}$ deve ser {{< qselect "rejeitada|mantida|normalizada" >}}, pois pode-se mostrar que $\frac{1}{r^{l+1}}Y_l^m(\theta,\phi)$ não é uma solução[^s14-10] da Eq. (5.224) para {{< qselect "$r = 0$;; $r > 0$;; $r \to \infty$" latex=true >}}.
 
 [^s14-10]: Isto ocorre porque o laplaciano de $\frac{1}{r^{l+1}}Y_l^m(\theta,\phi)$ envolve a $l$-ésima derivada de $\delta(\mathbf{r})$. Para maiores detalhes, consultar o Apêndice II do livro de referência.
 
@@ -143,29 +88,7 @@ $$
 
 Na Eq. (5.237), $r$, a distância da partícula à origem, varia somente entre 0 e $+\infty$. Entretanto, devido a condição da Eq. (5.242), podemos considerar que estamos lidando com um problema unidimensional, na qual a partícula pode teoricamente se mover ao longo do eixo inteiro, mas no qual o potencial efetivo é infinito para todos os valores negativos da variável $r$. Neste caso, sabemos que a função de onda deve ser identicamente zero no semi-eixo negativo, assim a Eq. (5.242) garante a continuidade da função em $r = 0$.
 
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que a solução que se comporta como $1/r^{l+1}$ na origem é descartada?
-
-- Porque $\frac{1}{r^{l+1}}Y_l^m(\theta,\phi)$ não é solução da equação para $\phi(\mathbf{r})$ em $r = 0$ (o laplaciano produz derivadas de $\delta(\mathbf{r})$), e portanto não é solução da equação de autovalores de $\hat{H}$.
-
-  > É isto que a apostila afirma: a equação radial vale para $r>0$, e a solução singular não resolve a equação completa na origem.
-
-- Porque ela não satisfaz a equação radial para $r > 0$.
-
-  > Satisfaz: ela é uma das duas soluções independentes da Eq. (5.235).
-
-- Porque ela corresponde a uma energia negativa.
-
-  > O comportamento na origem não depende do valor de $E_{k,l}$.
-
-- Porque ela é maior que a outra solução em todo $r$.
-
-  > A comparação de tamanho não é o critério.
-:::
-
-Para $l = 0$, $R_{k,0}(r)$ tende a uma constante $C$ na origem. Então $u_{k,0}(r) = r R_{k,0}(r)$ se comporta como {{< qselect "C r|C|C/r|C r^2" >}} perto de $r=0$ e, de fato, $u_{k,0}(0)=0$.
-::::
+Por exemplo, para $l = 0$, $R_{k,0}(r)$ tende a uma constante $C$ na origem. Então $u_{k,0}(r) = r R_{k,0}(r)$ se comporta como {{< qselect "C r|C|C/r|C r^2" >}} perto de $r=0$ e, de fato, $u_{k,0}(0)=0$.
 
 #### Estados estacionários da partícula em um potencial central {.unnumbered}
 
@@ -212,28 +135,6 @@ onde $k$ é um índice contínuo.
 
 Nas Eqs (5.246) e (5.247), as integrais convergem no limite inferior, $r = 0$, pela condição da Eq. (5.242). Isto é fisicamente satisfatório pois a probabilidade de encontrar a partícula em qualquer volume de dimensões finitas é sempre finita. É portanto apenas em virtude do comportamento das funções de onda para $r\to\infty$ que, no caso de espectro contínuo, a Eq. (5.247) diverge para $k = k'$.
 
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que a condição de normalização radial toma a forma simples $\int_0^\infty |u_{k,l}(r)|^2\,\dd r = 1$?
-
-- Porque o fator $r^2$ do elemento de volume cancela o $1/r^2$ de $|R|^2 = |u|^2/r^2$, e os harmônicos esféricos já são normalizados na parte angular.
-
-  > Exatamente: $r^2|R_{k,l}|^2 = |u_{k,l}|^2$ e $\int |Y_l^m|^2\,\dd\Omega = 1$.
-
-- Porque $u_{k,l}(r) = R_{k,l}(r)$.
-
-  > Na verdade $u_{k,l} = r R_{k,l}$.
-
-- Porque $\int_0^\infty |R_{k,l}|^2\,\dd r = 1$ também vale.
-
-  > Não: sem o fator $r^2$ a integral de $|R|^2$ geralmente não vale 1.
-
-- Porque $u_{k,l}$ é sempre uma constante.
-
-  > Ela depende de $r$, e se anula em $r = 0$.
-:::
-::::
-
 Finalmente, as autofunções do hamiltoniano $\hat{H}$ da partícula em um potencial central $V(r)$ dependem de pelo menos três índices, como indica a Eq. (5.243): $\phi_{k,l,m}(\mathbf{r}) = R_{k,l}(r)Y_l^m(\theta,\phi)$ é uma autofunção simultânea de $\hat{H}$, $\mathbf{L}^2$ e $\hat{L}_z$ com respectivos autovalores $E_{k,l}$, $l(l+1)\hbar^2$ e $m\hbar$. A denominação usual para estes índices é dada a seguir:
 
 $$
@@ -244,51 +145,23 @@ m &\to \textit{número quântico magnético}
 \end{aligned}
 $$
 
-::: {.callout-tip title="Confira"}
-O número quântico $m$, autovalor de $\hat{L}_z$ em unidades de $\hbar$, é o número quântico {{< qselect "magnético|azimutal|radial|principal" >}}; o número quântico $l$, que fixa o autovalor $l(l+1)\hbar^2$ de $\mathbf{L}^2$, é o {{< qselect "azimutal|magnético|radial|de spin" >}}.
-:::
-
 \(ii) Degenerescência dos níveis de energia
 
-Finalmente, vamos considerar a degenerescência dos níveis de energia, isto é, dos autovalores do hamiltoniano $\hat{H}$. As $(2l+1)$ funções $\phi_{k,l,m}(r,\theta,\phi)$ com $k$ e $l$ fixos e $m$ variando de $-l$ a $+l$ são autofunções de $\hat{H}$ com o mesmo autovalor $E_{k,l}$. Estas $(2l+1)$ funções são ortogonais pois correspondem a diferentes autovalores de $\hat{L}_z$. O nível $E_{k,l}$ tem, no mínimo, uma degenerescência $(2l+1)$. Esta degenerescência, que existe para todos os potenciais $V(r)$, é denominada *degenerescência essencial*: deve-se ao fato de que o hamiltoniano contém $\mathbf{L}^2$ mas não $\hat{L}_z$[^s14-11], o que significa que $m$ não aparece na equação radial.
+Finalmente, vamos considerar a degenerescência dos níveis de energia, isto é, dos autovalores do hamiltoniano $\hat{H}$. As $(2l+1)$ funções $\phi_{k,l,m}(r,\theta,\phi)$ com $k$ e $l$ fixos e $m$ variando de $-l$ a $+l$ são autofunções de $\hat{H}$ com o mesmo autovalor $E_{k,l}$. Estas $(2l+1)$ funções são ortogonais pois correspondem a diferentes autovalores de $\hat{L}_z$. O nível $E_{k,l}$ tem, no mínimo, uma degenerescência $(2l+1)$. Esta degenerescência, que existe para todos os potenciais $V(r)$, é denominada *degenerescência {{< qselect "essencial|acidental|radial|magnética" >}}*: deve-se ao fato de que o hamiltoniano contém $\mathbf{L}^2$ mas não $\hat{L}_z$[^s14-11], o que significa que $m$ não aparece na equação radial.
 
 [^s14-11]: A degenerescência essencial existe sempre que o hamiltoniano é invariante por rotação.
+
+Por exemplo, num potencial central qualquer, um nível $E_{k,l}$ com $l = 3$ tem degenerescência essencial de {{< qinput 7 hints="2l+1" >}} estados.
 
 É também possível que um dos autovalores $E_{k,l}$ da equação radial correspondendo a um dado valor de $l$ seja o mesmo que o autovalor $E_{k',l'}$ associado com outra equação radial, caracterizada por $l\neq l'$. Isto ocorre para certos potenciais $V(r)$. Estas degenerescências denominam-se *acidentais* [^s14-12].
 
 [^s14-12]: Veremos que o átomo de hidrogênio apresenta degenerescências acidentais.
-
-::: {.callout-tip title="Confira"}
-Um nível $E_{k,l}$ com $l = 3$ num potencial central qualquer tem degenerescência essencial de {{< qinput 7 hints="2l+1" >}} estados. A degenerescência é chamada {{< qselect "essencial|acidental|radial|magnética" >}} porque vale para todo $V(r)$, e vem de $\hat{H}$ conter $\mathbf{L}^2$ mas não $\hat{L}_z$.
-:::
 
 Mostramos que, para um valor fixo de $l$, a equação radial tem no máximo uma solução aceitável fisicamente para cada autovalor $E_{k,l}$. De fato, isto decorre da Eq. (5.242). A equação radial, por ser uma equação diferencial de segunda ordem, tem *a priori* duas soluções linearmente independentes para cada valor de $E_{k,l}$. A Eq. (5.242) elimina uma delas, de modo que só existe no máximo uma solução aceitável para cada valor de $E_{k,l}$.
 
 Segue das considerações anteriores que $\hat{H}$, $\mathbf{L}^2$ e $\hat{L}_z$ constituem um C.C.O.C[^s14-13]. Se fixarmos os três autovalores $E_{k,l}$, $l(l+1)\hbar^2$ e $m\hbar$, existe apenas uma única função $\phi_{k,l,m}(\mathbf{r})$. O autovalor de $\mathbf{L}^2$ indica qual equação leva à solução radial; o autovalor de $\hat{H}$ determina a função radial $R_{k,l}(r)$ de forma única; finalmente, existe um único harmônico esférico $Y_l^m(\theta,\phi)$ para um dado $l$ e $m$.
 
 [^s14-13]: De fato, não foi provado que estes operadores são observáveis, isto é, que o conjunto $\phi(r,\theta,\phi)$ forma uma base em $\mathcal{E}_{\mathbf{r}}$.
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que $\hat{H}$, $\mathbf{L}^2$ e $\hat{L}_z$ formam um conjunto completo de observáveis que comutam (C.C.O.C.) para a partícula num potencial central?
-
-- Porque, fixados $E_{k,l}$, $l(l+1)\hbar^2$ e $m\hbar$, existe uma única função $\phi_{k,l,m}(\mathbf{r})$.
-
-  > Esta é a definição prática de C.C.O.C.: os autovalores determinam o estado de forma única.
-
-- Porque, fixados só $E_{k,l}$ e $l$, já existe uma única função, e $m$ é desnecessário.
-
-  > Para $E_{k,l}$ e $l$ fixos há $2l+1$ funções, com $m = -l,\dots,l$.
-
-- Porque $\hat{H}$ sozinho já determina a função de onda de forma única.
-
-  > $\hat{H}$ sozinho tem a degenerescência essencial $(2l+1)$, então deixa $m$ livre.
-
-- Porque a equação radial tem sempre duas soluções aceitáveis.
-
-  > Ao contrário: a condição $u(0) = 0$ elimina uma delas, e resta no máximo uma.
-:::
-::::
 
 ### Movimento do centro de massa e movimento relativo para um sistema de duas partículas
 
@@ -337,9 +210,7 @@ $$
 \tag{5.252}
 $$
 
-::: {.callout-tip title="Confira"}
-Se $m_1 = m_2$, o centro de massa está {{< qselect "no ponto médio entre as duas partículas|sobre a partícula 1|sobre a partícula 2|fora do segmento que as une" >}}. Se $m_2 \gg m_1$, tem-se $\mathbf{r}_G\approx$ {{< qselect "\mathbf{r}_2;; \mathbf{r}_1;; \mathbf{r}_1-\mathbf{r}_2;; \mathbf{0}" latex=true >}}.
-:::
+Por exemplo, se $m_1 = m_2$, o centro de massa está {{< qselect "no ponto médio entre as duas partículas|sobre a partícula 1|sobre a partícula 2|fora do segmento que as une" >}}; e se $m_2 \gg m_1$, tem-se $\mathbf{r}_G\approx$ {{< qselect "\mathbf{r}_2;; \mathbf{r}_1;; \mathbf{r}_1-\mathbf{r}_2;; \mathbf{0}" latex=true >}}.
 
 A lagrangeana pode então ser escrita em termos das novas variáveis $\mathbf{r}_G$ e $\mathbf{r}$:
 
@@ -372,9 +243,7 @@ $$
 \tag{5.256}
 $$
 
-::: {.callout-tip title="Confira"}
-Duas partículas de mesma massa $m$ têm massa total $M = $ {{< qselect "2m;; m;; m/2;; m^2" latex=true >}} e massa reduzida $\mu = $ {{< qselect "m/2;; 2m;; m;; m^2/2" latex=true >}}. Se uma das massas é muito maior que a outra ($m_2 \gg m_1$), a massa reduzida é aproximadamente {{< qselect "m_1|m_2|m_1+m_2|m_1 m_2" >}}.
-:::
+Por exemplo, para duas partículas de mesma massa $m$, a massa reduzida é $\mu =$ {{< qselect "m/2;; 2m;; m;; m^2/2" latex=true >}}; e se uma das massas é muito maior que a outra ($m_2 \gg m_1$), $\mu$ é aproximadamente {{< qselect "m_1|m_2|m_1+m_2|m_1 m_2" >}}.
 
 Os momentos conjugados das variáveis $\mathbf{r}_G$ e $\mathbf{r}$ são obtidos derivando a Eq. (5.253) em relação às componentes $\dot{\mathbf{r}}_G$ e $\dot{\mathbf{r}}$. Usando as Eqs (5.250), (5.251) e (5.249), vem:
 
@@ -423,7 +292,7 @@ $$
 
 O primeiro termo da Eq. (5.260) representa a energia cinética de uma partícula fictícia cuja massa $M$ é a soma $m_1+m_2$ das massas das partículas reais, a posição é o centro de massa do sistema $\mathbf{r}_G$ e o momento $\mathbf{p}_G$ é a soma do momento total do sistema $\mathbf{p}_1+\mathbf{p}_2$. A Eq. (5.262) indica que esta partícula fictícia está em movimento uniforme retilíneo (partícula livre). Este resultado é conhecido da mecânica clássica: o centro de massa de um sistema de partículas se move como uma partícula simples cuja massa é a massa total do sistema, sujeita à resultante de todas as forças exercidas nas várias partículas. No caso discutido aqui a resultante é zero pois as únicas forças presentes são internas, obedecendo ao princípio da ação e reação.
 
-Como o centro de massa está em movimento retilíneo uniforme com respeito ao referencial escolhido, o referencial em que o centro de massa está em repouso ($\mathbf{p}_G = \mathbf{0}$) também é inercial. No *referencial do centro de massa*, o primeiro termo da Eq. (5.260) é zero.
+Como o centro de massa está em movimento retilíneo uniforme com respeito ao referencial escolhido, o referencial em que o centro de massa está em repouso ($\mathbf{p}_G = \mathbf{0}$) também é {{< qselect "inercial|não inercial|acelerado" >}}. No *referencial do centro de massa*, o primeiro termo da Eq. (5.260) é {{< qselect "zero|igual a $\mathbf{p}^2/2\mu$|negativo|igual a $V(\mathbf{r})$" latex=true >}}.
 
 O hamiltoniano clássico, ou seja, a energia total do sistema, se reduz a:
 
@@ -437,30 +306,6 @@ onde $\mathcal{H}_{\mathbf{r}}$ é a energia associada com o *movimento relativo
 Como o movimento obedece à Eq. (5.263), a partícula fictícia se comporta como se estivesse sujeita a um potencial $V(\mathbf{r})$ igual à energia potencial de interação entre as duas partículas reais.
 
 O estudo do movimento relativo de duas partículas interagentes, portanto, se reduz ao estudo do movimento de uma única partícula fictícia, caracterizada pelas Eqs (5.251), (5.255) e (5.259). Esta última equação expressa o fato de que a velocidade $\mathbf{p}/\mu$ da partícula relativa é realmente a diferença entre as velocidades das duas partículas, ou seja, sua velocidade relativa.
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que a partícula fictícia associada ao centro de massa está em movimento retilíneo uniforme, $\dot{\mathbf{p}}_G = \mathbf{0}$?
-
-- Porque as únicas forças presentes são internas (ação e reação), e a resultante das forças externas é nula.
-
-  > O potencial $V(\mathbf{r}_1-\mathbf{r}_2)$ só depende da posição relativa; a Eq. (5.260) não contém $\mathbf{r}_G$, e por isso $\dot{\mathbf{p}}_G = -\partial\mathcal{H}/\partial\mathbf{r}_G = \mathbf{0}$.
-
-- Porque a massa total $M$ é sempre muito grande.
-
-  > O valor de $M$ não importa: $\mathbf{p}_G$ é constante qualquer que seja $M$.
-
-- Porque o centro de massa está sempre na origem.
-
-  > O centro de massa pode se mover; ele se move com velocidade constante $\mathbf{p}_G/M$.
-
-- Porque o potencial $V$ é nulo.
-
-  > $V$ não precisa ser nulo: ele só precisa depender de $\mathbf{r}_1-\mathbf{r}_2$.
-:::
-
-No referencial do centro de massa ($\mathbf{p}_G = \mathbf{0}$), a energia do sistema é $\mathcal{H}_{\mathbf{r}} = $ {{< qselect "\frac{\mathbf{p}^2}{2\mu}+V(\mathbf{r});; \frac{\mathbf{p}^2}{2M}+V(\mathbf{r});; \frac{\mathbf{p}_G^2}{2M}+\frac{\mathbf{p}^2}{2\mu};; \frac{\mathbf{p}^2}{2\mu}" latex=true >}}.
-::::
 
 #### Observáveis associados com o centro de massa e a partícula relativa {.unnumbered}
 
@@ -516,33 +361,9 @@ $$
 \tag{5.272}
 $$
 
-com expressões análogas para as componentes ao longo de $Oy$ e $Oz$; todos os outros comutadores são zero. Consequentemente, $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$, assim como $\hat{\mathbf{R}}_G$ e $\hat{\mathbf{P}}_G$, satisfazem as relações de comutação canônicas. Além disto, cada observável do conjunto $\{\hat{\mathbf{R}},\hat{\mathbf{P}}\}$ comuta com cada observável do conjunto $\{\hat{\mathbf{R}}_G,\hat{\mathbf{P}}_G\}$.
+com expressões análogas para as componentes ao longo de $Oy$ e $Oz$; todos os outros comutadores são zero. Consequentemente, $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$, assim como $\hat{\mathbf{R}}_G$ e $\hat{\mathbf{P}}_G$, satisfazem as relações de comutação {{< qselect "canônicas|de anticomutação|nulas|de Lorentz" >}}. Além disto, cada observável do conjunto $\{\hat{\mathbf{R}},\hat{\mathbf{P}}\}$ comuta com cada observável do conjunto $\{\hat{\mathbf{R}}_G,\hat{\mathbf{P}}_G\}$.
 
 *Podemos também interpretar $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$ por um lado e $\hat{\mathbf{R}}_G$ e $\hat{\mathbf{P}}_G$ por outro lado, como sendo observáveis de posição e momento de duas partículas fictícias distintas.*
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Quais pares de operadores comutam entre si, segundo as Eqs (5.271) e (5.272) e o texto que as segue?
-
-- $\hat{\mathbf{R}}$ com $\hat{\mathbf{P}}_G$, e $\hat{\mathbf{R}}_G$ com $\hat{\mathbf{P}}$.
-
-  > Cada observável de $\{\hat{\mathbf{R}},\hat{\mathbf{P}}\}$ comuta com cada um de $\{\hat{\mathbf{R}}_G,\hat{\mathbf{P}}_G\}$.
-
-- $\hat{X}$ com $\hat{P}_x$.
-
-  > Estes têm o comutador canônico $\left[\hat{X},\hat{P}_x\right] = i\hbar$, que não é nulo.
-
-- $\hat{X}_G$ com $\hat{P}_{Gx}$.
-
-  > Também têm o comutador canônico, $i\hbar$.
-
-- $\hat{X}_1$ com $\hat{P}_{1x}$.
-
-  > Também têm o comutador canônico, $i\hbar$.
-:::
-
-$\left[\hat{X},\hat{P}_x\right] = $ {{< qselect "i\hbar;; 0;; \hbar;; -i\hbar" latex=true >}}.
-::::
 
 #### Autovalores de autofunções do hamiltoniano {.unnumbered}
 
@@ -610,10 +431,6 @@ E=E_G+E_{\mathbf{r}}
 \tag{5.281}
 $$
 
-::: {.callout-tip title="Confira"}
-Como $\hat{H}_G$ e $\hat{H}_{\mathbf{r}}$ comutam, existe uma base de autovetores comuns, e a energia total é dada por {{< qselect "E = E_G + E_{\mathbf{r}};; E = E_G\,E_{\mathbf{r}};; E = E_G - E_{\mathbf{r}};; E = E_{\mathbf{r}}" latex=true >}}.
-:::
-
 Considere a representação $\{|\mathbf{r}_G,\mathbf{r}\rangle\}$, cujos vetores de base são autovetores comuns dos observáveis $\hat{\mathbf{R}}_G$ e $\hat{\mathbf{R}}$. Nesta representação, um estado é caracterizado por uma função de onda $\phi(\mathbf{r}_G,\mathbf{r})$ que é uma função de seis variáveis. A ação dos operadores $\hat{\mathbf{R}}_G$ e $\hat{\mathbf{R}}$ é expressa da multiplicação da função de onda pelas variáveis $\mathbf{r}_G$ e $\mathbf{r}$, respectivamente. $\hat{\mathbf{P}}_G$ e $\hat{\mathbf{P}}$ são representados pelos operadores diferenciais $\frac{\hbar}{i}\nabla_G$ e $\frac{\hbar}{i}\nabla$ (onde $\nabla_G$ denota o conjunto de operadores $\frac{\partial}{\partial x_G}$, $\frac{\partial}{\partial y_G}$ e $\frac{\partial}{\partial z_G}$).
 
 O espaço de estados $\mathcal{E}$ do sistema pode ser considerado um produto tensorial $\mathcal{E}_{\mathbf{r}_G}\otimes\mathcal{E}_{\mathbf{r}}$ do espaço de estado $\mathcal{E}_{\mathbf{r}_G}$ associado ao observável $\hat{\mathbf{R}}_G$ e $\mathcal{E}_{\mathbf{r}}$ associado ao observável $\hat{\mathbf{R}}$.
@@ -655,7 +472,7 @@ $$
 \tag{5.286}
 $$
 
-A Eq. (5.285) indica que a partícula associada com o centro de massa é livre, como na mecânica clássica. Sabemos que as soluções são onda planas:
+A Eq. (5.285) indica que a partícula associada com o centro de massa é {{< qselect "livre|sujeita a um potencial central|ligada|em repouso" >}}, como na mecânica clássica. Sabemos que as soluções são onda planas:
 
 $$
 \chi_G(\mathbf{r}_G)=\frac{1}{(2\pi\hbar)^{3/2}}\,e^{\frac{i}{\hbar}\mathbf{p}_G\cdot\mathbf{r}_G}
@@ -669,33 +486,9 @@ E_G=\frac{\mathbf{p}_G^2}{2M}
 \tag{5.288}
 $$
 
-$E_G$ pode assumir valores positivos ou zero; é a energia cinética correspondendo a translação do sistema como um todo.
+$E_G$ pode assumir valores {{< qselect "positivos ou zero|negativos|apenas discretos" >}}; é a energia cinética correspondendo a translação do sistema como um todo.
 
 Do ponto de vista físico, a Eq. (5.286), que se refere a partícula relativa é a mais interessante. A equação descreve o comportamento do sistema de duas partículas interagentes no referencial do centro de massa. Se o potencial de interação entre as duas partículas reais depende unicamente da distância entre elas, $|\mathbf{r}_1-\mathbf{r}_2|$ e não da direção do vetor $\mathbf{r}_1-\mathbf{r}_2$, a partícula relativa é sujeita a um potencial central $V(r)$.
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-A equação (5.285) descreve o centro de massa como uma partícula
-
-- livre, com massa $M$ e soluções do tipo onda plana, de energia $E_G = \mathbf{p}_G^2/2M \geq 0$.
-
-  > Não há potencial na Eq. (5.285): só o termo cinético com massa total $M$.
-
-- sujeita ao potencial $V(\mathbf{r})$ e com massa $\mu$.
-
-  > Isto descreve a partícula relativa, Eq. (5.286), e não o centro de massa.
-
-- ligada, com energia negativa.
-
-  > Uma partícula livre tem espectro contínuo, $E_G \geq 0$.
-
-- sujeita a um potencial central, com massa $m_1$.
-
-  > O potencial só aparece na equação da partícula relativa.
-:::
-
-Na equação da partícula relativa (5.286), a massa que aparece no termo cinético é {{< qselect "\mu;; M;; m_1;; m_2" latex=true >}}.
-::::
 
 O momento angular total de um sistema de duas partícula é dado por:
 
@@ -731,11 +524,7 @@ $$
 \tag{5.292}
 $$
 
-são os momentos angulares das partículas fictícias ($\hat{\mathbf{L}}_G$ e $\hat{\mathbf{L}}$ satisfazem as relações de comutação que caracterizam o momento angular e as componentes de $\hat{\mathbf{L}}$ comutam com as de $\hat{\mathbf{L}}_G$).
-
-::: {.callout-tip title="Confira"}
-O momento angular total $\hat{\mathbf{J}}$ de duas partículas se escreve como a soma do momento angular do centro de massa e do momento angular relativo: $\hat{\mathbf{J}} = $ {{< qselect "\hat{\mathbf{L}}_G+\hat{\mathbf{L}};; \hat{\mathbf{L}}_G-\hat{\mathbf{L}};; \hat{\mathbf{L}}_G\times\hat{\mathbf{L}};; \hat{\mathbf{L}}_1\times\hat{\mathbf{L}}_2" latex=true >}}, com $\hat{\mathbf{L}} = \hat{\mathbf{R}}\times\hat{\mathbf{P}}$ definido com a posição e o momento relativos.
-:::
+são os momentos angulares das partículas fictícias ($\hat{\mathbf{L}}_G$ e $\hat{\mathbf{L}}$ satisfazem as relações de comutação que caracterizam o momento angular e as componentes de $\hat{\mathbf{L}}$ {{< qselect "comutam|não comutam|anticomutam" >}} com as de $\hat{\mathbf{L}}_G$).
 
 :::: {.exercicio}
 [Lista 10 · Exercício 1]{.lista} Duas partículas de massa $m$ estão ligadas às extremidades de uma haste rígida sem massa de comprimento $a$. O sistema é livre para rodar em torno do centro (porém o centro é fixo).
@@ -751,7 +540,7 @@ $$
 
 *Sugestão: expresse a energia em termos do momento angular.*
 
-O momento de inércia do rotor em torno do centro é $I = \kappa\, m a^2$, com $\kappa = $ {{< qinput 1/2|0.5|0,5 size=4 hints="Cada partícula está a a/2 do centro: I = 2 m (a/2)^2." >}}. O primeiro nível excitado tem energia $E_1 = \kappa'\,\dfrac{\hbar^2}{ma^2}$, com $\kappa' = $ {{< qinput 2 size=3 >}}.
+O momento de inércia do rotor em torno do centro é $I = \kappa\, m a^2$, com $\kappa =$ {{< qinput 1/2|0.5|0,5 size=4 hints="Cada partícula está a a/2 do centro: I = 2 m (a/2)^2." >}}. O primeiro nível excitado tem energia $E_1 = \kappa'\,\dfrac{\hbar^2}{ma^2}$, com $\kappa' =$ {{< qinput 2 size=3 >}}.
 
 ::: {.qsolution}
 1. **A energia clássica.** O centro é fixo e a haste é rígida: cada partícula está a uma distância $a/2$ do centro e gira com a mesma velocidade angular $\omega$, logo com velocidade $v=\omega a/2$. Não há energia potencial, então a energia é só cinética:
@@ -782,7 +571,7 @@ O momento de inércia do rotor em torno do centro é $I = \kappa\, m a^2$, com $
 
 **b.** Quais são as autofunções normalizadas para esse sistema?
 
-Escolhendo também autofunções de $\hat{L}_z$, as autofunções normalizadas são $\psi_{l,m}(\theta,\phi) = $ {{< qselect "Y_l^m(\theta,\phi);; R_{k,l}(r)\,Y_l^m(\theta,\phi);; \frac{1}{\sqrt{2\pi}}\,e^{im\phi};; P_l(\cos\theta)" latex=true >}}.
+Escolhendo também autofunções de $\hat{L}_z$, as autofunções normalizadas são $\psi_{l,m}(\theta,\phi) =$ {{< qselect "Y_l^m(\theta,\phi);; R_{k,l}(r)\,Y_l^m(\theta,\phi);; \frac{1}{\sqrt{2\pi}}\,e^{im\phi};; P_l(\cos\theta)" latex=true >}}.
 
 ::: {.qsolution}
 1. **As variáveis.** Com o centro fixo e a haste rígida, a única coisa que muda é a direção da haste. A função de onda depende só de $(\theta,\phi)$: não há parte radial, pois $r=a$ está fixo.
@@ -858,7 +647,7 @@ $$
 
 [^s14-14]: Vamos omitir o índice $\mathbf{r}$ previamente usado para rotular as grandezas relacionadas ao movimento relativo.
 
-Como $m_p\gg m_e$ [Eqs (5.293) e Eqs (5.295)], a massa reduzida $\mu$ do sistema é muito próxima de $m_e$:
+Como $m_p\gg m_e$ [Eqs (5.293) e Eqs (5.295)], a massa reduzida $\mu$ do sistema é muito próxima de {{< qselect "m_e;; m_p;; m_e+m_p;; m_e m_p" latex=true >}}:
 
 $$
 \mu=\frac{m_em_p}{m_e+m_p}\simeq m_e\left(1-\frac{m_e}{m_p}\right)
@@ -866,10 +655,6 @@ $$
 $$
 
 (o termo de correção $m_e/m_p$ é da ordem de 1/800). Resulta que o centro de massa do sistema é praticamente a mesma posição do próton e que a partícula relativa pode ser identificada, em muito boa aproximação, com o elétron. Tal fato justifica que adotemos uma convenção ligeiramente imprecisa de denominar a partícula relativa de elétron e o centro de massa de próton.
-
-::: {.callout-tip title="Confira"}
-Como $m_p \gg m_e$, a massa reduzida do átomo de hidrogênio é muito próxima de {{< qselect "m_e|m_p|m_e + m_p|m_e m_p" >}}, e o centro de massa praticamente coincide com o {{< qselect "próton|elétron|ponto médio|nenhum deles" >}}.
-:::
 
 #### O modelo de Bohr {.unnumbered}
 
@@ -932,29 +717,7 @@ v_0=\frac{e^2}{\hbar}
 \tag{5.308}
 $$
 
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Na Eq. (5.302), a condição de quantização de Bohr diz que o módulo do momento angular da órbita circular é
-
-- um múltiplo inteiro positivo de $\hbar$: $|\mathbf{L}| = n\hbar$.
-
-  > É a condição introduzida empiricamente por Bohr: só as órbitas com $\mu v r = n\hbar$ são permitidas.
-
-- qualquer valor real positivo.
-
-  > Então não haveria níveis discretos de energia.
-
-- um múltiplo semi-inteiro de $\hbar$.
-
-  > A condição (5.302) usa $n$ inteiro positivo.
-
-- sempre igual a $\hbar$.
-
-  > Isso valeria apenas para $n = 1$.
-:::
-
-Pelas Eqs (5.304) e (5.305), a órbita com $n = 3$ tem raio $r_3 = $ {{< qinput 9 size=3 >}} $a_0$ e velocidade $v_3 = v_0/$ {{< qinput 3 size=3 >}}.
-::::
+Por exemplo, pelas Eqs (5.304) e (5.305), a órbita com $n = 3$ tem raio $r_3 =$ {{< qinput 9 size=3 >}} $a_0$ e velocidade $v_3 = v_0/$ {{< qinput 3 size=3 >}}.
 
 O modelo proposto por Bohr representou um passo importante para o entendimento do fenômeno atômico, pois forneceu os valores corretos para os níveis de energia do átomo de hidrogênio.
 
@@ -972,14 +735,10 @@ a_0\simeq 0.52\ \text{Å}
 \tag{5.310}
 $$
 
-::: {.callout-tip title="Confira"}
-Pela Eq. (5.303), o nível $n = 2$ tem energia $E_2 = -E_I/4$. Com $E_I \simeq 13.6$ eV, a energia que se deve fornecer a um átomo no nível $n = 2$ para ionizá-lo é {{< qinput 3.4 tol=0.05 size=4 hints="E_I/4 = 13.6/4" >}} eV. Já no nível $n=3$ ela é {{< qinput 1.51 tol=0.02 size=4 hints="E_I/9" >}} eV (arredonde para duas casas decimais). O raio da órbita de Bohr $n = 2$ é, em ångströms, {{< qinput 2.08 tol=0.05 size=4 hints="4 a_0, com a_0 = 0.52" >}}.
-:::
+Por exemplo, pela Eq. (5.303), o nível $n = 2$ tem energia $E_2 = -E_I/4$; com $E_I \simeq 13.6$ eV, a energia que se deve fornecer a um átomo nesse nível para ionizá-lo é {{< qinput 3.4 tol=0.05 size=4 hints="E_I/4 = 13.6/4" >}} eV, e o raio da órbita de Bohr $n = 2$ é, em ångströms, {{< qinput 2.08 tol=0.05 size=4 hints="4 a_0, com a_0 = 0.52" >}}.
 
 #### Teoria quântica do átomo de hidrogênio {.unnumbered}
 
 Vamos determinar os autovalores e autovetores do hamiltoniano $\hat{H}$ que descreve o movimento relativo do próton e do elétron no referencial do centro de massa.
 
-::: {.callout-tip title="Confira"}
-O hamiltoniano $\hat{H}$ do movimento relativo do átomo de hidrogênio tem a mesma forma que o de uma partícula de massa {{< qselect "\mu;; m_e + m_p;; m_p;; m_e m_p" latex=true >}} num potencial central $V(r) = $ {{< qselect "-\frac{e^2}{r};; \frac{e^2}{r};; -\frac{e^2}{r^2};; -e^2 r" latex=true >}}. Por isso, o que foi visto sobre a equação radial e sobre a degenerescência essencial $(2l+1)$ se aplica a ele.
-:::
+Este hamiltoniano tem a mesma forma que o de uma partícula de massa {{< qselect "\mu;; m_e + m_p;; m_p;; m_e m_p" latex=true >}} num potencial central $V(r) =$ {{< qselect "-\frac{e^2}{r};; \frac{e^2}{r};; -\frac{e^2}{r^2};; -e^2 r" latex=true >}}. Por isso, o que foi visto sobre a equação radial e sobre a degenerescência essencial $(2l+1)$ se aplica a ele.

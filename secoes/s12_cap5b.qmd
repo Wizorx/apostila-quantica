@@ -21,10 +21,6 @@ $$
 \tag{5.80}
 $$
 
-::: {.callout-tip title="Confira"}
-Na base $\{\ket{1,+1},\ket{1,0},\ket{1,-1}\}$, o elemento de matriz $\mel{1,+1}{\hat J_x}{1,0}$ vale, em unidades de $\hbar$, {{< qinput "\frac{1}{\sqrt2}" latex=true tol=0.005 hints="Veja a primeira linha da matriz de (Ĵ_x)^(1) em (5.79): o fator ħ/√2 multiplica o número 1." >}}.
-:::
-
 (iv) j arbitrário
 
 $$
@@ -76,28 +72,6 @@ $$
 
 Os autovetores comuns a $\hat{\mathbf J}^2$ e $\hat J_x$, $\hat{\mathbf J}^2$ e $\hat J_y$, $\hat{\mathbf J}^2$ e $\hat J_z$ ou $\hat{\mathbf J}^2$ e $\hat J_u$ são combinações lineares de $\ket{k,j,m}$ com $k$ e $j$ fixos.
 
-::: {.qmulti}
-Para $j = 3/2$, quais são os autovalores de $\hat J_x$ dentro do subespaço $\mathcal E(k,j)$?
-
-> Use (5.85): o conjunto de autovalores é o mesmo para qualquer direção do espaço.
-
-- $+\tfrac32\hbar,\ +\tfrac12\hbar,\ -\tfrac12\hbar,\ -\tfrac32\hbar$.
-
-  > Correto: são os mesmos valores $m\hbar$ de $\hat J_z$, pois o eixo $Oz$ é uma escolha arbitrária.
-
-- $+\tfrac32\hbar$ e $-\tfrac32\hbar$ apenas, já que $\hat J_x$ não é diagonal na base $\ket{k,j,m}$.
-
-  > Não: não ser diagonal na base de $\hat J_z$ muda os autovetores, não os autovalores.
-
-- $0,\ \pm\hbar,\ \pm 2\hbar$.
-
-  > Não: para $j$ semi-inteiro os valores de $m\hbar$ são semi-inteiros vezes $\hbar$.
-
-- Valores contínuos entre $-\tfrac32\hbar$ e $+\tfrac32\hbar$.
-
-  > Não: o espectro de qualquer componente do momento angular é discreto.
-:::
-
 ### Aplicação ao momento angular orbital
 
 Estudamos as propriedades gerais do momento angular, derivadas unicamente das relações de comutação da Eq. (5.9). Vamos retornar ao momento angular orbital $\hat{\mathbf L}$ de uma partícula sem spin e mostrar como a teoria geral se aplica a este caso particular.
@@ -123,9 +97,7 @@ $$
 \tag{5.88}
 $$
 
-::: {.callout-tip title="Confira"}
-Em (5.88), aplicado a uma função que depende só da distância à origem, $f(r)$ com $r=\sqrt{x^2+y^2+z^2}$, o operador $\hat L_z$ dá {{< qselect "0;; \hbar f(r);; \frac{\hbar}{i}\,r f(r);; \frac{\hbar}{i}\,f'(r)" latex=true >}}.
-:::
+Por exemplo, em (5.88), aplicado a uma função que depende só da distância à origem, $f(r)$ com $r=\sqrt{x^2+y^2+z^2}$, o operador $\hat L_z$ dá {{< qselect "0;; \hbar f(r);; \frac{\hbar}{i}\,r f(r);; \frac{\hbar}{i}\,f'(r)" latex=true >}}.
 
 :::: {.exercicio}
 [Lista 8 · Exercício 8]{.lista} Seja $\hat{\mathbf L} = \hat{\mathbf R}\times\hat{\mathbf P}$ o momento angular de um sistema no espaço de estados $\mathcal E_{\mathbf r}$. Prove as seguintes relações de comutação:
@@ -242,9 +214,7 @@ $$
 
 é o elemento de ângulo sólido em torno da direção indicada pelos ângulos $\theta$ e $\phi$.
 
-::: {.callout-tip title="Confira"}
-Integrando o elemento de ângulo sólido (5.91) sobre todas as direções, $\displaystyle\int_0^{2\pi}\int_0^\pi \sin\theta\,\dd\theta\,\dd\phi =$ {{< qselect "4\pi;; 2\pi;; \pi;; 8\pi" latex=true >}}.
-:::
+Por exemplo, integrando o elemento de ângulo sólido (5.91) sobre todas as direções, obtemos $\displaystyle\int_0^{2\pi}\int_0^\pi \sin\theta\,\dd\theta\,\dd\phi =$ {{< qselect "4\pi;; 2\pi;; \pi;; 8\pi" latex=true >}}.
 
 Aplicando a técnica de mudança de variáveis obtemos a partir das Eqs (5.86), (5.87), (5.88) e (5.89) as seguintes expressões para os operadores de momento angular orbital:
 
@@ -457,9 +427,7 @@ $$
 
 logo $m$ tem que ser um número inteiro. Resulta que $l$ também é um número inteiro.
 
-::: {.callout-tip title="Confira"}
-Se $m$ fosse semi-inteiro, por exemplo $m=\tfrac12$, o fator $e^{2im\pi}$ de (5.108) valeria {{< qinput -1 hints="e^{iπ} = −1." >}}, violando a continuidade de $Y_l^m$ em $\phi=0\equiv2\pi$.
-:::
+Por exemplo, se $m$ fosse semi-inteiro, como $m=\tfrac12$, o fator $e^{2im\pi}$ de (5.108) valeria {{< qinput -1 hints="e^{iπ} = −1." >}}, violando a continuidade de $Y_l^m$ em $\phi=0\equiv2\pi$.
 
 (ii) Todos os valores inteiros positivos ou zero de $l$ podem ser encontrados.
 
@@ -502,9 +470,7 @@ Através de repetidas aplicações de $\hat L_-$, construímos $Y_l^{l-1}, ..., 
 
 As autofunções $Y_l^m(\theta,\phi)$ são denominadas *harmônicos esféricos*.
 
-::: {.callout-tip title="Confira"}
-Para $l=0$, (5.113) mostra que $Y_0^0$ é uma constante. Normalizada por (5.103) e com $c_0>0$, ela vale $Y_0^0 =$ {{< qinput "\frac{1}{\sqrt{4\pi}}" latex=true tol=0.005 hints="A integral de ângulo sólido sobre a esfera inteira vale 4π." >}}.
-:::
+Por exemplo, para $l=0$, (5.113) mostra que $Y_0^0$ é uma constante. Normalizada por (5.103) e com $c_0>0$, ela vale $Y_0^0 =$ {{< qinput "\frac{1}{\sqrt{4\pi}}" latex=true tol=0.005 hints="A integral de ângulo sólido sobre a esfera inteira vale 4π." >}}.
 
 #### Propriedades fundamentais dos harmônicos esféricos {.unnumbered}
 
@@ -529,9 +495,7 @@ e^{-i\phi}\left(-\frac{\partial}{\partial\theta} - m\,\cot\theta\right)Y_l^m(\th
 \tag{5.116}
 $$
 
-::: {.callout-tip title="Confira"}
-Por (5.114), $\hat L_+ Y_2^0 = \hbar\,\kappa\,Y_2^1$ com $\kappa =$ {{< qinput "\sqrt6" latex=true tol=0.005 hints="κ = raiz de l(l+1) − m(m+1) com l = 2 e m = 0." >}}, e $\hat L_- Y_1^{-1} =$ {{< qselect "0;; \hbar\sqrt2\,Y_1^{-2};; 2\hbar\,Y_1^{-2};; \hbar\,Y_1^{-2}" latex=true >}}.
-:::
+Por exemplo, por (5.114), $\hat L_+ Y_2^0 = \hbar\,\kappa\,Y_2^1$ com $\kappa =$ {{< qinput "\sqrt6" latex=true tol=0.005 hints="κ = raiz de l(l+1) − m(m+1) com l = 2 e m = 0." >}}, e $\hat L_- Y_1^{-1} =$ {{< qselect "0;; \hbar\sqrt2\,Y_1^{-2};; 2\hbar\,Y_1^{-2};; \hbar\,Y_1^{-2}" latex=true >}}.
 
 :::: {.exercicio}
 [Lista 9 · Exercício 2]{.lista} Obtenha $Y_2^2(\theta,\phi)$ (normalizado). A partir deste resultado, atuando o operador $\hat L_-$, obtenha $Y_2^1(\theta,\phi)$.
@@ -601,9 +565,7 @@ c_{l,m} = \int_0^{2\pi}\int_0^\pi Y_l^{m*}(\theta,\phi)\,f(\theta,\phi)\,\sin\th
 \tag{5.119}
 $$
 
-::: {.callout-tip title="Confira"}
-Se $f(\theta,\phi) = Y_2^1(\theta,\phi)$, o coeficiente $c_{2,1}$ de (5.119) vale {{< qinput 1 >}} e o coeficiente $c_{3,1}$ vale {{< qinput 0 hints="Use a ortonormalidade (5.117)." >}}.
-:::
+Por exemplo, se $f(\theta,\phi) = Y_2^1(\theta,\phi)$, o coeficiente $c_{2,1}$ de (5.119) vale {{< qinput 1 >}} e o coeficiente $c_{3,1}$ vale {{< qinput 0 hints="Use a ortonormalidade (5.117)." >}}.
 
 Os harmônicos esféricos portanto constituem uma base ortonormal no espaço $\mathcal E_\Omega$ de funções de $\theta$ e $\phi$. Este fato é expresso pela relação de completeza:
 
@@ -615,23 +577,7 @@ $$
 \tag{5.120}
 $$
 
-O termo $\delta(\cos\theta-\cos\theta')$ aparece em lugar de $\delta(\theta-\theta')$ em virtude da integração em $\theta$ ser realizada usando o elemento diferencial $\sin\theta\,\dd\theta = -\dd(\cos\theta)$.
-
-::: {.qmulti}
-Por que a relação de completeza (5.120) traz o fator $1/\sin\theta$ na segunda igualdade?
-
-- Porque a medida de integração na esfera é $\sin\theta\,\dd\theta\,\dd\phi$, e a delta precisa "cancelar" esse fator.
-
-  > Correto: $\delta(\cos\theta-\cos\theta') = \frac{1}{\sin\theta}\,\delta(\theta-\theta')$.
-
-- Porque os harmônicos esféricos não são normalizados.
-
-  > Não: eles são ortonormais por (5.117).
-
-- Porque $\sin\theta$ se anula em $\theta=\pi/2$.
-
-  > Não: $\sin\theta$ se anula nos polos, $\theta=0$ e $\theta=\pi$, e a relação vale em geral.
-:::
+O termo $\delta(\cos\theta-\cos\theta')$ aparece em lugar de $\delta(\theta-\theta')$ em virtude da integração em $\theta$ ser realizada usando o elemento diferencial {{< qselect "\sin\theta\,\dd\theta = -\dd(\cos\theta);; \dd\theta = -\dd(\cos\theta);; \sin\theta\,\dd\theta = \dd(\cos\theta);; \cos\theta\,\dd\theta = -\dd(\sin\theta)" latex=true >}}.
 
 (iii) Paridade e conjugação complexa
 
@@ -655,7 +601,7 @@ Y_l^m(\pi-\theta,\pi+\phi) = (-1)^l\,Y_l^m(\theta,\phi)
 \tag{5.122}
 $$
 
-Os harmônicos esféricos são funções de paridade bem definida, a qual é independente de $m$: são pares se $l$ é par e ímpar se $l$ é ímpar.
+Os harmônicos esféricos são funções de paridade bem definida, a qual é independente de {{< qselect "$m$;; $l$;; $l$ e $m$" latex=true >}}: são pares se $l$ é par e ímpar se $l$ é ímpar.
 
 Também é possível mostrar que:
 
@@ -664,9 +610,7 @@ $$
 \tag{5.123}
 $$
 
-::: {.callout-tip title="Confira"}
-$Y_2^1$ tem paridade {{< qselect "ímpar|par|indefinida" >}}, enquanto $Y_3^{-2}$ tem paridade {{< qselect "ímpar|par|indefinida" >}}. Por (5.123), $\left[Y_1^1\right]^* =$ {{< qselect "-Y_1^{-1};; Y_1^{-1};; -Y_1^{1};; Y_1^{1}" latex=true >}}.
-:::
+Por exemplo, por (5.123) com $l=m=1$, temos $\left[Y_1^1\right]^* =$ {{< qselect "-Y_1^{-1};; Y_1^{-1};; -Y_1^{1};; Y_1^{1}" latex=true >}}.
 
 :::: {.exercicio}
 [Lista 9 · Exercício 1]{.lista} Mostre que:
@@ -783,7 +727,7 @@ $$
 \tag{5.126}
 $$
 
-Vamos mostrar agora que, se $\psi_{k,l,m}(\mathbf r)$ constitui uma base "padrão", as funções radiais $R_{k,l,m}(r)$ são independentes de $m$. Como os operadores diferenciais $\hat L_\pm$ não atuam na variável $r$, temos, de acordo com a Eq. (5.114):
+Vamos mostrar agora que, se $\psi_{k,l,m}(\mathbf r)$ constitui uma base "padrão", as funções radiais $R_{k,l,m}(r)$ são {{< qselect "independentes de $m$;; dependentes de $m$" latex=true >}}. Como os operadores diferenciais $\hat L_\pm$ {{< qselect "não atuam|atuam" >}} na variável $r$, temos, de acordo com a Eq. (5.114):
 
 $$
 \begin{aligned}
@@ -832,22 +776,6 @@ $$
 $$
 
 As funções radiais $R_{k,l}(r)$ são normalizadas com respeito à variável $r$; além disto, duas funções radiais correspondendo ao mesmo valor de $l$, mas a valores diferentes de $k$ são ortogonais.
-
-::: {.qmulti}
-Por que a parte radial $R_{k,l,m}(r)$ de uma base padrão não pode depender de $m$?
-
-- Porque $\hat L_\pm$ não atuam em $r$: ao subir ou descer em $m$, a parte radial passa inalterada, enquanto (5.125) fixa a relação entre $\psi_{k,l,m\pm1}$ e $\psi_{k,l,m}$.
-
-  > Correto: é a comparação de (5.127) com (5.125) que leva a (5.129).
-
-- Porque $Y_l^m$ já contém toda a dependência em $r$.
-
-  > Não: $Y_l^m$ depende só de $\theta$ e $\phi$.
-
-- Porque $\hat L_z$ comuta com $\hat{\mathbf L}^2$.
-
-  > Não: isso garante autofunções comuns, mas não diz nada sobre a parte radial.
-:::
 
 #### Predições físicas relacionadas a medidas de $\hat{\mathbf L}^2$ e $\hat L_z$ {.unnumbered}
 
@@ -908,10 +836,6 @@ $$
 $$
 
 A restrição $l\geq|m|$ é automaticamente satisfeita, pois não há coeficientes $c_{k,l,m}$ para os quais $|m|$ seja maior que $l$.
-
-::: {.callout-tip title="Confira"}
-Se $\psi(\mathbf r) = R(r)\,Y_2^{1}(\theta,\phi)$ com $R$ normalizada ($\int_0^\infty r^2|R|^2\,\dd r=1$), então $\mathcal P_{\hat{\mathbf L}^2,\hat L_z}(2,1) =$ {{< qinput 1 >}} e $\mathcal P_{\hat L_z}(0) =$ {{< qinput 0 hints="Aqui só aparece m = 1." >}}.
-:::
 
 De fato, como $\hat{\mathbf L}^2$ e $\hat L_z$ atuam apenas em $\theta$ e $\phi$, apenas as dependências em $\theta$ e $\phi$ da função de onda $\psi(\mathbf r)$ são relevantes para os cálculos de probabilidades. Mais precisamente, podemos considerar $\psi(r,\theta,\phi)$ como uma função das variáveis $\theta$ e $\phi$ considerando $r$ como um parâmetro. Como qualquer outra função de $\theta$ e $\phi$, $\psi$ pode ser expandida em termos dos harmônicos esféricos:
 
@@ -1005,13 +929,11 @@ $$
 
 Aqui novamente, $a_{l,m}(r)$ só existe para $l\geq|m|$.
 
-::: {.callout-tip title="Confira"}
-Uma partícula está em $\psi = R(r)\left[\tfrac{1}{\sqrt3}\,Y_1^1 + \sqrt{\tfrac23}\,Y_2^0\right]$, com $R$ normalizada. A probabilidade de medir $\hat{\mathbf L}^2$ e obter $6\hbar^2$ é {{< qinput 2/3 hints="L² = 6ħ² corresponde a l = 2. Some |a_{2,m}|² integrado com r²." >}}.
-:::
+Por exemplo, se uma partícula está em $\psi = R(r)\left[\tfrac{1}{\sqrt3}\,Y_1^1 + \sqrt{\tfrac23}\,Y_2^0\right]$, com $R$ normalizada, a probabilidade de medir $\hat{\mathbf L}^2$ e obter $6\hbar^2$ é {{< qinput 2/3 hints="L² = 6ħ² corresponde a l = 2. Some |a_{2,m}|² integrado com r²." >}}.
 
 Consequentemente, para obter predições físicas relativas a medidas de $\hat{\mathbf L}^2$ e $\hat L_z$, podemos considerar a função de onda dependendo apenas das variáveis $\theta$ e $\phi$. Então, expandimos a função de onda em termos de harmônicos esféricos como na Eq. (5.140) e aplicamos as Eqs (5.145), (5.146) e (5.147).
 
-Analogamente, como $\hat L_z$ só atua em $\phi$, apenas a dependência nesta variável será relevante para cálculos de $\mathcal P_{\hat L_z}(m)$. Isto pode ser verificado usando o fato de que os harmônico esféricos são produtos de funções apenas de $\theta$ por funções apenas de $\phi$. Podemos portanto escrever os harmônicos esféricos como:
+Analogamente, como $\hat L_z$ só atua em {{< qselect "$\phi$;; $\theta$;; $r$" latex=true >}}, apenas a dependência nesta variável será relevante para cálculos de $\mathcal P_{\hat L_z}(m)$. Isto pode ser verificado usando o fato de que os harmônico esféricos são produtos de funções apenas de $\theta$ por funções apenas de $\phi$. Podemos portanto escrever os harmônicos esféricos como:
 
 $$
 Y_l^m(\theta,\phi) = Z_l^m(\theta)\,\frac{e^{im\phi}}{\sqrt{2\pi}}
@@ -1076,27 +998,7 @@ $$
 
 Sendo assim, desde que apenas medidas de $\hat L_z$ sejam consideradas, tudo o que precisamos fazer é considerar a função de onda dependente apenas da variável $\phi$ e expandi-la em uma série de Fourier como na Eq. (5.151) a fim de calcular as probabilidades dos vários resultados possíveis.
 
-Cabe notar que procedimento análogo não é possível para medidas relativas apenas a $\hat{\mathbf L}^2$, uma vez que seu operador correspondente atua em ambas as variáveis $\theta$ e $\phi$. Assim devemos usar a Eq. (5.146).
-
-::: {.qmulti}
-Por que a série de Fourier em $\phi$ de (5.151) basta para calcular $\mathcal P_{\hat L_z}(m)$, mas não há atalho semelhante para $\mathcal P_{\hat{\mathbf L}^2}(l)$?
-
-- Porque $\hat L_z$ só atua em $\phi$ (suas autofunções são $e^{im\phi}$), enquanto $\hat{\mathbf L}^2$ atua em $\theta$ e $\phi$.
-
-  > Correto: os autovetores de $\hat L_z$ são as exponenciais em $\phi$, e $\hat{\mathbf L}^2$ mistura as duas variáveis.
-
-- Porque $\hat{\mathbf L}^2$ não é hermitiano.
-
-  > Não: $\hat{\mathbf L}^2$ é hermitiano, como qualquer observável.
-
-- Porque $\hat L_z$ comuta com $\hat{\mathbf L}^2$.
-
-  > Não: essa comutação permite medir os dois, mas não explica o atalho.
-
-- Porque $\mathcal P_{\hat{\mathbf L}^2}(l)$ depende de $r$ e $\mathcal P_{\hat L_z}(m)$ não.
-
-  > Não: ambas são integradas em $r$.
-:::
+Cabe notar que procedimento análogo não é possível para medidas relativas apenas a $\hat{\mathbf L}^2$, uma vez que seu operador correspondente atua em {{< qselect "ambas as variáveis $\theta$ e $\phi$;; apenas na variável $\phi$;; apenas na variável $\theta$" latex=true >}}. Assim devemos usar a Eq. (5.146).
 
 :::: {.exercicio}
 [Lista 9 · Exercício 4]{.lista} Considere a seguinte função em coordenadas esféricas:
@@ -1333,17 +1235,15 @@ m = -s, -s+1, ...., s-1, s
 \tag{5.164}
 $$
 
+Por exemplo, para $s=3/2$, o número de valores possíveis de $m$ é {{< qinput 4 >}}.
+
 Cada partícula quântica elementar tem um valor específico e imutável para $s$, que denominamos *spin* da partícula.
 
 Mésons pi têm spin 0; elétrons têm spin 1/2, fótons têm spin 1, deltas têm spin 3/2, gravitons têm spin 2, etc...
 
-De fato, partículas com spin inteiro são denominadas *bósons* e com spin semi-inteiro são denominadas *férmions*.
+De fato, partículas com spin inteiro são denominadas {{< qselect "bósons|férmions" >}} e com spin semi-inteiro são denominadas {{< qselect "férmions|bósons" >}}.
 
 Por outro lado, o índice $l$ associado ao momento angular *orbital* pode assumir qualquer valor inteiro não negativo.
-
-::: {.callout-tip title="Confira"}
-Um fóton tem spin 1, logo é um {{< qselect "bóson|férmion" >}}; um elétron tem spin 1/2, logo é um {{< qselect "férmion|bóson" >}}. Para $s=3/2$, o número de valores possíveis de $m$ é {{< qinput 4 >}}.
-:::
 
 #### Spin 1/2 {.unnumbered}
 
@@ -1361,6 +1261,8 @@ $$
 \tag{5.165}
 $$
 
+Por (5.160) e (5.161) com $s=1/2$, $\hat{\mathbf S}^2$ tem autovalor {{< qselect "\frac34\hbar^2;; \frac12\hbar^2;; \hbar^2;; \frac{\hbar^2}{4}" latex=true >}} nos dois estados $|\pm\rangle$, e $\hat S_z$ tem autovalores {{< qselect "\pm\frac\hbar2;; \pm\hbar;; 0\text{ e }\hbar;; \pm\frac{\hbar}{4}" latex=true >}}.
+
 (i) O aparato de Stern-Gerlach
 
 O experimento consiste em estudar a deflexão de um feixe de átomos neutros (neste caso, átomos de prata) em um campo magnético altamente inomogêneo. O aparato está ilustrado na Fig. 5.1.1. O esquema do experimento está ilustrado na Fig. 5.1.5.
@@ -1372,9 +1274,5 @@ O feixe atômico assim construído atravessa o espaço de um ímã $A$ antes de 
 O campo magnético $\mathbf B$ produzido pelo ímã tem um plano de simetria, que designaremos por $yOz$ que contém a direção inicial $Oy$ do feixe atômico. No espaço livre do ímã, o campo magnético é o mesmo para todos os pontos situados em uma linha paralela ao eixo $Oy$ (as extremidades do ímã são paralelas a $Oy$ e estamos desprezando efeitos de borda).
 
 $\mathbf B$ não tem componentes ao longo de $Oy$. Sua maior componente é ao longo de $Oz$, direção na qual varia fortemente: as linhas de campo estão bem mais próximas no polo norte do que no polo sul do ímã. Obviamente, como o campo magnético tem o fluxo conservado ($\nabla.\mathbf B = 0$), existe uma componente ao longo do eixo $Ox$ que varia com a distância $x$ transversal ao plano de simetria.
-
-::: {.callout-tip title="Confira"}
-Para spin $s=1/2$, $\hat{\mathbf S}^2$ tem autovalor {{< qselect "\frac34\hbar^2;; \frac12\hbar^2;; \hbar^2;; \frac{\hbar^2}{4}" latex=true >}} nos dois estados $|\pm\rangle$, e $\hat S_z$ tem autovalores {{< qselect "\pm\frac\hbar2;; \pm\hbar;; 0\text{ e }\hbar;; \pm\frac{\hbar}{4}" latex=true >}}.
-:::
 
 (ii) Cálculo clássico da deflexão

@@ -12,51 +12,27 @@ $$
 i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \hat H(t)\ket{\psi(t)} \tag{4.1}
 $$
 
-é de primeira ordem no tempo $t$. Decorre que, dado um estado inicial $\ket{\psi(t_0)}$, o estado $\ket{\psi(t)}$ para qualquer tempo subsequente $t$ pode ser determinado. Não há indeterminação na evolução temporal do sistema quântico. A indeterminação surge quando uma grandeza física é medida e o estado do sistema sofre um modificação que não pode ser prevista.
+é de primeira ordem no tempo $t$. Decorre que, dado um estado inicial $\ket{\psi(t_0)}$, o estado $\ket{\psi(t)}$ para qualquer tempo subsequente $t$ pode ser {{< qselect "determinado|determinado somente se também for dada a derivada temporal inicial|previsto apenas em termos de probabilidades" >}}. Não há indeterminação na evolução temporal do sistema quântico. A indeterminação surge quando uma grandeza física é medida e o estado do sistema sofre um modificação que não pode ser prevista.
 
 ![Figura 4.1: Erwin Schrödinger, Áustria, 1887-1961.](figuras/f4-1.png){width=22%}
 
 Entre duas medidas, o vetor de estado do sistema evolui de forma perfeitamente determinística de acordo com a Eq. (4.1).
 
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-A equação de Schrödinger é de primeira ordem no tempo. O que isso garante?
-
-> Pense no que é preciso fornecer para resolver uma equação diferencial de primeira ordem.
-
-- Dado o estado inicial $\ket{\psi(t_0)}$, o estado $\ket{\psi(t)}$ em qualquer instante posterior fica determinado, enquanto não há medida.
-
-  > Certo. Uma equação de primeira ordem só precisa da condição inicial $\ket{\psi(t_0)}$.
-
-- Além de $\ket{\psi(t_0)}$, é preciso conhecer também $\frac{\dd}{\dd t}\ket{\psi(t_0)}$ para prever o estado depois.
-
-  > Isso seria necessário numa equação de segunda ordem no tempo, como a de Newton. A de Schrödinger é de primeira ordem.
-
-- O resultado de uma medida feita em qualquer instante é determinado pelo estado inicial.
-
-  > O que é determinístico é a evolução do vetor de estado entre medidas. O resultado de uma medida, em geral, só tem probabilidades previstas.
-:::
-::::
-
 ### O princípio da superposição
 
 A Eq. (4.1) é linear e homogênea. Decorre que a combinação linear de duas ou mais soluções também é solução.
 
-Sejam $\ket{\psi_1(t)}$ e $\ket{\psi_2(t)}$ duas soluções da Eq. (4.1). Se o estado inicial do sistema no tempo $t_0$ é $\ket{\psi(t_0)} = \lambda_1\ket{\psi_1(t_0)} + \lambda_2\ket{\psi_2(t_0)}$ (onde $\lambda_1$ e $\lambda_2$ são números complexos), o estado no instante $t$ será $\ket{\psi(t)} = \lambda_1\ket{\psi_1(t)} + \lambda_2\ket{\psi_2(t)}$. A correspondência entre $\ket{\psi(t_0)}$ e $\ket{\psi(t)}$ pode então ser representada por um operador linear, como já visto.
+Sejam $\ket{\psi_1(t)}$ e $\ket{\psi_2(t)}$ duas soluções da Eq. (4.1). Se o estado inicial do sistema no tempo $t_0$ é $\ket{\psi(t_0)} = \lambda_1\ket{\psi_1(t_0)} + \lambda_2\ket{\psi_2(t_0)}$ (onde $\lambda_1$ e $\lambda_2$ são números complexos), o estado no instante $t$ será $\ket{\psi(t)} = \lambda_1\ket{\psi_1(t)} + \lambda_2\ket{\psi_2(t)}$. A correspondência entre $\ket{\psi(t_0)}$ e $\ket{\psi(t)}$ pode então ser representada por um operador {{< qselect "linear|antilinear|não linear|sempre igual à identidade" >}}, como já visto.
 
 $$
 \ket{\psi(t)} = \hat U(t,t_0)\,\ket{\psi(t_0)} \tag{4.2}
 $$
 
-::: {.callout-tip title="Confira"}
-A combinação linear de soluções também é solução porque a Eq. (4.1) é {{< qselect "linear e homogênea|não linear|de segunda ordem|linear e inomogênea" >}}. Por isso, o operador $\hat U(t,t_0)$ que leva $\ket{\psi(t_0)}$ em $\ket{\psi(t)}$ é {{< qselect "linear|antilinear|sempre igual ao operador identidade|não linear" >}}.
-:::
-
 ### Conservação da probabilidade
 
 #### A norma do vetor de estado permanece constante {.unnumbered}
 
-Como o operador hamiltoniano $\hat H(t)$ que aparece na equação de Schrödinger é hermitiano (pois é um observável), o quadrado da norma do vetor de estado, $\braket{\psi(t)}{\psi(t)}$, não depende do tempo, como vamos mostrar:
+Como o operador hamiltoniano $\hat H(t)$ que aparece na equação de Schrödinger é hermitiano (pois é um observável), o quadrado da norma do vetor de estado, $\braket{\psi(t)}{\psi(t)}$, {{< qselect "não depende do tempo|cresce com o tempo|oscila no tempo" >}}, como vamos mostrar:
 
 $$
 \frac{\dd}{\dd t}\braket{\psi(t)}{\psi(t)} = \left[\frac{\dd}{\dd t}\bra{\psi(t)}\right]\ket{\psi(t)} + \bra{\psi(t)}\left[\frac{\dd}{\dd t}\ket{\psi(t)}\right] \tag{4.3}
@@ -74,17 +50,13 @@ $$
 \frac{\dd}{\dd t}\bra{\psi(t)} = -\frac{1}{i\hbar}\bra{\psi(t)}\hat H^\dagger(t) = -\frac{1}{i\hbar}\bra{\psi(t)}\hat H(t) \tag{4.5}
 $$
 
-dado que $\hat H(t)$ é hermitiano. Substituindo a Eq. (4.4) e (4.5) em (4.3), obtemos:
+dado que $\hat H(t)$ é {{< qselect "hermitiano|anti-hermitiano|unitário" >}}. Substituindo a Eq. (4.4) e (4.5) em (4.3), obtemos:
 
 $$
 \frac{\dd}{\dd t}\braket{\psi(t)}{\psi(t)} = -\frac{1}{i\hbar}\mel{\psi(t)}{\hat H(t)}{\psi(t)} + \frac{1}{i\hbar}\mel{\psi(t)}{\hat H(t)}{\psi(t)} = 0 \tag{4.6}
 $$
 
 A conservação da norma é muito importante na mecânica quântica, pois é indispensável para a interpretação de $|\psi(\mathbf r,t)|^2$ de uma partícula sem spin como sendo a densidade de probabilidade de posição.
-
-::: {.callout-tip title="Confira"}
-A passagem de (4.3) para (4.6) usa que $\hat H^\dagger = \hat H$. Se o hamiltoniano **não** fosse hermitiano, os dois termos de (4.6) não se cancelariam e a norma {{< qselect "poderia variar com o tempo|continuaria constante|seria sempre zero|seria sempre 1" >}}.
-:::
 
 O fato do estado $\ket{\psi(t_0)}$ estar normalizado no tempo $t_0$ é expresso pela relação:
 
@@ -100,11 +72,7 @@ $$
 
 onde $\ket{\psi(t)}$ é a solução da Eq. (4.1) que corresponde ao estado inicial $\ket{\psi(t_0)}$.
 
-Resumindo, *a conservação da norma* implica que a evolução temporal não modifica a propriedade global de encontrar a partícula em todo o espaço, que sempre permanece igual a 1, permitindo interpretar $|\psi(\mathbf r)|^2$ como uma densidade de probabilidade.
-
-::: {.callout-tip title="Confira"}
-Uma partícula está normalizada em $t_0 = 0$. A probabilidade total de encontrá-la em algum ponto do espaço em $t = 5$ s vale {{< qinput 1 size=3 >}}.
-:::
+Resumindo, *a conservação da norma* implica que a evolução temporal não modifica a propriedade global de encontrar a partícula em todo o espaço, que sempre permanece igual a {{< qinput 1 size=3 >}}, permitindo interpretar $|\psi(\mathbf r)|^2$ como uma densidade de probabilidade.
 
 #### Conservação local da probabilidade. Densidades de probabilidade e correntes de probabilidade {.unnumbered}
 
@@ -154,7 +122,7 @@ $$
 \oint_S \mathbf J(\mathbf r,t)\cdot\dd\mathbf a = \int_{\mathcal V} \nabla\cdot\mathbf J(\mathbf r,t)\,\dd V \tag{4.14}
 $$
 
-Como *a carga é conservada*, qualquer fluxo de carga deixando o volume, através da superfície $S$, deve corresponder a uma diminuição da carga dentro do volume $\mathcal V$:
+Como *a carga é conservada*, qualquer fluxo de carga deixando o volume, através da superfície $S$, deve corresponder a {{< qselect "uma diminuição|um aumento|nenhuma variação" >}} da carga dentro do volume $\mathcal V$:
 
 $$
 \int_{\mathcal V} \nabla\cdot\mathbf J(\mathbf r,t)\,\dd V = -\frac{\dd Q}{\dd t} = -\frac{\dd}{\dd t}\int_{\mathcal V}\rho(\mathbf r,t)\,\dd V = -\int_{\mathcal V}\frac{\partial}{\partial t}\rho(\mathbf r,t)\,\dd V \tag{4.15}
@@ -169,26 +137,6 @@ $$
 que é a *equação de continuidade*. A Eq. (4.16) expressa a conservação local de carga.
 
 A grandeza a ser conservada na mecânica quântica é a probabilidade global: a integral da densidade de probabilidade $\rho(\mathbf r,t) = |\psi(\mathbf r,t)|^2$ no espaço todo deve ser 1.
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Num ponto do espaço, o fluxo líquido de $\mathbf J$ **saindo** de uma região minúscula em torno dele é positivo, isto é, $\nabla\cdot\mathbf J > 0$. Pela equação de continuidade (4.16), a densidade nessa região:
-
-> Use $\nabla\cdot\mathbf J = -\partial\rho/\partial t$.
-
-- diminui com o tempo, pois mais carga sai do que entra.
-
-  > Certo: $\partial\rho/\partial t = -\nabla\cdot\mathbf J < 0$.
-
-- aumenta com o tempo, pois mais carga sai do que entra.
-
-  > O sinal de menos em (4.16) diz o contrário: se mais sai do que entra, o que sobra dentro diminui.
-
-- permanece constante, pois a carga total é conservada.
-
-  > A conservação global não impede que a carga se redistribua: a densidade local pode mudar, e é isso que $\nabla\cdot\mathbf J \neq 0$ descreve.
-:::
-::::
 
 Vamos mostrar no entanto que é possível encontrar um vetor *corrente de probabilidade* $\mathbf J(\mathbf r,t)$ que satisfaz uma equação idêntica à Eq. (4.16): então há uma conservação *local* de probabilidade. Se a probabilidade de encontrar a partícula em um elemento de volume fixo $\dd^3 r$ em torno do ponto $\mathbf r$ varia com o tempo, isto significa que a corrente de probabilidade tem um fluxo não nulo através da superfície que delimita o elemento de volume.
 
@@ -260,7 +208,6 @@ $$
 
 que é idêntica a Eq. (4.16). Com efeito, encontramos a equação de conservação local da probabilidade e encontramos a expressão da corrente de probabilidade em termos da função de onda normalizada $\psi(\mathbf r,t)$.
 
-:::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 Uma partícula está num estado cuja função de onda é **real** em todo ponto, $\psi(\mathbf r) = f(\mathbf r)$ com $f$ real (sem nenhuma fase complexa). A corrente de probabilidade (4.24) vale:
 
@@ -278,7 +225,6 @@ Uma partícula está num estado cuja função de onda é **real** em todo ponto,
 
   > Um $\mathbf k$ bem definido corresponde a uma fase $e^{i\mathbf k\cdot\mathbf r}$, e uma função real não tem fase que varie no espaço.
 :::
-::::
 
 :::: {.exercicio}
 [Lista 6 · Exercício 4]{.lista} Considere o estado estacionário da partícula livre:
@@ -344,11 +290,7 @@ $$
 \mathbf J(\mathbf r,t) = \frac{1}{m}\operatorname{Re}\left[\psi^*(\mathbf r,t)\left(\frac{\hbar}{i}\nabla - q\mathbf A(\mathbf r,t)\right)\psi(\mathbf r,t)\right] \tag{4.29}
 $$
 
-Nota-se que a Eq. (4.29) pode ser obtida a partir da Eq. (4.33) simplesmente substituindo-se $\hat{\mathbf P}$ por $\hat{\mathbf P} - q\mathbf A$.
-
-::: {.callout-tip title="Confira"}
-Num campo eletromagnético, a corrente de probabilidade (4.29) é obtida da expressão sem campo trocando $\hat{\mathbf P}$ por {{< qselect "\hat{\mathbf P} - q\mathbf A;; \hat{\mathbf P} + q\mathbf A;; \hat{\mathbf P} - \mathbf A;; q\hat{\mathbf P}" latex=true >}}. Esse é o mesmo "momento cinético" que aparece no hamiltoniano (4.28).
-:::
+Nota-se que a Eq. (4.29) pode ser obtida a partir da Eq. (4.33) simplesmente substituindo-se $\hat{\mathbf P}$ por {{< qselect "\hat{\mathbf P} - q\mathbf A;; \hat{\mathbf P} + q\mathbf A;; \hat{\mathbf P} - \mathbf A;; q\hat{\mathbf P}" latex=true >}}.
 
 :::: {.exercicio}
 [Lista 8 · Exercício 1]{.lista} (Opcional) Mostre que a seguinte Lagrangeana:
@@ -456,7 +398,7 @@ $$
 \ev{\hat O}(t) = \mel{\psi(t)}{\hat O}{\psi(t)} \tag{4.30}
 $$
 
-Observamos que $\ev{\hat O}(t)$ depende do tempo através de $\ket{\psi(t)}$ [e $\bra{\psi(t)}$], que evolui no tempo de acordo com a equação de Schrödinger. Além disto, o observável $\hat O$ pode depender explicitamente do tempo, provocando uma variação adicional de $\ev{\hat O}(t)$ com respeito a $t$.
+Observamos que $\ev{\hat O}(t)$ depende do tempo através de $\ket{\psi(t)}$ [e $\bra{\psi(t)}$], que evolui no tempo de acordo com a equação de Schrödinger. Além disto, o observável $\hat O$ pode depender {{< qselect "explicitamente|apenas através do estado|apenas através do hamiltoniano" >}} do tempo, provocando uma variação adicional de $\ev{\hat O}(t)$ com respeito a $t$.
 
 #### Expressão geral da variação de $\ev{\hat O}(t)$ no tempo {.unnumbered}
 
@@ -481,25 +423,7 @@ $$
 \frac{\dd}{\dd t}\ev{\hat O}(t) = \frac{1}{i\hbar}\ev{\left[\hat O(t),\hat H(t)\right]} + \ev{\frac{\partial\hat O(t)}{\partial t}} \tag{4.33}
 $$
 
-:::: {.callout-tip title="Confira"}
-Para $\hat O = \hat H$, com $\hat H$ independente do tempo, o comutador $[\hat H,\hat H]$ vale {{< qselect "0;; i\hbar;; \hat H^2;; 2\hat H" latex=true >}} e, por (4.33), $\dfrac{\dd}{\dd t}\ev{\hat H} =$ {{< qselect "0;; \frac{1}{i\hbar}\ev{\hat H^2};; \ev{\hat H};; \frac{E}{\hbar}" latex=true >}}: a energia média de um sistema conservativo não muda.
-
-::: {.qmulti}
-Em (4.33), o segundo termo, $\ev{\partial\hat O/\partial t}$, aparece porque:
-
-- o próprio operador $\hat O$ pode depender explicitamente de $t$, além da dependência pelo estado.
-
-  > Certo. O primeiro termo vem da evolução do estado; o segundo, da dependência explícita do operador.
-
-- a equação de Schrödinger tem uma derivada temporal.
-
-  > A derivada temporal de $\ket{\psi}$ já foi usada, via (4.4) e (4.5), para gerar o termo do comutador.
-
-- o valor médio $\ev{\hat O}$ é sempre complexo.
-
-  > O valor médio de um observável é real. O segundo termo existe por outro motivo: a dependência explícita de $\hat O$ em $t$.
-:::
-::::
+Por exemplo, para $\hat O = \hat H$, com $\hat H$ independente do tempo, o comutador $[\hat H,\hat H]$ vale {{< qselect "0;; i\hbar;; \hat H^2;; 2\hat H" latex=true >}} e, por (4.33), $\dfrac{\dd}{\dd t}\ev{\hat H} =$ {{< qselect "0;; \frac{1}{i\hbar}\ev{\hat H^2};; \ev{\hat H};; \frac{E}{\hbar}" latex=true >}}: a energia média de um sistema conservativo não muda.
 
 :::: {.exercicio}
 [Lista 6 · Exercício 3]{.lista} Sejam $\hat A$ e $\hat B$ dois operadores hermitianos.
@@ -561,9 +485,7 @@ Para um operador anti-hermitiano $\hat C$, $\ev{\hat C}$ é {{< qselect "imagin�
 :::::
 ::::
 
-:::: {.callout-tip title="Confira"}
-Como $\ev{\left[\hat O,\hat H\right]}$ é imaginário puro, o fator $\dfrac{1}{i\hbar}$ em (4.33) faz $\dfrac{\dd}{\dd t}\ev{\hat O}$ ser {{< qselect "real|imaginário puro|sempre nulo|complexo qualquer" >}}, como deve ser a derivada de um valor médio de observável.
-::::
+Pelo exercício acima, $\ev{\left[\hat O,\hat H\right]}$ é imaginário puro, e então o fator $\dfrac{1}{i\hbar}$ em (4.33) faz $\dfrac{\dd}{\dd t}\ev{\hat O}$ ser {{< qselect "real|imaginário puro|sempre nulo|complexo qualquer" >}}, como deve ser a derivada de um valor médio de observável.
 
 #### Constantes de movimento {.unnumbered}
 
@@ -586,9 +508,7 @@ $$
 
 Independentemente do estado $\ket{\psi(t)}$ do sistema físico, *o valor médio de $\hat A$ neste estado não evolui no tempo.*
 
-:::: {.callout-tip title="Confira"}
-Para uma partícula livre em uma dimensão, $\hat H = \hat P^2/2m$. Qual destes observáveis é uma constante de movimento? {{< qselect "o momento P|a posição X|o produto XP|nenhum deles" >}}. Já para o oscilador harmônico, $\hat H = \hat P^2/2m + \frac12 m\omega^2\hat X^2$, o momento $\hat P$ {{< qselect "deixa de ser constante de movimento, pois não comuta com o termo em X²|continua sendo constante de movimento|passa a ser constante de movimento junto com X" >}}.
-::::
+Por exemplo, para uma partícula livre em uma dimensão, com $\hat H = \hat P^2/2m$, é constante de movimento {{< qselect "o momento P|a posição X|o produto XP|nenhum deles" >}}. Já para o oscilador harmônico, $\hat H = \hat P^2/2m + \frac12 m\omega^2\hat X^2$, o momento $\hat P$ {{< qselect "deixa de ser constante de movimento, pois não comuta com o termo em X²|continua sendo constante de movimento|passa a ser constante de movimento junto com X" >}}.
 
 Como $\hat A$ e $\hat H$ são dois observáveis que comutam, é sempre possível encontrar um conjunto comum de autovetores, que denotaremos por $\{\ket{\phi_{n,p,\tau}}\}$:
 
@@ -601,27 +521,7 @@ $$
 
 Por simplicidade, vamos supor que os espectros de $\hat H$ e $\hat A$ são discretos. O índice $\tau$ fixa os autovalores dos observáveis que formam o C.C.O.C com $\hat H$ e $\hat A$.
 
-Como os estados $\ket{\phi_{n,p,\tau}}$ são autoestados de $\hat H$, eles são estacionários. Se o sistema está no estado $\ket{\phi_{n,p,\tau}}$ no instante inicial, ele permanecerá neste estado indefinidamente (a menos de um fator de fase global). Mas o estado $\ket{\phi_{n,p,\tau}}$ é um autoestado de $\hat A$ também. Conclui-se que, quando $\hat A$ é uma constante de movimento, existem estados estacionários do sistema físico (os estados $\ket{\phi_{n,p,\tau}}$) que permanecem sempre, para qualquer instante de tempo $t$, autoestados de $\hat A$ com o mesmo autovalor ($a_p$). Os autovalores de $\hat A$ são chamados, por esta razão, de *bons números quânticos*.
-
-:::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Um sistema parte de $\ket{\phi_{n,p,\tau}}$, autoestado comum de $\hat H$ e de uma constante de movimento $\hat A$. Num instante $t$ qualquer, mede-se $\hat A$. O resultado:
-
-> Escreva $\ket{\psi(t)} = e^{-iE_nt/\hbar}\ket{\phi_{n,p,\tau}}$ e aplique $\hat A$.
-
-- é $a_p$ com certeza, em qualquer instante.
-
-  > Isso. $\hat A\ket{\psi(t)} = e^{-iE_nt/\hbar}a_p\ket{\phi_{n,p,\tau}} = a_p\ket{\psi(t)}$.
-
-- é $a_p$ em $t = 0$, mas depois pode ser outro autovalor.
-
-  > Só a fase global $e^{-iE_nt/\hbar}$ muda, e ela não altera nenhuma probabilidade de medida.
-
-- é $a_p$ multiplicado por $e^{-iE_nt/\hbar}$.
-
-  > Resultados de medida são autovalores, números reais. A fase multiplica o vetor de estado, não o autovalor.
-:::
-::::
+Como os estados $\ket{\phi_{n,p,\tau}}$ são autoestados de $\hat H$, eles são estacionários. Se o sistema está no estado $\ket{\phi_{n,p,\tau}}$ no instante inicial, ele permanecerá neste estado indefinidamente (a menos de um fator de fase global). Mas o estado $\ket{\phi_{n,p,\tau}}$ é um autoestado de $\hat A$ também. Conclui-se que, quando $\hat A$ é uma constante de movimento, existem estados estacionários do sistema físico (os estados $\ket{\phi_{n,p,\tau}}$) que permanecem sempre, para qualquer instante de tempo $t$, autoestados de $\hat A$ com {{< qselect "o mesmo autovalor|um autovalor que oscila com a fase global|um autovalor diferente a cada instante" >}} ($a_p$). Os autovalores de $\hat A$ são chamados, por esta razão, de *bons números quânticos*.
 
 :::: {.exercicio}
 [Lista 6 · Exercício 2]{.lista} Seja $\hat A$ uma constante de movimento com espectro discreto. Mostre que, para um estado arbitrário $\ket{\psi(t)}$, a probabilidade de se encontrar o autovalor $a_p$ ao se medir o observável $\hat A$ é independente do tempo.
@@ -759,9 +659,7 @@ $$
 \frac{\dd}{\dd t}\mathbf p = m\frac{\dd^2\mathbf r}{\dd t^2} = -\nabla V(\mathbf r) \tag{4.46}
 $$
 
-:::: {.callout-tip title="Confira"}
-Para uma partícula livre ($V = 0$), o teorema de Ehrenfest (4.43) diz que $\dfrac{\dd}{\dd t}\ev{\hat{\mathbf P}} = 0$. Então o momento médio {{< qselect "permanece constante|cresce linearmente com t|oscila no tempo|decresce exponencialmente" >}}, e o centro do pacote de onda, por (4.42), {{< qselect "se move com velocidade constante|fica parado|acelera uniformemente|oscila" >}}.
-::::
+Por exemplo, para uma partícula livre ($V = 0$), o teorema de Ehrenfest (4.43) diz que $\dfrac{\dd}{\dd t}\ev{\hat{\mathbf P}} = 0$. Então o momento médio {{< qselect "permanece constante|cresce linearmente com t|oscila no tempo|decresce exponencialmente" >}}, e o centro do pacote de onda, por (4.42), {{< qselect "se move com velocidade constante|fica parado|acelera uniformemente|oscila" >}}.
 
 Vamos analisar o significado físico do teorema de Ehrenfest, expresso pelas Eqs (4.42) e (4.43). Vamos considerar que a função de onda $\psi(\mathbf r,t)$ que descreve o estado da partícula é um pacote de onda.
 
@@ -787,7 +685,6 @@ $$
 
 (em outras palavras, o valor médio de uma função não é igual ao seu valor para o valor médio da variável). Rigorosamente, o centro do pacote não obedece às leis da física clássica.
 
-:::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 Em uma dimensão, para qual dos potenciais abaixo vale $\ev{V'(\hat X)} = V'(\ev{\hat X})$ para **todo** estado, de modo que o centro do pacote segue exatamente a trajetória clássica?
 
@@ -805,7 +702,6 @@ Em uma dimensão, para qual dos potenciais abaixo vale $\ev{V'(\hat X)} = V'(\ev
 
   > $V'(x) = 4\lambda x^3$ e, em geral, $\ev{\hat X^3} \neq \ev{\hat X}^3$.
 :::
-::::
 
 ## Sistemas conservativos
 
@@ -875,9 +771,6 @@ $$
 \ket{\psi(t)} = \int c(E,t_0)\,e^{-iE(t-t_0)/\hbar}\ket{\phi_E}\,\dd E \tag{4.58}
 $$
 
-:::: {.callout-tip title="Confira"}
-A solução de $i\hbar\,\dot c_n(t) = E_n\,c_n(t)$ com condição inicial $c_n(t_0)$ é $c_n(t) =$ {{< qselect "c_n(t_0)\,e^{-iE_n(t-t_0)/\hbar};; c_n(t_0)\,e^{+iE_n(t-t_0)/\hbar};; c_n(t_0)\,e^{-E_n(t-t_0)/\hbar};; c_n(t_0)\,(t-t_0)E_n/\hbar" latex=true >}}.
-
 ::: {.qmulti}
 Num sistema conservativo, os módulos $|c_n(t)|$ dos coeficientes da expansão (4.50):
 
@@ -895,7 +788,6 @@ Num sistema conservativo, os módulos $|c_n(t)|$ dos coeficientes da expansão (
 
   > O que oscila é a fase de $c_n(t)$, não o módulo.
 :::
-::::
 
 ### Estados estacionários
 
@@ -911,29 +803,9 @@ $$
 \ket{\psi(t)} = e^{-iE_n(t-t_0)/\hbar}\ket{\psi(t_0)} \tag{4.60}
 $$
 
-Logo, $\ket{\psi(t)}$ e $\ket{\psi(t_0)}$ só diferem por uma fase *global* $e^{-iE_n(t-t_0)/\hbar}$. Estes dois estados são fisicamente indistinguíveis. Conclui-se que todas as propriedades físicas de um sistema que está em um autoestado de $\hat H$ não variam no tempo; por esta razão os autoestados de $\hat H$ são denominados *estados estacionários*.
+Logo, $\ket{\psi(t)}$ e $\ket{\psi(t_0)}$ só diferem por uma fase *global* $e^{-iE_n(t-t_0)/\hbar}$. Estes dois estados são fisicamente {{< qselect "indistinguíveis|ortogonais|distinguíveis por medidas de energia" >}}. Conclui-se que todas as propriedades físicas de um sistema que está em um autoestado de $\hat H$ não variam no tempo; por esta razão os autoestados de $\hat H$ são denominados *estados estacionários*.
 
-É interessante notar como a conservação de energia se manifesta na mecânica quântica em um sistema conservativo. Considere que, no instante $t_0$, medimos a energia de tal sistema e encontramos, por exemplo, $E_k$. Imediatamente após a medida, o sistema está em um autoestado de $\hat H$, com autovalor $E_k$. Como vimos que autoestados de $\hat H$ são estados estacionários, o sistema não evolui mais após a primeira medida e permanece no estado de $\hat H$ com autovalor $E_k$. Resulta que uma segunda medida da energia do sistema, em qualquer instante posterior $t$, retorna o mesmo resultado $E_k$.
-
-:::: {.callout-tip title="Confira"}
-Os estados $\ket{\psi}$ e $e^{i\alpha}\ket{\psi}$, com $\alpha$ real, são fisicamente {{< qselect "indistinguíveis|ortogonais|distinguíveis por medidas de energia|sempre diferentes" >}}, porque todas as probabilidades e valores médios envolvem $\bra{\psi}\cdots\ket{\psi}$, em que a fase global {{< qselect "se cancela|dobra de valor|passa a ser real|permanece" >}}.
-
-::: {.qmulti}
-Mede-se a energia de um sistema conservativo e obtém-se $E_k$. Uma segunda medida da energia, feita depois de um tempo $t$ qualquer, dá:
-
-- $E_k$ com certeza.
-
-  > Certo. Após a primeira medida o estado é $\ket{\phi_k}$, estacionário: só ganha uma fase global.
-
-- $E_k$ com probabilidade menor que 1, pois o estado evolui.
-
-  > O estado evolui apenas por uma fase global, que não altera nenhuma probabilidade.
-
-- Um valor $E_n$ qualquer, com probabilidades iguais.
-
-  > Isso seria o caso de um estado completamente indefinido em energia, não do autoestado $\ket{\phi_k}$.
-:::
-::::
+É interessante notar como a conservação de energia se manifesta na mecânica quântica em um sistema conservativo. Considere que, no instante $t_0$, medimos a energia de tal sistema e encontramos, por exemplo, $E_k$. Imediatamente após a medida, o sistema está em um autoestado de $\hat H$, com autovalor $E_k$. Como vimos que autoestados de $\hat H$ são estados estacionários, o sistema não evolui mais após a primeira medida e permanece no estado de $\hat H$ com autovalor $E_k$. Resulta que uma segunda medida da energia do sistema, em qualquer instante posterior $t$, retorna {{< qselect "o mesmo resultado $E_k$;; um resultado $E_n$ qualquer, com probabilidades iguais;; $E_k$ com probabilidade menor que 1" latex=true >}}.
 
 Exercício Proposto:
 
@@ -943,9 +815,7 @@ $$
 \ket{\psi_n(t)} = e^{-iE_n(t-t_0)/\hbar}\ket{\phi_n}
 $$
 
-:::: {.callout-tip title="Confira"}
-Nesse estado estacionário, a incerteza em energia $\triangle\hat H$ vale {{< qselect "0;; E_n;; \hbar\omega;; E_n^2" latex=true >}} e $\ev{\hat H^2} =$ {{< qselect "E_n^2;; E_n;; 0;; \hbar E_n" latex=true >}}.
-::::
+Para conferir o resultado do exercício proposto: nesse estado estacionário, a incerteza em energia $\triangle\hat H$ vale {{< qselect "0;; E_n;; \hbar\omega;; E_n^2" latex=true >}} e $\ev{\hat H^2} =$ {{< qselect "E_n^2;; E_n;; 0;; \hbar E_n" latex=true >}}.
 
 :::: {.exercicio}
 [Lista 4 · Exercício 4]{.lista} Suponha que a função de onda normalizada de uma partícula se inicie em uma combinação linear de apenas dois estados estacionários $\phi_1(x)$ e $\phi_2(x)$, correspondentes aos autovalores de energia $E_1$ e $E_2$, respectivamente:
@@ -1100,11 +970,7 @@ $$
 \frac{i\hbar}{\chi(t)}\frac{\dd\chi(t)}{\dd t} = \frac{1}{\phi(\mathbf r)}\left[-\frac{\hbar^2}{2m}\nabla^2\phi(\mathbf r)\right] + V(\mathbf r) \tag{4.68}
 $$
 
-Esta equação iguala uma função apenas de $t$ com uma função apenas de $\mathbf r$. Esta igualdade só é possível se cada uma destas funções for uma constante. Por conveniência futura esta constante será denominada de $E$.
-
-:::: {.callout-tip title="Confira"}
-Na separação de variáveis, o lado esquerdo de (4.68) depende só de {{< qselect "t|r|t e r|nenhuma variável" >}} e o lado direito, só de {{< qselect "r|t|t e r|nenhuma variável" >}}. Como as duas variáveis são independentes, ambos os lados são iguais a uma {{< qselect "constante|função de t|função de r|função de t e r" >}}.
-::::
+Esta equação iguala uma função apenas de {{< qselect "t;; \mathbf r;; t\text{ e }\mathbf r" latex=true >}} com uma função apenas de $\mathbf r$. Esta igualdade só é possível se cada uma destas funções for {{< qselect "uma constante|nula|uma função de t e r" >}}. Por conveniência futura esta constante será denominada de $E$.
 
 Resolvendo o lado esquerdo da Eq. (4.4), obtemos:
 
@@ -1162,6 +1028,4 @@ $$
 
 É instrutivo comparar as Eqs (4.75) e (4.77) com as Eqs. (4.57) e (4.56), respectivamente.
 
-:::: {.callout-tip title="Confira"}
-Uma partícula começa no estado $\psi(\mathbf r,t_0) = \tfrac12\phi_1(\mathbf r) + \tfrac{\sqrt3}{2}\phi_2(\mathbf r)$, com $\phi_1$ e $\phi_2$ autofunções normalizadas de $\hat H$ de energias $E_1$ e $E_2$. A probabilidade de medir $E_2$ num instante $t$ qualquer é {{< qinput 3/4|0.75|0,75 size=5 >}}.
-::::
+Por exemplo, uma partícula começa no estado $\psi(\mathbf r,t_0) = \tfrac12\phi_1(\mathbf r) + \tfrac{\sqrt3}{2}\phi_2(\mathbf r)$, com $\phi_1$ e $\phi_2$ autofunções normalizadas de $\hat H$ de energias $E_1$ e $E_2$. A probabilidade de medir $E_2$ num instante $t$ qualquer é {{< qinput 3/4|0.75|0,75 size=5 >}}.

@@ -14,39 +14,13 @@ Os postulados da mecânica quântica fornecerão respostas para a seguintes ques
 
 *Primeiro Postulado: Em um instante fixo de tempo $t_0$, o estado de um sistema físico é definido por um ket $\ket{\psi(t_0)}$ pertencente ao espaço de estados $\mathcal{E}$.*
 
-Como $\mathcal{E}$ é um espaço vetorial, o primeiro postulado implica em um princípio de superposição: uma combinação de vetores de estado é um vetor de estado.
-
-::: {.callout-tip title="Confira"}
-Segundo o primeiro postulado, o estado de um sistema físico, em um instante fixo, é descrito por um {{< qselect "ket|observável|autovalor|operador unitário" >}} pertencente ao espaço de estados $\mathcal{E}$.
-:::
+Como $\mathcal{E}$ é um espaço vetorial, o primeiro postulado implica em um princípio de superposição: uma combinação de vetores de estado é {{< qselect "um vetor de estado|um observável|um autovalor|um operador unitário" >}}.
 
 ### Descrição de grandezas físicas
 
 *Segundo Postulado: Toda grandeza física mensurável $\mathcal{A}$ é descrita por um operador atuando em $\mathcal{E}$; este operador é um observável.*
 
-A mecânica quântica descreve de forma diferente da clássica o estado de um sistema e das grandezas físicas associadas: o estado é representado por um vetor, a grandeza física por um operador.
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Na mecânica quântica, como são representados, respectivamente, o estado de um sistema e uma grandeza física mensurável?
-
-- O estado por um vetor (ket) e a grandeza física por um operador (observável).
-
-  > Exatamente: é a diferença em relação à descrição clássica, em que ambos são descritos por funções de variáveis numéricas.
-
-- O estado por um operador e a grandeza física por um vetor.
-
-  > É o contrário: o estado é um ket de $\mathcal{E}$ e a grandeza física é um operador atuando em $\mathcal{E}$.
-
-- Ambos por vetores de $\mathcal{E}$.
-
-  > As grandezas físicas são descritas por operadores (observáveis), não por vetores.
-
-- Ambos por operadores atuando em $\mathcal{E}$.
-
-  > O estado é descrito por um vetor (primeiro postulado).
-:::
-:::
+A mecânica quântica descreve de forma diferente da clássica o estado de um sistema e das grandezas físicas associadas: o estado é representado por {{< qselect "um vetor|um operador|um número|uma função de variáveis numéricas" >}}, a grandeza física por {{< qselect "um operador|um vetor|um número|um autovalor" >}}.
 
 ### Medida de grandezas físicas
 
@@ -56,33 +30,9 @@ Na mecânica quântica, como são representados, respectivamente, o estado de um
 
 Comentários:
 
-\(i) A medida de $\mathcal{A}$ sempre resulta em um valor real, uma vez que por definição um observável é um operador hermitiano.
+\(i) A medida de $\mathcal{A}$ sempre resulta em um valor real, uma vez que por definição um observável é um operador {{< qselect "hermitiano|unitário|anti-hermitiano|projetor" >}}.
 
-\(ii) Se o espectro de $\hat{A}$ é discreto, os resultados que podem ser obtidos da medida de $\mathcal{A}$ são quantizados.
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que a medida de uma grandeza física $\mathcal{A}$ sempre resulta em um valor real?
-
-- Porque o observável $\hat{A}$ é hermitiano e, portanto, seus autovalores são reais.
-
-  > Correto: os únicos resultados possíveis são autovalores de $\hat{A}$, e um operador hermitiano tem autovalores reais.
-
-- Porque o observável $\hat{A}$ é unitário.
-
-  > Um operador unitário tem autovalores de módulo 1, em geral complexos; um observável é hermitiano, não unitário.
-
-- Porque o estado $\ket{\psi}$ é sempre normalizado.
-
-  > A normalização do estado não tem relação com o caráter real dos resultados.
-
-- Porque o espectro de $\hat{A}$ é sempre discreto.
-
-  > O espectro pode ser contínuo; o caráter real vem da hermiticidade de $\hat{A}$.
-:::
-
-Se o espectro de $\hat{A}$ é discreto, os resultados possíveis da medida são {{< qselect "quantizados|contínuos|complexos|arbitrários" >}}.
-:::
+\(ii) Se o espectro de $\hat{A}$ é discreto, os resultados que podem ser obtidos da medida de $\mathcal{A}$ são {{< qselect "quantizados|contínuos|complexos|arbitrários" >}}.
 
 #### Princípio da decomposição espectral {.unnumbered}
 
@@ -116,29 +66,7 @@ $$
 
 *Quarto Postulado (espectro discreto não degenerado): Quando uma grandeza física $\mathcal{A}$ é medida em um sistema no estado normalizado $\ket{\psi}$, a probabilidade $\mathcal{P}(a_n)$ de se obter o autovalor não degenerado $a_n$ do observável correspondente $\hat{A}$ é $\mathcal{P}(a_n) = |\braket{u_n}{\psi}|^2$, onde $\ket{u_n}$ é o autovetor normalizado de $\hat{A}$ associado ao autovalor $a_n$.*
 
-::: {.callout-tip title="Confira"}
-Um sistema está no estado normalizado $\ket{\psi} = \frac{1}{\sqrt{5}}\ket{u_1} + \frac{2}{\sqrt{5}}\ket{u_2}$, onde $\ket{u_1}$ e $\ket{u_2}$ são autovetores normalizados de $\hat{A}$, com autovalores não degenerados $a_1$ e $a_2$. A probabilidade de se obter $a_2$ em uma medida de $\mathcal{A}$ é {{< qinput 4/5|0.8 tol=0.01 hints="Use P(a_n) = |c_n|^2, com c_2 = 2/raiz de 5." size=4 >}}.
-
-::: {.qmulti}
-No espectro discreto não degenerado, a probabilidade de obter o autovalor $a_n$ é:
-
-- $|c_n|^2 = |\braket{u_n}{\psi}|^2$
-
-  > Correto, é a Eq. (3.4).
-
-- $c_n = \braket{u_n}{\psi}$
-
-  > O coeficiente $c_n$ é uma amplitude, em geral complexa; a probabilidade é o seu módulo ao quadrado.
-
-- $|c_n|$
-
-  > Sem o quadrado, a soma das probabilidades não daria 1 para um estado normalizado.
-
-- $\braket{\psi}{\psi}$
-
-  > Isso é a norma do estado, igual a 1, e não depende de $n$.
-:::
-:::
+Por exemplo, se o sistema está no estado normalizado $\ket{\psi} = \frac{1}{\sqrt{5}}\ket{u_1} + \frac{2}{\sqrt{5}}\ket{u_2}$, onde $\ket{u_1}$ e $\ket{u_2}$ são autovetores normalizados de $\hat{A}$, com autovalores não degenerados $a_1$ e $a_2$, a probabilidade de se obter $a_2$ em uma medida de $\mathcal{A}$ é {{< qinput 4/5|0.8 tol=0.01 hints="Use P(a_n) = |c_n|^2, com c_2 = 2/raiz de 5." size=4 >}}.
 
 Se alguns dos autovalores $a_n$ forem degenerados, teremos um conjunto de autovetores $\ket{u_n^i}$ correspondendo a eles:
 
@@ -162,9 +90,7 @@ A Eq. (3.4) é então um caso particular da Eq. (3.7), que pode ser considerada 
 
 *Quarto Postulado (espectro discreto): Quando uma grandeza física $\mathcal{A}$ é medida em um sistema no estado normalizado $\ket{\psi}$, a probabilidade $\mathcal{P}(a_n)$ de se obter o autovalor $a_n$ do observável correspondente $\hat{A}$ é $\mathcal{P}(a_n) = \sum_{i=1}^{g_n} |\braket{u_n^i}{\psi}|^2$, onde $g_n$ é o grau de degenerescência de $a_n$ e $\{\ket{u_n^i}\}$ $(i = 1, 2, ..., g_n)$ é um conjunto ortonormal de vetores que forma uma base no autosubespaço $\mathcal{E}_n$ associado com o autovalor $a_n$ de $\hat{A}$.*
 
-::: {.callout-tip title="Confira"}
-O autovalor $a_n$ tem degenerescência $g_n = 2$, com autovetores ortonormais $\ket{u_n^1}$ e $\ket{u_n^2}$, e $a_m$ é um outro autovalor, não degenerado, de autovetor $\ket{u_m}$. O sistema está no estado normalizado $\ket{\psi} = \frac{1}{2}\ket{u_n^1} + \frac{1}{2}\ket{u_n^2} + \frac{1}{\sqrt{2}}\ket{u_m}$. A probabilidade de se obter $a_n$ em uma medida é {{< qinput 1/2|0.5 tol=0.01 hints="Some os quadrados dos módulos dos coeficientes dos dois vetores de E_n." size=4 >}}.
-:::
+Vejamos um caso concreto: o autovalor $a_n$ tem degenerescência $g_n = 2$, com autovetores ortonormais $\ket{u_n^1}$ e $\ket{u_n^2}$, e $a_m$ é um outro autovalor, não degenerado, de autovetor $\ket{u_m}$. Se o sistema está no estado normalizado $\ket{\psi} = \frac{1}{2}\ket{u_n^1} + \frac{1}{2}\ket{u_n^2} + \frac{1}{\sqrt{2}}\ket{u_m}$, a probabilidade de se obter $a_n$ em uma medida é {{< qinput 1/2|0.5 tol=0.01 hints="Some os quadrados dos módulos dos coeficientes dos dois vetores de E_n." size=4 >}}.
 
 Para que este postulado tenha sentido, é necessário, se os autovalores forem degenerados, que a probabilidade $\mathcal{P}(a_n)$ seja independente da escolha da base $\{\ket{u_n^i}\}$ em $\mathcal{E}_n$. Para verificar que esta condição é satisfeita, considere o vetor:
 
@@ -196,33 +122,11 @@ $$
 \braket{\psi_n}{\psi_n} = \sum_{i=1}^{g_n} |c_n^i|^2 \tag{3.12}
 $$
 
-Portanto, $\mathcal{P}(a_n)$ é a norma ao quadrado de $\ket{\psi_n} = \hat{P}_n\ket{\psi}$, a projeção de $\ket{\psi}$ em $\mathcal{E}_n$. Desta expressão, verifica-se que uma mudança de base em $\mathcal{E}_n$ não afeta $\mathcal{P}(a_n)$. A probabilidade é escrita como:
+Portanto, $\mathcal{P}(a_n)$ é {{< qselect "a norma ao quadrado|a norma|o produto escalar|a fase" >}} de $\ket{\psi_n} = \hat{P}_n\ket{\psi}$, a projeção de $\ket{\psi}$ em $\mathcal{E}_n$. Desta expressão, verifica-se que uma mudança de base em $\mathcal{E}_n$ {{< qselect "não afeta|altera|inverte o sinal de" >}} $\mathcal{P}(a_n)$. A probabilidade é escrita como:
 
 $$
 \mathcal{P}(a_n) = \mel{\psi}{\hat{P}_n^\dagger \hat{P}_n}{\psi} = \mel{\psi}{\hat{P}_n}{\psi} \tag{3.13}
 $$
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que a probabilidade $\mathcal{P}(a_n)$ não depende da escolha da base $\{\ket{u_n^i}\}$ em $\mathcal{E}_n$?
-
-- Porque $\mathcal{P}(a_n)$ é a norma ao quadrado da projeção $\hat{P}_n\ket{\psi}$ de $\ket{\psi}$ em $\mathcal{E}_n$, que é uma propriedade do vetor e do subespaço, não de uma base particular.
-
-  > Correto: $\mathcal{P}(a_n) = \mel{\psi}{\hat{P}_n}{\psi}$ e o projetor $\hat{P}_n$ é o mesmo qualquer que seja a base ortonormal escolhida em $\mathcal{E}_n$.
-
-- Porque os coeficientes $c_n^i$ não dependem da base.
-
-  > Os coeficientes individuais $c_n^i = \braket{u_n^i}{\psi}$ mudam com a base; só a soma dos seus quadrados é invariante.
-
-- Porque o autovalor $a_n$ é sempre não degenerado.
-
-  > Estamos justamente no caso degenerado ($g_n > 1$).
-
-- Porque o projetor $\hat{P}_n$ não é hermitiano.
-
-  > O projetor $\hat{P}_n$ é hermitiano ($\hat{P}_n^\dagger = \hat{P}_n$), o que foi usado na Eq. (3.13).
-:::
-:::
 
 \(ii) Espectro contínuo
 
@@ -238,7 +142,7 @@ $$
 \ket{\psi} = \int c(\alpha)\ket{v_\alpha}\,\dd\alpha \tag{3.15}
 $$
 
-Como os possíveis resultados da medida de $\mathcal{A}$ forma um conjunto contínuo, devemos definir a probabilidade $\dd\mathcal{P}(\alpha)$ de se obter um valor entre $\alpha$ e $\alpha + \dd\alpha$, dada por:
+Como os possíveis resultados da medida de $\mathcal{A}$ forma um conjunto contínuo, devemos definir a probabilidade $\dd\mathcal{P}(\alpha)$ de se obter um valor {{< qselect "entre $\alpha$ e $\alpha + \dd\alpha$;; exatamente igual a $\alpha$;; maior que $\alpha + \dd\alpha$;; menor que $\alpha$" latex=true >}}, dada por:
 
 $$
 \dd\mathcal{P}(\alpha) = \rho(\alpha)\,\dd\alpha = |c(\alpha)|^2\,\dd\alpha = |\braket{v_\alpha}{\psi}|^2\,\dd\alpha \tag{3.16}
@@ -249,28 +153,6 @@ $$
 Comentário:
 
 Não daremos o quarto postulado em sua forma mais geral, no entanto é simples estender o princípio da decomposição espectral para determinar a probabilidade em um caso mais geral.
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-No caso do espectro contínuo, a quantidade $|\braket{v_\alpha}{\psi}|^2\,\dd\alpha$ representa:
-
-- A probabilidade de se obter um resultado entre $\alpha$ e $\alpha + \dd\alpha$.
-
-  > Correto: $|\braket{v_\alpha}{\psi}|^2 = \rho(\alpha)$ é uma densidade de probabilidade, e só o produto por $\dd\alpha$ é uma probabilidade.
-
-- A probabilidade de se obter exatamente o valor $\alpha$.
-
-  > Em um espectro contínuo, a probabilidade de um valor exato é nula; só faz sentido falar de probabilidade em intervalos.
-
-- O valor médio de $\hat{A}$ no estado $\ket{\psi}$.
-
-  > O valor médio é $\mel{\psi}{\hat{A}}{\psi}$, uma integral sobre todo o espectro.
-
-- A norma do estado $\ket{\psi}$.
-
-  > A norma é $\braket{\psi}{\psi}$, que vale 1, e não depende de $\alpha$.
-:::
-:::
 
 Consequência importante do quarto postulado:
 
@@ -306,10 +188,7 @@ $$
 \ket{\phi} = \lambda_1\ket{\psi_1'} + \lambda_2\ket{\psi_2'} = \lambda_1 e^{i\theta_1}\ket{\psi_1} + \lambda_2 e^{i\theta_2}\ket{\psi_2} \tag{3.21}
 $$
 
-*não descreve o mesmo estado que $\ket{\psi}$*. Em outras palavras: uma fase global não afeta as predições físicas, mas fases relativas dos coeficientes da expansão são significativos.
-
-::: {.callout-tip title="Confira"}
-Multiplicar um ket por uma fase global $e^{i\theta}$ {{< qselect "não altera|altera" >}} as probabilidades previstas para qualquer medida.
+*não descreve o mesmo estado que $\ket{\psi}$*. Em outras palavras: uma fase global {{< qselect "não afeta|afeta" >}} as predições físicas, mas fases relativas dos coeficientes da expansão são {{< qselect "significativos|irrelevantes" >}}.
 
 ::: {.qmulti}
 Os kets $\frac{1}{\sqrt{2}}\left(\ket{u_1} + \ket{u_2}\right)$ e $\frac{1}{\sqrt{2}}\left(\ket{u_1} - \ket{u_2}\right)$ representam o mesmo estado físico?
@@ -332,7 +211,6 @@ Os kets $\frac{1}{\sqrt{2}}\left(\ket{u_1} + \ket{u_2}\right)$ e $\frac{1}{\sqrt
 
   > Ambos estão normalizados; a diferença está na fase relativa.
 :::
-:::
 
 #### Redução do pacote de onda (Colapso da função de onda) {.unnumbered}
 
@@ -342,15 +220,11 @@ Quando a medida ocorre de fato, apenas um dos resultados possíveis é obtido. S
 
 Vamos considerar inicialmente o caso em que a medida de $\mathcal{A}$ resulta em um autovalor não degenerado $a_n$ do observável $\hat{A}$.
 
-Postulamos que o estado do sistema imediatamente após a medida é o autovetor $\ket{u_n}$ associado com o autovalor $a_n$:
+Postulamos que o estado do sistema imediatamente após a medida é {{< qselect "o autovetor $\ket{u_n}$ associado com o autovalor $a_n$;; o próprio estado $\ket{\psi}$, inalterado;; o vetor $c_n\ket{u_n}$, não normalizado;; o autovetor $\ket{u_m}$ de outro autovalor $a_m$" latex=true >}}:
 
 $$
 \ket{\psi} \overset{a_n}{\Longrightarrow} \ket{u_n} \tag{3.22}
 $$
-
-::: {.callout-tip title="Confira"}
-Se a medida de $\mathcal{A}$ resulta no autovalor não degenerado $a_n$, o estado do sistema imediatamente após a medida é {{< qselect "\ket{u_n};; \ket{\psi};; c_n\ket{u_n};; \ket{u_m}\ \text{com}\ m \neq n" latex=true >}}.
-:::
 
 Quando o autovalor $a_n$ é degenerado, se, imediatamente antes da medida o estado do sistema é dado por:
 
@@ -374,29 +248,7 @@ $$
 
 Cabe notar que o resultado após a medida, *não é um vetor arbitrário* do autosubespaço $\mathcal{E}_n$, mas a componente de $\ket{\psi}$ que pertence a $\mathcal{E}_n$.
 
-::: {.callout-tip title="Confira"}
-Retome o estado $\ket{\psi} = \frac{1}{2}\ket{u_n^1} + \frac{1}{2}\ket{u_n^2} + \frac{1}{\sqrt{2}}\ket{u_m}$ da pergunta anterior (com $g_n = 2$). Se a medida resulta em $a_n$, o estado após a medida é $\frac{\hat{P}_n\ket{\psi}}{\sqrt{\mel{\psi}{\hat{P}_n}{\psi}}}$. O coeficiente de $\ket{u_n^1}$ neste novo estado vale {{< qinput 0.707|0.7071 tol=0.01 hints="P_n projeta em E_n: sobram 1/2 e 1/2. Divida pela raiz de 1/2." size=5 >}} (valor numérico).
-
-::: {.qmulti}
-Quando a medida resulta em um autovalor degenerado $a_n$, o estado imediatamente após a medida é:
-
-- A projeção normalizada de $\ket{\psi}$ em $\mathcal{E}_n$.
-
-  > Correto: é a componente de $\ket{\psi}$ que pertence a $\mathcal{E}_n$, normalizada.
-
-- Um vetor arbitrário qualquer de $\mathcal{E}_n$.
-
-  > O estado final não é arbitrário: está determinado pela projeção de $\ket{\psi}$ em $\mathcal{E}_n$.
-
-- O vetor $\ket{\psi}$ inalterado.
-
-  > Em geral a medida modifica o estado; só se mantém inalterado se $\ket{\psi}$ já pertencer a $\mathcal{E}_n$.
-
-- O primeiro autovetor da base, $\ket{u_n^1}$.
-
-  > A escolha de uma base não determina o estado final; o resultado é $\hat{P}_n\ket{\psi}$ normalizado, independente da base.
-:::
-:::
+Voltando ao estado $\ket{\psi} = \frac{1}{2}\ket{u_n^1} + \frac{1}{2}\ket{u_n^2} + \frac{1}{\sqrt{2}}\ket{u_m}$ do exemplo anterior (com $g_n = 2$): se a medida resulta em $a_n$, o estado após a medida é $\frac{\hat{P}_n\ket{\psi}}{\sqrt{\mel{\psi}{\hat{P}_n}{\psi}}}$, e o coeficiente de $\ket{u_n^1}$ neste novo estado vale {{< qinput 0.707|0.7071 tol=0.01 hints="P_n projeta em E_n: sobram 1/2 e 1/2. Divida pela raiz de 1/2." size=5 >}} (valor numérico).
 
 #### Evolução temporal dos sistemas {.unnumbered}
 
@@ -408,11 +260,7 @@ $$
 
 *onde $\hat{H}(t)$ é o observável associado à energia total do sistema.*
 
-$\hat{H}(t)$ é o *operador hamiltoniano* do sistema, obtido do hamiltoniano clássico.
-
-::: {.callout-tip title="Confira"}
-A evolução temporal do estado $\ket{\psi(t)}$ é governada pelo observável {{< qselect "hamiltoniano|posição|momento|momento angular" >}}, associado à energia total do sistema, por meio da equação de Schrödinger.
-:::
+$\hat{H}(t)$ é o *operador hamiltoniano* do sistema, obtido do {{< qselect "hamiltoniano clássico|lagrangeano clássico|momento linear clássico|potencial vetor" >}}.
 
 #### Regras de quantização {.unnumbered}
 
@@ -440,7 +288,7 @@ $$
 \hat{\mathbf{R}}.\hat{\mathbf{P}} \neq \hat{\mathbf{P}}.\hat{\mathbf{R}} \tag{3.29}
 $$
 
-Além disto, $\hat{\mathbf{R}}.\hat{\mathbf{P}}$ e $\hat{\mathbf{P}}.\hat{\mathbf{R}}$ não são hermitianos:
+Além disto, $\hat{\mathbf{R}}.\hat{\mathbf{P}}$ e $\hat{\mathbf{P}}.\hat{\mathbf{R}}$ {{< qselect "não são|são" >}} hermitianos:
 
 $$
 (\hat{\mathbf{R}}.\hat{\mathbf{P}})^\dagger = (\hat{X}\hat{P}_x + \hat{Y}\hat{P}_y + \hat{Z}\hat{P}_z)^\dagger = \hat{\mathbf{P}}.\hat{\mathbf{R}} \tag{3.30}
@@ -452,33 +300,11 @@ $$
 \frac{1}{2}\left(\hat{\mathbf{R}}.\hat{\mathbf{P}} + \hat{\mathbf{P}}.\hat{\mathbf{R}}\right) \tag{3.31}
 $$
 
-que também é hermitiano. Para observáveis mais complexos que $\hat{\mathbf{R}}.\hat{\mathbf{P}}$, simetrizações análogas têm que ser realizadas.
+que também é {{< qselect "hermitiano|anti-hermitiano|unitário" >}}. Para observáveis mais complexos que $\hat{\mathbf{R}}.\hat{\mathbf{P}}$, simetrizações análogas têm que ser realizadas.
 
 *Postulado Adicional: O observável $\hat{A}$ que descreve classicamente uma grandeza física $\mathcal{A}$ é obtido substituindo, na expressão simetrizada adequada para $\mathcal{A}$, $\mathbf{r}$ e $\mathbf{p}$ pelos observáveis $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$, respectivamente.*
 
 Há algumas grandezas físicas para as quais não há um equivalente clássico (como por exemplo o spin) e que portanto são definidas diretamente pelo observável correspondente.
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que não basta substituir diretamente $\mathbf{r}\to\hat{\mathbf{R}}$ e $\mathbf{p}\to\hat{\mathbf{P}}$ em $\mathbf{r}.\mathbf{p}$ e é preciso simetrizar?
-
-- Porque $\hat{\mathbf{R}}.\hat{\mathbf{P}}$ e $\hat{\mathbf{P}}.\hat{\mathbf{R}}$ são diferentes e nenhum deles é hermitiano; a combinação simetrizada $\frac{1}{2}(\hat{\mathbf{R}}.\hat{\mathbf{P}} + \hat{\mathbf{P}}.\hat{\mathbf{R}})$ é hermitiana.
-
-  > Correto: um observável precisa ser hermitiano, e a simetrização resolve a ambiguidade de ordem dos operadores.
-
-- Porque $\mathbf{r}$ e $\mathbf{p}$ não têm análogo quântico.
-
-  > Têm: são os observáveis $\hat{\mathbf{R}}$ e $\hat{\mathbf{P}}$. O problema é a ordem em produtos de operadores que não comutam.
-
-- Porque o produto escalar clássico $\mathbf{r}.\mathbf{p}$ não é comutativo.
-
-  > Classicamente $\mathbf{r}.\mathbf{p} = \mathbf{p}.\mathbf{r}$ é comutativo; a não comutatividade surge ao passar para operadores.
-
-- Porque $\hat{\mathbf{R}}.\hat{\mathbf{P}}$ é anti-hermitiano e $\hat{\mathbf{P}}.\hat{\mathbf{R}}$ é hermitiano.
-
-  > Nenhum dos dois é hermitiano: o adjunto de um é o outro, Eq. (3.30).
-:::
-:::
 
 #### Exemplos importantes {.unnumbered}
 
@@ -510,10 +336,6 @@ $$
 $$
 
 onde $V(\hat{\mathbf{R}})$ é o operador obtido substituindo-se $\mathbf{r}$ por $\hat{\mathbf{R}}$ em $V(\mathbf{r})$.
-
-::: {.callout-tip title="Confira"}
-Neste caso nenhuma simetrização é necessária porque $\hat{\mathbf{P}}^2$ e $V(\hat{\mathbf{R}})$ {{< qselect "não envolvem produtos de operadores que não comutam|são constantes numéricas|são operadores não hermitianos|envolvem o spin da partícula" >}}.
-:::
 
 ###### Equação de Schrödinger
 
@@ -640,10 +462,6 @@ $$
 \mathbf{p} = m\dot{\mathbf{r}} + q\mathbf{A}(\mathbf{r}, t) = m\mathbf{v} + q\mathbf{A}(\mathbf{r}, t) \tag{3.51}
 $$
 
-::: {.callout-tip title="Confira"}
-Na presença do potencial vetor $\mathbf{A}$, o momento conjugado $\mathbf{p}$ da partícula é {{< qselect "m\mathbf{v} + q\mathbf{A};; m\mathbf{v};; m\mathbf{v} - q\mathbf{A};; q\mathbf{A}" latex=true >}}.
-:::
-
 ###### Hamiltoniano clássico
 
 Finalmente, podemos escrever o hamitoniano clássico:
@@ -697,10 +515,6 @@ $$
 $$
 
 Vemos que o hamiltoniano é a soma de um termo correspondente à energia cinética e outro à energia potencial. É importante notar que é o momento conjugado $\mathbf{p}$ que corresponde ao operador $\hat{\mathbf{P}}$, que satisfaz as relações de comutação, e não o momento $m\mathbf{v}$.
-
-::: {.callout-tip title="Confira"}
-O operador $\hat{\mathbf{P}}$, que satisfaz as relações de comutação com $\hat{\mathbf{R}}$, corresponde ao momento {{< qselect "conjugado p|mecânico mv|angular|de dipolo" >}} da partícula.
-:::
 :::::
 
 ## A interpretação física dos postulados
@@ -723,10 +537,6 @@ $$
 
 [^s05-2]: A partir de agora usaremos a palavra “observável” para designar a grandeza física, assim como o operador correspondente.
 
-::: {.callout-tip title="Confira"}
-Para um estado normalizado $\ket{\psi}$, o valor médio do observável $\hat{A}$ é {{< qselect "\mel{\psi}{\hat{A}}{\psi};; \braket{\psi}{\psi};; \mel{\psi}{\hat{A}^2}{\psi};; \hat{A}\ket{\psi}" latex=true >}}.
-:::
-
 Demonstração:
 
 Inicialmente vamos considerar o espectro de $\hat{A}$ discreto. De $N$ experimentos para medir $\hat{A}$, seja $\mathcal{N}(a_n)$ o número de vezes que se obtém como resultado o autovalor $a_n$, com:
@@ -741,7 +551,7 @@ $$
 \sum_n \mathcal{N}(a_n) = N \tag{3.61}
 $$
 
-O número médio dos resultados dos N experimentos é a soma dos valores encontrados dividido por $N$, ou seja:
+O número médio dos resultados dos N experimentos é a soma dos valores encontrados {{< qselect "dividido por $N$;; multiplicado por $N$;; dividido por $\sqrt{N}$;; dividido por $N^2$" latex=true >}}, ou seja:
 
 $$
 \frac{1}{N}\sum_n a_n\mathcal{N}(a_n) \tag{3.62}
@@ -781,31 +591,9 @@ $$
 \tag{3.66}
 $$
 
-onde usamos a relação de completeza na base $\{\ket{u_n^i}\}$. O argumento é análogo para o caso de espectro contínuo.
+onde usamos a relação de {{< qselect "completeza|ortogonalidade|normalização|comutação" >}} na base $\{\ket{u_n^i}\}$. O argumento é análogo para o caso de espectro contínuo.
 
-::: {.callout-tip title="Confira"}
-Um observável $\hat{A}$ só pode fornecer os resultados $a_1 = 1$ e $a_2 = 3$, com probabilidades $\mathcal{P}(a_1) = \frac{1}{4}$ e $\mathcal{P}(a_2) = \frac{3}{4}$. O valor médio $\ev{\hat{A}}$ é {{< qinput 5/2|2.5 tol=0.01 hints="Use a soma de a_n vezes P(a_n)." size=4 >}}.
-
-::: {.qmulti}
-Em $N$ medidas de $\hat{A}$ em sistemas idênticos no estado $\ket{\psi}$, o número de vezes $\mathcal{N}(a_n)$ em que se obtém $a_n$ satisfaz:
-
-- $\mathcal{N}(a_n)/N \to \mathcal{P}(a_n)$ quando $N \to \infty$, e $\sum_n \mathcal{N}(a_n) = N$.
-
-  > Correto: são as Eqs. (3.60) e (3.61), que levam à Eq. (3.63).
-
-- $\mathcal{N}(a_n) = \mathcal{P}(a_n)$ para qualquer $N$.
-
-  > $\mathcal{N}(a_n)$ é um número inteiro de ocorrências; a igualdade com a probabilidade só vale no limite, para a razão $\mathcal{N}(a_n)/N$.
-
-- $\sum_n \mathcal{N}(a_n) = 1$.
-
-  > A soma das ocorrências é $N$; é a soma das probabilidades que vale 1.
-
-- $\mathcal{N}(a_n)/N$ é sempre exatamente igual a $\mathcal{P}(a_n)$.
-
-  > Para $N$ finito há flutuações estatísticas; a igualdade só é esperada no limite $N \to \infty$.
-:::
-:::
+Como aplicação, considere um observável $\hat{A}$ que só pode fornecer os resultados $a_1 = 1$ e $a_2 = 3$, com probabilidades $\mathcal{P}(a_1) = \frac{1}{4}$ e $\mathcal{P}(a_2) = \frac{3}{4}$. O valor médio $\ev{\hat{A}}$ é {{< qinput 5/2|2.5 tol=0.01 hints="Use a soma de a_n vezes P(a_n)." size=4 >}}.
 
 Na prática, para calcular $\ev{\hat{A}}_\psi$ explicitamente, escolhemos uma representação conveniente. Por exemplo:
 
@@ -828,33 +616,11 @@ $$
 
 onde $\mu$ corresponde ao valor médio e $\sigma$ está relacionado com a dispersão dos resultados.
 
-Uma tentativa de se quantificar a dispersão poderia consistir no seguinte método: para cada medida, determinar a diferença (desvio) entre o valor obtido e valor médio $\ev{\hat{A}}$; a seguir calcular a média de todos os desvios. Entretanto, é fácil de verificar que o resultado obtido seria sempre nulo:
+Uma tentativa de se quantificar a dispersão poderia consistir no seguinte método: para cada medida, determinar a diferença (desvio) entre o valor obtido e valor médio $\ev{\hat{A}}$; a seguir calcular a média de todos os desvios. Entretanto, é fácil de verificar que o resultado obtido seria sempre {{< qselect "nulo|positivo|igual ao desvio padrão|igual ao valor médio" >}}:
 
 $$
 \ev{\hat{A} - \ev{\hat{A}}} = \ev{\hat{A}} - \ev{\hat{A}} = 0 \tag{3.69}
 $$
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que a média dos desvios $\ev{\hat{A} - \ev{\hat{A}}}$ não serve para quantificar a dispersão dos resultados?
-
-- Porque os desvios positivos e negativos se cancelam e a média resulta sempre nula.
-
-  > Correto: $\ev{\hat{A}} - \ev{\hat{A}} = 0$ para qualquer distribuição, estreita ou larga.
-
-- Porque o resultado depende do estado $\ket{\psi}$ escolhido.
-
-  > Ao contrário: o resultado é nulo para qualquer estado, e por isso não distingue distribuições diferentes.
-
-- Porque os desvios são números complexos.
-
-  > Os resultados de medida são autovalores reais e os desvios também são reais.
-
-- Porque o valor médio $\ev{\hat{A}}$ não está definido para espectro contínuo.
-
-  > O valor médio está definido tanto para espectro discreto quanto para contínuo.
-:::
-:::
 
 :::: {.exercicio}
 [Lista 4 · Exercício 1]{.lista} Considere que em um experimento para determinar o valor médio do observável $\hat{A}$, para um sistema no estado $\ket{\psi}$, $N$ medidas foram realizadas, sendo $\mathcal{N}(a_n)$ o número de vezes em que foi obtido o autovalor $a_n$. Mostre que a média dos desvios:

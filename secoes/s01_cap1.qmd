@@ -10,10 +10,6 @@ No início do século XX, duas “nuvens no horizonte”(nas palavras de Lorde K
 
 ![Figura 1.1: William Thomson (Lord Kelvin), Irlanda, 1824-1907.](figuras/f1-1.png){width=25%}
 
-::: {.callout-tip title="Confira"}
-A catástrofe do ultravioleta, relacionada ao espectro de radiação de corpo negro, levou ao desenvolvimento da {{< qselect "mecânica quântica|teoria da relatividade|mecânica newtoniana" >}}, enquanto a impossibilidade do experimento de Michelson-Morley de confirmar a existência do éter levou ao desenvolvimento da {{< qselect "teoria da relatividade|mecânica quântica|óptica geométrica" >}}.
-:::
-
 ## Os cem anos da mecânica quântica
 
 A teoria da mecânica quântica, que permitiu tantos avanços científicos e tecnológicos, continua sendo hoje a mesma que Heisenberg e Schrödinger descobriram em 1925. Desde então, porém, os físicos realizaram importantes avanços na compreensão de suas implicações. Esses avanços começaram a se acelerar na década de 1960, quando a invenção do laser e sua aplicação no estudo das propriedades quânticas da luz expandiram uma área da física conhecida como óptica quântica. A partir da década 1980, vários laboratórios ao redor do mundo desenvolveram técnicas experimentais capazes de manipular átomos e fótons individuais, permitindo, por exemplo, controlar a interação entre um único fóton e um único átomo.
@@ -26,59 +22,15 @@ Agora, décadas depois, essas pesquisas teóricas e experimentais começaram a p
 
 Referência: https://outreach.ictp-saifr.org/quantica-a-2a-revolucao/
 
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Segundo o infográfico, qual das tecnologias abaixo pertence à **1ª Revolução** Quântica?
-
-- Laser.
-
-  > Correto: o laser, assim como semicondutores, GPS e ressonância magnética nuclear, está na lista da 1ª Revolução.
-
-- Computação quântica.
-
-  > Esta pertence à 2a Revolução.
-
-- Comunicação quântica.
-
-  > Esta pertence à 2a Revolução.
-
-- Sensoriamento quântico.
-
-  > Este pertence à 2a Revolução.
-:::
-:::
-
 ## Ondas eletromagnéticas e fótons
 
 Newton considerava a luz como um feixe de partículas (caráter corpuscular). Por outro lado, durante toda a primeira metade do século dezenove efeitos de interferência e difração foram demonstrados (caráter ondulatório), incorporando a luz na teoria do eletromagnetismo.
 
 A radiação de corpo negro, no entanto, não podia ser explicada pelo eletromagnetismo clássico e levou Planck a sugerir a hipótese da “quantização da energia”(1900):
 
-- Para uma onda eletromagnética de frequência $\nu$, os valores possíveis de energia são múltiplos inteiros de $h\nu$, onde $h = 6.62606957 \times 10^{-34}$ é a constante universal de Planck.
+- Para uma onda eletromagnética de frequência $\nu$, os valores possíveis de energia são {{< qselect "múltiplos inteiros de $h\nu$;; múltiplos semi-inteiros de $h\nu$;; quaisquer valores contínuos" latex=true >}}, onde $h = 6.62606957 \times 10^{-34}$ é a constante universal de Planck.
 
 ![Figura 1.2: Max Planck, Duchy of Holstein (Alemanha), 1858-1947.](figuras/f1-2.png){width=18%}
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Segundo a hipótese de Planck, qual dos valores abaixo é uma energia possível para uma onda eletromagnética de frequência $\nu$?
-
-- $3h\nu$
-
-  > Correto: os valores possíveis são múltiplos inteiros de $h\nu$.
-
-- $\tfrac{1}{2}h\nu$
-
-  > Não: não é um múltiplo inteiro de $h\nu$.
-
-- $2{,}5\,h\nu$
-
-  > Não: 2,5 não é um número inteiro.
-
-- $1{,}3\,h\nu$
-
-  > Não: 1,3 não é um número inteiro.
-:::
-:::
 
 Generalizando a hipótese de Planck, Einstein propôs um retorno a teoria de partículas da luz (1905), que pode explicar o efeito fotoelétrico:
 
@@ -100,33 +52,7 @@ onde $\hbar = h/2\pi$.
 
 Em qualquer processo elementar, energia e momento são conservados.
 
-::: {.callout-tip title="Confira"}
-Um fóton de frequência $\nu = 5{,}0\times 10^{14}$ Hz tem energia $E = h\nu$. Usando $h \approx 6{,}626\times 10^{-34}$ J$\cdot$s, o valor de $E$ é {{< qinput 3.31 tol=0.02 size=4 hints="Multiplique h por nu: 6,626 x 5,0 = 33,13, e as potências dão 10^-34 x 10^14 = 10^-20." >}} $\times 10^{-19}$ J.
-
-Um fóton de comprimento de onda $\lambda = 500$ nm tem módulo do momento $|\mathbf{p}| = \hbar|\mathbf{k}| = h/\lambda$ igual a {{< qinput 1.33 tol=0.01 size=4 hints="Use |k| = 2 pi / lambda e p = hbar k = h / lambda, com lambda = 5,0 x 10^-7 m." >}} $\times 10^{-27}$ kg$\cdot$m/s.
-:::
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Qual das expressões abaixo relaciona **corretamente** a energia do fóton com a frequência angular $\omega$ da onda?
-
-- $E = \hbar\omega$
-
-  > Correto: é a relação (1.1), $E = h\nu = \hbar\omega$.
-
-- $E = \hbar\omega/2\pi$
-
-  > Não: $\hbar\omega = h\nu$ já é a energia, sem divisão adicional por $2\pi$.
-
-- $E = h\omega$
-
-  > Não: $h$ multiplica a frequência $\nu$, não a frequência angular $\omega$.
-
-- $E = \hbar k$
-
-  > Não: $\hbar k$ é o módulo do momento do fóton, não sua energia.
-:::
-:::
+Por exemplo, um fóton de frequência $\nu = 5{,}0\times 10^{14}$ Hz tem energia $E = h\nu$. Usando $h \approx 6{,}626\times 10^{-34}$ J$\cdot$s, o valor de $E$ é {{< qinput 3.31 tol=0.02 size=4 hints="Multiplique h por nu: 6,626 x 5,0 = 33,13, e as potências dão 10^-34 x 10^14 = 10^-20." >}} $\times 10^{-19}$ J. Já um fóton de comprimento de onda $\lambda = 500$ nm tem módulo do momento $|\mathbf{p}| = \hbar|\mathbf{k}| = h/\lambda$ igual a {{< qinput 1.33 tol=0.01 size=4 hints="Use |k| = 2 pi / lambda e p = hbar k = h / lambda, com lambda = 5,0 x 10^-7 m." >}} $\times 10^{-27}$ kg$\cdot$m/s.
 
 ## Dualidade onda-partícula
 
@@ -181,33 +107,9 @@ I(x) &\propto |E_1(x) + E_2(x)|^2 \\
 \tag{1.7}
 $$
 
-As franjas de interferência são explicadas pelo último termo da Exp. (1.7). Assim, a teoria ondulatória prevê que a diminuição da intensidade da fonte ocasionará uma diminuição da intensidade das franjas, mas não seu desaparecimento.
+As franjas de interferência são explicadas pelo {{< qselect "último termo|primeiro termo|segundo termo" >}} da Exp. (1.7). Assim, a teoria ondulatória prevê que a diminuição da intensidade da fonte ocasionará uma diminuição da intensidade das franjas, mas não seu desaparecimento.
 
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Em (1.7), qual termo é responsável pelas franjas de interferência?
-
-- O último termo, $2\sqrt{I_1(x)I_2(x)}\cos[\phi_1(x)-\phi_2(x)]$.
-
-  > Correto: ele depende da diferença de fase entre os campos e faz a intensidade total diferir de $I_1(x)+I_2(x)$.
-
-- $I_1(x)$, a intensidade produzida pela fenda $F_1$ sozinha.
-
-  > Não: $I_1(x)$ e $I_2(x)$ sozinhos dariam apenas a soma das intensidades, sem franjas.
-
-- $I_2(x)$, a intensidade produzida pela fenda $F_2$ sozinha.
-
-  > Não: veja o comentário anterior; a soma $I_1+I_2$ não produz franjas.
-
-- O fator de proporcionalidade que relaciona $I(x)$ a $|E(x)|^2$.
-
-  > Não: é apenas uma constante, sem dependência da fase relativa.
-:::
-:::
-
-::: {.callout-tip title="Confira"}
-Suponha $I_1(x) = I_2(x) = I_0$ e $\phi_1(x) - \phi_2(x) = 0$ em um ponto $x$ do anteparo. Pela expressão (1.7), a razão $I(x)/I_0$ vale {{< qinput 4 hints="Com cos 0 = 1: I = I0 + I0 + 2 raiz(I0 I0) = 4 I0." >}}.
-:::
+Por exemplo, suponha $I_1(x) = I_2(x) = I_0$ e $\phi_1(x) - \phi_2(x) = 0$ em um ponto $x$ do anteparo. Pela expressão (1.7), a razão $I(x)/I_0$ vale {{< qinput 4 tol=0.01 size=3 hints="Com cos 0 = 1: I = I0 + I0 + 2 raiz(I0 I0) = 4 I0." >}}.
 
 ### Unificação dos aspectos de onda e partícula da luz
 
@@ -215,7 +117,7 @@ O que acontece se a fonte emitir um fóton de cada vez com as duas fendas aberta
 
 Nem as predições da teoria ondulatória nem a da teoria corpuscular parecem se verificar.
 
-(i) Se colocarmos uma placa fotográfica no anteparo e a expusermos por um tempo curto de modo que poucos fótons sejam registrados, veremos que cada fóton corresponde a um ponto luminoso e não em um padrão de interferência fraco. Logo a interpretação puramente ondulatória não se verifica.
+(i) Se colocarmos uma placa fotográfica no anteparo e a expusermos por um tempo curto de modo que poucos fótons sejam registrados, veremos que cada fóton corresponde a {{< qselect "um ponto luminoso|uma mancha uniforme|uma franja completa" >}} e não em um padrão de interferência fraco. Logo a interpretação puramente ondulatória não se verifica.
 
 (ii) Se expusermos a placa fotográfica por um longo tempo de modo a capturar muitos fótons observaremos que a franja de interferência não desaparece, logo a interpretação puramente corpuscular também não se verifica.
 
@@ -223,7 +125,7 @@ A Fig. 1.4.2 apresenta o padrão formado na placa fotográfica a medida que se a
 
 ![Figura 1.4: Experimento de fenda dupla de Young fóton a fóton.](figuras/f1-4.png){width=30%}
 
-Se uma das fendas for bloqueada ou se tentarmos determinar por qual fenda o fóton passou, o padrão de interferência desaparece. De fato, *é impossível observar o padrão de interferência e saber ao mesmo tempo por qual fenda cada fóton passou*.
+Se uma das fendas for bloqueada ou se tentarmos determinar por qual fenda o fóton passou, o padrão de interferência {{< qselect "desaparece|torna-se mais nítido|permanece inalterado" >}}. De fato, *é impossível observar o padrão de interferência e saber ao mesmo tempo por qual fenda cada fóton passou*.
 
 Fica a pergunta: Se apenas um fóton passa por uma das fendas, por que o fato da outra estar ou não aberta ou sendo observada tem influência no experimento?
 
@@ -235,37 +137,11 @@ Mais ainda, embora os fótons acumulados formem um padrão de interferência, pa
 
 Considerando que todos os fótons são emitidos sob as mesmas condições, outra ideia clássica deve ser abandonada: que as condições iniciais determinam completamente o movimento subsequente de uma partícula.
 
-Pode-se dizer apenas qual é a probabilidade[^s01-1] de um fóton colidir no ponto $x$.
+Pode-se dizer apenas qual é a {{< qselect "probabilidade|posição exata|trajetória" >}}[^s01-1] de um fóton colidir no ponto $x$.
 
 Finalmente podemos formular a dualidade onda-partícula enunciando que a luz se comporta tanto como onda e como um fluxo de partículas, a onda nos habilitando a determinar a probabilidade de a partícula ter um dado comportamento.
 
 [^s01-1]: Sem sermos muito rigorosos podemos dizer que neste caso seria proporcional à intensidade $I(x)$ calculada usando a teoria clássica.
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-No experimento de Young com fótons emitidos um de cada vez, se a placa fotográfica é exposta por um tempo **curto**, o que se observa?
-
-- Poucos pontos luminosos isolados, cada fóton correspondendo a um ponto, sem um padrão de interferência fraco.
-
-  > Correto: cada fóton é registrado em um único ponto da placa.
-
-- Um padrão de interferência completo, porém muito fraco.
-
-  > Não: é exatamente isso que a interpretação puramente ondulatória prevê, e que não se verifica.
-
-- Uma mancha uniforme e fraca em toda a placa.
-
-  > Não: cada fóton produz um ponto, não uma mancha uniforme.
-
-- Nenhum ponto, pois a intensidade da fonte é muito baixa.
-
-  > Não: os fótons são registrados individualmente mesmo com intensidade muito baixa.
-:::
-:::
-
-::: {.callout-tip title="Confira"}
-Se tentarmos determinar por qual fenda cada fóton passou, o padrão de interferência {{< qselect "desaparece|torna-se mais nítido|permanece inalterado" >}}. Para um fóton em particular, a teoria permite prever apenas a {{< qselect "probabilidade|posição exata|trajetória" >}} de ele incidir em um ponto $x$ do anteparo.
-:::
 
 ## Princípio da decomposição espectral
 
@@ -307,9 +183,7 @@ I_V &= I \sin^2\theta.
 \tag{1.10}
 $$
 
-::: {.callout-tip title="Confira"}
-Na descrição clássica, um feixe intenso de intensidade $I$ e polarização $\mathbf{e}_p$ que forma um ângulo $\theta = 60^\circ$ com $Ox$ incide no $PBS$. A fração da intensidade transmitida, $I_H/I = \cos^2\theta$, vale {{< qinput "1/4|0.25|0,25" hints="cos 60 graus = 1/2, e então eleve ao quadrado." >}}, e a fração refletida, $I_V/I$, vale {{< qinput "3/4|0.75|0,75" hints="sen 60 graus = raiz(3)/2, e então eleve ao quadrado; ou use I_H + I_V = I." >}}.
-:::
+Por exemplo, na descrição clássica, um feixe intenso de intensidade $I$ e polarização $\mathbf{e}_p$ que forma um ângulo $\theta = 60^\circ$ com $Ox$ incide no $PBS$. A fração da intensidade transmitida, $I_H/I = \cos^2\theta$, vale {{< qinput 0.25 tol=0.005 size=4 hints="cos 60 graus = 1/2, e então eleve ao quadrado." >}}, e a fração refletida, $I_V/I$, vale {{< qinput 0.75 tol=0.005 size=4 hints="sen 60 graus = raiz(3)/2, e então eleve ao quadrado; ou use I_H + I_V = I." >}}.
 
 O que acontece se apenas um único fóton incidir no $PBS$ (regime quântico)? Neste caso posicionamos dois detectores de fótons, que denominaremos $D_H$ e $D_V$, após o PBS, nos caminhos correspondentes à transmissão e à reflexão, respectivamente.
 
@@ -320,35 +194,9 @@ Um detector *nunca* registra uma “fração de fóton”. Apenas uma de duas si
 
 No caso geral, não podemos prever quando um fóton será detectado por $D_H$ ou $D_V$. Podemos saber apenas as *probabilidades* correspondentes.
 
-Se mandarmos um número $N$ muito grande de fótons, mas de modo que apenas um incida no $PBS$ de cada vez, o resultado corresponderá à lei clássica no sentido de que em torno de $N\cos^2\theta$ fótons serão transmitidos e $N\sin^2\theta$ serão refletidos[^s01-2].
+Se mandarmos um número $N$ muito grande de fótons, mas de modo que apenas um incida no $PBS$ de cada vez, o resultado corresponderá à lei clássica no sentido de que em torno de $N\cos^2\theta$ fótons serão transmitidos e {{< qselect "N\sin^2\theta;; N\cos^2\theta;; N\sin\theta;; N/2" latex=true >}} serão refletidos[^s01-2].
 
 [^s01-2]: Em analogia ao experimento de Young podemos dizer que as probabilidades de transmissão e reflexão de um único fóton serão $\cos^2\theta$ e $\sin^2\theta$, respectivamente.
-
-::: {.callout-tip title="Confira"}
-Se $N = 1000$ fótons incidem no $PBS$, um por vez, com $\theta = 30^\circ$, o número de fótons refletidos é, em torno de, {{< qinput 250 hints="Refletidos: N sen^2(theta), com sen 30 graus = 1/2." >}}.
-:::
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Quando **um único** fóton incide no $PBS$ com os detectores $D_H$ e $D_V$, qual das situações abaixo pode ocorrer?
-
-- Apenas um dos detectores registra o fóton.
-
-  > Correto: um detector nunca registra uma "fração de fóton".
-
-- Os dois detectores registram, cada um, metade do fóton.
-
-  > Não: um detector nunca registra uma fração de fóton.
-
-- Os dois detectores registram o fóton ao mesmo tempo, cada um com um fóton inteiro.
-
-  > Não: há um único fóton, que só pode ser detectado por um dos detectores.
-
-- O detector $D_H$ registra $\cos^2\theta$ do fóton e $D_V$ registra $\sin^2\theta$ do fóton.
-
-  > Não: $\cos^2\theta$ e $\sin^2\theta$ são probabilidades, não frações do fóton.
-:::
-:::
 
 Os seguintes conceitos devem ser retidos da descrição no regime quântico:
 
@@ -366,31 +214,9 @@ $$
 \tag{1.11}
 $$
 
-Se $\mathbf{e}_p = \mathbf{e}_x$ saberemos com certeza que o fóton será transmitido pelo $PBS$. Por outro lado, se $\mathbf{e}_p = \mathbf{e}_y$, saberemos com certeza que o fóton será refletido.
+Se $\mathbf{e}_p = \mathbf{e}_x$ saberemos com certeza que o fóton será transmitido pelo $PBS$. Por outro lado, se $\mathbf{e}_p = \mathbf{e}_y$, saberemos com certeza que o fóton será {{< qselect "refletido|transmitido|transmitido ou refletido com igual probabilidade" >}}.
 
 A correspondência entre autovalores e autoestados pode ser estabelecida da seguinte forma: se a partícula, antes da medida está em um dos autoestados, o resultado na medida é completamente previsível e resulta no autovalor correspondente.
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-No experimento do $PBS$, o fóton é preparado com $\mathbf{e}_p = \mathbf{e}_y$. O que se pode afirmar sobre o resultado da medida?
-
-- O fóton será refletido com certeza, e o detector $D_V$ registrará o fóton (autovalor $-1$).
-
-  > Correto: $\mathbf{e}_y$ é um autoestado, associado ao autovalor $-1$, e o resultado é completamente previsível.
-
-- O fóton será transmitido com certeza, e o detector $D_H$ registrará o fóton.
-
-  > Não: $D_H$ está associado à polarização $\mathbf{e}_x$.
-
-- O fóton será transmitido ou refletido com probabilidade $1/2$ cada.
-
-  > Não: $\mathbf{e}_y$ é um autoestado, logo o resultado é completamente previsível.
-
-- O resultado é o autovalor $0$.
-
-  > Não: os únicos resultados possíveis são $+1$ e $-1$.
-:::
-:::
 
 3 - Quando o estado antes da medida é arbitrário, somente as probabilidades de obter diferentes autovalores podem ser previstas. Para encontrar estas probabilidades basta decompor o estado inicial em uma combinação linear dos vários autoestados.
 
@@ -400,15 +226,11 @@ $$
 \mathbf{e}_p = \cos\theta\,\mathbf{e}_x + \sin\theta\,\mathbf{e}_y \tag{1.12}
 $$
 
-A probabilidade de se obter um dado autovalor é proporcional ao quadrado do valor absoluto do coeficiente correspondente ao autoestado. O fator de proporcionalidade é determinado pela condição de que a soma de todas as probabilidades deve ser igual a 1.
+A probabilidade de se obter um dado autovalor é proporcional ao {{< qselect "quadrado do valor absoluto|valor absoluto|cubo do valor absoluto|inverso do valor absoluto" >}} do coeficiente correspondente ao autoestado. O fator de proporcionalidade é determinado pela condição de que a soma de todas as probabilidades deve ser igual a 1.
 
 A regra anterior é denominada *princípio da decomposição espectral*. Note que a decomposição a ser realizada depende do tipo de aparato de medida considerado. Na Eq. (1.12), a escolha dos eixos $Ox$ e $Oy$ é fixada pela posição do PBS.
 
-::: {.callout-tip title="Confira"}
-Com $\mathbf{e}_p = \cos\theta\,\mathbf{e}_x + \sin\theta\,\mathbf{e}_y$, a probabilidade de se obter o autovalor $+1$ (fóton transmitido) é {{< qselect "\cos^2\theta;; \cos\theta;; \sin^2\theta;; \sin\theta" latex=true >}}.
-
-Para $\theta = 45^\circ$, a probabilidade de se obter o autovalor $-1$ (fóton refletido) vale {{< qinput "1/2|0.5|0,5" hints="sen 45 graus = raiz(2)/2; eleve ao quadrado. Verifique que a soma das duas probabilidades é 1." >}}.
-:::
+Por exemplo, para $\theta = 45^\circ$ na Eq. (1.12), a probabilidade de se obter o autovalor $-1$ (fóton refletido) vale {{< qinput 0.5 tol=0.005 size=4 hints="sen 45 graus = raiz(2)/2; eleve ao quadrado. Verifique que a soma das duas probabilidades é 1." >}}.
 
 ## Partículas materiais e ondas de matéria
 
@@ -440,33 +262,9 @@ $$
 \lambda = \frac{2\pi}{|\mathbf{k}|} = \frac{h}{|\mathbf{p}|}. \tag{1.14}
 $$
 
-::: {.callout-tip title="Confira"}
-Uma partícula material tem módulo do momento $|\mathbf{p}| = 1{,}0\times 10^{-24}$ kg$\cdot$m/s. Pela relação de de Broglie (1.14), com $h \approx 6{,}626\times 10^{-34}$ J$\cdot$s, o comprimento de onda associado é $\lambda \approx$ {{< qinput 0.663 tol=0.005 size=5 hints="lambda = h / p = 6,626 x 10^-34 / 10^-24 = 6,626 x 10^-10 m." >}} nm.
+Por exemplo, uma partícula material tem módulo do momento $|\mathbf{p}| = 1{,}0\times 10^{-24}$ kg$\cdot$m/s. Pela relação de de Broglie (1.14), com $h \approx 6{,}626\times 10^{-34}$ J$\cdot$s, o comprimento de onda associado é $\lambda \approx$ {{< qinput 0.663 tol=0.005 size=5 hints="lambda = h / p = 6,626 x 10^-34 / 10^-24 = 6,626 x 10^-10 m." >}} nm.
 
 Se o módulo do momento da partícula for **dobrado**, o comprimento de onda de de Broglie {{< qselect "cai à metade|dobra|não muda|quadruplica" >}}.
-:::
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-O experimento de difração de elétrons (Davisson e Germer, 1927) mostrou que
-
-- elétrons produzem padrões de interferência, confirmando o caráter ondulatório da matéria.
-
-  > Correto: é a confirmação experimental da hipótese de de Broglie.
-
-- elétrons são partículas que não podem produzir padrões de interferência.
-
-  > Não: o experimento mostrou justamente o contrário.
-
-- apenas a luz, e não a matéria, apresenta comportamento ondulatório.
-
-  > Não: de Broglie propôs, e o experimento confirmou, que a matéria também tem aspecto ondulatório.
-
-- a luz é formada por fótons que obedecem a $E = \hbar\omega$.
-
-  > Não: essa relação é verdadeira, mas é a de Planck-Einstein para fótons, não o resultado do experimento de difração de elétrons.
-:::
-:::
 
 ### A função de onda
 
@@ -480,32 +278,8 @@ $$
 \dd\mathcal{P}(\mathbf{r}, t) = |\psi(\mathbf{r}, t)|^2\,\dd^3 r \tag{1.15}
 $$
 
-Com efeito, $|\psi(\mathbf{r}, t)|^2$ corresponde a uma *densidade de probabilidade*.
+Com efeito, $|\psi(\mathbf{r}, t)|^2$ corresponde a uma *{{< qselect "densidade|amplitude|energia" >}} de probabilidade*.
 
 (iii) A equação que descreve a evolução da função de onda $\psi(\mathbf{r}, t)$ é a *Equação de Schrödinger*.
 
 [^s01-3]: Não se considera a existência do spin nesta descrição.
-
-::: {.callout-tip title="Confira"}
-A probabilidade de encontrar a partícula, no instante $t$, em um elemento de volume $\dd^3 r$ em torno de $\mathbf{r}$ é {{< qselect "|\psi(\mathbf{r},t)|^2\,\dd^3 r;; \psi(\mathbf{r},t)\,\dd^3 r;; |\psi(\mathbf{r},t)|\,\dd^3 r;; \psi(\mathbf{r},t)^2\,\dd^3 r" latex=true >}}.
-
-::: {.qmulti}
-Qual é a interpretação de $|\psi(\mathbf{r}, t)|^2$?
-
-- Uma densidade de probabilidade (probabilidade por unidade de volume) de encontrar a partícula em $\mathbf{r}$ no instante $t$.
-
-  > Correto: multiplicada por $\dd^3 r$, fornece a probabilidade $\dd\mathcal{P}$, como em (1.15).
-
-- A probabilidade de encontrar a partícula exatamente no ponto $\mathbf{r}$.
-
-  > Não: como a posição forma um contínuo, só há probabilidade para elementos de volume $\dd^3 r$.
-
-- A trajetória clássica da partícula.
-
-  > Não: o conceito clássico de trajetória é substituído pelo de estado, descrito por $\psi(\mathbf{r}, t)$.
-
-- A energia da partícula no instante $t$.
-
-  > Não: a energia está associada à frequência angular, $E = \hbar\omega$.
-:::
-:::

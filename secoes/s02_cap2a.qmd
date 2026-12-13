@@ -39,21 +39,13 @@ $$
 \tag{2.3}
 $$
 
-O produto escalar é *linear* com respeito ao segundo argumento do par e *antilinear* com respeito ao primeiro.
-
-::: {.callout-tip title="Confira"}
-Pela antilinearidade em relação ao primeiro argumento, $\left(\lambda\ket{\phi},\ket{\psi}\right) =$ {{< qselect "\lambda^*\left(\ket{\phi},\ket{\psi}\right);; \lambda\left(\ket{\phi},\ket{\psi}\right);; \left(\ket{\phi},\ket{\psi}\right);; \frac{1}{\lambda}\left(\ket{\phi},\ket{\psi}\right)" latex=true >}}.
-:::
+O produto escalar é *{{< qselect "linear|antilinear|bilinear" >}}* com respeito ao segundo argumento do par e *{{< qselect "antilinear|linear|bilinear" >}}* com respeito ao primeiro.
 
 Se $\left(\ket{\phi},\ket{\psi}\right)=0$, $\ket{\phi}$ e $\ket{\psi}$ são *ortogonais*.
 
-$\left(\ket{\phi},\ket{\phi}\right)$ é um número *positivo, real* e igual a zero *se e somente se* $\ket{\phi}\equiv 0$.
+$\left(\ket{\phi},\ket{\phi}\right)$ é um número *{{< qselect "positivo, real|complexo qualquer|imaginário puro" >}}* e igual a zero *se e somente se* $\ket{\phi}\equiv 0$.
 
 $\sqrt{\left(\ket{\phi},\ket{\phi}\right)}$ é denominada *norma* de $\ket{\phi}$.
-
-::: {.callout-tip title="Confira"}
-Como $\left(\ket{\phi},\ket{\phi}\right)$ é um número positivo (ou nulo, se o ket é nulo), a norma de um ket é {{< qselect "um número real não negativo|um número complexo qualquer|um ket|um operador" >}}.
-:::
 
 Finalmente,
 
@@ -78,7 +70,7 @@ $$
 
 O conjunto de funcionais lineares definido sobre kets $\ket{\psi}\in\mathcal{E}$ constitui um espaço vetorial, denominado *espaço dual* de $\mathcal{E}$, simbolizado por $\mathcal{E}^*$.
 
-Qualquer elemento ou vetor do espaço $\mathcal{E}^*$ é denominado *vetor bra*, ou simplesmente, *bra* e é representado pelo símbolo $\langle\ |$. Por exemplo, o bra $\bra{\chi}$ designa o funcional linear $\chi$ e usaremos a notação $\braket{\chi}{\psi}$ para denotar o *número* obtido pela atuação do funcional linear $\bra{\chi}\in\mathcal{E}^*$ atuando no ket $\ket{\psi}\in\mathcal{E}$:
+Qualquer elemento ou vetor do espaço $\mathcal{E}^*$ é denominado *vetor bra*, ou simplesmente, *bra* e é representado pelo símbolo $\langle\ |$. Por exemplo, o bra $\bra{\chi}$ designa o funcional linear $\chi$ e usaremos a notação $\braket{\chi}{\psi}$ para denotar o *{{< qselect "número|ket|bra|operador" >}}* obtido pela atuação do funcional linear $\bra{\chi}\in\mathcal{E}^*$ atuando no ket $\ket{\psi}\in\mathcal{E}$:
 
 $$
 \chi(\ket{\psi}) = \braket{\chi}{\psi}
@@ -86,10 +78,6 @@ $$
 $$
 
 A origem da terminologia bra e ket é a palavra inglesa “bracket”.
-
-::: {.callout-tip title="Confira"}
-O símbolo $\braket{\chi}{\psi}$ representa {{< qselect "um número complexo|um ket|um bra|um operador linear" >}}, obtido pela atuação do bra $\bra{\chi}$ no ket $\ket{\psi}$.
-:::
 
 #### Correspondência entre kets e bras {.unnumbered}
 
@@ -111,16 +99,12 @@ $$
 \tag{2.8}
 $$
 
-Nota-se a partir da Eq.(2.8) que o bra associado com o ket $\lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2}$ é $\lambda_1^*\bra{\phi_1}+\lambda_2^*\bra{\phi_2}$:
+Nota-se a partir da Eq.(2.8) que o bra associado com o ket $\lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2}$ é {{< qselect "\lambda_1^*\bra{\phi_1}+\lambda_2^*\bra{\phi_2};; \lambda_1\bra{\phi_1}+\lambda_2\bra{\phi_2};; \lambda_1^*\bra{\phi_2}+\lambda_2^*\bra{\phi_1};; \lambda_1^*\ket{\phi_1}+\lambda_2^*\ket{\phi_2}" latex=true >}}:
 
 $$
 \lambda_1\ket{\phi_1}+\lambda_2\ket{\phi_2} \Leftrightarrow \lambda_1^*\bra{\phi_1}+\lambda_2^*\bra{\phi_2}
 \tag{2.9}
 $$
-
-::: {.callout-tip title="Confira"}
-O bra associado ao ket $3i\ket{\phi}$ é {{< qselect "-3i\bra{\phi};; 3i\bra{\phi};; -3\bra{\phi};; 3\bra{\phi}" latex=true >}}.
-:::
 
 Com efeito, temos duas notações para o produto escalar de $\ket{\phi}$ e $\ket{\psi}$: $\left(\ket{\phi},\ket{\psi}\right)$ ou $\braket{\phi}{\psi}$. A partir de agora adotaremos apenas a notação de Dirac: $\braket{\phi}{\psi}$.
 
@@ -181,15 +165,13 @@ $$
 \tag{2.11}
 $$
 
-::: {.callout-tip title="Confira"}
-Seja $\hat{O}$ um operador linear tal que $\hat{O}\ket{H}=\ket{V}$ e $\hat{O}\ket{V}=\ket{H}$. Então $\hat{O}\left(3\ket{H}-\ket{V}\right) =$ {{< qselect "3\ket{V}-\ket{H};; 3\ket{H}-\ket{V};; \ket{V}-3\ket{H};; 3\ket{V}+\ket{H}" latex=true >}}.
-:::
+Por exemplo, se $\hat{O}\ket{H}=\ket{V}$ e $\hat{O}\ket{V}=\ket{H}$, a linearidade (2.11) dá $\hat{O}\left(3\ket{H}-\ket{V}\right) =$ {{< qselect "3\ket{V}-\ket{H};; 3\ket{H}-\ket{V};; \ket{V}-3\ket{H};; 3\ket{V}+\ket{H}" latex=true >}}.
 
 Um exemplo de operador linear no contexto de polarização é a placa de meia onda (HWP, da sigla em inglês de Half Wave Plate). A placa possui um eixo ótico e tem por efeito girar a polarização incidente em torno desse eixo por um ângulo $\pi$, como mostra a Fig. 2.2.2:
 
 ![Figura 2.2: Placa de meia onda.](figuras/f2-2.png){width=55%}
 
-Resulta que a polarização inicial gira *no plano da placa* de um ângulo de $2\theta$, onde $\theta$ é o ângulo formado pela polarização incidente e o eixo da placa. Na Fig. 2.2.2, sendo a polarização incidente representada pelo ket $\ket{H}$, a polarização após a passagem pela placa será:
+Resulta que a polarização inicial gira *no plano da placa* de um ângulo de {{< qselect "2\theta;; \theta;; \theta/2;; \pi" latex=true >}}, onde $\theta$ é o ângulo formado pela polarização incidente e o eixo da placa. Na Fig. 2.2.2, sendo a polarização incidente representada pelo ket $\ket{H}$, a polarização após a passagem pela placa será:
 
 $$
 \hat{P}\ket{H} = \cos 2\theta\,\ket{H} + \sin 2\theta\,\ket{V},
@@ -198,11 +180,7 @@ $$
 
 onde $\hat{P}$ é o operador que descreve a ação da placa de onda.
 
-::: {.callout-tip title="Confira"}
-Se o eixo ótico da placa faz um ângulo $\theta=45^\circ$ com a polarização incidente $\ket{H}$, a polarização transmitida é {{< qselect "\ket{V};; \ket{H};; \frac{\ket{H}+\ket{V}}{\sqrt2};; \frac{\ket{H}-\ket{V}}{\sqrt2}" latex=true >}}.
-
-Se $\theta=15^\circ$, a polarização gira (em graus) de {{< qinput 30 tol=0.01 hints="A rotação é de 2θ." size=3 >}}.
-:::
+Por exemplo, para $\theta=45^\circ$, a placa transforma $\ket{H}$ em {{< qselect "\ket{V};; \ket{H};; \frac{\ket{H}+\ket{V}}{\sqrt2};; \frac{\ket{H}-\ket{V}}{\sqrt2}" latex=true >}}.
 
 O produto de dois operadores lineares $\hat{A}$ e $\hat{B}$, denotado por $\hat{A}\hat{B}$, é definido da seguinte maneira:
 
@@ -214,10 +192,6 @@ $$
 $\hat{B}$ atua primeiro em $\ket{\psi}$ resultando no ket $\hat{B}\ket{\psi}$, $\hat{A}$ então atua no ket $\hat{B}\ket{\psi}$.
 
 Em geral, $\hat{A}\hat{B}\neq\hat{B}\hat{A}$.
-
-::: {.callout-tip title="Confira"}
-No produto $\hat{A}\hat{B}\ket{\psi}$, o primeiro operador a atuar sobre o ket $\ket{\psi}$ é {{< qselect "\hat{B};; \hat{A};; \hat{A}\hat{B}" latex=true >}}.
-:::
 
 Exemplos:
 
@@ -231,7 +205,6 @@ Operadores de rotação finita em torno de eixos perpendiculares
 
 (Figura retirada do livro “Modern Quantum Mechanics - Sakurai”)
 
-::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 Olhando as duas figuras acima, qual afirmação é correta?
 
@@ -250,7 +223,6 @@ Olhando as duas figuras acima, qual afirmação é correta?
 - Nem os deslocamentos nem as rotações comutam.
 
   > Os deslocamentos terminam na mesma posição, qualquer que seja a ordem.
-:::
 :::
 
 O *comutador* $\left[\hat{A},\hat{B}\right]$ de $\hat{A}$ e $\hat{B}$ é definido como:
@@ -278,7 +250,7 @@ $$
 \tag{2.16}
 $$
 
-teremos um operador. De fato, se escolhemos um ket $\ket{\chi}$ arbitrário:
+teremos {{< qselect "um operador|um número|um ket|um bra" >}}. De fato, se escolhemos um ket $\ket{\chi}$ arbitrário:
 
 $$
 \ket{\psi}\braket{\phi}{\chi}
@@ -287,11 +259,7 @@ $$
 
 Como $\braket{\phi}{\chi}$ é um número complexo, o resultado da operação é um ket, obtido da multiplicação de $\ket{\psi}$ pelo escalar $\braket{\phi}{\chi}$.
 
-::: {.callout-tip title="Confira"}
-Em $\ket{\psi}\bra{\phi}$, o produto de um ket por um bra (nesta ordem) é {{< qselect "um operador|um número|um ket|um bra" >}}, enquanto $\braket{\phi}{\psi}$, com o bra antes do ket, é {{< qselect "um número|um operador|um ket|um bra" >}}.
-:::
-
-Neste ponto é importante destacar que a *ordem* dos símbolos é fundamental. Somente números complexos podem ser movidos sem alterar o significado de uma expressão.
+Neste ponto é importante destacar que a *ordem* dos símbolos é fundamental. Somente {{< qselect "números complexos|operadores|kets|bras" >}} podem ser movidos sem alterar o significado de uma expressão.
 
 De fato, se $\lambda$ é um número:
 
@@ -315,30 +283,6 @@ $$
 \tag{2.21}
 $$
 
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Qual das manipulações abaixo é sempre permitida (com $\lambda$ um número complexo e $\hat{O}$ um operador)?
-
-> Lembre: somente números complexos podem ser movidos livremente.
-
-- $\hat{O}\lambda\ket{\psi}=\lambda\hat{O}\ket{\psi}$
-
-  > Certo, é a Eq. (2.20): o número $\lambda$ pode ser movido.
-
-- $\ket{\psi}\bra{\phi}=\bra{\phi}\ket{\psi}$
-
-  > O lado esquerdo é um operador e o direito é um número: a ordem de kets e bras importa.
-
-- $\hat{A}\hat{B}\ket{\psi}=\hat{B}\hat{A}\ket{\psi}$
-
-  > Em geral $\hat{A}\hat{B}\neq\hat{B}\hat{A}$.
-
-- $\hat{O}\ket{\psi}=\ket{\psi}\hat{O}$
-
-  > A expressão $\ket{\psi}\hat{O}$ nem sequer tem significado: operadores atuam à esquerda do ket.
-:::
-:::
-
 #### Projetores {.unnumbered}
 
 Seja um ket $\ket{\psi}$ cuja norma é um:
@@ -355,13 +299,11 @@ $$
 \tag{2.23}
 $$
 
-$\hat{P}_\psi$ atuando em um ket arbitrário $\ket{\phi}$ retorna um ket proporcional a $\ket{\psi}$. O coeficiente de proporcionalidade é o produto escalar $\braket{\psi}{\phi}$.
+$\hat{P}_\psi$ atuando em um ket arbitrário $\ket{\phi}$ retorna um ket proporcional a $\ket{\psi}$. O coeficiente de proporcionalidade é o produto escalar {{< qselect "\braket{\psi}{\phi};; \braket{\phi}{\psi};; \braket{\psi}{\psi};; \braket{\psi}{\phi}^*" latex=true >}}.
 
 O significado geométrico de $\hat{P}_\psi$ é claro: significa o operador *projeção ortogonal* no ket $\ket{\psi}$.
 
-::: {.callout-tip title="Confira"}
-Se $\ket{\psi}=\ket{H}$ e $\ket{\phi}=\dfrac{1}{\sqrt{2}}\left(\ket{H}+\ket{V}\right)$, então $\hat{P}_\psi\ket{\phi}=c\ket{H}$, com $c=$ {{< qinput "\frac{1}{\sqrt{2}}" latex=true hints="c é o produto escalar de H com phi." >}}.
-:::
+Por exemplo, se $\ket{\psi}=\ket{H}$ e $\ket{\phi}=\dfrac{1}{\sqrt{2}}\left(\ket{H}+\ket{V}\right)$, então $\hat{P}_\psi\ket{\phi}=c\ket{H}$, com $c=$ {{< qinput "\frac{1}{\sqrt{2}}" latex=true hints="c é o produto escalar de H com phi." >}}.
 
 Sejam $\ket{\phi_1}$, $\ket{\phi_2}$, ..., $\ket{\phi_q}$ $q$ vetores normalizados (norma igual a um) e ortogonais entre si:
 
@@ -449,16 +391,12 @@ $$
 
 O bra $\bra{\phi}\hat{O}$ é o resultado da atuação do operador linear $\hat{O}$ no bra $\bra{\phi}$.
 
-Vemos da Eq. (2.26) que a posição dos parênteses no elemento de matriz entre $\ket{\phi}$ e $\ket{\psi}$ é irrelevante, portanto adotaremos a notação $\mel{\phi}{\hat{O}}{\psi}$, onde:
+Vemos da Eq. (2.26) que a posição dos parênteses no elemento de matriz entre $\ket{\phi}$ e $\ket{\psi}$ é {{< qselect "irrelevante|decisiva|relevante só para operadores hermitianos" >}}, portanto adotaremos a notação $\mel{\phi}{\hat{O}}{\psi}$, onde:
 
 $$
 \mel{\phi}{\hat{O}}{\psi} = \left(\bra{\phi}\hat{O}\right)\ket{\psi} = \bra{\phi}\left(\hat{O}\ket{\psi}\right)
 \tag{2.30}
 $$
-
-::: {.callout-tip title="Confira"}
-O elemento de matriz $\mel{\phi}{\hat{O}}{\psi}$ é {{< qselect "um número complexo|um ket|um bra|um operador" >}}, e a posição dos parênteses nele {{< qselect "é irrelevante|altera o resultado|só importa se O for hermitiano" >}}.
-:::
 
 #### O operador adjunto $\hat{O}^\dagger$ de um operador linear $\hat{O}$ {.unnumbered}
 
@@ -493,10 +431,6 @@ $$
 \mel{\psi}{\hat{O}^\dagger}{\phi} = \mel{\phi}{\hat{O}}{\psi}^*
 \tag{2.34}
 $$
-
-::: {.callout-tip title="Confira"}
-Pela Eq. (2.34), $\mel{\psi}{\hat{O}^\dagger}{\phi} =$ {{< qselect "\mel{\phi}{\hat{O}}{\psi}^*;; \mel{\phi}{\hat{O}}{\psi};; \mel{\psi}{\hat{O}}{\phi}^*;; \mel{\psi}{\hat{O}}{\phi}" latex=true >}}.
-:::
 
 :::: {.exercicio}
 [Lista 1 · Exercício 3]{.lista} Mostre que o operador $\hat{O}^\dagger$ é linear.
@@ -554,7 +488,6 @@ $$
 \tag{2.38}
 $$
 
-::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 Qual é o adjunto de $\hat{A}\hat{B}\hat{C}$?
 
@@ -575,7 +508,6 @@ Qual é o adjunto de $\hat{A}\hat{B}\hat{C}$?
 - $\hat{A}^\dagger+\hat{B}^\dagger+\hat{C}^\dagger$
 
   > O adjunto de um produto não é uma soma.
-:::
 :::
 
 :::: {.exercicio}
@@ -716,14 +648,10 @@ Resumo das regras que devem ser aplicadas para se obter o conjugado hermitiano:
 1) Substitua:
    - kets por bras;
    - bras por kets;
-   - operadores por seus adjuntos;
-   - constantes por seus conjugados.
+   - operadores por {{< qselect "seus adjuntos|seus inversos|suas transpostas" >}};
+   - constantes por {{< qselect "seus conjugados|seus inversos|seus módulos" >}}.
 
 2) Inverta a ordem dos fatores (a posição das constantes, no entanto, é irrelevante).
-
-::: {.callout-tip title="Confira"}
-Pelas regras acima, $\left(i\,\ket{a}\bra{b}\right)^\dagger =$ {{< qselect "-i\ket{b}\bra{a};; i\ket{b}\bra{a};; -i\ket{a}\bra{b};; i\ket{a}\bra{b}" latex=true >}}.
-:::
 
 Exercício Proposto
 
@@ -733,7 +661,6 @@ $$
 \lambda\mel{u}{\hat{O}}{v}\ket{w}\bra{\psi}
 $$
 
-::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 O conjugado hermitiano do operador do exercício proposto é:
 
@@ -755,7 +682,6 @@ O conjugado hermitiano do operador do exercício proposto é:
 
   > Faltou inverter $\ket{w}\bra{\psi}$ para $\ket{\psi}\bra{w}$.
 :::
-:::
 
 #### Operadores hermitianos {.unnumbered}
 
@@ -773,9 +699,8 @@ $$
 \tag{2.43}
 $$
 
-::: {.callout-tip title="Confira"}
 ::: {.qmulti}
-Quais dos operadores abaixo é hermitiano? Considere $\ket{\psi}$ normalizado e $\ket{\phi}$ ortogonal a $\ket{\psi}$ e normalizado.
+Qual dos operadores abaixo é hermitiano? Considere $\ket{\psi}$ normalizado e $\ket{\phi}$ ortogonal a $\ket{\psi}$ e normalizado.
 
 > Use $(\ket{a}\bra{b})^\dagger=\ket{b}\bra{a}$ e $(\lambda\hat{O})^\dagger=\lambda^*\hat{O}^\dagger$.
 
@@ -794,7 +719,6 @@ Quais dos operadores abaixo é hermitiano? Considere $\ket{\psi}$ normalizado e 
 - $\ket{\psi}\bra{\phi}-\ket{\phi}\bra{\psi}$
 
   > O adjunto é $\ket{\phi}\bra{\psi}-\ket{\psi}\bra{\phi}$, o oposto do operador (é anti-hermitiano).
-:::
 :::
 
 :::: {.exercicio}
@@ -821,13 +745,9 @@ Para $\hat{A}$ e $\hat{B}$ hermitianos, o adjunto do produto é $(\hat{A}\hat{B}
 
 ## Representação no espaço de estados
 
-Escolher uma representação significa escolher uma base ortonormal no espaço $\mathcal{E}$. Vetores e operadores são então representados por *números*: componentes de vetores para kets e bras e elementos de matrizes para operadores.
+Escolher uma representação significa escolher {{< qselect "uma base ortonormal|um operador hermitiano|um ket qualquer|uma constante de normalização" >}} no espaço $\mathcal{E}$. Vetores e operadores são então representados por *{{< qselect "números|funções|kets|operadores" >}}*: componentes de vetores para kets e bras e elementos de matrizes para operadores.
 
 A escolha da base de representação, a princípio, é arbitrária. No entanto, dependendo da natureza do problema a ser tratado, pode existir uma escolha mais conveniente, no sentido de simplificar os cálculos.
-
-::: {.callout-tip title="Confira"}
-Escolher uma representação significa escolher {{< qselect "uma base ortonormal|um operador hermitiano|um ket qualquer|uma constante de normalização" >}} no espaço de estados.
-:::
 
 ### Relações características de uma base ortonormal
 
@@ -856,7 +776,7 @@ $$
 \tag{2.46}
 $$
 
-Substituindo $c_i$ por $\braket{u_i}{\psi}$ na Eq. (2.45), vem:
+Substituindo $c_i$ por {{< qselect "\braket{u_i}{\psi};; \braket{\psi}{u_i};; \ket{u_i}\bra{\psi};; \braket{u_i}{u_i}" latex=true >}} na Eq. (2.45), vem:
 
 $$
 \begin{aligned}
@@ -873,7 +793,7 @@ $$
 \tag{2.48}
 $$
 
-onde $\mathbb{I}$ representa o operador identidade em $\mathcal{E}$. Esta expressão recebe a designação de *relação de completeza*. Inversamente, a Eq. (2.48) expressa o fato que o conjunto $\{\ket{u_i}\}$ constitui uma base. Com efeito, para cada $\ket{\psi}\in\mathcal{E}$, podemos escrever:
+onde $\mathbb{I}$ representa o operador identidade em $\mathcal{E}$. Esta expressão recebe a designação de *{{< qselect "relação de completeza|relação de ortonormalidade|relação de comutação" >}}*. Inversamente, a Eq. (2.48) expressa o fato que o conjunto $\{\ket{u_i}\}$ constitui uma base. Com efeito, para cada $\ket{\psi}\in\mathcal{E}$, podemos escrever:
 
 $$
 \ket{\psi} = \mathbb{I}\ket{\psi} = \hat{P}_{\{u_i\}}\ket{\psi} = \sum_i\ket{u_i}\braket{u_i}{\psi} = \sum_i c_i\ket{u_i}
@@ -888,36 +808,6 @@ c_i = \braket{u_i}{\psi}
 $$
 
 Então, todo ket $\ket{\psi}$ tem uma expansão única em $\ket{u_i}$.
-
-::: {.callout-tip title="Confira"}
-Numa base ortonormal, a componente $c_j$ do ket $\ket{\psi}$ é dada por $c_j =$ {{< qselect "\braket{u_j}{\psi};; \braket{\psi}{u_j};; \ket{u_j}\bra{\psi};; \sum_i\ket{u_i}\bra{u_i}" latex=true >}}.
-
-Se $\ket{\psi}=3\ket{u_1}-4\ket{u_2}$ (base ortonormal), então $\braket{u_2}{\psi}=$ {{< qinput "-4" tol=0.01 size=3 >}}.
-:::
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-A relação de completeza, para uma base ortonormal $\{\ket{u_i}\}$, afirma que:
-
-> É a soma dos projetores sobre todos os elementos da base.
-
-- $\sum_i\ket{u_i}\bra{u_i}=\mathbb{I}$
-
-  > Certo: é a Eq. (2.48), a soma dos projetores na base é o operador identidade.
-
-- $\sum_i\bra{u_i}\ket{u_i}=\mathbb{I}$
-
-  > Esta soma é um número (a dimensão do espaço), não um operador.
-
-- $\braket{u_i}{u_j}=\delta_{ij}$
-
-  > Esta é a relação de ortonormalidade, (2.44), não a de completeza.
-
-- $\ket{u_i}\bra{u_j}=\delta_{ij}$
-
-  > O lado esquerdo é um operador, e o direito é um número.
-:::
-:::
 
 ### Representação de kets e bras
 
@@ -998,7 +888,7 @@ $$
 
 Com esta convenção, $\braket{\phi}{\psi}$ é o produto de um vetor linha que representa $\bra{\phi}$ por um vetor coluna que representa $\ket{\psi}$. O resultado é uma matriz tendo uma linha e uma coluna, ou seja, um *número*.
 
-Em uma dada representação, os vetores que representam um ket $\ket{\psi}$ e o bra associado $\bra{\psi}$ são conjugados hermitianos um do outro no sentido matricial: passa-se de um vetor para o outro intercambiando linha por coluna (vetor transposto) e tomando-se o complexo conjugado de cada componente.
+Em uma dada representação, os vetores que representam um ket $\ket{\psi}$ e o bra associado $\bra{\psi}$ são conjugados hermitianos um do outro no sentido matricial: passa-se de um vetor para o outro intercambiando linha por coluna (vetor transposto) e tomando-se {{< qselect "o complexo conjugado|o inverso|o valor absoluto" >}} de cada componente.
 
 $$
 \ket{\psi} := \begin{pmatrix}
@@ -1013,33 +903,7 @@ c_i\\
 \tag{2.54}
 $$
 
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Numa certa base, o ket $\ket{\psi}$ é representado pelo vetor coluna $\begin{pmatrix}1\\ i\end{pmatrix}$. O bra $\bra{\psi}$ é representado por:
-
-> Troque coluna por linha e tome o complexo conjugado de cada componente.
-
-- $\begin{pmatrix}1 & -i\end{pmatrix}$
-
-  > Certo: transposição mais conjugação complexa, como em (2.54).
-
-- $\begin{pmatrix}1 & i\end{pmatrix}$
-
-  > Faltou conjugar as componentes: $i\to -i$.
-
-- $\begin{pmatrix}-1 & -i\end{pmatrix}$
-
-  > A conjugação complexa não muda o sinal da parte real.
-
-- $\begin{pmatrix}1\\ -i\end{pmatrix}$
-
-  > Um bra é um vetor linha, não coluna.
-:::
-:::
-
-::: {.callout-tip title="Confira"}
-Seja $\ket{\psi}$ representado por $\begin{pmatrix}1\\ i\end{pmatrix}$ numa base ortonormal. Então $\braket{\psi}{\psi}=\sum_i c_i^*c_i=$ {{< qinput 2 tol=0.001 size=3 hints="Some o modulo ao quadrado de cada componente." >}}.
-:::
+Por exemplo, se $\ket{\psi}$ é representado por $\begin{pmatrix}1\\ i\end{pmatrix}$ numa base ortonormal, então $\braket{\psi}{\psi}=\sum_i c_i^*c_i=$ {{< qinput 2 tol=0.001 size=3 hints="Some o modulo ao quadrado de cada componente." >}}.
 
 Exercícios propostos
 
@@ -1057,11 +921,9 @@ $$
 \ket{\psi} = \frac{1}{N}\left(3\ket{H}+4\ket{V}\right)
 $$
 
-::: {.callout-tip title="Confira"}
-Representando $\ket{\phi}$ e $\ket{\psi}$ na base $\{\ket{H},\ket{V}\}$ (ortonormal), o produto escalar $\braket{\phi}{\psi}=\cos\theta\sin\theta-\sin\theta\cos\theta=$ {{< qinput 0 tol=0.001 size=3 >}}, logo os kets {{< qselect "são ortogonais|não são ortogonais" >}}.
+Nos exercícios 1 e 2, na base $\{\ket{H},\ket{V}\}$ (ortonormal), o produto escalar é $\braket{\phi}{\psi}=\cos\theta\sin\theta-\sin\theta\cos\theta=$ {{< qinput 0 tol=0.001 size=3 >}}, logo os kets {{< qselect "são ortogonais|não são ortogonais" >}}.
 
-A constante de normalização do ket $\ket{\psi}=\frac{1}{N}\left(3\ket{H}+4\ket{V}\right)$ é $N=$ {{< qinput 5 tol=0.001 size=3 hints="Imponha que a soma dos quadrados (9+16)/N^2 seja igual a 1." >}}.
-:::
+No exercício 3, a constante de normalização é $N=$ {{< qinput 5 tol=0.001 size=3 hints="Imponha que a soma dos quadrados (9+16)/N^2 seja igual a 1." >}}.
 
 ### Representação de operadores
 
@@ -1074,7 +936,7 @@ $$
 \tag{2.55}
 $$
 
-Estes números dependem de dois índices e portanto podem ser organizados em uma matriz quadrada. O primeiro índice representará as linhas e o segundo as colunas. Então, na base $\{\ket{u_i}\}$, o operador $\hat{O}$ será representado pela matriz:
+Estes números dependem de dois índices e portanto podem ser organizados em uma matriz {{< qselect "quadrada|coluna|linha" >}}. O primeiro índice representará as linhas e o segundo as colunas. Então, na base $\{\ket{u_i}\}$, o operador $\hat{O}$ será representado pela matriz:
 
 $$
 \hat{O} := \begin{pmatrix}
@@ -1087,9 +949,7 @@ $$
 \tag{2.56}
 $$
 
-::: {.callout-tip title="Confira"}
-Se $\hat{O}\ket{u_1}=2\ket{u_1}+3\ket{u_2}$ (base ortonormal), o elemento de matriz $\hat{O}_{21}=\mel{u_2}{\hat{O}}{u_1}$ vale {{< qinput 3 tol=0.001 size=3 hints="O primeiro indice e a linha: O_21 e o produto escalar de u2 com O u1." >}}.
-:::
+Por exemplo, se $\hat{O}\ket{u_1}=2\ket{u_1}+3\ket{u_2}$ (base ortonormal), o elemento de matriz $\hat{O}_{21}=\mel{u_2}{\hat{O}}{u_1}$ vale {{< qinput 3 tol=0.001 size=3 hints="O primeiro indice e a linha: O_21 e o produto escalar de u2 com O u1." >}}.
 
 A relação de completeza pode ser usada para calcular a matriz que representa o operador $\hat{A}\hat{B}$ na base $\{\ket{u_i}\}$:
 
@@ -1102,7 +962,7 @@ $$
 \tag{2.57}
 $$
 
-Resulta que, pela convenção utilizada para organizar os elementos $\hat{O}_{ij}$ em linhas e colunas, a representação matricial do operador $\hat{A}\hat{B}$ é obtida pelo produto das matrizes associadas a $\hat{A}$ e $\hat{B}$.
+Resulta que, pela convenção utilizada para organizar os elementos $\hat{O}_{ij}$ em linhas e colunas, a representação matricial do operador $\hat{A}\hat{B}$ é obtida pelo {{< qselect "produto|produto elemento a elemento|comutador|soma" >}} das matrizes associadas a $\hat{A}$ e $\hat{B}$.
 
 $$
 \begin{aligned}
@@ -1130,10 +990,6 @@ $$
 \end{aligned}
 \tag{2.58}
 $$
-
-::: {.callout-tip title="Confira"}
-O elemento de matriz do produto é $(\hat{A}\hat{B})_{ij}=$ {{< qselect "\sum_k\hat{A}_{ik}\hat{B}_{kj};; \sum_k\hat{B}_{ik}\hat{A}_{kj};; \hat{A}_{ij}\hat{B}_{ij};; \sum_k\hat{A}_{ki}\hat{B}_{jk}" latex=true >}}.
-:::
 
 #### Representação matricial do ket $|\psi'\rangle = \hat{\mathbf{O}}|\psi\rangle$ {.unnumbered}
 
@@ -1182,9 +1038,7 @@ c_j\\
 \tag{2.61}
 $$
 
-::: {.callout-tip title="Confira"}
-Numa base $\{\ket{u_1},\ket{u_2}\}$, seja $\hat{O}$ representado por $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ e $\ket{\psi}$ por $\begin{pmatrix}2\\5\end{pmatrix}$. Então a primeira componente de $\hat{O}\ket{\psi}$ é $c_1'=$ {{< qinput 5 tol=0.001 size=3 hints="c1 linha = O11 c1 + O12 c2." >}}.
-:::
+Por exemplo, numa base $\{\ket{u_1},\ket{u_2}\}$, seja $\hat{O}$ representado por $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ e $\ket{\psi}$ por $\begin{pmatrix}2\\5\end{pmatrix}$. Então a primeira componente de $\hat{O}\ket{\psi}$ é $c_1'=$ {{< qinput 5 tol=0.001 size=3 hints="c1 linha = O11 c1 + O12 c2." >}}.
 
 #### Expressão para o número $\langle\phi|\hat{\mathbf{O}}|\psi\rangle$ {.unnumbered}
 
@@ -1231,31 +1085,7 @@ $$
 \tag{2.64}
 $$
 
-Portanto, as matrizes representando $\hat{O}$ e $\hat{O}^\dagger$ são conjugadas hermitianas: para obter uma através da outra basta intercambiar linhas com colunas (matriz transposta) e tomar o complexo conjugado dos elementos.
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Numa base ortonormal, o operador $\hat{O}$ é representado por $\begin{pmatrix}1 & i\\ 2 & 3\end{pmatrix}$. O operador $\hat{O}^\dagger$ é representado por:
-
-> $(\hat{O}^\dagger)_{ij}=(\hat{O}_{ji})^*$: troque linhas por colunas e conjugue.
-
-- $\begin{pmatrix}1 & 2\\ -i & 3\end{pmatrix}$
-
-  > Certo: transposta com os elementos conjugados.
-
-- $\begin{pmatrix}1 & 2\\ i & 3\end{pmatrix}$
-
-  > Faltou conjugar os elementos ($i\to -i$).
-
-- $\begin{pmatrix}1 & -i\\ 2 & 3\end{pmatrix}$
-
-  > Isto é só o complexo conjugado; faltou transpor.
-
-- $\begin{pmatrix}3 & i\\ 2 & 1\end{pmatrix}$
-
-  > Isto não corresponde a nenhuma operação de adjunção.
-:::
-:::
+Portanto, as matrizes representando $\hat{O}$ e $\hat{O}^\dagger$ são {{< qselect "conjugadas hermitianas|inversas uma da outra|transpostas uma da outra|iguais" >}}: para obter uma através da outra basta intercambiar linhas com colunas (matriz transposta) e tomar o complexo conjugado dos elementos.
 
 :::: {.exercicio}
 [Lista 1 · Exercício 6]{.lista} Demonstre que os elementos da diagonal de uma matriz hermitiana são números reais.
@@ -1597,7 +1427,7 @@ $$
 
 #### Transformação das componentes de um ket {.unnumbered}
 
-Para obter as componentes $\braket{t_k}{\psi}$ de um ket $\ket{\psi}$ na nova base a partir das componentes $\braket{u_i}{\psi}$ na base antiga, inserimos a relação de completeza na base $\{\ket{u_i}\}$ entre $\bra{t_k}$ e $\ket{\psi}$:
+Para obter as componentes $\braket{t_k}{\psi}$ de um ket $\ket{\psi}$ na nova base a partir das componentes $\braket{u_i}{\psi}$ na base antiga, inserimos a relação de {{< qselect "completeza|ortonormalidade|comutação" >}} na base $\{\ket{u_i}\}$ entre $\bra{t_k}$ e $\ket{\psi}$:
 
 $$
 \begin{aligned}
@@ -1616,10 +1446,6 @@ $$
 \end{aligned}
 \tag{2.68}
 $$
-
-::: {.callout-tip title="Confira"}
-Para passar das componentes de um ket na base antiga $\{\ket{u_i}\}$ para as componentes na nova base $\{\ket{t_k}\}$, multiplica-se o vetor coluna das componentes antigas pela matriz {{< qselect "S^\dagger;; S;; S^T;; S^*" latex=true >}}, por (2.67).
-:::
 
 #### Transformação das componentes de um bra {.unnumbered}
 

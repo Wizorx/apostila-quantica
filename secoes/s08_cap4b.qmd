@@ -26,10 +26,6 @@ $$
 \frac{\mathrm{d}^2\psi(x)}{\mathrm{d}x^2} = -k^2\psi(x), \qquad \text{onde } k \equiv \frac{\sqrt{2mE}}{\hbar} \tag{4.80}
 $$
 
-::: {.callout-tip title="Confira"}
-Fora do poço a probabilidade de encontrar a partícula é {{< qselect "zero|igual a um|infinita|igual à de dentro do poço" >}}. Dentro do poço, a Eq. (4.79) é a equação de Schrödinger de uma partícula {{< qselect "livre|sob a ação de uma força constante|presa a uma mola|ligada a um núcleo" >}}.
-:::
-
 Cabe notar que $E \ge 0$, caso contrário, a função de onda não pode ser normalizada. De fato, no caso geral de um potencial escalar:
 
 $$
@@ -43,26 +39,6 @@ $$
 Verifica-se que, se $E < V(x)$, $\psi(x)$ e $\frac{\mathrm{d}^2\psi(x)}{\mathrm{d}x^2}$ têm o mesmo sinal, como ilustra a Fig. 4.4. Dentro poço de potencial $V(x) = 0$ portanto, para que a função de onda seja normalizável devemos ter $E \ge 0$.
 
 ![Figura 4.4: Se $E < V(x)$ a função de onda $\psi(x)$ não pode ser normalizada.](figuras/f4-4.png){width=60%}
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Dentro do poço, $V(x) = 0$. Se fosse $E < 0$, o que aconteceria com $\psi(x)$ pela Eq. (4.80) e pela Fig. 4.4?
-
-> Compare o sinal de $\psi$ com o de $\mathrm{d}^2\psi/\mathrm{d}x^2$.
-
-- $\psi$ e $\mathrm{d}^2\psi/\mathrm{d}x^2$ teriam o mesmo sinal, a curva se afastaria do eixo $x$ e a função não seria normalizável.
-
-  > Exatamente: $E < V$ dá $\mathrm{d}^2\psi/\mathrm{d}x^2 = \frac{2m}{\hbar^2}(V-E)\psi$ com o mesmo sinal de $\psi$, e a curva diverge.
-
-- $\psi$ seria zero em todo o poço, mas ainda normalizável.
-
-  > A função nula não representa nenhum estado físico, e o problema não é esse: é a divergência da solução.
-
-- $k$ seria complexo, mas $\psi$ continuaria normalizável.
-
-  > Com $k$ imaginário a solução é exponencial real, que cresce sem limite: não é normalizável.
-:::
-:::
 
 A Eq. (4.80) corresponde ao oscilador harmônico simples, cuja solução é dada por:
 
@@ -130,15 +106,12 @@ $$
 \psi_n(x) = \sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right) \tag{4.91}
 $$
 
-As três primeiras soluções são mostradas na Fig. 4.5. $\psi_1(x)$, correspondente ao estado de mais baixa energia, é denominado *estado fundamental* enquanto que os outros, cujas energias crescem com $n^2$, são denominados *estados excitados*.
+As três primeiras soluções são mostradas na Fig. 4.5. $\psi_1(x)$, correspondente ao estado de mais baixa energia, é denominado *estado fundamental* enquanto que os outros, cujas energias crescem com {{< qselect "n^2;; n;; \frac{1}{n^2};; 2^n" latex=true >}}, são denominados *estados excitados*.
 
 ![Figura 4.5: As três primeiras soluções estacionárias do poço quadrado infinito.](figuras/f4-5.png){width=85%}
 
-::: {.callout-tip title="Confira"}
-Pela Eq. (4.88), a energia do terceiro nível é $E_3 = \kappa\,E_1$, com $\kappa =$ {{< qinput 9 hints="E_n cresce com n ao quadrado: 3 ao quadrado." >}}. Olhando a Fig. 4.5, o número de nós de $\psi_n(x)$ no interior do poço (sem contar $x = 0$ e $x = a$) é {{< qselect "n − 1|n|n + 1|2n" >}}.
-:::
+Por exemplo, olhando a Fig. 4.5, o número de nós de $\psi_n(x)$ no interior do poço (sem contar $x = 0$ e $x = a$) é {{< qselect "n − 1|n|n + 1|2n" >}}.
 
-::: {.callout-tip title="Confira"}
 ::: {.qmulti}
 Em relação ao centro do poço, $x = a/2$, a função $\psi_n(x) = \sqrt{2/a}\,\sin(n\pi x/a)$ é par (simétrica) quando:
 
@@ -155,7 +128,6 @@ Em relação ao centro do poço, $x = a/2$, a função $\psi_n(x) = \sqrt{2/a}\,
 - para todo $n$.
 
   > $\psi_2$ vale zero no centro e tem sinais opostos dos dois lados: não é par.
-:::
 :::
 
 A solução geral da equação de Schrödinger dependente do tempo será dada pela combinação linear das soluções estacionárias, conhecendo-se o estado inicial $\Psi(x,t_0)$:
@@ -178,9 +150,7 @@ c_n(t_0) &= \int_0^a \psi_n^*(x)\,\Psi(x,t_0)\,\dd x\\
 \tag{4.93}
 $$
 
-::: {.callout-tip title="Confira"}
-Se o estado inicial for exatamente $\Psi(x,t_0) = \psi_3(x)$, os coeficientes são {{< qselect "c_n = \delta_{n,3};; c_n = \tfrac13 \text{ para todo } n;; c_3 = 0 \text{ e } c_n = 1 \text{ para } n \ne 3;; c_n = \sqrt{2/a} \text{ para todo } n" latex=true >}}, pois os $\psi_n$ são ortonormais.
-:::
+Por exemplo, se o estado inicial for exatamente $\Psi(x,t_0) = \psi_3(x)$, os coeficientes são {{< qselect "c_n = \delta_{n,3};; c_n = \tfrac13 \text{ para todo } n;; c_3 = 0 \text{ e } c_n = 1 \text{ para } n \ne 3;; c_n = \sqrt{2/a} \text{ para todo } n" latex=true >}}.
 
 ::::: {.pagebypage}
 ###### Enunciado
@@ -534,12 +504,9 @@ $$
 
 Propriedades:
 
-(i) Os autovalores $E$ de $\hat H$ são positivos.\
+(i) Os autovalores $E$ de $\hat H$ são {{< qselect "positivos|negativos|imaginários|nulos" >}}.\
 (ii) As autofunções $\phi(x)$ têm paridade bem definida.\
 (iii) O espectro de energia é discreto e não degenerado.
-
-::: {.callout-tip title="Confira"}
-Na Eq. (4.95), cada termo de $\hat H$ é o quadrado de um observável hermitiano multiplicado por uma constante {{< qselect "positiva|negativa|imaginária|nula" >}}, o que está de acordo com a propriedade (i).
 
 ::: {.qmulti}
 Qual característica do potencial $V(x) = \frac{1}{2}m\omega^2x^2$ está por trás da propriedade (ii), a paridade bem definida das autofunções?
@@ -557,7 +524,6 @@ Qual característica do potencial $V(x) = \frac{1}{2}m\omega^2x^2$ está por tr�
 - O potencial é sempre positivo.
 
   > Ser positivo não impõe simetria alguma sobre as autofunções.
-:::
 :::
 
 #### Autovalores de $\hat H$ {.unnumbered}
@@ -581,9 +547,7 @@ $$
 \hat a^\dagger \equiv \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X - i\,\frac{\hat P}{m\omega}\right) \tag{4.99}
 $$
 
-::: {.callout-tip title="Confira"}
-Como $\hat X$ e $\hat P$ são hermitianos, o adjunto de $\hat a$ só troca o sinal do termo com $i$, e por isso as duas definições acima são mesmo adjuntas uma da outra. Mas $\hat a^\dagger \neq \hat a$, então $\hat a$ {{< qselect "não é hermitiano|é hermitiano|é anti-hermitiano|é um projetor" >}}. Além disso, $\hat a$ e $\hat a^\dagger$ são {{< qselect "adimensionais|medidos em unidades de comprimento|medidos em unidades de momento|medidos em unidades de energia" >}}, pois $\sqrt{m\omega/2\hbar}$ tem dimensão de inverso de comprimento e $\hat X + i\hat P/m\omega$ tem dimensão de comprimento.
-:::
+Note que $\sqrt{m\omega/2\hbar}$ tem dimensão de inverso de comprimento e $\hat X + i\hat P/m\omega$ tem dimensão de comprimento; logo $\hat a$ e $\hat a^\dagger$ são {{< qselect "adimensionais|medidos em unidades de comprimento|medidos em unidades de momento|medidos em unidades de energia" >}}.
 
 Usando a relação de comutação de $\hat X$ e $\hat P$ da Eq. (4.94), pode-se calcular o comutador de $\hat a$ e $\hat a^\dagger$:
 
@@ -784,9 +748,7 @@ $$
 $$
 :::::
 
-::: {.callout-tip title="Confira"}
-Um autoestado de $\hat H$ com energia $E = \frac{7}{2}\hbar\omega$ tem $n =$ {{< qinput 3 hints="Use n = E/(ħω) − 1/2." >}}. E um autoestado com $n = 0$ tem energia {{< qselect "\tfrac12\hbar\omega;; 0;; \hbar\omega;; \tfrac32\hbar\omega" latex=true >}}.
-:::
+Por exemplo, um autoestado de $\hat H$ com energia $E = \frac{7}{2}\hbar\omega$ tem $n =$ {{< qinput 3 hints="Use n = E/(ħω) − 1/2." >}}.
 
 :::: {.exercicio}
 [Lista 5 · Exercício 5]{.lista} Mostre que:
@@ -877,26 +839,6 @@ $$
 n \ge 0 \tag{4.109}
 $$
 
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que o Lema I vale?
-
-> Veja o que a Eq. (4.107) diz sobre $\hat a\ket{\phi_n}$.
-
-- Porque $\bra{\phi_n}\hat a^\dagger\hat a\ket{\phi_n}$ é o quadrado da norma de $\hat a\ket{\phi_n}$, que nunca é negativo, e vale $n\braket{\phi_n}{\phi_n}$.
-
-  > Exatamente: de $n\braket{\phi_n}{\phi_n} \ge 0$ e $\braket{\phi_n}{\phi_n} > 0$ sai $n \ge 0$.
-
-- Porque $\hat N$ é um operador positivo por definição, sem precisar de mais nada.
-
-  > $\hat N = \hat a^\dagger\hat a$ só tem autovalores não negativos justamente por causa da norma ao quadrado de $\hat a\ket{\phi_n}$: é isso que prova a positividade.
-
-- Porque a energia $E_n$ é sempre positiva.
-
-  > Isso é consequência do Lema I (e de $E_n = \hbar\omega(n+\frac12)$), não a sua causa.
-:::
-:::
-
 *Lema II: Seja $\ket{\phi_n}$ um autovetor não nulo de $\hat N$ com autovalor $n$.*
 
 *(i) Se $n = 0$, o ket $\hat a\ket{\phi_n}$ é nulo.*
@@ -921,7 +863,7 @@ $$
 
 Todo vetor que satisfaz a Eq. (4.111) é portanto autovetor de $N$ com autovalor $n = 0$.
 
-*(ii) Se $n > 0$, o ket $\hat a\ket{\phi_n}$ é um autovetor não nulo de $\hat N$ com autovalor $n - 1$.*
+*(ii) Se $n > 0$, o ket $\hat a\ket{\phi_n}$ é um autovetor não nulo de $\hat N$ com autovalor* {{< qselect "n - 1;; n + 1;; n;; n - 2" latex=true >}}.
 
 De acordo com a Eq. (4.108), o vetor $\hat a\ket{\phi_n}$ é não nulo, pois o quadrado de sua norma é diferente de zero. Vamos mostrar que $\hat a\ket{\phi_n}$ é um autovetor de $\hat N$. Para tal, aplicamos a Eq. (4.105) ao vetor $\ket{\phi_n}$:
 
@@ -955,7 +897,7 @@ $$
 
 Como, de acordo com o Lema I, $n \ge 0$, o ket $\hat a^\dagger\ket{\phi_n}$ tem sempre norma não nula e, portanto, nunca é nulo.
 
-*(ii) $\hat a^\dagger\ket{\phi_n}$ é autovetor de $\hat N$ com autovalor $n + 1$.*
+*(ii) $\hat a^\dagger\ket{\phi_n}$ é autovetor de $\hat N$ com autovalor* {{< qselect "n + 1;; n - 1;; n;; n + 2" latex=true >}}.
 
 Aplicando a Eq. (4.106) em $\ket{\phi_n}$, vem:
 
@@ -967,10 +909,6 @@ $$
 \end{aligned}
 \tag{4.116}
 $$
-
-::: {.callout-tip title="Confira"}
-Se $\hat N\ket{\phi_n} = 5\ket{\phi_n}$, então $\hat a\ket{\phi_n}$ é autovetor de $\hat N$ com autovalor {{< qinput 4 hints="O operador a diminui o autovalor de uma unidade." >}} e $\hat a^\dagger\ket{\phi_n}$ é autovetor com autovalor {{< qinput 6 hints="O operador a† aumenta o autovalor de uma unidade." >}}.
-:::
 
 Vamos mostrar agora que o espectro de $\hat N$ é composto de inteiros não negativos.
 
@@ -1010,19 +948,13 @@ $$
 E_n = \hbar\omega\left(n + \frac{1}{2}\right) \qquad n = 0, 1, 2, \ldots \tag{4.120}
 $$
 
-::: {.callout-tip title="Confira"}
-O ket $\hat a^4\ket{\phi_3}$ é {{< qselect "o vetor nulo;; \ket{\phi_0};; \ket{\phi_{-1}};; 3\ket{\phi_0}" latex=true >}}: três aplicações de $\hat a$ levam a um vetor proporcional a $\ket{\phi_0}$, e a quarta dá zero pela Eq. (4.110).
-:::
+Por exemplo, aplicando $\hat a$ quatro vezes ao ket $\ket{\phi_3}$, obtém-se {{< qselect "o vetor nulo;; \ket{\phi_0};; \ket{\phi_{-1}};; 3\ket{\phi_0}" latex=true >}}.
 
-Portanto, na mecânica quântica, *a energia do oscilador harmônico é quantizada* e não pode assumir um valor arbitrário. Note que o menor valor de energia (estado fundamental) é $\hbar\omega/2$.
+Portanto, na mecânica quântica, *a energia do oscilador harmônico é quantizada* e não pode assumir um valor arbitrário. Note que o menor valor de energia (estado fundamental) é {{< qselect "\frac{\hbar\omega}{2};; 0;; \hbar\omega;; \frac{3\hbar\omega}{2}" latex=true >}}.
 
-Se iniciamos no estado $\ket{\phi_n}$ de $\hat H$ correspondente ao autovalor $E_n = \hbar\omega\left(n + \frac{1}{2}\right)$, a aplicação do operador $\hat a$ resulta em um autovetor com autovalor $E_{n-1} = \hbar\omega\left(n + \frac{1}{2}\right) - \hbar\omega$, e a aplicação de $\hat a^\dagger$ resulta em um autoestado de energia $E_{n+1} = \hbar\omega\left(n + \frac{1}{2}\right) + \hbar\omega$.
+Se iniciamos no estado $\ket{\phi_n}$ de $\hat H$ correspondente ao autovalor $E_n = \hbar\omega\left(n + \frac{1}{2}\right)$, a aplicação do operador $\hat a$ resulta em um autovetor com autovalor $E_{n-1} =$ {{< qselect "\hbar\omega\left(n + \frac{1}{2}\right) - \hbar\omega;; \hbar\omega\left(n + \frac{1}{2}\right) - \frac{\hbar\omega}{2};; \hbar\omega\left(n + \frac{1}{2}\right) + \hbar\omega;; \hbar\omega\left(n - \frac{1}{2}\right) - 2\hbar\omega" latex=true >}}, e a aplicação de $\hat a^\dagger$ resulta em um autoestado de energia $E_{n+1} = \hbar\omega\left(n + \frac{1}{2}\right) + \hbar\omega$.
 
-Por esta razão, $\hat a$ é denominado de *operador de aniquilação* e $\hat a^\dagger$ de *operador de criação*, pois são responsáveis por um decréscimo ou acréscimo de um quantum de energia $\hbar\omega$, respectivamente.
-
-::: {.callout-tip title="Confira"}
-A energia do estado $n = 4$ é $E_4 = \kappa\,\hbar\omega$ com $\kappa =$ {{< qinput 9/2|4.5 tol=0.01 hints="E_n = (n + 1/2) ħω." >}}. A energia de ponto zero, a menor possível, é {{< qselect "\frac{\hbar\omega}{2};; 0;; \hbar\omega;; \frac{3\hbar\omega}{2}" latex=true >}}. E, como o espaçamento entre níveis vizinhos é $E_{n+1} - E_n = \hbar\omega$ para qualquer $n$, o espectro é {{< qselect "igualmente espaçado|mais espaçado nos níveis altos|menos espaçado nos níveis altos|contínuo" >}}.
-:::
+Por esta razão, $\hat a$ é denominado de {{< qselect "operador de aniquilação|operador de criação|operador número|operador de translação" >}} e $\hat a^\dagger$ de {{< qselect "operador de criação|operador de aniquilação|operador número|operador de translação" >}}, pois são responsáveis por um decréscimo ou acréscimo de um quantum de energia $\hbar\omega$, respectivamente.
 
 Vamos mostrar que os níveis de energia do oscilador harmônico unidimensional, dados na Eq. (4.120), são não degenerados.
 
@@ -1050,27 +982,7 @@ $$
 \phi_0^i(x) = c^i\,e^{-\frac{1}{2}\frac{m\omega}{\hbar}x^2} \tag{4.124}
 $$
 
-onde $c^i$ é uma constante. Conclui-se que as várias soluções da Eq. (4.124) são proporcionais entre si. Consequentemente, a menos de um fator multiplicativo, existe apenas um único ket $\ket{\phi_0}$ que satisfaz a Eq. (4.124), ou seja, o estado fundamental correspondente a $E_0 = \hbar\omega/2$ é não degenerado.
-
-::: {.callout-tip title="Confira"}
-::: {.qmulti}
-Por que a Eq. (4.124) mostra que o estado fundamental é não degenerado?
-
-> Compare as soluções $\phi_0^i(x)$ para valores diferentes do índice $i$.
-
-- Porque a equação diferencial de primeira ordem (4.123) só admite soluções que diferem por uma constante multiplicativa $c^i$, isto é, um único vetor independente.
-
-  > Exatamente: todas as $\phi_0^i$ são proporcionais entre si e representam o mesmo estado físico.
-
-- Porque a equação (4.123) não tem solução para $n = 0$.
-
-  > A solução existe e é a gaussiana da Eq. (4.124).
-
-- Porque a gaussiana é normalizável.
-
-  > Ser normalizável não garante não degenerescência. O ponto é que há uma única solução independente.
-:::
-:::
+onde $c^i$ é uma constante. Conclui-se que as várias soluções da Eq. (4.124) são {{< qselect "proporcionais entre si|ortogonais entre si|linearmente independentes|todas nulas" >}}. Consequentemente, a menos de um fator multiplicativo, existe apenas um único ket $\ket{\phi_0}$ que satisfaz a Eq. (4.124), ou seja, o estado fundamental correspondente a $E_0 = \hbar\omega/2$ é não degenerado.
 
 Vamos mostrar por indução que todos os estados são não degenerados. Para tal, provaremos que, se o nível $E_n = (n + 1/2)\hbar\omega$ é não degenerado, o nível $E_{n+1} = (n + 1 + 1/2)\hbar\omega$ também não é. Então vamos considerar que exista, a menos de um fator constante, um único vetor $\ket{\phi_n}$ que satisfaz:
 
@@ -1105,10 +1017,6 @@ $$
 Como $\hat a^\dagger\ket{\phi_n}$ é um autovetor de $\hat N$ com autovalor $n + 1$, observa-se que todos os kets $\ket{\phi_{n+1}^i}$ associados com o autovalor $n + 1$ são proporcionais a $\hat a^\dagger\ket{\phi_n}$. Conclui-se que os autovalores $n + 1$ não são degenerados.
 
 Portanto, como o autovalor $n = 0$ é não degenerado, o autovalor $n = 1$ também não é, e assim sucessivamente. Todos os autovalores de $\hat N$ e, consequentemente, todos os autovalores de $\hat H$ são não degenerados.
-
-::: {.callout-tip title="Confira"}
-Dizer que o nível de energia $E_n$ é não degenerado significa que, para esse valor de energia, existe {{< qselect "um único vetor de estado, a menos de um fator constante|dois vetores de estado linearmente independentes|infinitos vetores de estado independentes|nenhum vetor de estado" >}}.
-:::
 
 #### Autoestados de $\hat H$ {.unnumbered}
 
@@ -1188,11 +1096,7 @@ $$
 \tag{4.139}
 $$
 
-::: {.callout-tip title="Confira"}
-Seguindo o mesmo raciocínio das Eqs. (4.136) a (4.139), $\ket{\phi_3} = c_3\,\hat a^\dagger\ket{\phi_2}$ com $c_3 =$ {{< qinput "\frac{1}{\sqrt{3}}" latex=true tol=0.002 hints="Com n = 3 na Eq. (4.139): 3|c|² = 1. Escreva em LaTeX (\frac, \sqrt) ou como decimal." >}}.
-:::
-
-Escolhendo a mesma convenção de fase, encontramos:
+Escolhendo a mesma convenção de fase, encontramos {{< qselect "c_n = \frac{1}{\sqrt{n}};; c_n = \frac{1}{n};; c_n = \frac{1}{\sqrt{n!}};; c_n = \sqrt{n}" latex=true >}}:
 
 $$
 c_n = \frac{1}{\sqrt{n}} \tag{4.140}
@@ -1209,10 +1113,6 @@ Resulta:
 $$
 \ket{\phi_n} = \frac{1}{\sqrt{n!}}\,(\hat a^\dagger)^n\ket{\phi_0} \tag{4.142}
 $$
-
-::: {.callout-tip title="Confira"}
-O estado $\ket{\phi_3}$ é $\kappa\,(\hat a^\dagger)^3\ket{\phi_0}$ com $\kappa =$ {{< qinput "\frac{1}{\sqrt{6}}" latex=true tol=0.002 hints="κ = 1/√(3!). Escreva em LaTeX (\frac, \sqrt) ou como decimal." >}}.
-:::
 
 #### Relações de ortonormalização e completeza {.unnumbered}
 
@@ -1304,9 +1204,7 @@ $$
 \hat a\ket{\phi_n} = \sqrt{n}\,\ket{\phi_{n-1}} \tag{4.146}
 $$
 
-::: {.callout-tip title="Confira"}
-Pela Eq. (4.145), $\hat a^\dagger\ket{\phi_3} =$ {{< qselect "2\ket{\phi_4};; \sqrt{3}\ket{\phi_4};; \sqrt{3}\ket{\phi_2};; 4\ket{\phi_4}" latex=true >}} e, pela Eq. (4.146), $\hat a\ket{\phi_3} =$ {{< qselect "\sqrt{3}\ket{\phi_2};; 2\ket{\phi_2};; \sqrt{2}\ket{\phi_2};; 3\ket{\phi_2}" latex=true >}}. Aplicando primeiro $\hat a$ e depois $\hat a^\dagger$ a $\ket{\phi_3}$, obtém-se $\kappa\ket{\phi_3}$ com $\kappa =$ {{< qinput 3 hints="Desça com raiz de 3 e suba de volta com raiz de 3: o produto é o autovalor de N." >}}.
-:::
+Por exemplo, pela Eq. (4.145), $\hat a^\dagger\ket{\phi_3} =$ {{< qselect "2\ket{\phi_4};; \sqrt{3}\ket{\phi_4};; \sqrt{3}\ket{\phi_2};; 4\ket{\phi_4}" latex=true >}}. Aplicando primeiro $\hat a$ e depois $\hat a^\dagger$ a $\ket{\phi_3}$, obtém-se $\kappa\ket{\phi_3}$ com $\kappa =$ {{< qinput 3 hints="Desça com raiz de 3 e suba de volta com raiz de 3: o produto é o autovalor de N." >}}.
 
 :::: {.exercicio}
 [Lista 5 · Exercício 7]{.lista} Mostre que:
