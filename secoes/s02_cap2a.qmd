@@ -167,11 +167,11 @@ $$
 
 Por exemplo, se $\hat{O}\ket{H}=\ket{V}$ e $\hat{O}\ket{V}=\ket{H}$, a linearidade (2.11) dá $\hat{O}\left(3\ket{H}-\ket{V}\right) =$ {{< qselect "3\ket{V}-\ket{H};; 3\ket{H}-\ket{V};; \ket{V}-3\ket{H};; 3\ket{V}+\ket{H}" latex=true >}}.
 
-Um exemplo de operador linear no contexto de polarização é a placa de meia onda (HWP, da sigla em inglês de Half Wave Plate). A placa possui um eixo ótico e tem por efeito girar a polarização incidente em torno desse eixo por um ângulo $\pi$, como mostra a Fig. 2.2.2:
+Um exemplo de operador linear no contexto de polarização é a placa de meia onda (HWP, da sigla em inglês de Half Wave Plate). A placa possui um eixo ótico e tem por efeito girar a polarização incidente em torno desse eixo por um ângulo $\pi$, como mostra a Fig. 2.2:
 
 ![Figura 2.2: Placa de meia onda.](figuras/f2-2.png){width=55%}
 
-Resulta que a polarização inicial gira *no plano da placa* de um ângulo de {{< qselect "2\theta;; \theta;; \theta/2;; \pi" latex=true >}}, onde $\theta$ é o ângulo formado pela polarização incidente e o eixo da placa. Na Fig. 2.2.2, sendo a polarização incidente representada pelo ket $\ket{H}$, a polarização após a passagem pela placa será:
+Resulta que a polarização inicial gira *no plano da placa* de um ângulo de {{< qselect "2\theta;; \theta;; \theta/2;; \pi" latex=true >}}, onde $\theta$ é o ângulo formado pela polarização incidente e o eixo da placa. Na Fig. 2.2, sendo a polarização incidente representada pelo ket $\ket{H}$, a polarização após a passagem pela placa será:
 
 $$
 \hat{P}\ket{H} = \cos 2\theta\,\ket{H} + \sin 2\theta\,\ket{V},

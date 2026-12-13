@@ -20,7 +20,7 @@ Com o momento angular $\mathbf{L}$ de um sistema clássico podemos associar um o
 
 Se o sistema físico é um ponto se movendo em um potencial central, veremos que $\hat{L}_x$, $\hat{L}_y$ e $\hat{L}_z$ são constantes de movimento no sentido da mecânica quântica, isto é, comutam com o operador hamiltoniano $\hat{H}$ descrevendo a partícula no potencial central $V(r)$. Esta propriedade simplifica a determinação e a classificação dos autoestados de $\hat{H}$.
 
-O momento angular é quantizado. O experimento de Stern-Gerlach, ilustrado na Fig. 5.1.1, revela que a componente ao longo de um eixo fixo do momento angular intrínseco de um átomo só pode assumir valores {{< qselect "discretos|contínuos|nulos" >}}.
+O momento angular é quantizado. O experimento de Stern-Gerlach, ilustrado na Fig. 5.1, revela que a componente ao longo de um eixo fixo do momento angular intrínseco de um átomo só pode assumir valores {{< qselect "discretos|contínuos|nulos" >}}.
 
 ![Figura 5.1: Experimento de Stern-Gerlach.](figuras/f5-1.png){width=40%}
 

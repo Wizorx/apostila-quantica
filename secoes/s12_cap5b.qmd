@@ -581,7 +581,7 @@ O termo $\delta(\cos\theta-\cos\theta')$ aparece em lugar de $\delta(\theta-\the
 
 (iii) Paridade e conjugação complexa
 
-Como ilustra a Fig. 5.1.4, uma mudança de $\mathbf r$ para $-\mathbf r$ (reflexão em relação à origem das coordenadas) é expressa em termos de coordenadas esféricas como:
+Como ilustra a Fig. 5.6, uma mudança de $\mathbf r$ para $-\mathbf r$ (reflexão em relação à origem das coordenadas) é expressa em termos de coordenadas esféricas como:
 
 $$
 \begin{aligned}
@@ -1265,7 +1265,7 @@ Por (5.160) e (5.161) com $s=1/2$, $\hat{\mathbf S}^2$ tem autovalor {{< qselect
 
 (i) O aparato de Stern-Gerlach
 
-O experimento consiste em estudar a deflexão de um feixe de átomos neutros (neste caso, átomos de prata) em um campo magnético altamente inomogêneo. O aparato está ilustrado na Fig. 5.1.1. O esquema do experimento está ilustrado na Fig. 5.1.5.
+O experimento consiste em estudar a deflexão de um feixe de átomos neutros (neste caso, átomos de prata) em um campo magnético altamente inomogêneo. O aparato está ilustrado na Fig. 5.1. O esquema do experimento está ilustrado na Fig. 5.7.
 
 Átomos de prata, aquecidos em um forno $E$ de alta temperatura, deixam o forno através de um pequena abertura e se propagam em linha reta através do vácuo produzido dentro do aparato. Um fenda $F$ colimadora seleciona átomos com velocidade paralela a uma direção particular, que escolhemos como o eixo $Oy$.
 

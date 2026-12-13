@@ -721,7 +721,7 @@ Por exemplo, pelas Eqs (5.304) e (5.305), a órbita com $n = 3$ tem raio $r_3 =$
 
 O modelo proposto por Bohr representou um passo importante para o entendimento do fenômeno atômico, pois forneceu os valores corretos para os níveis de energia do átomo de hidrogênio.
 
-Este valores de fato seguiam a lei de $1/n^2$ (fórmula de Balmer) indicada pela Eq. (5.303). As linhas da série de Balmer do hidrogênio são apresentadas na Fig. 5.2.4. Além disto, a *energia de ionização* (a energia que deve ser fornecida ao átomo de hidrogênio no seu estado fundamental para remover o elétron) medida experimentalmente é igual ao valor numérico de $E_I$:
+Este valores de fato seguiam a lei de $1/n^2$ (fórmula de Balmer) indicada pela Eq. (5.303). As linhas da série de Balmer do hidrogênio são apresentadas na Fig. 5.14. Além disto, a *energia de ionização* (a energia que deve ser fornecida ao átomo de hidrogênio no seu estado fundamental para remover o elétron) medida experimentalmente é igual ao valor numérico de $E_I$:
 
 $$
 E_I\simeq 13.6\ \text{eV}

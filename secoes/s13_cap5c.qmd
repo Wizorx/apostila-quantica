@@ -52,7 +52,7 @@ $$
 \frac{\dd\mathbf{J}}{\dd t} = \gamma\,\mathbf{J}\times\mathbf{B} \tag{5.171}
 $$
 
-O átomo se comporta com um giroscópio, como mostra a Fig. 5.1.5. Resulta que $\frac{\dd\mathbf{J}}{\dd t}$ é {{< qselect "perpendicular a $\mathbf{J}$;; paralelo a $\mathbf{J}$;; paralelo a $\mathbf{B}$;; nulo" latex=true >}} e o momento angular gira em torno do campo magnético, com o ângulo $\theta$ entre $\mathbf{J}$ e $\mathbf{B}$ mantendo-se {{< qselect "constante|crescente|decrescente" >}}.
+O átomo se comporta com um giroscópio, como mostra a Fig. 5.8. Resulta que $\frac{\dd\mathbf{J}}{\dd t}$ é {{< qselect "perpendicular a $\mathbf{J}$;; paralelo a $\mathbf{J}$;; paralelo a $\mathbf{B}$;; nulo" latex=true >}} e o momento angular gira em torno do campo magnético, com o ângulo $\theta$ entre $\mathbf{J}$ e $\mathbf{B}$ mantendo-se {{< qselect "constante|crescente|decrescente" >}}.
 
 ![Figura 5.8: Precessão do momento magnético em torno do campo $\mathbf{B}$.](figuras/f5-8.png){width=62%}
 
@@ -166,7 +166,7 @@ $$
 
 Por exemplo, elevando ao quadrado a matriz (5.181), obtemos $\hat S_x^2 =$ {{< qselect "\frac{\hbar^2}{4}\,\mathbb{I};; \frac{\hbar^2}{4}\,(\hat S_x);; 0;; \frac{\hbar}{2}\,\mathbb{I}" latex=true >}}.
 
-Para a componente de $\hat{\mathbf{S}}$ ao longo da direção do vetor unitário $\mathbf{u}$, caracterizado pelos ângulos $\theta$ e $\phi$, como mostra a Fig. 5.1.5, teremos:
+Para a componente de $\hat{\mathbf{S}}$ ao longo da direção do vetor unitário $\mathbf{u}$, caracterizado pelos ângulos $\theta$ e $\phi$, como mostra a Fig. 5.9, teremos:
 
 $$
 \begin{aligned}
@@ -328,7 +328,7 @@ $$
 
 Em particular, o estado $|-\rangle_u$ pode ser obtido da expressão para $|+\rangle_u$, substituindo-se $\theta$ por $\pi-\theta$ e $\phi$ por $\phi+\pi$.
 
-O vetor da Eq. (5.188) pode ser representado geometricamente na denominada *esfera de Bloch*[^s13-4], ilustrada na Fig. 5.1.5.
+O vetor da Eq. (5.188) pode ser representado geometricamente na denominada *esfera de Bloch*[^s13-4], ilustrada na Fig. 5.10.
 
 ![Figura 5.10: Esfera de Bloch.](figuras/f5-10.png){width=40%}
 
@@ -389,7 +389,7 @@ $$
 \hat H|\pm\rangle = \pm\frac{\hbar\omega_0}{2}|\pm\rangle \tag{5.193}
 $$
 
-Existem portanto dois níveis de energia, $E_+ = +\hbar\omega_0/2$ e $E_- = -\hbar\omega_0/2$, como ilustra a Fig. 5.1.5.
+Existem portanto dois níveis de energia, $E_+ = +\hbar\omega_0/2$ e $E_- = -\hbar\omega_0/2$, como ilustra a Fig. 5.11.
 
 [^s13-5]: Cabe lembrar que no caso de átomo de prata, o momento angular orbital é zero e podemos desprezar o momento angular do núcleo. Resulta que o momento angular total do átomo é devido apenas ao momento angular de spin do eétron mais externo.
 

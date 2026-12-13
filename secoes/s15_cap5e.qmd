@@ -26,7 +26,7 @@ $$
 u_{k,l}(0) = 0 \tag{5.314}
 $$
 
-O espectro de $\hat H$ inclui uma parte discreta (autovalores negativos) e uma parte contínua (autovalores positivos). Considere a Fig. 5.2.4 que mostra o potencial efetivo para um dado valor de $l$ (a figura foi traçada para $l \neq 0$, mas o argumento permanece válido para $l = 0$).
+O espectro de $\hat H$ inclui uma parte discreta (autovalores negativos) e uma parte contínua (autovalores positivos). Considere a Fig. 5.15 que mostra o potencial efetivo para um dado valor de $l$ (a figura foi traçada para $l \neq 0$, mas o argumento permanece válido para $l = 0$).
 
 ![Figura 5.15: Potencial efetivo para o átomo de hidrogênio.](figuras/f5-15.png){width=45%}
 
@@ -538,7 +538,7 @@ $$
 n = k + l \tag{5.346}
 $$
 
-A Fig. 5.2.4, na qual os primeiros autovalores associados com $l = 0, 1, 2$ e $3$ são apresentados em uma escala de energia comum, ilustra várias degenerescências acidentais. Os vários autoestados são rotulados pelo inteiro $n$ (maior ou igual a 1), e a Eq. (5.333) se torna:
+A Fig. 5.16, na qual os primeiros autovalores associados com $l = 0, 1, 2$ e $3$ são apresentados em uma escala de energia comum, ilustra várias degenerescências acidentais. Os vários autoestados são rotulados pelo inteiro $n$ (maior ou igual a 1), e a Eq. (5.333) se torna:
 
 $$
 E_n = -\frac{1}{n^2}\,E_I \tag{5.347}
@@ -593,7 +593,7 @@ As funções de onda associadas com os autoestados comuns de $\hat{\mathbf L}^2$
 
 Como no caso do potencial central, as funções $\phi_{n,l,m}(\mathbf r)$ são produtos de uma função radial por um harmônico esférico $Y_l^m(\theta,\phi)$. Para visualizar a dependência angular, podemos medir a distância no eixo caracterizado pelos ângulos $\theta$ e $\phi$ que é proporcional a $|\phi_{n,l,m}(\mathbf r)|^2$, para um $r$ *fixo*, ou seja, proporcional a $|Y_l^m(\theta,\phi)|^2$. Assim, podemos obter a superfície de revolução em torno do eixo $Oz$, pois como $Y_l^m(\theta,\phi)$ depende de $\phi$ apenas através do fator $e^{im\phi}$, consequentemente, $|Y_l^m(\theta,\phi)|^2$ é independente de $\phi$.
 
-A Fig. 5.2.4 representa a interseção da superfície de revolução com um plano contendo o eixo $Oz$, para $m=0$ e $l=0,1$ e $2$: $Y_0^0$ é uma constante e portanto esfericamente simétrico; $|Y_1^0|^2$ é proporcional a $\cos^2\theta$ e $|Y_2^0|^2$ a $(3\cos^2\theta - 1)^2$.
+A Fig. 5.17 representa a interseção da superfície de revolução com um plano contendo o eixo $Oz$, para $m=0$ e $l=0,1$ e $2$: $Y_0^0$ é uma constante e portanto esfericamente simétrico; $|Y_1^0|^2$ é proporcional a $\cos^2\theta$ e $|Y_2^0|^2$ a $(3\cos^2\theta - 1)^2$.
 
 ![Figura 5.17: Dependência angular, $Y_l^m(\theta,\phi)$, de algumas funções estacionárias do átomo de hidrogênio.](figuras/f5-17.png){width=50%}
 
@@ -617,7 +617,7 @@ Como $|Y_1^0|^2\propto\cos^2\theta$, em quais direções a probabilidade angular
   > $|Y_1^0|^2$ não depende de $\phi$.
 :::
 
-Para ilustrar a dependência em $r$, a Fig. 5.2.4 apresenta as três funções radiais $R_{n,l}(r)$ dadas nas Eqs. (5.336), (5.337) e (5.338). O comportamento de $R_{n,l}(r)$ nas vizinhanças de $r=0$ é de $r^l$, consequentemente, *somente estados pertencentes às camadas $s$ ($l=0$) têm uma probabilidade não nula na origem*. Quanto maior $l$, maior é a região em torno do próton na qual a probabilidade de posição do elétron é {{< qselect "desprezível|apreciável|máxima|constante" >}}.
+Para ilustrar a dependência em $r$, a Fig. 5.18 apresenta as três funções radiais $R_{n,l}(r)$ dadas nas Eqs. (5.336), (5.337) e (5.338). O comportamento de $R_{n,l}(r)$ nas vizinhanças de $r=0$ é de $r^l$, consequentemente, *somente estados pertencentes às camadas $s$ ($l=0$) têm uma probabilidade não nula na origem*. Quanto maior $l$, maior é a região em torno do próton na qual a probabilidade de posição do elétron é {{< qselect "desprezível|apreciável|máxima|constante" >}}.
 
 ![Figura 5.18: Dependência radial, $R_{n,l}(r)$ das autofunções dos três primeiros níveis de energia do átomo de hidrogênio.](figuras/f5-18.png){width=50%}
 
@@ -649,7 +649,7 @@ que é o raio da órbita de Bohr correspondente à energia $E_n$.
 
 Note nas Eqs. (5.336), (5.337) e (5.338) que $R_{1,0}$ e $R_{1,1}$ não têm nós radiais, enquanto $R_{2,0}$ tem um, em $r=2a_0$. Em geral, o número de zeros radiais de $R_{n,l}$ é {{< qselect "n-l-1;; n-l;; n+l;; l" latex=true >}}; por exemplo, o estado $3p$ tem {{< qinput 1 >}} nó radial.
 
-Finalmente, a tabela da Fig. 5.2.4 apresenta as expressões para as funções de onda dos primeiros níveis de energia.
+Finalmente, a tabela da Fig. 5.19 apresenta as expressões para as funções de onda dos primeiros níveis de energia.
 
 ![Figura 5.19: Autofunções dos primeiros níveis do átomo de hidrogênio.](figuras/f5-19.png){width=65%}
 
